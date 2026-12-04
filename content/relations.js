@@ -58,7 +58,7 @@ LEMME.exercises([
 { id: "rel-graphe", ...C1, level: 2, time: "15 min",
   title: "Nombre de classes et taille du graphe",
   tt: R`Nombre de classes et taille du graphe : $n^2\leqslant kp$`,
-  enonce: R`<p>Soit $E$ un ensemble à $n$ éléments, $\mathcal R$ une relation d'équivalence sur $E$ ayant $k$ classes, et $G = \{(x,y)\in E^2 : x\,\mathcal R\,y\}$ son graphe, de cardinal $p$.</p><ol style="list-style:lower-alpha"><li>Exprimer $n$ et $p$ à l'aide des cardinaux $n_1,\dots,n_k$ des classes.</li><li>Montrer que $n^2\leqslant kp$.</li><li>(Question ajoutée) Cas d'égalité ?</li></ol>`,
+  enonce: R`<p>Soit $E$ un ensemble à $n$ éléments, $\mathcal R$ une relation d'équivalence sur $E$ ayant $k$ classes, et $G = \{(x,y)\in E^2 : x\,\mathcal R\,y\}$ son graphe, de cardinal $p$.</p><ol style="list-style:lower-alpha"><li>Exprimer $n$ et $p$ à l'aide des cardinaux $n_1,\dots,n_k$ des classes.</li><li>Montrer que $n^2\leqslant kp$.</li><li>Cas d'égalité ?</li></ol>`,
   decode: { donnees: [R`Les classes forment une partition de $E$.`], but: R`Une inégalité entre $n$, $k$, $p$.`, cles: {} },
   steps: [
     { q: 1, t: "(a) Compter", h: R`<p>$(x,y)\in G$ ssi $x$ et $y$ sont dans la même classe.</p>`, b: R`<p>Les classes $C_1,\dots,C_k$ forment une partition de $E$, donc $n = n_1+\dots+n_k$.</p><p>Un couple $(x,y)$ est dans $G$ si et seulement si $x$ et $y$ sont dans la même classe. Pour la classe $C_i$, il y a $n_i$ choix pour $x$ et $n_i$ pour $y$, soit $n_i^2$ couples, et ces ensembles de couples sont disjoints :</p>$$p = n_1^2+\dots+n_k^2.$$` },
@@ -133,7 +133,7 @@ LEMME.exercises([
 { id: "ord-injection", ...C1, level: 1, time: "8 min",
   title: "Transporter l'ordre de ℝ par une injection",
   tt: R`Transporter l'ordre de $\mathbb R$ par une injection`,
-  enonce: R`<p>Soit $f : E\to\mathbb R$ injective. On pose $x\preccurlyeq y\iff f(x)\leqslant f(y)$.</p><ol style="list-style:lower-alpha"><li>Montrer que $\preccurlyeq$ est une relation d'ordre sur $E$.</li><li>Est-elle totale ?</li><li>(Question ajoutée) Que se passe-t-il si $f$ n'est pas injective ?</li></ol>`,
+  enonce: R`<p>Soit $f : E\to\mathbb R$ injective. On pose $x\preccurlyeq y\iff f(x)\leqslant f(y)$.</p><ol style="list-style:lower-alpha"><li>Montrer que $\preccurlyeq$ est une relation d'ordre sur $E$.</li><li>Est-elle totale ?</li><li>Que se passe-t-il si $f$ n'est pas injective ?</li></ol>`,
   decode: { donnees: [R`$\leqslant$ est un ordre total sur $\mathbb R$.`], but: R`Transmettre les propriétés de $\leqslant$.`, cles: {} },
   steps: [
     { q: 1, t: "(a), (b), (c)", h: R`<p>L'antisymétrie utilise l'injectivité.</p>`, b: R`<ul><li><b>Réflexive</b> : $f(x)\leqslant f(x)$.</li><li><b>Transitive</b> : $f(x)\leqslant f(y)\leqslant f(z)$ donne $f(x)\leqslant f(z)$.</li><li><b>Antisymétrique</b> : si $f(x)\leqslant f(y)$ et $f(y)\leqslant f(x)$, alors $f(x) = f(y)$, et par injectivité $x = y$.</li><li><b>Totale</b> : pour $x,y\in E$, les réels $f(x)$ et $f(y)$ sont comparables ($\leqslant$ est total sur $\mathbb R$), donc $x\preccurlyeq y$ ou $y\preccurlyeq x$.</li></ul><p><b>(c)</b> Sans injectivité, l'antisymétrie échoue : si $f(x) = f(y)$ avec $x\neq y$, on a $x\preccurlyeq y$ et $y\preccurlyeq x$ sans $x = y$. On obtient seulement un préordre.</p>`, rappels: ["rel-ordre"] }
@@ -178,7 +178,7 @@ LEMME.exercises([
 },
 { id: "ord-prolongement", ...C1, level: 2, time: "10 min",
   title: "L'ordre « prolongement »",
-  enonce: R`<p>Soit $E$ l'ensemble des couples $(I,f)$ formés d'un intervalle $I$ et d'une fonction réelle $f$ définie sur $I$. On pose $(I,f)\preccurlyeq(J,g)\iff I\subset J\ \text{et}\ g_{|I} = f$. Montrer que c'est une relation d'ordre. (Question ajoutée : est-il total ?)</p>`,
+  enonce: R`<p>Soit $E$ l'ensemble des couples $(I,f)$ formés d'un intervalle $I$ et d'une fonction réelle $f$ définie sur $I$. On pose $(I,f)\preccurlyeq(J,g)\iff I\subset J\ \text{et}\ g_{|I} = f$. Montrer que c'est une relation d'ordre. Est-il total ?</p>`,
   decode: { donnees: [R`$(I,f)\preccurlyeq(J,g)$ : $g$ prolonge $f$.`], but: R`Les trois propriétés.`, cles: {} },
   steps: [
     { q: 1, t: "Les trois propriétés", h: R`<p>Antisymétrie : $I = J$ puis $f = g$.</p>`, b: R`<ul><li><b>Réflexive</b> : $I\subset I$ et $f_{|I} = f$.</li><li><b>Antisymétrique</b> : si $I\subset J$, $J\subset I$, $g_{|I} = f$ et $f_{|J} = g$, alors $I = J$ et $f = g_{|I} = g$.</li><li><b>Transitive</b> : si $I\subset J\subset K$, $g_{|I} = f$ et $h_{|J} = g$, alors $I\subset K$ et $h_{|I} = (h_{|J})_{|I} = g_{|I} = f$.</li></ul><p><b>Pas total</b> : $([0,1],x\mapsto0)$ et $([0,1],x\mapsto1)$ ont le même domaine mais des fonctions différentes : aucune ne prolonge l'autre.</p>`, rappels: ["rel-ordre"] }

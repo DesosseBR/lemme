@@ -10,7 +10,7 @@ LEMME.rappels({
 LEMME.exercises([
 { id: "im-calculs", ...C1, level: 1, time: "15 min",
   title: "Calculer des images directes et réciproques",
-  enonce: R`<p>Soit $f : \mathbb R\to\mathbb R$, $f(x) = x^2$.</p><ol style="list-style:lower-alpha"><li>Déterminer $f([-1,2])$.</li><li>Déterminer $f^{-1}([1,2[)$ et $f^{-1}([-1,4])$.</li><li>Déterminer l'image directe $\exp(\mathbb R)$.</li><li>(Question ajoutée) Comparer $f^{-1}\big(f([0,1])\big)$ et $[0,1]$.</li></ol>`,
+  enonce: R`<p>Soit $f : \mathbb R\to\mathbb R$, $f(x) = x^2$.</p><ol style="list-style:lower-alpha"><li>Déterminer $f([-1,2])$.</li><li>Déterminer $f^{-1}([1,2[)$ et $f^{-1}([-1,4])$.</li><li>Déterminer l'image directe $\exp(\mathbb R)$.</li><li>Comparer $f^{-1}\big(f([0,1])\big)$ et $[0,1]$.</li></ol>`,
   decode: { donnees: [R`$x\mapsto x^2$ décroît sur $\mathbb R_-$ et croît sur $\mathbb R_+$.`], but: R`Décrire chaque ensemble par des intervalles.`, cles: {} },
   steps: [
     { q: 1, t: "(a) f([−1, 2])", h: R`<p>Coupe $[-1,2]$ en $[-1,0]$ et $[0,2]$.</p>`, b: R`<p>Par définition, $f([-1,2]) = \{x^2 : -1\leqslant x\leqslant2\}$. On coupe l'intervalle en deux, là où $f$ change de sens de variation :</p><ul><li>sur $[-1,0]$, $f$ est décroissante et continue : elle prend toutes les valeurs entre $f(0) = 0$ et $f(-1) = 1$, soit $[0,1]$ ;</li><li>sur $[0,2]$, $f$ est croissante et continue : valeurs entre $f(0) = 0$ et $f(2) = 4$, soit $[0,4]$.</li></ul><p>L'image de la réunion est la réunion des images :</p><div class="sbox">$$f([-1,2]) = [0,1]\cup[0,4] = [0,4].$$</div>`, rappels: ["im-def"] },
@@ -34,7 +34,7 @@ LEMME.exercises([
 },
 { id: "im-complementaire", ...C1, level: 1, time: "8 min",
   title: "Image réciproque d'un complémentaire",
-  enonce: R`<p>Soit $f : E\to F$ et $B\subset F$. Montrer que $f^{-1}(F\setminus B) = E\setminus f^{-1}(B)$. (Question ajoutée : a-t-on de même $f(E\setminus A) = F\setminus f(A)$ pour $A\subset E$ ?)</p>`,
+  enonce: R`<p>Soit $f : E\to F$ et $B\subset F$. Montrer que $f^{-1}(F\setminus B) = E\setminus f^{-1}(B)$. A-t-on de même $f(E\setminus A) = F\setminus f(A)$ pour $A\subset E$ ?</p>`,
   decode: { donnees: [R`$x\in f^{-1}(B)\iff f(x)\in B$.`], but: R`Une égalité d'ensembles par équivalences.`, cles: {} },
   steps: [
     { q: 1, t: "Chaîne d'équivalences", h: R`<p>Traduis chaque appartenance.</p>`, b: R`<p>Soit $x\in E$.</p>$$x\in f^{-1}(F\setminus B)\iff f(x)\in F\setminus B\iff f(x)\notin B\iff x\notin f^{-1}(B)\iff x\in E\setminus f^{-1}(B).$$<p>(1) définition de l'image réciproque ;<br>(2) $f(x)\in F$ toujours, donc « dans $F\setminus B$ » veut dire « pas dans $B$ » ;<br>(3) négation de la définition ;<br>(4) $x\in E$.</p><div class="sbox">$$f^{-1}(F\setminus B) = E\setminus f^{-1}(B).$$</div>`, rappels: ["im-def"] },
@@ -58,7 +58,7 @@ LEMME.exercises([
 },
 { id: "im-unions", ...C1, level: 2, time: "20 min",
   title: "Images et opérations ensemblistes",
-  enonce: R`<p>Soit $f : E\to F$.</p><ol style="list-style:lower-alpha"><li>Pour $A_1,A_2\subset E$, montrer $f(A_1\cup A_2) = f(A_1)\cup f(A_2)$ et $f(A_1\cap A_2)\subset f(A_1)\cap f(A_2)$.</li><li>(Question ajoutée) Montrer sur un exemple que l'inclusion peut être stricte.</li><li>Pour $B_1,B_2\subset F$, montrer $f^{-1}(B_1\cup B_2) = f^{-1}(B_1)\cup f^{-1}(B_2)$ et $f^{-1}(B_1\cap B_2) = f^{-1}(B_1)\cap f^{-1}(B_2)$.</li><li>Montrer que $f(A_1\cap A_2) = f(A_1)\cap f(A_2)$ pour toutes parties $A_1,A_2$ si et seulement si $f$ est injective.</li></ol>`,
+  enonce: R`<p>Soit $f : E\to F$.</p><ol style="list-style:lower-alpha"><li>Pour $A_1,A_2\subset E$, montrer $f(A_1\cup A_2) = f(A_1)\cup f(A_2)$ et $f(A_1\cap A_2)\subset f(A_1)\cap f(A_2)$.</li><li>Montrer sur un exemple que l'inclusion peut être stricte.</li><li>Pour $B_1,B_2\subset F$, montrer $f^{-1}(B_1\cup B_2) = f^{-1}(B_1)\cup f^{-1}(B_2)$ et $f^{-1}(B_1\cap B_2) = f^{-1}(B_1)\cap f^{-1}(B_2)$.</li><li>Montrer que $f(A_1\cap A_2) = f(A_1)\cap f(A_2)$ pour toutes parties $A_1,A_2$ si et seulement si $f$ est injective.</li></ol>`,
   decode: { donnees: [R`$y\in f(A)\iff\exists a\in A,\ y = f(a)$.`], but: R`Comparer image d'une opération et opération des images.`, cles: {} },
   steps: [
     { q: 1, t: "(a) La réunion", h: R`<p>« Il existe $a$ dans $A_1$ ou dans $A_2$ ».</p>`, b: R`<p>$$\begin{aligned}y\in f(A_1\cup A_2)&\iff\exists a\in A_1\cup A_2,\ y = f(a)\\&\iff(\exists a\in A_1,\ y = f(a))\ \text{ou}\ (\exists a\in A_2,\ y = f(a))\\&\iff y\in f(A_1)\cup f(A_2).\end{aligned}$$</p><p>(Ligne 2 : un $a$ dans la réunion est dans $A_1$ ou dans $A_2$.)</p>`, rappels: ["im-def"] },
