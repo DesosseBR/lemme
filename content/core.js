@@ -11,7 +11,8 @@ const LEMME = window.LEMME = {
     { name: "Centrale-Supélec", desc: "Écrits exigeants, oraux de maths dont une épreuve avec Python." },
     { name: "CCINP", desc: "Une banque officielle d'exercices d'oral est publiée chaque année." },
     { name: "e3a-Polytech", desc: "Réseau Polytech. Sujets proches du cours, où la rigueur paie." },
-    { name: "CNC", desc: "Concours National Commun (Maroc) : l'écrit commun aux grandes écoles d'ingénieurs marocaines." }
+    { name: "CNC", desc: "Concours National Commun (Maroc) : l'écrit commun aux grandes écoles d'ingénieurs marocaines." },
+    { name: "CNAEM", fil: "ect", desc: "Concours national des écoles de management (Maroc) : épreuve de mathématiques de la filière ECT." }
   ],
   subject(s) { this.SUBJECTS.push(s); },
   exercises(list) {

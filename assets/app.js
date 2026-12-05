@@ -907,22 +907,24 @@ function concoursPage(f) {
   if (f) curFil = f;
   if (!f) return phead({ crumb: [["Concours"]], title: "Préparer les écrits" }) + `<div class="wrap layout full"><div>
     <h2 class="pick-h">Choisis ta filière</h2>
-    <div class="filpick">${Object.keys(FIL).map(k => `<a class="filcard" href="#concours-${k}"><b>${FIL[k]}</b>${I.arrow}</a>`).join("")}</div>
+    <div class="filpick">${Object.keys(FILE).map(k => `<a class="filcard" href="#concours-${k}"><b>${FILE[k]}</b>${I.arrow}</a>`).join("")}</div>
   </div></div>`;
-  const seg = `<div class="filseg" role="group" aria-label="Filière">${Object.keys(FIL).map(k => `<a href="#concours-${k}"${k === f ? ' aria-current="page"' : ""}>${FIL[k]}</a>`).join("")}</div>`;
-  return phead({ crumb: [["Concours", "#concours"], [FIL[f]]], title: `Écrits · ${FIL[f]}` }) + `<div class="wrap layout full"><div>
+  const seg = `<div class="filseg" role="group" aria-label="Filière">${Object.keys(FILE).map(k => `<a href="#concours-${k}"${k === f ? ' aria-current="page"' : ""}>${FILE[k]}</a>`).join("")}</div>`;
+  return phead({ crumb: [["Concours", "#concours"], [FILE[f]]], title: `Écrits · ${FILE[f]}` }) + `<div class="wrap layout full"><div>
     ${seg}
-    <div class="banklist">${BANKS.map(b => { const n = sujetsOf(b.name, f).length; return n ? `<a class="bkrow" href="#banque-${bslug(b.name)}-${f}"><span class="bkn">${b.name}</span>${I.arrow}</a>` : `<div class="bkrow off"><span class="bkn">${b.name}</span><span class="bks">Bientôt</span></div>`; }).join("")}</div>
+    <div class="banklist">${BANKS.filter(b => b.fil ? b.fil === f : f !== "ect").map(b => { const n = sujetsOf(b.name, f).length; return n ? `<a class="bkrow" href="#banque-${bslug(b.name)}-${f}"><span class="bkn">${b.name}</span>${I.arrow}</a>` : `<div class="bkrow off"><span class="bkn">${b.name}</span><span class="bks">Bientôt</span></div>`; }).join("")}</div>
   </div></div>`;
 }
 
 const bslug = n => norm(n).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const ANN = () => (sid("annales") || { years: { mp: [] } }).years.mp;
 const FIL = { mp: "MP", mpi: "MPI", pc: "PC", psi: "PSI" };
+/* Filières de la page Écrits : celles du tableau de bord, plus ECT (CNAEM, Maroc). */
+const FILE = Object.assign({}, FIL, { ect: "ECT" });
 let curFil = "mp";
 const fils = c => String(c.filiere || "").split(/\s*,\s*/);
-const filOf = c => fils(c).includes(FIL[curFil]) ? curFil : (Object.keys(FIL).find(k => fils(c).includes(FIL[k])) || "mp");
-const sujetsOf = (bank, f) => ANN().map((c, i) => ({ c, i })).filter(x => x.c.bank === bank && (!f || fils(x.c).includes(FIL[f])));
+const filOf = c => fils(c).includes(FILE[curFil]) ? curFil : (Object.keys(FILE).find(k => fils(c).includes(FILE[k])) || "mp");
+const sujetsOf = (bank, f) => ANN().map((c, i) => ({ c, i })).filter(x => x.c.bank === bank && (!f || fils(x.c).includes(FILE[f])));
 const qrange = e => { const q = e.steps.map(st => st.q).filter(Boolean); return q.length ? `Q${Math.min(...q)} à Q${Math.max(...q)}` : ""; };
 const MATS = ["Mathématiques", "Physique", "Chimie", "Sciences industrielles", "Informatique", "Langues"];
 const matOf = c => MATS.find(m => norm(c.epreuve).startsWith(norm(m).slice(0, 6))) || "Autres";
@@ -936,7 +938,7 @@ function byYearMat(list) {
 }
 function bqCrumbs(c) {
   const f = filOf(c), sl = bslug(c.bank), mi = [...MATS, "Autres"].indexOf(matOf(c));
-  return [["Concours", "#concours"], [FIL[f], "#concours-" + f], [c.bank, `#bq/${sl}/${f}`], [matOf(c), `#bq/${sl}/${f}/${mi}`], [String(c.annee), `#bq/${sl}/${f}/${mi}/${c.annee}`]];
+  return [["Concours", "#concours"], [FILE[f], "#concours-" + f], [c.bank, `#bq/${sl}/${f}`], [matOf(c), `#bq/${sl}/${f}/${mi}`], [String(c.annee), `#bq/${sl}/${f}/${mi}/${c.annee}`]];
 }
 function banquePage(slug, f, mi, year) {
   const b = BANKS.find(x => bslug(x.name) === slug); if (!b) return notFound();
@@ -946,10 +948,10 @@ function banquePage(slug, f, mi, year) {
   const ALLM = [...MATS, "Autres"];
   const m = mi == null ? null : ALLM[mi];
   const base = `#bq/${slug}/${fk}`;
-  const crumb = [["Concours", "#concours"]].concat(f ? [[FIL[f], "#concours-" + f]] : []).concat([[b.name, m ? base : null]]).concat(m ? [[m, year ? `${base}/${mi}` : null]] : []).concat(year ? [[String(year)]] : []).map(x => x[1] ? x : [x[0]]);
-  const ph = phead({ crumb, title: esc(b.name), meta: `<span class="tag y">Écrits</span>${f ? `<span class="tag">Filière ${FIL[f]}</span>` : ""}${m ? `<span class="tag">${m}</span>` : ""}${year ? `<span class="tag">${year}</span>` : ""}` });
+  const crumb = [["Concours", "#concours"]].concat(f ? [[FILE[f], "#concours-" + f]] : []).concat([[b.name, m ? base : null]]).concat(m ? [[m, year ? `${base}/${mi}` : null]] : []).concat(year ? [[String(year)]] : []).map(x => x[1] ? x : [x[0]]);
+  const ph = phead({ crumb, title: esc(b.name), meta: `<span class="tag y">Écrits</span>${f ? `<span class="tag">Filière ${FILE[f]}</span>` : ""}${m ? `<span class="tag">${m}</span>` : ""}${year ? `<span class="tag">${year}</span>` : ""}` });
   let body;
-  if (!list.length) body = empty("Bientôt", f ? ` Pas encore de sujet ${b.name} corrigé en ${FIL[f]}.` : "");
+  if (!list.length) body = empty("Bientôt", f ? ` Pas encore de sujet ${b.name} corrigé en ${FILE[f]}.` : "");
   else if (!m) {
     const mats = ALLM.map((x, k) => ({ x, k, n: list.filter(e => matOf(e.c) === x).length })).filter(o => o.n);
     body = `<h2 class="steph">Choisis la matière</h2><div class="tiles vault stagger">${mats.map(o => tile(`${base}/${o.k}`, "Matière", o.x, plural(o.n, "sujet"))).join("")}</div>`;
@@ -964,7 +966,7 @@ function banquePage(slug, f, mi, year) {
     }
   }
   return ph + `<div class="wrap layout full"><div>
-    ${f ? "" : `<div class="filters" role="group" aria-label="Filière">${Object.keys(FIL).map(k => `<a class="chip" href="#banque-${slug}-${k}">${FIL[k]}</a>`).join("")}</div>`}
+    ${f ? "" : `<div class="filters" role="group" aria-label="Filière">${Object.keys(FILE).map(k => `<a class="chip" href="#banque-${slug}-${k}">${FILE[k]}</a>`).join("")}</div>`}
     ${body}
   </div></div>`;
 }
@@ -4501,7 +4503,7 @@ function model() {
   /* annales de la filière */
   const annF = EXERCISES.filter(e => e.subj === "annales" && ANN()[e.chap] && fils(ANN()[e.chap]).includes(F));
   const mastery = done.length ? done.reduce((a, e) => a + (CONFW[conf[e.id]] || 0.6), 0) / done.length : 0;
-  const ready = BANKS.map(b => {
+  const ready = BANKS.filter(b => !b.fil).map(b => {
     const parts = annF.filter(e => ANN()[e.chap].bank === b.name);
     const mats = [...new Set(parts.map(e => matOfEx(e)))];
     const used = cover.filter(c => (mats.length ? mats : ["Mathématiques", "Physique"]).includes(c.m) && c.total);
@@ -4607,7 +4609,7 @@ function dashPage() {
   const wmax = Math.max(P.goal, ...weeks.map(w => w.n), 1);
   /* à faire : d'abord ce qui est à revoir, puis les suggestions */
   const todo = [...rev.slice(0, 3).map(x => ({ e: x.e, why: x.c === 3 ? "À revoir · jugé difficile" : `À revoir · fait il y a ${Math.round(x.age)} jours` })), ...nxt.map(x => ({ e: x.e, why: x.why }))].filter((x, i, a) => a.findIndex(y => y.e === x.e) === i).slice(0, 5);
-  const bankOpts = BANKS.map(b => `<option${b.name === P.bank ? " selected" : ""}>${esc(b.name)}</option>`).join("");
+  const bankOpts = BANKS.filter(b => !b.fil).map(b => `<option${b.name === P.bank ? " selected" : ""}>${esc(b.name)}</option>`).join("");
   const stat = (v, l) => `<div class="dbs-i"><b>${v}</b><span>${l}</span></div>`;
 
   return phead({ crumb: [["Tableau de bord"]], title: "Tableau de bord" }) + `<div class="wrap db">${heatHtml()}
@@ -4752,7 +4754,7 @@ function tfFilters() {
   let out;
   if (TF.mode === "sujets") {
     const years = [...new Set(SUJ.map(s => s.c.annee))].sort((a, b) => b - a);
-    out = sel("fil", "Filière", Object.values(FIL).map(f => [f, f]))
+    out = sel("fil", "Filière", Object.values(FILE).map(f => [f, f]))
       + sel("mat", "Matière", [...MATS, "Autres"].filter(m => SUJ.some(s => s.mat === m)).map(m => [m, m]))
       + sel("bank", "Concours", BANKS.filter(b => SUJ.some(s => s.c.bank === b.name)).map(b => [b.name, b.name]))
       + sel("an", "Année", years.map(y => [y, String(y)])) + dsel;
@@ -4836,10 +4838,10 @@ function render(keepScroll) {
   else if (h === "xens-chapitres") html = commandoChaps();
   else if (h === "oraux-maths" || h === "s-oraux") html = orauxMathsPage();
   else if ((m = h.match(/^s-([a-z]+)$/))) html = subjectPage(m[1]);
-  else if ((m = h.match(/^bq\/([a-z0-9-]+)\/(mp|mpi|pc|psi|tous)(?:\/(\d+))?(?:\/(\d{4}))?$/))) html = banquePage(m[1], m[2] === "tous" ? null : m[2], m[3] == null ? null : +m[3], m[4] ? +m[4] : null);
-  else if ((m = h.match(/^banque-([a-z0-9-]+)-(mp|mpi|pc|psi)$/)) && BANKS.some(x => bslug(x.name) === m[1])) html = banquePage(m[1], m[2]);
+  else if ((m = h.match(/^bq\/([a-z0-9-]+)\/(mp|mpi|pc|psi|ect|tous)(?:\/(\d+))?(?:\/(\d{4}))?$/))) html = banquePage(m[1], m[2] === "tous" ? null : m[2], m[3] == null ? null : +m[3], m[4] ? +m[4] : null);
+  else if ((m = h.match(/^banque-([a-z0-9-]+)-(mp|mpi|pc|psi|ect)$/)) && BANKS.some(x => bslug(x.name) === m[1])) html = banquePage(m[1], m[2]);
   else if ((m = h.match(/^banque-([a-z0-9-]+)$/))) html = banquePage(m[1]);
-  else if ((m = h.match(/^concours-(mp|mpi|pc|psi)$/))) html = concoursPage(m[1]);
+  else if ((m = h.match(/^concours-(mp|mpi|pc|psi|ect)$/))) html = concoursPage(m[1]);
   else if ((m = h.match(/^c-annales-mp-(\d+)$/))) html = sujetPage(+m[1]);
   else if ((m = h.match(/^c-([a-z]+)-(mpsi|mp)-(\d+)$/))) html = chapterPage(m[1], m[2], +m[3]);
   else if ((m = h.match(/^e-([a-z0-9-]+)$/))) { const al = (window.LEMME.ALIAS || {})[m[1]]; if (al) { location.replace("#e-" + al); return; } ex = EXERCISES.find(x => x.id === m[1]); html = exercisePage(m[1]); }
