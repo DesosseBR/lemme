@@ -539,6 +539,8 @@ footer.site{background:var(--navy-deep);color:var(--on-navy)}
 /* Figures */
 .fig{margin:18px 0;padding:14px 14px 10px;background:var(--bg);border:1px solid var(--line);border-radius:16px}
 .fig > svg{display:block;width:100%;height:auto;max-height:340px;margin:0 auto;font-family:"Latin Modern Roman","CMU Serif",var(--f-read);overflow:visible}
+.fig > img{display:block;width:100%;height:auto;margin:0 auto;border-radius:8px;background:#fff}
+.fig > svg.big{max-height:none;font-family:Calibri,Carlito,Arial,sans-serif;border-radius:8px}
 .fig figcaption{font-family:var(--f-display);font-size:13.5px;color:var(--muted);margin-top:8px;text-align:center;line-height:1.45}
 .fig .k{stroke:var(--ink);fill:none;stroke-width:1.6}
 .fig .thin{stroke:var(--muted);fill:none;stroke-width:1;stroke-dasharray:4 4}
