@@ -219,7 +219,7 @@ $$\left\{\begin{aligned}x + y + z &= 6\\x - y + 2z &= 5\\2x + y - z &= 1\end{ali
 $$\left\{\begin{aligned}x + y + z &= 6\\-2y + z &= -1\\-y - 3z &= -11\end{aligned}\right.$$
 <p><b>Étape 3 : On élimine $y$</b> avec $L_3\leftarrow2L_3 - L_2$ : à gauche $2(-y - 3z) - (-2y + z) = -2y - 6z + 2y - z = -7z$ ; à droite $2\times(-11) - (-1) = -22 + 1 = -21$. Donc $-7z = -21$.</p>
 <p><b>Étape 4 : On remonte.</b> $z = \frac{-21}{-7} = 3$. Puis $L_2$ : $-2y + 3 = -1\iff-2y = -4\iff y = 2$. Puis $L_1$ : $x = 6 - y - z = 6 - 2 - 3 = 1$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{\mathcal S = \{(1, 2, 3)\}}$. Contrôle dans $L_2$ : $1 - 2 + 6 = 5$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{\mathcal S = \{(1, 2, 3)\}}$.</p>
 
 <p class="ml">Exemple : un système homogène</p>
 $$\left\{\begin{aligned}x + 2y - z &= 0\\2x + 4y + z &= 0\end{aligned}\right.$$
@@ -227,7 +227,7 @@ $$\left\{\begin{aligned}x + 2y - z &= 0\\2x + 4y + z &= 0\end{aligned}\right.$$
 <p><b>Étape 1 : Rappel.</b> $\mathcal S_H$ est un sev de dimension $p - \operatorname{rg}A$.</p>
 <p><b>Étape 2 : Pivot.</b> $L_2\leftarrow L_2 - 2L_1$ : $(2 - 2)x + (4 - 4)y + (1 + 2)z = 0$, soit $3z = 0$, donc $z = 0$.</p>
 <p><b>Étape 3 : Le paramètre.</b> On remplace $z = 0$ dans $L_1$ : $x + 2y - 0 = 0$, donc $x = -2y$, avec $y$ libre. Ainsi $(x, y, z) = (-2y, y, 0) = y(-2, 1, 0)$.</p>
-<p><b>Étape 4 : Conclusion.</b> $\cG{\mathcal S_H = \operatorname{Vect}\big((-2, 1, 0)\big)}$ : une droite. Contrôle : $p = 3$ inconnues, $\operatorname{rg}A = 2$ pivots, $3 - 2 = 1$.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{\mathcal S_H = \operatorname{Vect}\big((-2, 1, 0)\big)}$ : une droite.</p>
 
 <p class="ml">Exemple : un système incompatible</p>
 $$\left\{\begin{aligned}x + y &= 1\\2x + 2y &= 3\end{aligned}\right.$$
@@ -416,7 +416,7 @@ $$A^n = \sum_{k=0}^n\binom nk\cR{J^k}\cB{(-I_3)}^{n-k} = (-1)^nI_3 + \Big(\sum_{
 $$\sum_{k=1}^n\binom nk3^{k-1}(-1)^{n-k} = \frac{2^n - (-1)^n}3.$$
 <p><b>Étape 7 : Conclusion.</b></p>
 $$\cG{A^n = (-1)^nI_3 + \frac{2^n - (-1)^n}3\,J}.$$
-<p>Contrôle avec $n = 1$ : $-I_3 + \frac{2 + 1}3J = J - I_3 = A$.</p>
+
 
 <p class="ml">Méthode C : $A^2$ a une forme simple, puis récurrence</p>
 $$A^2 = A\ \Rightarrow\ A^n = A\ (n\geqslant1),\qquad A^2 = kA\ \Rightarrow\ A^n = k^{n-1}A,\qquad A^p = 0\ \Rightarrow\ A^n = 0\ (n\geqslant p).$$
@@ -457,7 +457,7 @@ $$\operatorname{tr}({}^tAA) = \sum_{i,j}a_{i,j}^2\ \Longrightarrow\ \big(\operat
 <p class="ml">Exemple 2 : par un polynôme annulateur</p>
 <p>$A = \begin{pmatrix}2&1\\1&2\end{pmatrix}$. Trouver une relation entre $A^2$, $A$, $I_2$, puis $A^{-1}$.</p>
 <p><b>Étape 1 : Rappel.</b> On isole $I_n$ : $A^{-1}$ est un polynôme en $A$.</p>
-<p><b>Étape 2 : La relation.</b> $\operatorname{tr}A = 2 + 2 = 4$, $\det A = 2\times2 - 1\times1 = 3$, donc $A^2 - 4A + 3I_2 = 0$. Contrôle : $A^2 = \begin{pmatrix}4 + 1&2 + 2\\2 + 2&1 + 4\end{pmatrix} = \begin{pmatrix}5&4\\4&5\end{pmatrix}$ et $4A - 3I_2 = \begin{pmatrix}8 - 3&4\\4&8 - 3\end{pmatrix}$ : égales.</p>
+<p><b>Étape 2 : La relation.</b> $\operatorname{tr}A = 2 + 2 = 4$, $\det A = 2\times2 - 1\times1 = 3$, donc $A^2 - 4A + 3I_2 = 0$.</p>
 <p><b>Étape 3 : On isole $I_2$.</b> $3I_2 = 4A - A^2 = A(4I_2 - A)$, donc $A\times\frac13(4I_2 - A) = I_2$.</p>
 <p><b>Étape 4 : Conclusion.</b> $\cG{A^{-1} = \frac13(4I_2 - A) = \frac13\begin{pmatrix}2&-1\\-1&2\end{pmatrix}}$ ($4 - 2 = 2$, $0 - 1 = -1$).</p>
 
@@ -485,7 +485,7 @@ $$\operatorname{com}(P) = \begin{pmatrix}2&3&1\\-4&3&1\\2&-3&1\end{pmatrix},\qqu
 <p><b>Étape 3 : On recommence.</b> En soustrayant deux lignes consécutives : $x_i = (y_i - y_{i-1}) - (y_{i+1} - y_i) = -y_{i-1} + 2y_i - y_{i+1}$ pour $i \lt n$, et $x_n = y_n - y_{n-1}$.</p>
 <p><b>Étape 4 : Conclusion.</b> On lit les coefficients :</p>
 $$\cG{A^{-1} = \begin{pmatrix}2&-1&&\\-1&2&\ddots&\\&\ddots&2&-1\\&&-1&1\end{pmatrix}}.$$
-<p>Contrôle $n = 2$ : $\begin{pmatrix}1&1\\1&2\end{pmatrix}\begin{pmatrix}2&-1\\-1&1\end{pmatrix} = \begin{pmatrix}2 - 1&-1 + 1\\2 - 2&-1 + 2\end{pmatrix} = I_2$.</p>
+
 
 <p class="ml">Exemple 6 : inversible dans $\mathcal M_n(\mathbb Z)$</p>
 <p>Montrer : $A\in\mathcal M_n(\mathbb Z)$ a un inverse à coefficients entiers $\iff\det A = \pm1$.</p>
@@ -509,7 +509,7 @@ $$J = \begin{pmatrix}1&1&\cdots&1\\1&1&\cdots&1\\\vdots&\vdots&\ddots&\vdots\\1&
 <p><b>Étape 1 : Rappel.</b> $I_3$ et $J$ commutent : binôme. Ici $J^k = 3^{k-1}J$.</p>
 <p><b>Étape 2 : Le binôme.</b> On sépare $k = 0$ : $A^p = I_3 + \sum_{k=1}^p\binom pk3^{k-1}J = I_3 + \frac13\Big(\sum_{k=0}^p\binom pk3^k - 1\Big)J$.</p>
 <p><b>Étape 3 : On reconnaît.</b> $\sum_{k=0}^p\binom pk3^k1^{p-k} = (3 + 1)^p = 4^p$, donc $A^p = I_3 + \frac{4^p - 1}3J$.</p>
-<p><b>Étape 4 : Contrôle par l'annulateur.</b> $A^2 = I_3 + 2J + J^2 = I_3 + 2J + 3J = I_3 + 5J$ et $5A - 4I_3 = 5I_3 + 5J - 4I_3 = I_3 + 5J$ : $A^2 = 5A - 4I_3$. La formule donne $A^2 = I_3 + \frac{16 - 1}3J = I_3 + 5J$.</p>
+
 <p><b>Étape 5 : Conclusion.</b> $\cG{A^p = I_3 + \frac{4^p - 1}3J}$ : diagonale $\frac{4^p + 2}3$, hors diagonale $\frac{4^p - 1}3$.</p>
 
 <p class="ml">Exemple 9 : $(a - b)I_n + bJ$, et son inverse</p>
@@ -536,7 +536,7 @@ $$A = \begin{pmatrix}1&a&0&0\\0&1&a&0\\0&0&1&a\\0&0&0&1\end{pmatrix} = I_4 + aN,
 <p><b>Étape 2 : $D$.</b> $x = \frac y2 = \frac z3 = t$ donne $(t, 2t, 3t)$ : $D = \operatorname{Vect}(1, 2, 3)$. $1 + 2 + 3 = 6\neq0$, donc $D\not\subset P$ et $\mathbb R^3 = P\oplus D$.</p>
 <p><b>Étape 3 : On écrit.</b> $u = (x, y, z)$, $p(u) = u - \lambda(1, 2, 3) = (x - \lambda, y - 2\lambda, z - 3\lambda)$. Dans $P$ : $(x + y + z) - 6\lambda = 0$, donc $\lambda = \frac{x + y + z}6$.</p>
 <p><b>Étape 4 : Les coordonnées.</b> $x' = x - \frac{x + y + z}6 = \frac{5x - y - z}6$, $y' = y - \frac{2(x + y + z)}6 = \frac{-2x + 4y - 2z}6$, $z' = z - \frac{3(x + y + z)}6 = \frac{-3x - 3y + 3z}6$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{A = \frac16\begin{pmatrix}5&-1&-1\\-2&4&-2\\-3&-3&3\end{pmatrix}}$. Contrôle : $A(1, 2, 3) = \frac16(5 - 2 - 3, -2 + 8 - 6, -3 - 6 + 9) = 0$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{A = \frac16\begin{pmatrix}5&-1&-1\\-2&4&-2\\-3&-3&3\end{pmatrix}}$.</p>
 
 <p class="ml">Exemple 12 : la même, par changement de base</p>
 <p><b>Retrouver la matrice de la projection de l'exemple précédent par un changement de base.</b></p>
@@ -622,7 +622,7 @@ $$\det A = (2 + 3a)\begin{vmatrix}1&a&a&a\\1&2&a&a\\1&a&2&a\\1&a&a&2\end{vmatrix
 <p>$A = \begin{pmatrix}4&1&-1\\-6&-1&2\\2&1&1\end{pmatrix}$, $B = \begin{pmatrix}1&1&0\\0&1&0\\0&0&2\end{pmatrix}$. Montrer qu'elles sont semblables.</p>
 <p><b>Étape 1 : Rappel.</b> On cherche $e'_1, e'_2, e'_3$ avec $u(e'_1) = e'_1$, $u(e'_2) = e'_1 + e'_2$, $u(e'_3) = 2e'_3$ (les colonnes de $B$).</p>
 <p><b>Étape 2 : $e'_1$.</b> On enlève $1$ sur la diagonale : $A - I_3 = \begin{pmatrix}4 - 1&1&-1\\-6&-1 - 1&2\\2&1&1 - 1\end{pmatrix} = \begin{pmatrix}3&1&-1\\-6&-2&2\\2&1&0\end{pmatrix}$. $(A - I)X = 0$ donne $3x + y - z = 0$, $-6x - 2y + 2z = 0$ (c'est la 1<sup>re</sup> multipliée par $-2$) et $2x + y = 0$. La 3<sup>e</sup> donne $y = -2x$, puis la 1<sup>re</sup> $z = 3x + y = 3x - 2x = x$. Avec $x = 1$ : $e'_1 = (1, -2, 1)$.</p>
-<p><b>Étape 3 : $e'_2$.</b> $(A - I)X = e'_1$ : $3x + y - z = 1$, $2x + y = 1$. Avec $x = 0$ : $y = 1$, $z = 0$. Contrôle ligne 2 : $0 - 2 + 0 = -2$ ✓. $e'_2 = (0, 1, 0)$.</p>
+<p><b>Étape 3 : $e'_2$.</b> $(A - I)X = e'_1$ : $3x + y - z = 1$, $2x + y = 1$. Avec $x = 0$ : $y = 1$, $z = 0$.</p>
 <p><b>Étape 4 : $e'_3$.</b> $A - 2I = \begin{pmatrix}2&1&-1\\-6&-3&2\\2&1&-1\end{pmatrix}$ : $(A - 2I)X = 0$ donne $2x + y - z = 0$ (lignes 1 et 3) et $-6x - 3y + 2z = 0$. De la 1<sup>re</sup> : $z = 2x + y$ ; dans la 2<sup>e</sup> : $-6x - 3y + 4x + 2y = -2x - y = 0$, $y = -2x$, $z = 0$ : $e'_3 = (1, -2, 0)$.</p>
 <p><b>Étape 5 : Base ?</b> $\det(e'_1, e'_2, e'_3) = \begin{vmatrix}1&0&1\\-2&1&-2\\1&0&0\end{vmatrix}$, développé selon la ligne 3 : $1\times\begin{vmatrix}0&1\\1&-2\end{vmatrix} = 0 - 1 = -1\neq0$.</p>
 <p><b>Étape 6 : Conclusion.</b> $\cG{B = P^{-1}AP}$ avec $P = \begin{pmatrix}1&0&1\\-2&1&-2\\1&0&0\end{pmatrix}$.</p>
@@ -642,7 +642,7 @@ $$\det A = (2 + 3a)\begin{vmatrix}1&a&a&a\\1&2&a&a\\1&a&2&a\\1&a&a&2\end{vmatrix
 <p><b>Étape 1 : Rappel.</b> On prend la trace pour trouver $\operatorname{tr}X$ (un nombre), puis on remplace.</p>
 <p><b>Étape 2 : La trace.</b> $\operatorname{tr}X + \operatorname{tr}X\operatorname{tr}A = \operatorname{tr}B$, soit $(1 + \operatorname{tr}A)\operatorname{tr}X = \operatorname{tr}B$.</p>
 <p><b>Étape 3 : Cas $\operatorname{tr}A\neq-1$.</b> $\operatorname{tr}X = \frac{\operatorname{tr}B}{1 + \operatorname{tr}A}$ et $X = B - \frac{\operatorname{tr}B}{1 + \operatorname{tr}A}A$. Réciproquement elle convient (sa trace vaut bien $\operatorname{tr}B - \frac{\operatorname{tr}B\operatorname{tr}A}{1 + \operatorname{tr}A} = \frac{\operatorname{tr}B}{1 + \operatorname{tr}A}$).</p>
-<p><b>Étape 4 : Cas $\operatorname{tr}A = -1$.</b> Si $\operatorname{tr}B\neq0$ : $0 = \operatorname{tr}B$, aucune solution. Si $\operatorname{tr}B = 0$ : $X = B - \lambda A$ avec $\lambda = \operatorname{tr}X$ quelconque ; contrôle, $\operatorname{tr}(B - \lambda A) = 0 + \lambda = \lambda$ ✓.</p>
+<p><b>Étape 4 : Cas $\operatorname{tr}A = -1$.</b> Si $\operatorname{tr}B\neq0$ : $0 = \operatorname{tr}B$, aucune solution. Si $\operatorname{tr}B = 0$ : $X = B - \lambda A$ avec $\lambda = \operatorname{tr}X$ quelconque ; contrôle, $\operatorname{tr}(B - \lambda A) = 0 + \lambda = \lambda$.</p>
 <p><b>Étape 5 : Conclusion.</b> $\cG{X = B - \tfrac{\operatorname{tr}B}{1 + \operatorname{tr}A}A}$ si $\operatorname{tr}A\neq-1$ ; sinon $\varnothing$ ou la droite $\{B - \lambda A\}$.</p>
 
 <p class="ml">Exemple 25 : la trace de la transposition</p>
@@ -979,7 +979,7 @@ $$D_n(a, b) = \begin{vmatrix}a&b&\cdots&b\\b&a&\ddots&\vdots\\\vdots&\ddots&\ddo
 <p><b>Étape 2 : La somme.</b> Chaque ligne contient un $a$ et $n - 1$ fois $b$ : somme $a + (n - 1)b$. On la sort de la colonne $1$, qui devient remplie de $1$.</p>
 <p><b>Étape 3 : $L_i\leftarrow L_i - L_1$.</b> Ligne $1$ : $(1, b, \dots, b)$. Ligne $i$ : $1 - 1 = 0$ en colonne $1$, $a - b$ en colonne $i$, $b - b = 0$ ailleurs :</p>
 $$D_n = (a + (n - 1)b)\begin{vmatrix}1&b&\cdots&b\\1&a&\ddots&\vdots\\\vdots&\ddots&\ddots&b\\1&b&\cdots&a\end{vmatrix} = (a + (n - 1)b)\begin{vmatrix}1&b&\cdots&b\\0&a - b&&0\\\vdots&&\ddots&\\0&0&&a - b\end{vmatrix}\quad\text{(triangulaire)}.$$
-<p><b>Étape 4 : Conclusion.</b> $\cG{D_n(a, b) = (a + (n - 1)b)(a - b)^{n-1}}$. Contrôle $n = 2$ : $a^2 - b^2 = (a + b)(a - b)$ ✓.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{D_n(a, b) = (a + (n - 1)b)(a - b)^{n-1}}$.</p>
 
 <p class="ml">Exemple : la même par multilinéarité</p>
 <p><b>Retrouver $D_n(a, b)$ par la multilinéarité du déterminant.</b></p>
@@ -994,7 +994,7 @@ $$D_n = \begin{vmatrix}a + b&ab&0&\cdots&0\\1&a + b&ab&\ddots&\vdots\\0&1&\ddots
 <p><b>Calculer $D_n$ pour tout $n\geq1$.</b></p>
 <p><b>Étape 1 : Rappel.</b> <b>Récurrence</b> d'ordre $2$ en développant, puis suite récurrente linéaire.</p>
 <p><b>Étape 2 : Le développement.</b> Colonne $1$ : $(a + b)$ en ligne $1$ (mineur $D_{n-1}$) et $1$ en ligne $2$ (signe $-$). Ce second mineur a pour 1<sup>re</sup> ligne $(ab, 0, \dots, 0)$ : il vaut $ab\,D_{n-2}$. Donc $D_n = (a + b)D_{n-1} - abD_{n-2}$.</p>
-<p><b>Étape 3 : Les débuts.</b> $D_1 = a + b$, $D_2 = (a + b)^2 - ab\times1 = a^2 + ab + b^2$ ; on pose $D_0 = 1$ (alors $(a + b)^2 - ab = a^2 + ab + b^2$ ✓).</p>
+<p><b>Étape 3 : Les débuts.</b> $D_1 = a + b$, $D_2 = (a + b)^2 - ab\times1 = a^2 + ab + b^2$ ; on pose $D_0 = 1$ (alors $(a + b)^2 - ab = a^2 + ab + b^2$).</p>
 <p><b>Étape 4 : La suite récurrente.</b> $r^2 - (a + b)r + ab = (r - a)(r - b)$ : racines $a, b$, donc $D_n = \lambda a^n + \mu b^n$. $n = 0$ : $\lambda + \mu = 1$. $n = 1$ : $\lambda a + \mu b = a + b$. On remplace $\mu = 1 - \lambda$ : $\lambda a + b - \lambda b = a + b$, soit $\lambda(a - b) = a$, $\lambda = \frac a{a - b}$, puis $\mu = 1 - \frac a{a - b} = \frac{-b}{a - b}$. Donc $D_n = \frac{a\cdot a^n - b\cdot b^n}{a - b}$.</p>
 <p><b>Étape 5 : Conclusion.</b> $\cG{D_n = \frac{a^{n+1} - b^{n+1}}{a - b} = \sum_{k=0}^na^kb^{n-k}}$, et par continuité $D_n = (n + 1)a^n$ si $a = b$.</p>
 
@@ -1002,7 +1002,7 @@ $$D_n = \begin{vmatrix}a + b&ab&0&\cdots&0\\1&a + b&ab&\ddots&\vdots\\0&1&\ddots
 <p>$C(a_0, \dots, a_n) = \begin{vmatrix}a_0&-1&0&\cdots&0\\a_1&x&-1&&\vdots\\\vdots&&\ddots&\ddots&0\\a_{n-1}&0&&x&-1\\a_n&0&\cdots&0&x\end{vmatrix}$. <b>Calculer ce déterminant.</b></p>
 <p><b>Étape 1 : Rappel.</b> <b>Développer</b> selon cette rangée.</p>
 <p><b>Étape 2 : Le développement.</b> Le $x$ (position $(n, n)$, signe $+$) donne $x\,C(a_0, \dots, a_{n-1})$. Le $-1$ (ligne de $a_{n-1}$, signe $-$) donne $(-1)\times(-1)\times\Delta' = \Delta'$, où $\Delta'$ est le mineur obtenu en barrant cette ligne et la dernière colonne. On développe $\Delta'$ selon sa dernière ligne $(a_n, 0, \dots, 0)$ : il reste $a_n$ fois un déterminant triangulaire de diagonale $-1, \dots, -1$, et les signes $(-1)^{n+1}\times(-1)^{n-1} = 1$ se compensent : $\Delta' = a_n$.</p>
-<p><b>Étape 3 : La récurrence.</b> $C(a_0, \dots, a_n) = x\,C(a_0, \dots, a_{n-1}) + a_n$, avec $C(a_0) = a_0$. Puis $C(a_0, a_1) = a_0x + a_1$ (contrôle : $a_0x - (-1)a_1$ ✓).</p>
+<p><b>Étape 3 : La récurrence.</b> $C(a_0, \dots, a_n) = x\,C(a_0, \dots, a_{n-1}) + a_n$, avec $C(a_0) = a_0$. Puis $C(a_0, a_1) = a_0x + a_1$ (contrôle : $a_0x - (-1)a_1$).</p>
 <p><b>Étape 4 : Conclusion.</b> $\cG{C = a_0x^n + a_1x^{n-1} + \dots + a_{n-1}x + a_n}$ (Horner).</p>
 
 <p class="ml">Exemple : le caractère polynomial, racines évidentes</p>
@@ -1199,7 +1199,7 @@ $$\chi_B = \cB{(X-2)}\times(X-2)\times(-1)^{3+3}\begin{vmatrix}1&-1\\-1&X-3\end{
 $$\begin{vmatrix}1&-1\\-1&X-3\end{vmatrix} = 1\times(X-3) - (-1)\times(-1) = X - 4.$$
 <p><b>Étape 6 : Conclusion.</b></p>
 $$\cG{\chi_B = (X-2)^2(X - 4)}.$$
-<p>Contrôle : $\operatorname{tr}B = 3 + 3 + 2 = 8 = 2 + 2 + 4$.</p>
+
 
 <p class="ml">Vérifier son $\chi_A$ en 10 secondes</p>
 <ul>
@@ -1226,7 +1226,7 @@ $$\dim\cG{E_0} = \dim\ker A = 3 - \operatorname{rg}A = 3 - 1 = 2\ \Longrightarro
 $$\operatorname{tr}A = 1 + 1 + 1 = 3 = 0 + 0 + \lambda\ \Longrightarrow\ \lambda = \cB3.$$
 <p><b>Étape 5 : Conclusion.</b></p>
 $$\cG{\chi_A = X^2(X - 3)}.$$
-<p>Contrôle : chaque ligne a pour somme $3$, donc $A(1,1,1) = 3(1,1,1)$.</p>
+
 
 <h2 id="r-esp">6. Calculer un sous-espace propre</h2>
 <p class="ml">Méthode</p>
@@ -1373,7 +1373,7 @@ $$4I_2 = 4A - A^2 = A(4I_2 - A).$$
 $$A\cdot\frac14(4I_2 - A) = I_2.$$
 <p><b>Étape 5 : Conclusion.</b> $A$ est inversible et :</p>
 $$\cG{A^{-1} = I_2 - \frac14A = \frac14(4I_2 - A) = \frac14\begin{pmatrix}4 - 1&0 - 1\\0 - (-1)&4 - 3\end{pmatrix} = \frac14\begin{pmatrix}3&-1\\1&1\end{pmatrix}}.$$
-<p>Contrôle : $\begin{pmatrix}1&1\\-1&3\end{pmatrix}\cdot\frac14\begin{pmatrix}3&-1\\1&1\end{pmatrix} = \frac14\begin{pmatrix}4&0\\0&4\end{pmatrix} = I_2$.</p>
+
 
 <h2 id="r-sfelts">11. Trouver les éléments propres : la boîte à outils</h2>
 <p class="ml">Exemple 3 : $u(M) = \operatorname{tr}(A)M - \operatorname{tr}(M)A$, par la définition puis par un annulateur</p>
@@ -1382,7 +1382,7 @@ $$\cG{A^{-1} = I_2 - \frac14A = \frac14(4I_2 - A) = \frac14\begin{pmatrix}4 - 1&
 <p><b>Étape 2 : Un annulateur.</b> $\operatorname{tr}(u(M)) = \operatorname{tr}A\operatorname{tr}M - \operatorname{tr}M\operatorname{tr}A = 0$, donc $u^2(M) = \operatorname{tr}(A)u(M) - \operatorname{tr}(u(M))A = \operatorname{tr}(A)u(M)$. Ainsi $X(X - \operatorname{tr}A)$ annule $u$.</p>
 <p><b>Étape 3 : Cas $\operatorname{tr}A\neq0$.</b> Annulateur scindé à racines simples $0$ et $\operatorname{tr}A$ : $u$ diagonalisable. $E_{\operatorname{tr}A}$ : $u(M) = \operatorname{tr}(A)M\iff\operatorname{tr}(M)A = 0\iff\operatorname{tr}M = 0$, un hyperplan. $E_0$ : $\operatorname{tr}(A)M = \operatorname{tr}(M)A$, donc $M\in\mathbb KA$, et $u(A) = \operatorname{tr}(A)A - \operatorname{tr}(A)A = 0$ : $E_0 = \mathbb KA$.</p>
 <p><b>Étape 4 : Cas $\operatorname{tr}A = 0$.</b> $X^2$ annule $u$ : seule valeur propre $0$. Si $u$ était diagonalisable, il serait nul ; or $u(I_n) = 0 - nA\neq0$ (si $n\neq0$ dans $\mathbb K$).</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{u\ \text{diagonalisable}\iff\operatorname{tr}A\neq0}$, avec $\operatorname{Sp}(u) = \{0, \operatorname{tr}A\}$, $E_0 = \mathbb KA$, $E_{\operatorname{tr}A} = \ker\operatorname{tr}$ ($1 + (n^2 - 1) = n^2$ ✓).</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{u\ \text{diagonalisable}\iff\operatorname{tr}A\neq0}$, avec $\operatorname{Sp}(u) = \{0, \operatorname{tr}A\}$, $E_0 = \mathbb KA$, $E_{\operatorname{tr}A} = \ker\operatorname{tr}$ ($1 + (n^2 - 1) = n^2$).</p>
 
 <p class="ml">Exemple 4 : un opérateur intégral, en dimension infinie</p>
 <p>$E = \mathcal C([0, 1], \mathbb R)$, $\varphi(f) = F$ avec $F(x) = \frac1x\int_0^xf$ ($x > 0$), $F(0) = f(0)$. <b>Déterminer les valeurs propres et les vecteurs propres de $\varphi$.</b></p>
@@ -1465,7 +1465,7 @@ $$J_n = \begin{pmatrix}0&1&0&\cdots&0\\0&0&1&\ddots&\vdots\\\vdots&&\ddots&\ddot
 <p><b>Étape 1 : Rappel.</b> Symétrique réelle : diagonalisable en base orthonormée, sous-espaces propres orthogonaux, $P^{-1} = {}^tP$.</p>
 <p><b>Étape 2 : $A - 3I_3$.</b> $\begin{pmatrix}-2&2&-2\\2&-2&2\\-2&2&-2\end{pmatrix}$, rang $1$ : $3$ d'ordre $2$, $E_3$ : $x - y + z = 0$.</p>
 <p><b>Étape 3 : La dernière.</b> $\operatorname{tr}A = 3 = 3 + 3 + \lambda$, $\lambda = -3$. $E_{-3} = E_3^\perp$ : la normale $(1, -1, 1)$.</p>
-<p><b>Étape 4 : Bases orthonormées.</b> $w = \frac1{\sqrt3}(1, -1, 1)$. Dans le plan : $u = \frac1{\sqrt2}(1, 1, 0)$ ($1 - 1 + 0 = 0$ ✓), puis $v = w\wedge u = \frac1{\sqrt6}(-1, 1, 2)$ (contrôle : $-1 - 1 + 2 = 0$ ✓, $u\cdot v = \frac{-1 + 1}{\sqrt{12}} = 0$ ✓).</p>
+<p><b>Étape 4 : Bases orthonormées.</b> $w = \frac1{\sqrt3}(1, -1, 1)$. Dans le plan : $u = \frac1{\sqrt2}(1, 1, 0)$ ($1 - 1 + 0 = 0$), puis $v = w\wedge u = \frac1{\sqrt6}(-1, 1, 2)$ (contrôle : $-1 - 1 + 2 = 0$, $u\cdot v = \frac{-1 + 1}{\sqrt{12}} = 0$).</p>
 <p><b>Étape 5 : Conclusion.</b> $\cG{A = PDP^{-1},\ D = \operatorname{diag}(3, 3, -3),\ P = (u\mid v\mid w),\ P^{-1} = {}^tP}$.</p>
 
 <h2 id="r-sfdiag">12. Étudier la diagonalisabilité : la boîte à outils</h2>
@@ -1531,8 +1531,8 @@ $$\begin{vmatrix}2 - x&2&-3\\5&1 - x&-5\\-3&4&-x\end{vmatrix} = (2 - x)\big[(1 -
 $$= (2 - x)(x^2 - x + 20) + 10x + 30 - 69 + 9x = -x^3 + 3x^2 - 22x + 40 + 19x - 39 = -x^3 + 3x^2 - 3x + 1 = (1 - x)^3.$$
 <p>Seule valeur propre $1$, et $A\neq I_3$ : pas diagonalisable.</p>
 <p><b>Étape 3 : $e_1$.</b> Les lignes ont pour somme $2 + 2 - 3 = 1$, $5 + 1 - 5 = 1$, $-3 + 4 + 0 = 1$ : $e_1 = (1, 1, 1)$, et $\operatorname{rg}(A - I) = 2$ donne $E_1 = \mathbb Re_1$.</p>
-<p><b>Étape 4 : $e_2$.</b> $(A - I)X = ae_1$ avec $a = 5$ : $x + 2y - 3z = 5$, $5x - 5z = 5$, $-3x + 4y - z = 5$. Avec $x = 0$ : $z = -1$, $y = 1$. $e_2 = (0, 1, -1)$ ; contrôle $Ae_2 = (2 + 3, 1 + 5, 4) = (5, 6, 4) = 5e_1 + e_2$ ✓.</p>
-<p><b>Étape 5 : $e_3$.</b> $(A - I)X = be_1 + ce_2$ avec $b = 0$, $c = 10$ : $X = (2, -1, 0)$ ; contrôle $Ae_3 = (4 - 2, 10 - 1, -6 - 4) = (2, 9, -10) = 10e_2 + e_3$ ✓.</p>
+<p><b>Étape 4 : $e_2$.</b> $(A - I)X = ae_1$ avec $a = 5$ : $x + 2y - 3z = 5$, $5x - 5z = 5$, $-3x + 4y - z = 5$. Avec $x = 0$ : $z = -1$, $y = 1$. $e_2 = (0, 1, -1)$ ; contrôle $Ae_2 = (2 + 3, 1 + 5, 4) = (5, 6, 4) = 5e_1 + e_2$.</p>
+<p><b>Étape 5 : $e_3$.</b> $(A - I)X = be_1 + ce_2$ avec $b = 0$, $c = 10$ : $X = (2, -1, 0)$ ; contrôle $Ae_3 = (4 - 2, 10 - 1, -6 - 4) = (2, 9, -10) = 10e_2 + e_3$.</p>
 <p><b>Étape 6 : Conclusion.</b> $\cG{A = PTP^{-1},\ T = \begin{pmatrix}1&5&0\\0&1&10\\0&0&1\end{pmatrix},\ P = \begin{pmatrix}1&0&2\\1&1&-1\\1&-1&0\end{pmatrix}}$ ($\det P = 1(0 - 1) - 0 + 2(-1 - 1) = -5\neq0$).</p>
 
 <h2 id="r-sfpuiss">14. Calculer $A^n$ : les quatre méthodes</h2>
@@ -1541,21 +1541,21 @@ $$= (2 - x)(x^2 - x + 20) + 10x + 30 - 69 + 9x = -x^3 + 3x^2 - 22x + 40 + 19x - 
 <p><b>Étape 1 : Rappel.</b> Division euclidienne de $X^n$ par un annulateur $P$ : $A^n = R_n(A)$. <b>Quand</b> : Toujours (Cayley-Hamilton), la plus rapide en général ; racines de $P$ simples ou pas (dériver si double).</p>
 <p><b>Étape 2 : Le système.</b> En $1$ : $a_n + b_n + c_n = 1$. En $3$ : $9a_n + 3b_n + c_n = 3^n$. En $-4$ : $16a_n - 4b_n + c_n = (-4)^n$.</p>
 <p><b>Étape 3 : On résout.</b> Différences : $8a_n + 2b_n = 3^n - 1$ et $15a_n - 5b_n = (-4)^n - 1$. On élimine $b_n$ ($\times5$ et $\times2$) : $70a_n = 2(-4)^n + 5\times3^n - 7$. Puis $b_n = \frac{3^n - 1 - 8a_n}2 = \frac{15\times3^n - 8(-4)^n - 7}{70}$ et $c_n = 1 - a_n - b_n = \frac{6(-4)^n - 20\times3^n + 84}{70}$.</p>
-<p><b>Étape 4 : Conclusion.</b> $\cG{A^n = a_nA^2 + b_nA + c_nI_3}$ avec $A^2 = \begin{pmatrix}10&-3&-3\\-3&14&1\\-3&1&2\end{pmatrix}$. Contrôle $n = 1$ : $a_1 = \frac{-8 + 15 - 7}{70} = 0$, $b_1 = \frac{45 + 32 - 7}{70} = 1$, $c_1 = \frac{-24 - 60 + 84}{70} = 0$ ✓.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{A^n = a_nA^2 + b_nA + c_nI_3}$ avec $A^2 = \begin{pmatrix}10&-3&-3\\-3&14&1\\-3&1&2\end{pmatrix}$.</p>
 
 <p class="ml">Exemple 23 : par la décomposition spectrale</p>
 <p>$A = \begin{pmatrix}5&0&-1\\1&4&-1\\-1&0&5\end{pmatrix}$, $\chi_A = (X - 4)^2(X - 6)$. Calculer $A^p$, $p\in\mathbb Z$.</p>
 <p><b>Étape 1 : Rappel.</b> Décomposition spectrale : $A^n = \sum\lambda_i^nP_i$. <b>Quand</b> : Diagonalisable, sans calculer $P^{-1}$.</p>
 <p><b>Étape 2 : Diagonalisable.</b> $A - 4I_3 = \begin{pmatrix}1&0&-1\\1&0&-1\\-1&0&1\end{pmatrix}$ : rang $1$, donc $\dim E_4 = 2 = m_4$, et $\dim E_6 = 1$.</p>
 <p><b>Étape 3 : Les projecteurs.</b> $p = 0$ : $P_4 + P_6 = I_3$. $p = 1$ : $4P_4 + 6P_6 = A$. Donc $2P_6 = A - 4I_3$ et $2P_4 = 6I_3 - A$.</p>
-<p><b>Étape 4 : Conclusion.</b> $\cG{A^p = \frac{4^p}2(6I_3 - A) + \frac{6^p}2(A - 4I_3) = (3\times4^p - 2\times6^p)I_3 + \frac{6^p - 4^p}2A}$, valable pour $p\in\mathbb Z$ ($A$ inversible). Contrôle $p = 1$ : $(12 - 12)I + \frac22A = A$ ✓.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{A^p = \frac{4^p}2(6I_3 - A) + \frac{6^p}2(A - 4I_3) = (3\times4^p - 2\times6^p)I_3 + \frac{6^p - 4^p}2A}$, valable pour $p\in\mathbb Z$ ($A$ inversible).</p>
 
 <p class="ml">Exemple 24 : non diagonalisable, par trigonalisation et binôme</p>
 <p>$A = \begin{pmatrix}3&0&1\\2&1&1\\-1&1&1\end{pmatrix}$ ; montrer que $A$ est semblable à $B = \begin{pmatrix}3&0&0\\0&1&1\\0&0&1\end{pmatrix}$ et calculer $A^n$.</p>
 <p><b>Étape 1 : Rappel.</b> Trigonaliser en $\lambda I + N$, binôme. <b>Quand</b> : Non diagonalisable.</p>
-<p><b>Étape 2 : $e'_1$.</b> $(A - 3I)X = 0$ : $z = 0$, $2x - 2y + z = 0$ : $e'_1 = (1, 1, 0)$ ; contrôle $Ae'_1 = (3, 3, 0)$ ✓.</p>
-<p><b>Étape 3 : $e'_2$.</b> $(A - I)X = 0$ : $2x + z = 0$, $-x + y = 0$ : $e'_2 = (1, 1, -2)$ ; contrôle $Ae'_2 = (3 - 2, 2 + 1 - 2, -1 + 1 - 2) = (1, 1, -2)$ ✓.</p>
-<p><b>Étape 4 : $e'_3$.</b> $(A - I)X = e'_2$ : $2x + z = 1$, $-x + y = -2$. Avec $x = 0$ : $z = 1$, $y = -2$ : $e'_3 = (0, -2, 1)$ ; contrôle $Ae'_3 = (1, -1, -1) = e'_2 + e'_3$ ✓.</p>
+<p><b>Étape 2 : $e'_1$.</b> $(A - 3I)X = 0$ : $z = 0$, $2x - 2y + z = 0$ : $e'_1 = (1, 1, 0)$ ; contrôle $Ae'_1 = (3, 3, 0)$.</p>
+<p><b>Étape 3 : $e'_2$.</b> $(A - I)X = 0$ : $2x + z = 0$, $-x + y = 0$ : $e'_2 = (1, 1, -2)$ ; contrôle $Ae'_2 = (3 - 2, 2 + 1 - 2, -1 + 1 - 2) = (1, 1, -2)$.</p>
+<p><b>Étape 4 : $e'_3$.</b> $(A - I)X = e'_2$ : $2x + z = 1$, $-x + y = -2$. Avec $x = 0$ : $z = 1$, $y = -2$ : $e'_3 = (0, -2, 1)$ ; contrôle $Ae'_3 = (1, -1, -1) = e'_2 + e'_3$.</p>
 <p><b>Étape 5 : $B^n$.</b> $B = \operatorname{diag}(3, C)$ avec $C = I_2 + N$, $N^2 = 0$ : $C^n = I_2 + nN = \begin{pmatrix}1&n\\0&1\end{pmatrix}$.</p>
 <p><b>Étape 6 : Conclusion.</b> $\cG{A^n = P\begin{pmatrix}3^n&0&0\\0&1&n\\0&0&1\end{pmatrix}P^{-1},\ P = \begin{pmatrix}1&1&0\\1&1&-2\\0&-2&1\end{pmatrix}}$ ($\det P = 1(1 - 4) - 1(1 - 0) = -4\neq0$).</p>
 
@@ -1569,12 +1569,12 @@ $$= (2 - x)(x^2 - x + 20) + 10x + 30 - 69 + 9x = -x^3 + 3x^2 - 22x + 40 + 19x - 
 <p><b>Étape 2 : Un annulateur.</b> $J^2 = 3J$ : $A^2 = J^2 - 4J + 4I_3 = -J + 4I_3 = -(A + 2I_3) + 4I_3 = -A + 2I_3$, donc $A^2 + A - 2I_3 = 0$, soit $(X - 1)(X + 2)$.</p>
 <p><b>Étape 3 : La division.</b> $X^n = Q(X - 1)(X + 2) + a_nX + b_n$ : en $1$, $a_n + b_n = 1$ ; en $-2$, $-2a_n + b_n = (-2)^n$. Donc $3a_n = 1 - (-2)^n$ : $a_n = \frac{1 - (-2)^n}3$, $b_n = \frac{2 + (-2)^n}3$.</p>
 <p><b>Étape 4 : On applique à $X_0 = e_1$.</b> $A^ne_1 = a_nAe_1 + b_ne_1 = a_n(-1, 1, 1) + b_n(1, 0, 0)$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{u_n = b_n - a_n = \frac{1 + 2(-2)^n}3,\quad v_n = w_n = \frac{1 - (-2)^n}3}$. Contrôle $n = 1$ : $u_1 = \frac{1 - 4}3 = -1$, $v_1 = \frac{1 + 2}3 = 1$ ✓.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{u_n = b_n - a_n = \frac{1 + 2(-2)^n}3,\quad v_n = w_n = \frac{1 - (-2)^n}3}$.</p>
 
 <p class="ml">Exemple 26 : une suite récurrente d'ordre $4$</p>
 <p>$u_0 = 1$, $u_1 = 0$, $u_2 = 11$, $u_3 = 20$ et $u_{n+4} = 2u_{n+3} + 3u_{n+2} - 4u_{n+1} - 4u_n$. <b>Exprimer $u_n$ en fonction de $n$.</b></p>
 <p><b>Étape 1 : Rappel.</b> $X_{n+1} = AX_n$ avec la matrice compagnon ; $u_n$ est une combinaison de $\lambda^n$, $n\lambda^n$ selon les racines de $\chi_A$.</p>
-<p><b>Étape 2 : Le polynôme.</b> $\chi_A = X^4 - 2X^3 - 3X^2 + 4X + 4$. En $-1$ : $1 + 2 - 3 - 4 + 4 = 0$ ; en $2$ : $16 - 16 - 12 + 8 + 4 = 0$. On vérifie $(X + 1)^2(X - 2)^2 = (X^2 + 2X + 1)(X^2 - 4X + 4) = X^4 - 2X^3 - 3X^2 + 4X + 4$ ✓.</p>
+<p><b>Étape 2 : Le polynôme.</b> $\chi_A = X^4 - 2X^3 - 3X^2 + 4X + 4$. En $-1$ : $1 + 2 - 3 - 4 + 4 = 0$ ; en $2$ : $16 - 16 - 12 + 8 + 4 = 0$. On vérifie $(X + 1)^2(X - 2)^2 = (X^2 + 2X + 1)(X^2 - 4X + 4) = X^4 - 2X^3 - 3X^2 + 4X + 4$.</p>
 <p><b>Étape 3 : La forme.</b> Racines doubles : $u_n = (\alpha + \beta n)(-1)^n + (\gamma + \delta n)2^n$.</p>
 <p><b>Étape 4 : Les constantes.</b> On écrit $u_0, u_1, u_2, u_3$ :</p>
 $$\left\{\begin{aligned}\alpha + \gamma &= 1&&(1)\\-\alpha - \beta + 2\gamma + 2\delta &= 0&&(2)\\\alpha + 2\beta + 4\gamma + 8\delta &= 11&&(3)\\-\alpha - 3\beta + 8\gamma + 24\delta &= 20&&(4)\end{aligned}\right.$$
@@ -1621,7 +1621,7 @@ $$P = \begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix},\qquad D = \begin{pmatrix}
 <p class="ml">Exemple 32 : $12A^3 - 8A^2 + 7A - I_3 = 0$ entraîne $0 \lt \operatorname{tr}A \lt 2$</p>
 <p>Soit $A\in\mathcal M_3(\mathbb R)$ telle que $12A^3 - 8A^2 + 7A - I_3 = 0$. <b>Montrer que $0 \lt \operatorname{tr}A \lt 2$.</b></p>
 <p><b>Étape 1 : Rappel.</b> Valeurs propres parmi les racines de l'annulateur ; celles d'une matrice réelle non réelles vont par paires conjuguées.</p>
-<p><b>Étape 2 : Factoriser.</b> En $\frac16$ : $\frac{12}{216} - \frac8{36} + \frac76 - 1 = \frac1{18} - \frac4{18} + \frac{21}{18} - \frac{18}{18} = 0$. Donc $P = (6X - 1)(2X^2 - X + 1)$ (contrôle : $12X^3 - 6X^2 + 6X - 2X^2 + X - 1$ ✓). $2X^2 - X + 1$ : $\Delta = 1 - 8 \lt 0$, racines $\lambda, \overline\lambda$ avec $\lambda + \overline\lambda = \frac12$.</p>
+<p><b>Étape 2 : Factoriser.</b> En $\frac16$ : $\frac{12}{216} - \frac8{36} + \frac76 - 1 = \frac1{18} - \frac4{18} + \frac{21}{18} - \frac{18}{18} = 0$. Donc $P = (6X - 1)(2X^2 - X + 1)$ (contrôle : $12X^3 - 6X^2 + 6X - 2X^2 + X - 1$). $2X^2 - X + 1$ : $\Delta = 1 - 8 \lt 0$, racines $\lambda, \overline\lambda$ avec $\lambda + \overline\lambda = \frac12$.</p>
 <p><b>Étape 3 : Les possibilités.</b> $\chi_A$ réel de degré $3$ : valeurs propres $\big(\frac16, \frac16, \frac16\big)$ ou $\big(\frac16, \lambda, \overline\lambda\big)$.</p>
 <p><b>Étape 4 : Conclusion.</b> $\operatorname{tr}A = \frac36 = \frac12$ ou $\frac16 + \frac12 = \frac23$ : $\cG{0 \lt \operatorname{tr}A \lt 2}$.</p>
 
@@ -1798,7 +1798,7 @@ $$\cB{y_H(t) = \cG\lambda\,e^{-3t}},\qquad\cG\lambda\in\mathbb R.$$
 $$A(t) = -\frac75\cdot\frac{t^4}4 = -\frac7{20}t^4,\qquad-A(t) = \frac7{20}t^4.$$
 <p><b>Étape 4 : Conclusion.</b></p>
 $$\cB{y_H(t) = \cG\lambda\,e^{\frac7{20}t^4}}.$$
-<p>Contrôle : $y_H' = \lambda\cdot\frac7{20}\cdot4t^3e^{\frac7{20}t^4} = \frac75t^3\,y_H$.</p>
+
 
 <h2 id="e-yp1">5. Ordre 1 : trouver une solution particulière</h2>
 <p class="ml">On regarde le second membre</p>
@@ -1857,7 +1857,7 @@ $$C = \frac{2(1 - i)}{(1 + i)(1 - i)} = \frac{2(1 - i)}2 = 1 - i.$$
 $$z_p = (1 - i)(\cos t + i\sin t) = (\cos t + \sin t) + i(\sin t - \cos t).$$
 <p><b>Étape 6 : La partie réelle.</b></p>
 $$\cR{y_p = \cos t + \sin t},\qquad\cG{y(t) = \lambda e^{-t} + \cos t + \sin t}.$$
-<p>Contrôle : $y_p' + y_p = (-\sin t + \cos t) + (\cos t + \sin t) = 2\cos t$.</p>
+
 
 <h2 id="e-varc">6. La variation de la constante (ordre 1)</h2>
 <p>On l'utilise quand le second membre n'est dans aucune case du tableau. Elle marche toujours, mais il faut ensuite calculer une primitive.</p>
@@ -1881,7 +1881,7 @@ $$\lambda'(t)\,t + \cancel{\lambda(t)} - \cancel{\lambda(t)} = t^2\iff\lambda'(t
 <p><b>Étape 5 : Une primitive.</b> $\lambda(t) = \frac{t^2}2$, donc $\cR{y_p = \frac{t^3}2}$.</p>
 <p><b>Étape 6 : Conclusion.</b></p>
 $$\cG{y(t) = \lambda\,t + \frac{t^3}2}.$$
-<p>Contrôle : $y_p' - \frac1ty_p = \frac{3t^2}2 - \frac{t^2}2 = t^2$.</p>
+
 
 <p class="ml">Exemple 2 : le second membre n'est pas « classique »</p>
 <p><b>Résoudre sur $\mathbb R$ l'équation $y' + y = \frac1{1 + e^t}$ par la variation de la constante.</b></p>
@@ -2001,7 +2001,7 @@ $$(-1 + 3i + 2)\,Ce^{it} = (1 + 3i)\,Ce^{it} = 10e^{it}\iff C = \frac{10}{1 + 3i
 $$C = \frac{10(1 - 3i)}{1 + 9} = 1 - 3i.$$
 <p><b>Étape 5 : On développe et on prend la partie réelle.</b></p>
 $$z_p = (1 - 3i)(\cos t + i\sin t) = (\cos t + 3\sin t) + i(\sin t - 3\cos t)\ \Longrightarrow\ \cR{y_p = \cos t + 3\sin t}.$$
-<p>Contrôle : $y_p'' + 3y_p' + 2y_p = (-1 + 9 + 2)\cos t + (-3 - 3 + 6)\sin t = 10\cos t$.</p>
+
 
 <p class="ml">Exemple 4 : un cosinus en résonance</p>
 <p><b>Résoudre sur $\mathbb R$ l'équation $y'' + y = \cos t$.</b></p>
@@ -2037,7 +2037,7 @@ $$y'' - 3y' + 2y = e^t,\qquad\cG{y(0) = 0},\qquad\cG{y'(0) = 0}.$$
 <p><b>3.</b> On écrit les conditions en $t = 0$ :</p>
 $$\left\{\begin{aligned}y(0) &= \cG\lambda + \cG\mu - 0 = 0\\y'(0) &= \cG\lambda + 2\cG\mu - 1 = 0\end{aligned}\right.\ \underset{\cO{L_2\leftarrow L_2 - L_1}}{\iff}\ \left\{\begin{aligned}\cG\lambda + \cG\mu &= 0\\\cG\mu &= 1\end{aligned}\right.\iff\left\{\begin{aligned}\cG\lambda &= -1\\\cG\mu &= 1\end{aligned}\right.$$
 $$y(t) = -e^t + e^{2t} - t\,e^t.$$
-<p>Contrôle : $y(0) = -1 + 1 - 0 = 0$ et $y'(0) = -1 + 2 - 1 = 0$.</p>
+
 
 <h2 id="e-var">12. Ordre 2 à coefficients variables</h2>
 <p>$(H):\ y'' + a(t)\,y' + b(t)\,y = 0$. Plus de formule toute faite : $\mathcal S_H$ est de dimension $2$, il faut <b>trouver deux solutions indépendantes</b>.</p>
@@ -2088,7 +2088,7 @@ $$X(t) = \cG{c_1}\,e^{3t}\begin{pmatrix}1\\1\end{pmatrix} + \cG{c_2}\,e^{-t}\beg
 $$X(0) = \begin{pmatrix}c_1 + c_2\\c_1 - c_2\end{pmatrix} = \begin{pmatrix}2\\0\end{pmatrix}\iff\left\{\begin{aligned}c_1 + c_2 &= 2\\c_1 - c_2 &= 0\end{aligned}\right.\iff c_1 = c_2 = 1.$$
 <p><b>Étape 7 : Conclusion.</b></p>
 $$\cG{X(t) = \begin{pmatrix}e^{3t} + e^{-t}\\e^{3t} - e^{-t}\end{pmatrix}}.$$
-<p>Contrôle : $x' = 3e^{3t} - e^{-t}$ et $x + 2y = 3e^{3t} - e^{-t}$.</p>
+
 
 <p class="ml">$A$ triangulaire (non diagonalisable) : on résout de bas en haut</p>
 $$\left\{\begin{aligned}x' &= 2x + y\\y' &= 2y\end{aligned}\right.\qquad\Longrightarrow\qquad y = \cG{c_2}\,e^{2t},\qquad x' - 2x = \cG{c_2}\,e^{2t}.$$
@@ -2217,7 +2217,7 @@ $$\sum_{k=1}^n(3k + 2) = 3\sum_{k=1}^nk + \sum_{k=1}^n2.$$
 $$= 3\cdot\frac{n(n + 1)}2 + 2n.$$
 <p><b>Étape 4 : Même dénominateur.</b></p>
 $$= \frac{3n^2 + 3n + 4n}2 = \cG{\frac{n(3n + 7)}2}.$$
-<p>Contrôle avec $n = 1$ : $3 + 2 = 5$ et $\frac{1\times10}2 = 5$.</p>
+
 
 <p class="ml piege">Piège</p>
 <p>$\sum x_ky_k\neq\big(\sum x_k\big)\big(\sum y_k\big)$ et $\sum\frac1{x_k}\neq\frac1{\sum x_k}$. La somme ne passe pas dans un produit ni dans un quotient.</p>
@@ -2267,7 +2267,7 @@ $$3\sum_{k=1}^nk^2 = (n + 1)^3 - 1 - n - \frac{3n(n + 1)}2 = (n + 1)\Big[(n + 1)
 $$\sum_{k=1}^nk(k + 1) = \sum_{k=1}^nk^2 + \sum_{k=1}^nk = \frac{n(n + 1)(2n + 1)}6 + \frac{n(n + 1)}2.$$
 <p><b>Étape 4 : On factorise par $\cO{\frac{n(n + 1)}6}$</b> avant de développer ($\frac{n(n+1)}2 = \frac{n(n+1)}6\times3$) :</p>
 $$= \cO{\frac{n(n + 1)}6}\big[(2n + 1) + 3\big] = \frac{n(n + 1)(2n + 4)}6 = \cG{\frac{n(n + 1)(n + 2)}3}.$$
-<p>Contrôle avec $n = 2$ : $1\times2 + 2\times3 = 8$ et $\frac{2\times3\times4}3 = 8$.</p>
+
 
 <h2 id="a-geo">5. La somme géométrique</h2>
 <div class="sbox">$$\sum_{k=0}^nq^k = \left\{\begin{aligned}&\frac{1 - q^{n+1}}{1 - q}&&\text{si}\ q\neq1\\&n + 1&&\text{si}\ q = 1\end{aligned}\right.\qquad\text{En général}:\ \text{premier terme}\times\frac{1 - q^{\text{nombre de termes}}}{1 - q}.$$</div>
@@ -2281,7 +2281,7 @@ $$(1 - q)\sum_{k=0}^nq^k = \sum_{k=0}^nq^k - \sum_{k=0}^nq^{k+1} = (1 + \cR{q + 
 $$\sum_{k=2}^n3^k = 9\cdot\frac{1 - 3^{n-1}}{1 - 3} = 9\cdot\frac{3^{n-1} - 1}{2}.$$
 <p><b>Étape 4 : On simplifie</b> avec $9\times3^{n-1} = 3^{n+1}$ :</p>
 $$= \cG{\frac{3^{n+1} - 9}2}.$$
-<p>Contrôle avec $n = 2$ : $3^2 = 9$ et $\frac{27 - 9}2 = 9$.</p>
+
 
 <p class="ml">Exemple 2 : la raison est cachée</p>
 <p><b>Calculer $\sum_{k=0}^n\dfrac{2^k}{5^{k+1}}$.</b></p>
@@ -2415,7 +2415,7 @@ $$\binom{10}3 = \frac{10\times9\times8}{3\times2\times1} = \frac{720}6 = \cG{120
 <p><b>Étape 3 : Les puissances.</b> Avec $a = x$ et $b = 1$, les puissances de $x$ descendent de $5$ à $0$, celles de $1$ valent toujours $1$.</p>
 <p><b>Étape 4 : Conclusion.</b></p>
 $$\cG{(x + 1)^5 = x^5 + 5x^4 + 10x^3 + 10x^2 + 5x + 1}.$$
-<p>Contrôle avec $x = 1$ : $2^5 = 32 = 1 + 5 + 10 + 10 + 5 + 1$.</p>
+
 
 <p class="ml">Exemple 2 : $(2x - 3)^4$, avec un signe</p>
 <p><b>Développer $(2x - 3)^4$ avec la formule du binôme.</b></p>
@@ -2432,7 +2432,7 @@ $$\cG{(x + 1)^5 = x^5 + 5x^4 + 10x^3 + 10x^2 + 5x + 1}.$$
 </table>
 <p><b>Étape 4 : On additionne</b>, par puissances décroissantes :</p>
 $$\cG{(2x - 3)^4 = 16x^4 - 96x^3 + 216x^2 - 216x + 81}.$$
-<p>Contrôle avec $x = 1$ : $(2 - 3)^4 = 1$ et $16 - 96 + 216 - 216 + 81 = 1$.</p>
+
 
 <p class="ml">Exemple 3 : les sommes de coefficients</p>
 <p><b>Calculer $\sum_{k=0}^n\binom nk$ et $\sum_{k=0}^n(-1)^k\binom nk$ pour $n\geqslant1$.</b></p>
@@ -2484,7 +2484,7 @@ $$\cG{x^5 - 32 = (x - 2)(x^4 + 2x^3 + 4x^2 + 8x + 16)}.$$
 $$\sum_{i=1}^ji = \frac{j(j + 1)}2.$$
 <p><b>Étape 4 : La somme extérieure</b>, avec $\sum_{j=1}^nj(j + 1) = \frac{n(n + 1)(n + 2)}3$ (§4) :</p>
 $$S = \frac12\sum_{j=1}^nj(j + 1) = \frac12\cdot\frac{n(n + 1)(n + 2)}3 = \cG{\frac{n(n + 1)(n + 2)}6}.$$
-<p>Contrôle avec $n = 2$ : les couples sont $(1,1), (1,2), (2,2)$, donc $S = 1 + 1 + 2 = 4$, et $\frac{2\times3\times4}6 = 4$.</p>
+
 
 <p class="ml">Le carré d'une somme</p>
 $$\Big(\sum_{i=1}^nx_i\Big)^2 = \sum_{i=1}^nx_i^2 + 2\sum_{1\leqslant i\lt j\leqslant n}x_ix_j.$$
@@ -2849,7 +2849,7 @@ $$2x^2 = 8\ \Longrightarrow\ x^2 = 4,\qquad2y^2 = 2\ \Longrightarrow\ y^2 = 1.$$
 <p><b>Étape 5 : Le signe.</b> $x = \pm2$, $y = \pm1$, et $xy = 2 > 0$ : même signe.</p>
 <p><b>Étape 6 : Conclusion.</b></p>
 $$\cG{\delta = 2 + i\ \text{ou}\ \delta = -2 - i}.$$
-<p>Contrôle : $(2 + i)^2 = 4 + 4i + i^2 = 3 + 4i$.</p>
+
 
 <div data-mlab="rac2"></div>
 
@@ -2866,14 +2866,14 @@ $$z = \frac{2\pm4i}2 = \cV{1\pm2i}.$$
 
 <p class="ml">Exemple 2 : coefficients complexes</p>
 <p><b>Résoudre dans $\mathbb C$ l'équation $z^2 - 3z + 3 + i = 0$.</b></p>
-<p><b>Étape 1 : Rappel.</b> $\Delta = b^2 - 4ac$, $\delta^2 = \Delta$, $z = \frac{-b\pm\delta}{2a}$. Contrôle : $z_1 + z_2 = -\frac ba$ et $z_1z_2 = \frac ca$.</p>
+<p><b>Étape 1 : Rappel.</b> $\Delta = b^2 - 4ac$, $\delta^2 = \Delta$, $z = \frac{-b\pm\delta}{2a}$.</p>
 <p><b>Étape 2 : Le discriminant.</b></p>
 $$\Delta = (-3)^2 - 4(3 + i) = 9 - 12 - 4i = -3 - 4i.$$
 <p><b>Étape 3 : Une racine carrée de $\Delta$.</b> $|\Delta| = \sqrt{9 + 16} = 5$ :</p>
 $$\left\{\begin{aligned}x^2 - y^2 &= -3\\x^2 + y^2 &= 5\\2xy &= -4\end{aligned}\right.\ \Longrightarrow\ x^2 = 1,\ y^2 = 4,\ xy\lt0\ \Longrightarrow\ \delta = 1 - 2i.$$
 <p><b>Étape 4 : Les racines.</b></p>
 $$z_1 = \frac{3 + (1 - 2i)}2 = \frac{4 - 2i}2 = \cV{2 - i},\qquad z_2 = \frac{3 - (1 - 2i)}2 = \frac{2 + 2i}2 = \cV{1 + i}.$$
-<p><b>Étape 5 : Contrôle.</b> $z_1 + z_2 = 3 = -\frac ba$ et $z_1z_2 = (2 - i)(1 + i) = 2 + 2i - i - i^2 = 3 + i = \frac ca$.</p>
+
 
 <p class="ml">Exemple 3 : avec la somme et le produit</p>
 <p><b>Déterminer deux nombres complexes dont la somme vaut $2$ et le produit vaut $5$.</b></p>
@@ -2900,7 +2900,7 @@ $$j = e^{\frac{2i\pi}3} = -\frac12 + i\frac{\sqrt3}2,\qquad j^3 = 1,\qquad1 + j 
 $$\left\{\begin{aligned}\rho^3 &= 8\\3\varphi &= \frac\pi2 + 2k\pi\end{aligned}\right.\iff\left\{\begin{aligned}\rho &= 2\\\varphi &= \frac\pi6 + \frac{2k\pi}3,\quad k\in\{0, 1, 2\}\end{aligned}\right.$$
 <p><b>Étape 4 : Les trois racines.</b></p>
 $$\begin{aligned}k = 0&:\ 2e^{i\pi/6} = 2\Big(\frac{\sqrt3}2 + \frac i2\Big) = \cV{\sqrt3 + i}\\k = 1&:\ 2e^{5i\pi/6} = 2\Big(-\frac{\sqrt3}2 + \frac i2\Big) = \cV{-\sqrt3 + i}\\k = 2&:\ 2e^{3i\pi/2} = \cV{-2i}\end{aligned}$$
-<p><b>Étape 5 : Contrôle.</b> La somme vaut $\sqrt3 + i - \sqrt3 + i - 2i = 0$ (triangle équilatéral centré en $0$).</p>
+
 
 <div data-mlab="racn"></div>
 
@@ -4672,7 +4672,7 @@ $$P' = 3X^2 - 2,\qquad P'' = 6X,\qquad P''' = 6,\qquad P^{(4)} = 0.$$
 $$P(1) = 1 - 2 + 1 = 0,\qquad P'(1) = 3 - 2 = 1,\qquad P''(1) = 6,\qquad P'''(1) = 6.$$
 <p><b>Étape 4 : On remplace dans la formule.</b> On divise la dérivée d'ordre $k$ par $k!$, avec $0! = 1$, $1! = 1$, $2! = 2$ et $3! = 6$ :</p>
 $$P = \frac01 + \frac11(X - 1) + \frac62(X - 1)^2 + \frac66(X - 1)^3 = \cG{(X - 1) + 3(X - 1)^2 + (X - 1)^3}.$$
-<p>Contrôle en $X = 0$ : $-1 + 3 - 1 = 1 = P(0)$.</p>
+
 
 <h2 id="q-div">3. La division euclidienne</h2>
 <div class="sbox">$$B\neq0:\quad\exists!\,(Q, R),\quad A = BQ + R\quad\text{et}\quad\deg R\lt\deg B.$$</div>
@@ -4689,7 +4689,7 @@ $$(-2X^2 - 2X + 1) - (-2X^2 - 2X - 2) = 3.$$
 <p><b>Étape 5 : On s'arrête.</b> Le reste $3$ est de degré $0\lt2$ :</p>
 $$\cG{X^4 + 2X^3 - X + 1 = (X^2 + X + 1)(X^2 + X - 2) + 3}.$$
 <p>Astuce : on laisse une place vide pour chaque puissance absente (ici $X^2$ dans $A$), pour que les colonnes restent alignées.</p>
-<p>Contrôle en $X = 1$ : à gauche $1 + 2 - 1 + 1 = 3$, à droite $3\times0 + 3 = 3$.</p>
+
 
 <div data-mlab="diveucl"></div>
 
@@ -4707,7 +4707,7 @@ $$2^n = 2a + b.$$
 $$\left\{\begin{aligned}a + b &= 1\\2a + b &= 2^n\end{aligned}\right.\ \underset{\cO{L_2 - L_1}}{\iff}\ \left\{\begin{aligned}a &= 2^n - 1\\b &= 1 - a = 2 - 2^n\end{aligned}\right.$$
 <p><b>Étape 5 : Conclusion.</b></p>
 $$\cG{R = (2^n - 1)X + 2 - 2^n}.$$
-<p>Contrôle avec $n = 2$ : $X^2 = (X - 1)(X - 2) + 3X - 2$, et la formule donne $3X - 2$.</p>
+
 
 <p class="ml">Exemple 2 : reste de $X^n$ par $(X - 1)^2$ (racine double)</p>
 <p>Soit $n\geqslant2$. <b>Déterminer le reste de la division euclidienne de $X^n$ par $(X - 1)^2$.</b></p>
@@ -4719,7 +4719,7 @@ $$1 = a + b.$$
 $$nX^{n-1} = 2(X - 1)Q + (X - 1)^2Q' + a\qquad\Longrightarrow\qquad n = a.$$
 <p><b>Étape 4 : On résout.</b> $a = n$ et $b = 1 - a = 1 - n$ :</p>
 $$\cG{R = nX + 1 - n}.$$
-<p>Contrôle avec $n = 2$ : $X^2 = (X - 1)^2 + 2X - 1$, et la formule donne $2X - 1$.</p>
+
 
 <h2 id="q-rac">5. Racines et multiplicité</h2>
 <div class="sbox"><ul class="sbl"><li>$\displaystyle P(a) = 0\iff(X - a)\mid P$</li><li>$\displaystyle a\ \text{racine d'ordre}\ m\iff P(a) = P'(a) = \cdots = P^{(m-1)}(a) = 0\ \text{et}\ P^{(m)}(a)\neq0$</li></ul></div>
@@ -4806,7 +4806,7 @@ $$L_2 = \frac{(X - 0)(X - 1)}{(2 - 0)(2 - 1)} = \frac{X^2 - X}2.$$
 <p><b>Étape 5 : On assemble</b> avec $y_0 = 1$, $y_1 = 3$, $y_2 = 7$ :</p>
 $$P = \frac{X^2 - 3X + 2}2 - 3(X^2 - 2X) + 7\cdot\frac{X^2 - X}2 = \frac{8X^2 - 10X + 2}2 - 3X^2 + 6X = 4X^2 - 5X + 1 - 3X^2 + 6X.$$
 $$\cG{P = X^2 + X + 1}.$$
-<p>Contrôle : $P(0) = 1$, $P(1) = 3$, $P(2) = 7$.</p>
+
 
 <h2 id="q-pgcd">9. PGCD, Bézout, Gauss</h2>
 <div class="sbox">$$\textbf{Bézout}:\ A\wedge B = 1\iff\exists\,U, V,\ AU + BV = 1.\qquad\textbf{Gauss}:\ A\mid BC\ \text{et}\ A\wedge B = 1\ \Longrightarrow\ A\mid C.$$</div>
@@ -4854,7 +4854,7 @@ $$X - 1 = (X^4 - 1)\cdot\cG1 + (X^3 - 1)\cdot\cG{(-X)}.$$
 <div class="sbox"><ul class="sbl"><li>$\displaystyle \text{Pôle simple}\ a$ :</li><li>$\displaystyle c = \Big[(X - a)F(X)\Big]_{X = a} = \frac{P(a)}{Q'(a)}$</li></ul></div>
 <p>Exemple : $F = \frac{X + 3}{(X - 1)(X + 2)(X - 3)} = \frac a{X - 1} + \frac b{X + 2} + \frac c{X - 3}$.</p>
 $$\cR a = \frac{1 + 3}{(1 + 2)(1 - 3)} = \frac4{-6} = -\frac23,\qquad\cR b = \frac{-2 + 3}{(-2 - 1)(-2 - 3)} = \frac1{15},\qquad\cR c = \frac{3 + 3}{(3 - 1)(3 + 2)} = \frac35.$$
-<p>Contrôle en $X = 0$ : $F(0) = \frac3{6} = \frac12$ et $\frac23 + \frac1{30} - \frac15 = \frac{20 + 1 - 6}{30} = \frac12$.</p>
+
 <p>La formule $\frac{P(a)}{Q'(a)}$ est la meilleure quand $Q$ n'est pas factorisé, comme $X^n - 1$ (voir les exercices F, G, I).</p>
 <p class="ml">Méthode 2 : pôle multiple, la plus haute puissance d'abord</p>
 <p>Pour un pôle $a$ d'ordre $m$, multiplier par $\cO{(X - a)^m}$ et évaluer en $a$ donne le coefficient de $\frac1{(X - a)^m}$ (le plus haut). Les autres s'obtiennent par :</p>
@@ -4866,7 +4866,7 @@ $$\cR a = \frac{1 + 3}{(1 + 2)(1 - 3)} = \frac4{-6} = -\frac23,\qquad\cR b = \fr
 <p>Exemple : $F = \frac{X + 1}{(X + 2)(X - 1)^2} = \frac a{X + 2} + \frac b{X - 1} + \frac c{(X - 1)^2}$.</p>
 $$\cR a = \Big[\frac{X + 1}{(X - 1)^2}\Big]_{X = -2} = \frac{-1}{9},\qquad\cR c = \Big[\frac{X + 1}{X + 2}\Big]_{X = 1} = \frac23.$$
 <p>Pour $b$, on multiplie par $\cO X$ et on fait tendre $X$ vers $+\infty$ : $XF(X)\to0$ (degré $1$ en haut, $3$ en bas), et à droite on obtient $a + b + 0$.</p>
-$$0 = a + b\ \Longrightarrow\ \cR{b = \frac19}.\qquad\text{Contrôle en}\ X = 0:\ \frac1{2} = -\frac1{18} - \frac19 + \frac23 = \frac{-1 - 2 + 12}{18} = \frac12.$$
+$$0 = a + b\ \Longrightarrow\ \cR{b = \frac19}.$$
 <p>C'est l'exercice B ci-dessous.</p>
 <p class="ml">Méthode 3 : la parité</p>
 <p>Si $F(-X) = F(X)$ ou $F(-X) = -F(X)$, on écrit la décomposition de $F(-X)$ et on identifie par unicité : cela relie les coefficients deux à deux.</p>
@@ -4883,7 +4883,7 @@ $$\frac{1}{X^2 - 1} = \frac a{X - 1} + \frac b{X + 1} = \frac{(a + b)X + (a - b)
 <p>Exemple : $F = \frac{X + 2}{X(X^2 + 1)} = \frac aX + \frac{\alpha X + \beta}{X^2 + 1}$.</p>
 $$\cR a = \Big[\frac{X + 2}{X^2 + 1}\Big]_{X = 0} = 2.\qquad\text{En}\ \cO{X = i}:\ \alpha i + \beta = \Big[\frac{X + 2}X\Big]_{X = i} = \frac{i + 2}i = 1 - 2i.$$
 $$\beta = 1,\ \alpha = -2\qquad\Longrightarrow\qquad\cG{F = \frac2X + \frac{-2X + 1}{X^2 + 1}}.$$
-<p>Contrôle en $X = 1$ : $\frac32 = 2 + \frac{-1}2$.</p>
+
 <p class="ml">Méthode B : passer par $\mathbb C$, puis regrouper les conjugués</p>
 <p>Si $\frac c{X - z}$ apparaît dans $\mathbb C$, alors $\frac{\overline c}{X - \overline z}$ aussi (fraction réelle), et :</p>
 <div class="sbox">$$\frac c{X - z} + \frac{\overline c}{X - \overline z} = \frac{2\operatorname{Re}(c)\,X - 2\operatorname{Re}(c\,\overline z)}{X^2 - 2\operatorname{Re}(z)\,X + |z|^2}.$$</div>
@@ -4907,7 +4907,7 @@ $$\frac1{x^2 - 1} = \frac12\Big(\frac1{x - 1} - \frac1{x + 1}\Big)\ \Longrightar
 <p><b>Étape 1 : Rappel.</b> Si $\deg P\geqslant\deg Q$, on commence par la partie entière. Pour un pôle simple $a$ : $c = \big[(X - a)F\big]_{X = a}$.</p>
 <p><b>Étape 2 : Partie entière ($3\geqslant2$).</b> On divise $X^3$ par $X^2 - 3X + 2$ :</p>
 $$X^3 = (X^2 - 3X + 2)(X + 3) + 7X - 6.$$
-<p>Contrôle : $(X^2 - 3X + 2)(X + 3) = X^3 + 3X^2 - 3X^2 - 9X + 2X + 6 = X^3 - 7X + 6$.</p>
+
 <p><b>Étape 3 : Factoriser le dénominateur.</b> Racine évidente $1$, produit des racines $2$ :</p>
 $$X^2 - 3X + 2 = \cB{(X - 1)(X - 2)}.$$
 <p><b>Étape 4 : La forme.</b></p>
@@ -4918,7 +4918,7 @@ $$\cR a = \frac{7\times1 - 6}{1 - 2} = -1.$$
 $$\cR b = \frac{7\times2 - 6}{2 - 1} = 8.$$
 <p><b>Étape 7 : Conclusion.</b></p>
 $$\cG{\frac{X^3}{X^2 - 3X + 2} = X + 3 - \frac1{X - 1} + \frac8{X - 2}}.$$
-<p>Contrôle en $X = 0$ : à gauche $0$, à droite $3 + 1 - 4 = 0$.</p>
+
 
 <p class="ml">Exercice 15 B : $\dfrac{X + 1}{(X + 2)(X - 1)^2}$</p>
 <p><b>Décomposer en éléments simples sur $\mathbb R$ la fraction $F = \dfrac{X + 1}{(X + 2)(X - 1)^2}$.</b></p>
@@ -4933,7 +4933,7 @@ $$\cR c = \frac{1 + 1}{1 + 2} = \frac23.$$
 $$0 = a + b\qquad\Longrightarrow\qquad\cR{b = \frac19}.$$
 <p><b>Étape 6 : Conclusion.</b></p>
 $$\cG{F = -\frac{1/9}{X + 2} + \frac{1/9}{X - 1} + \frac{2/3}{(X - 1)^2}}.$$
-<p>Contrôle en $X = 0$ : $F(0) = \frac12$ et $-\frac1{18} - \frac19 + \frac23 = \frac{-1 - 2 + 12}{18} = \frac12$.</p>
+
 
 <p class="ml">Exercice 15 C : $\dfrac{X^5 + 1}{(X^2 - X)^2}$</p>
 <p><b>Décomposer en éléments simples sur $\mathbb R$ la fraction $F = \dfrac{X^5 + 1}{(X^2 - X)^2}$.</b></p>
@@ -4952,7 +4952,7 @@ $$\frac{X^5 + 1}{(1 - X)^2} = (1 + X^5)(1 + 2X + o(X)) = 1 + 2X + o(X)\qquad\Lon
 $$(1 + h)^5 + 1 = 2 + 5h + o(h),\qquad\frac1{(1 + h)^2} = 1 - 2h + o(h),\qquad(2 + 5h)(1 - 2h) = 2 + h + o(h)\qquad\Longrightarrow\qquad\cR{c = 1}.$$
 <p><b>Étape 8 : Conclusion.</b></p>
 $$\cG{\frac{X^5 + 1}{(X^2 - X)^2} = X + 2 + \frac2X + \frac1{X^2} + \frac1{X - 1} + \frac2{(X - 1)^2}}.$$
-<p>Contrôle en $X = -1$ : à gauche $0$, à droite $1 - 2 + 1 - \frac12 + \frac12 = 0$.</p>
+
 
 <p class="ml">Exercice 15 D : $\dfrac{X^3 + 1}{X^3 - 1}$ dans $\mathbb C(X)$ et $\mathbb R(X)$</p>
 <p><b>Décomposer $F = \dfrac{X^3 + 1}{X^3 - 1}$ en éléments simples dans $\mathbb C(X)$, puis dans $\mathbb R(X)$.</b></p>
@@ -4968,7 +4968,7 @@ $$\cG{\frac{X^3 + 1}{X^3 - 1} = 1 + \frac23\Big(\frac1{X - 1} + \frac j{X - j} +
 $$\frac j{X - j} + \frac{\overline j}{X - \overline j} = \frac{j(X - \overline j) + \overline j(X - j)}{(X - j)(X - \overline j)} = \frac{(j + \overline j)X - 2j\overline j}{X^2 + X + 1} = \frac{-X - 2}{X^2 + X + 1}.$$
 <p><b>Étape 7 : Dans $\mathbb R(X)$.</b></p>
 $$\cG{\frac{X^3 + 1}{X^3 - 1} = 1 + \frac{2/3}{X - 1} - \frac23\cdot\frac{X + 2}{X^2 + X + 1}}.$$
-<p>Contrôle en $X = 0$ : $-1 = 1 - \frac23 - \frac43$.</p>
+
 
 <p class="ml">Exercice 15 E : $\dfrac{X^4 + X + 1}{X(X^2 + 1)^3}$</p>
 <p><b>Décomposer en éléments simples sur $\mathbb R$ la fraction $F = \dfrac{X^4 + X + 1}{X(X^2 + 1)^3}$.</b></p>
@@ -4985,7 +4985,7 @@ $$-X(Y^2 - 2Y + 1) - 2X(Y - 1) - 3X + 1 = -XY^2 + \cancel{2XY} - X - \cancel{2XY
 $$\frac{-XY^2 - 2X + 1}{Y^3} = -\frac X{Y} + \frac{1 - 2X}{Y^3}.$$
 <p><b>Étape 7 : Conclusion.</b></p>
 $$\cG{\frac{X^4 + X + 1}{X(X^2 + 1)^3} = \frac1X - \frac X{X^2 + 1} + \frac{1 - 2X}{(X^2 + 1)^3}}.$$
-<p>Contrôle en $X = 1$ : $\frac38 = 1 - \frac12 - \frac18$.</p>
+
 
 <p class="ml">Exercice 15 F : $\dfrac{X^{n-1}}{X^n - 1}$ dans $\mathbb C(X)$</p>
 <p>Soit $n\geqslant1$. <b>Décomposer $\dfrac{X^{n-1}}{X^n - 1}$ en éléments simples dans $\mathbb C(X)$.</b></p>
@@ -5019,7 +5019,7 @@ $$g(1) = \frac1n.$$
 $$g'(1) = -\frac{n(n - 1)/2}{n^2} = -\frac{n - 1}{2n}.$$
 <p><b>Étape 6 : Conclusion.</b></p>
 $$\cG{\frac1{(X - 1)(X^n - 1)} = \frac1{n(X - 1)^2} - \frac{n - 1}{2n(X - 1)} + \sum_{k=1}^{n-1}\frac{\omega_k}{n(\omega_k - 1)(X - \omega_k)}}.$$
-<p>Contrôle avec $n = 2$ : $\frac1{(X - 1)^2(X + 1)} = \frac{1/2}{(X - 1)^2} - \frac{1/4}{X - 1} + \frac{1/4}{X + 1}$.</p>
+
 
 <p class="ml">Exercice 15 I : $\dfrac1{X^{2n} - 1}$ dans $\mathbb C(X)$ et $\mathbb R(X)$</p>
 <p>Soit $n\geqslant1$. <b>Décomposer $\dfrac1{X^{2n} - 1}$ en éléments simples dans $\mathbb C(X)$, puis dans $\mathbb R(X)$.</b></p>
@@ -5035,7 +5035,7 @@ $$\cG{\frac1{X^{2n} - 1} = \frac1{2n}\sum_{k=0}^{2n-1}\frac{\omega_k}{X - \omega
 $$\frac{\omega_k/2n}{X - \omega_k} + \frac{\overline{\omega_k}/2n}{X - \overline{\omega_k}} = \frac1n\cdot\frac{\cos\frac{k\pi}n\,X - 1}{X^2 - 2\cos\frac{k\pi}n\,X + 1}.$$
 <p><b>Étape 7 : Dans $\mathbb R(X)$.</b></p>
 $$\cG{\frac1{X^{2n} - 1} = \frac1{2n}\Big(\frac1{X - 1} - \frac1{X + 1}\Big) + \frac1n\sum_{k=1}^{n-1}\frac{\cos\frac{k\pi}n\,X - 1}{X^2 - 2\cos\frac{k\pi}n\,X + 1}}.$$
-<p>Contrôle avec $n = 1$ : $\frac1{X^2 - 1} = \frac12\Big(\frac1{X - 1} - \frac1{X + 1}\Big)$.</p>
+
 
 <p class="ml">Exercice 15 J : $\dfrac1{(X - 1)(X - 2)\cdots(X - n)}$</p>
 <p>Soit $n\geqslant1$. <b>Décomposer $\dfrac1{(X - 1)(X - 2)\cdots(X - n)}$ en éléments simples.</b></p>
@@ -5173,7 +5173,7 @@ $$-3 + 1\leq2x\leq3 + 1\iff-2\leq2x\leq4.$$
 $$-1\leq x\leq2.$$
 <p><b>Étape 5 : Conclusion.</b></p>
 $$\cG{\mathcal S = [-1,\ 2]}.$$
-<p>Contrôle : le centre est $\frac12$, le rayon $\frac32$, et $|2x - 1|\leq3\iff|x - \frac12|\leq\frac32$.</p>
+
 
 <p class="ml">Exemple 2 : plusieurs valeurs absolues</p>
 <p>Résoudre $|x - 1| + |x + 2| = 5$.</p>
@@ -5246,7 +5246,7 @@ $$4\leq2x \lt 5.$$
 $$2\leq x \lt \frac52.$$
 <p><b>Étape 5 : Conclusion.</b></p>
 $$\cG{\mathcal S = \Big[2,\ \frac52\Big[}.$$
-<p>Contrôle : $x = 2$ donne $\lfloor3\rfloor = 3$, et $x = 2{,}49$ donne $\lfloor3{,}98\rfloor = 3$.</p>
+
 
 <p class="ml">Exemple 6 : une inégalité sur une somme</p>
 <p>Montrer que $\lfloor x\rfloor + \lfloor y\rfloor\leq\lfloor x + y\rfloor\leq\lfloor x\rfloor + \lfloor y\rfloor + 1$.</p>
@@ -5573,7 +5573,7 @@ $$v_{n+1} - v_n = \frac1{(n + 1)!} + \frac1{(n + 1)(n + 1)!} - \frac1{n\cdot n!}
 <p><b>Étape 3 : La suite auxiliaire.</b> On soustrait $2 = 3\times2 - 4$ à la relation :</p>
 $$u_{n+1} - 2 = 3u_n - 4 - (3\times2 - 4) = 3(u_n - 2),\quad\text{donc}\ v_{n+1} = 3v_n.$$
 <p><b>Étape 4 : Terme général de $v$.</b> $v_{n+1} = 3v_n$ : géométrique de raison $3$. $v_0 = u_0 - 2 = 5 - 2 = 3$, donc $v_n = v_0\times3^n = 3\times3^n = 3^{n+1}$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{u_n = 2 + 3^{n+1}}$, et $u_n\to+\infty$. Contrôle : $u_1 = 3\times5 - 4 = 11 = 2 + 9$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{u_n = 2 + 3^{n+1}}$, et $u_n\to+\infty$.</p>
 
 <p class="ml">Exemple 28 : ordre 2, deux racines réelles</p>
 <p>$u_0 = 0$, $u_1 = 3$, $u_{n+2} = u_{n+1} + 2u_n$. <b>Exprimer $u_n$ en fonction de $n$.</b></p>
@@ -5583,14 +5583,14 @@ $$u_{n+1} - 2 = 3u_n - 4 - (3\times2 - 4) = 3(u_n - 2),\quad\text{donc}\ v_{n+1}
 <p><b>Étape 4 : Les conditions initiales.</b></p>
 $$\left\{\begin{aligned}u_0 &= A\cdot2^0 + B\cdot(-1)^0 = A + B = 0\\u_1 &= A\cdot2^1 + B\cdot(-1)^1 = 2A - B = 3\end{aligned}\right.$$
 <p>On additionne les deux lignes : $(A + B) + (2A - B) = 0 + 3$, soit $3A = 3$, donc $A = 1$. Puis $B = -A = -1$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{u_n = 2^n - (-1)^n}$. Contrôle : la relation donne $u_2 = u_1 + 2u_0 = 3 + 2\times0 = 3$, la formule donne $2^2 - (-1)^2 = 4 - 1 = 3$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{u_n = 2^n - (-1)^n}$.</p>
 
 <p class="ml">Exemple 29 : ordre 2, racine double</p>
 <p>$u_0 = 1$, $u_1 = 4$, $u_{n+2} = 4u_{n+1} - 4u_n$. <b>Exprimer $u_n$ en fonction de $n$.</b></p>
 <p><b>Étape 1 : Rappel.</b> $\Delta = 0$ : $u_n = (A + Bn)\,r_0^n$.</p>
 <p><b>Étape 2 : Équation caractéristique.</b> $r^2 - 4r + 4 = (r - 2)^2 = 0$ : $\cV{r_0 = 2}$ double.</p>
 <p><b>Étape 3 : Les conditions initiales.</b> $n = 0$ : $u_0 = (A + B\times0)\times2^0 = A = 1$. $n = 1$ : $u_1 = (A + B\times1)\times2^1 = 2(A + B) = 4$, donc $A + B = 2$ et $B = 2 - 1 = 1$.</p>
-<p><b>Étape 4 : Conclusion.</b> $\cG{u_n = (n + 1)\,2^n}$. Contrôle : la relation donne $u_2 = 4u_1 - 4u_0 = 4\times4 - 4\times1 = 12$, la formule $(2 + 1)\times2^2 = 3\times4 = 12$.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{u_n = (n + 1)\,2^n}$.</p>
 
 <p class="ml">Exemple 30 : ordre 2, racines complexes</p>
 <p>$u_0 = 1$, $u_1 = 2$, $u_{n+2} = 2u_{n+1} - 2u_n$. <b>Exprimer $u_n$ en fonction de $n$.</b></p>
@@ -5598,7 +5598,7 @@ $$\left\{\begin{aligned}u_0 &= A\cdot2^0 + B\cdot(-1)^0 = A + B = 0\\u_1 &= A\cd
 <p><b>Étape 2 : Équation caractéristique.</b> $r^2 - 2r + 2 = 0$, $\Delta = 4 - 8 = -4 = (2i)^2$, $r = \frac{2\pm2i}2 = 1\pm i$.</p>
 <p><b>Étape 3 : Forme exponentielle.</b> $|1 + i| = \sqrt2$, $\arg(1 + i) = \frac\pi4$ : $\cV{\rho = \sqrt2}$, $\cV{\theta = \frac\pi4}$.</p>
 <p><b>Étape 4 : Les conditions initiales.</b> $u_0 = A = 1$. $u_1 = \sqrt2\big(\cos\frac\pi4 + B\sin\frac\pi4\big) = \sqrt2\cdot\frac{\sqrt2}2(1 + B) = 1 + B = 2$, donc $B = 1$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{u_n = (\sqrt2)^n\Big(\cos\frac{n\pi}4 + \sin\frac{n\pi}4\Big)}$. Contrôle : $u_2 = 4 - 2 = 2 = 2(0 + 1)$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{u_n = (\sqrt2)^n\Big(\cos\frac{n\pi}4 + \sin\frac{n\pi}4\Big)}$.</p>
 
 <h2 id="s-rec">18. Suites récurrentes $u_{n+1} = f(u_n)$</h2>
 <p>Ce n'est pas dans ton résumé, mais c'est dans presque tous les sujets. La méthode tient en quatre temps.</p>
@@ -5700,7 +5700,7 @@ $$\cG{u_n\to2}.$$
 <p><b>Étape 2 : Le point fixe de $f$.</b> $\frac{10}{1 + x^2} = x\iff x^3 + x - 10 = 0\iff(x - 2)(x^2 + 2x + 5) = 0$ : seul $x = 2$ ($\Delta = 4 - 20 \lt 0$ pour le second facteur).</p>
 <p><b>Étape 3 : $f\circ f$.</b> $f(f(x)) = \frac{10}{1 + \frac{100}{(1 + x^2)^2}} = \frac{10(1 + x^2)^2}{x^4 + 2x^2 + 101}$, et le numérateur de $f\circ f(x) - x$ vaut</p>
 $$10(1 + x^2)^2 - x(x^4 + 2x^2 + 101) = -x^5 + 10x^4 - 2x^3 + 20x^2 - 101x + 10 = -(x - 2)(x^2 - 10x + 1)(x^2 + 2x + 5).$$
-<p>Contrôle : $(x - 2)(x^2 + 2x + 5) = x^3 + x - 10$, puis $(x^3 + x - 10)(x^2 - 10x + 1) = x^5 - 10x^4 + 2x^3 - 20x^2 + 101x - 10$ ✓.</p>
+
 <p><b>Étape 4 : Les points fixes de $f\circ f$.</b> $2$, $\alpha = 5 - \sqrt{24}\approx0{,}10$, $\beta = 5 + \sqrt{24}\approx9{,}90$, avec $f(\alpha) = \beta$ et $f(\beta) = \alpha$ (un $2$-cycle). Signe de $f\circ f(x) - x$ : $+$ sur $[0, \alpha[$, $-$ sur $]\alpha, 2[$, $+$ sur $]2, \beta[$, $-$ après.</p>
 <p><b>Étape 5 : Conclusion.</b> $f\circ f$ est croissante. Pour $u_0\in]0, \alpha[$ : $(u_{2n})$ croît vers $\alpha$ et $(u_{2n+1})$ décroît vers $f(\alpha) = \beta$. Pour $u_0\in]\alpha, 2[$ : $(u_{2n})$ décroît vers $\alpha$ et $(u_{2n+1})$ croît vers $\beta$. Même chose de l'autre côté de $2$. Deux limites différentes : $\cG{(u_n)\ \text{diverge pour tout}\ u_0\neq2}$ ($u_0 = 2$ : constante ; $u_0\in\{\alpha, \beta\}$ : $2$-périodique).</p>
 
@@ -6187,7 +6187,7 @@ $$f\ \text{non surjective}\iff\exists\cR y\in F,\ \forall x\in E,\ f(x)\neq y.$$
 <p><b>Étape 2 : Bien définie.</b> Si $\frac{2x + 1}{x - 1} = 2$, alors $2x + 1 = 2x - 2$, soit $1 = -2$ : impossible. Donc $f(x)\neq2$ et $f$ arrive bien dans $\mathbb R\setminus\{2\}$.</p>
 <p><b>Étape 3 : Soit $\cV y\neq2$. On résout.</b> On multiplie par $x - 1\neq0$ : $y(x - 1) = 2x + 1\iff yx - y = 2x + 1\iff yx - 2x = y + 1\iff x(y - 2) = y + 1\iff x = \frac{y + 1}{y - 2}$ (car $y - 2\neq0$).</p>
 <p><b>Étape 4 : $x$ est-il dans le départ ?</b> Si $\frac{y + 1}{y - 2} = 1$, alors $y + 1 = y - 2$, soit $1 = -2$ : impossible. Donc $x\neq1$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{f\ \text{est surjective}}$, et même bijective : la solution est unique, $f^{-1}(y) = \frac{y + 1}{y - 2}$. Contrôle : $f(2) = \frac{4 + 1}{2 - 1} = 5$ et $\frac{5 + 1}{5 - 2} = \frac63 = 2$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{f\ \text{est surjective}}$, et même bijective : la solution est unique, $f^{-1}(y) = \frac{y + 1}{y - 2}$.</p>
 
 <p class="ml">Exemple 18 : surjective ou non selon l'arrivée</p>
 <p>$f(x) = x^2$ de $\mathbb R$ dans $\mathbb R$, puis de $\mathbb R$ dans $\mathbb R_+$. <b>Cette application est-elle surjective dans chaque cas ?</b></p>
@@ -6207,7 +6207,7 @@ $$\text{Alors}\ g = f^{-1},\quad f^{-1}(y) = x\iff y = f(x),\quad(f^{-1})^{-1} =
 <p><b>Étape 1 : Rappel.</b> On résout $f(x, y) = (a, b)$ d'inconnue $(x, y)$.</p>
 <p><b>Étape 2 : Le système.</b> $x + y = a$ et $x - y = b$. En additionnant : $2x = a + b$, $x = \frac{a + b}2$. En soustrayant : $2y = a - b$, $y = \frac{a - b}2$.</p>
 <p><b>Étape 3 : Une seule solution</b>, pour tout $(a, b)\in\mathbb R^2$ : $f$ est bijective.</p>
-<p><b>Étape 4 : Conclusion.</b> $\cG{f^{-1}(a, b) = \Big(\frac{a + b}2, \frac{a - b}2\Big)}$. Contrôle : $f(f^{-1}(a, b)) = \big(\frac{a + b + a - b}2, \frac{a + b - a + b}2\big) = \big(\frac{2a}2, \frac{2b}2\big) = (a, b)$.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{f^{-1}(a, b) = \Big(\frac{a + b}2, \frac{a - b}2\Big)}$.</p>
 
 <p class="ml">Exemple 20 : une involution de $\mathcal P(E)$</p>
 <p>$\varphi:\mathcal P(E)\to\mathcal P(E)$, $\varphi(A) = \overline A$. <b>Montrer que $\varphi$ est bijective et déterminer sa réciproque.</b></p>
@@ -6642,7 +6642,7 @@ $$\int_0^xf(t)\,dt = \sum_{n=0}^{+\infty}\frac{a_n}{n + 1}x^{n+1}\quad\text{pour
 <p><b>Étape 1 : Rappel.</b> Éléments simples, puis $\frac1{1 - u} = \sum u^n$.</p>
 <p><b>Étape 2 : Éléments simples.</b> $\frac1{(1 - x)(2 - x)} = \frac1{1 - x} - \frac1{2 - x}$ : contrôle, $\frac{(2 - x) - (1 - x)}{(1 - x)(2 - x)} = \frac{2 - x - 1 + x}{(1 - x)(2 - x)} = \frac1{(1 - x)(2 - x)}$.</p>
 <p><b>Étape 3 : Chaque morceau.</b> $\frac1{1 - x} = \sum x^n$ ($|x| \lt 1$). $\frac1{2 - x} = \frac12\times\frac1{1 - x/2} = \frac12\sum\big(\frac x2\big)^n = \sum\frac{x^n}{2^{n+1}}$ ($|x| \lt 2$).</p>
-<p><b>Étape 4 : Conclusion.</b> $\cG{\frac1{(1 - x)(2 - x)} = \sum_{n\geq0}\Big(1 - \frac1{2^{n+1}}\Big)x^n}$, rayon $\min(1, 2) = 1$. Contrôle $x = 0$ : $\frac1{1\times2} = \frac12$ et $1 - \frac12 = \frac12$.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{\frac1{(1 - x)(2 - x)} = \sum_{n\geq0}\Big(1 - \frac1{2^{n+1}}\Big)x^n}$, rayon $\min(1, 2) = 1$.</p>
 
 <p class="ml">Exemple 20 : $\ln(x^2 - 5x + 6)$</p>
 <p><b>Développer $\ln(x^2 - 5x + 6)$ en série entière au voisinage de $0$ et donner le rayon.</b></p>
@@ -6665,7 +6665,7 @@ $$\int_0^xf(t)\,dt = \sum_{n=0}^{+\infty}\frac{a_n}{n + 1}x^{n+1}\quad\text{pour
 <p><b>Étape 2 : Le coefficient.</b> $\frac{\big(-\frac12\big)\big(-\frac32\big)\cdots\big(-\frac{2n - 1}2\big)}{n!}(-x^2)^n$ : les $n$ signes $-$ du numérateur et le $(-1)^n$ se compensent, il reste $\frac{1\times3\times\cdots\times(2n - 1)}{2^nn!}x^{2n}$.</p>
 <p><b>Étape 3 : On simplifie.</b> $1\times3\cdots(2n - 1) = \frac{(2n)!}{2\times4\cdots(2n)} = \frac{(2n)!}{2^nn!}$, donc le coefficient vaut $\frac{(2n)!}{4^n(n!)^2} = \frac{\binom{2n}n}{4^n}$.</p>
 <p><b>Étape 4 : On intègre</b> de $0$ à $x$, avec $\arcsin0 = 0$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{\arcsin x = \sum_{n\geq0}\frac{\binom{2n}n}{4^n(2n + 1)}x^{2n+1}}$ sur $]-1, 1[$. Contrôle : $n = 1$ donne $\frac2{4\times3}x^3 = \frac{x^3}6$, comme le DL.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{\arcsin x = \sum_{n\geq0}\frac{\binom{2n}n}{4^n(2n + 1)}x^{2n+1}}$ sur $]-1, 1[$.</p>
 
 <h2 id="se-ed">11. Utiliser une équation différentielle</h2>
 <p class="ml">La méthode</p>
@@ -6688,7 +6688,7 @@ $$\int_0^xf(t)\,dt = \sum_{n=0}^{+\infty}\frac{a_n}{n + 1}x^{n+1}\quad\text{pour
 <p><b>Étape 1 : Rappel.</b> On écrit le numérateur avec $n(n - 1)$ et des constantes.</p>
 <p><b>Étape 2 : Le numérateur.</b> $(n + 1)(n - 2) = n^2 - 2n + n - 2 = n^2 - n - 2 = n(n - 1) - 2$.</p>
 <p><b>Étape 3 : On coupe.</b> $\frac{n(n - 1)}{n!} = \frac1{(n - 2)!}$ pour $n\geq2$ (et $0$ pour $n = 0, 1$), donc $\sum_{n\geq2}\frac{x^n}{(n - 2)!} = x^2\sum_{m\geq0}\frac{x^m}{m!} = x^2e^x$. Et $\sum\frac{-2}{n!}x^n = -2e^x$.</p>
-<p><b>Étape 4 : Conclusion.</b> $\cG{\sum_{n\geq0}\frac{(n + 1)(n - 2)}{n!}x^n = (x^2 - 2)e^x}$, $R = +\infty$. Contrôle $x = 0$ : terme $n = 0$, $\frac{1\times(-2)}1 = -2$, et $(0 - 2)e^0 = -2$.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{\sum_{n\geq0}\frac{(n + 1)(n - 2)}{n!}x^n = (x^2 - 2)e^x}$, $R = +\infty$.</p>
 
 <p class="ml">Exemple 25 : $\sum\frac{x^{2n}}{2n + 1}$</p>
 <p><b>Déterminer le rayon et calculer la somme $S(x) = \sum_{n\geq0}\frac{x^{2n}}{2n + 1}$.</b></p>
@@ -6751,7 +6751,7 @@ $$\int_0^xf(t)\,dt = \sum_{n=0}^{+\infty}\frac{a_n}{n + 1}x^{n+1}\quad\text{pour
 <p><b>Étape 2 : On coupe le $\ln$.</b> Pour $|x| \lt 1$, $1 - x^3 > 0$ et $1 - x > 0$ : $\ln(x^2 + x + 1) = \ln(1 - x^3) - \ln(1 - x)$.</p>
 <p><b>Étape 3 : Les DSE.</b> $\ln(1 - x^3) = -\sum_{k\geq1}\frac{x^{3k}}k$ et $-\ln(1 - x) = \sum_{n\geq1}\frac{x^n}n$.</p>
 <p><b>Étape 4 : Coefficient de $x^n$.</b> Si $3\nmid n$ : seul le 2<sup>e</sup> morceau, $\frac1n$. Si $n = 3k$ : $-\frac1k + \frac1n = -\frac3n + \frac1n = -\frac2n$ (car $\frac1k = \frac3{3k} = \frac3n$).</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{\ln(x^2 + x + 1) = \sum_{n\geq1}\frac{a_n}nx^n,\ a_n = 1\ \text{si}\ 3\nmid n,\ a_n = -2\ \text{si}\ 3\mid n}$, $R = 1$. Contrôle : $x + \frac{x^2}2 - \frac{2x^3}3$ ; le DL de $\ln(1 + u)$ avec $u = x + x^2$ donne $x + x^2 - \frac{x^2}2 - \frac{2x^3}2 + \frac{x^3}3 = x + \frac{x^2}2 - \frac{2x^3}3$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{\ln(x^2 + x + 1) = \sum_{n\geq1}\frac{a_n}nx^n,\ a_n = 1\ \text{si}\ 3\nmid n,\ a_n = -2\ \text{si}\ 3\mid n}$, $R = 1$.</p>
 
 <p class="ml">Exercice 3 : $f(x) = \frac{\arcsin x}{\sqrt{1 - x^2}}$</p>
 <p>Soit $f(x) = \frac{\arcsin x}{\sqrt{1 - x^2}}$ sur $]-1, 1[$. <b>Montrer que $f$ est développable en série entière, trouver une équation différentielle qu'elle vérifie, et en déduire ses coefficients.</b></p>
@@ -6760,7 +6760,7 @@ $$\int_0^xf(t)\,dt = \sum_{n=0}^{+\infty}\frac{a_n}{n + 1}x^{n+1}\quad\text{pour
 <p><b>Étape 3 : L'EDL.</b> $f' = \frac1{\sqrt{1 - x^2}}\times\frac1{\sqrt{1 - x^2}} + \arcsin x\times\frac x{(1 - x^2)^{3/2}} = \frac1{1 - x^2} + \frac{x\,f(x)}{1 - x^2}$. On multiplie par $1 - x^2$ : $(1 - x^2)f' - xf = 1$.</p>
 <p><b>Étape 4 : La récurrence.</b> $f$ impaire : $a_{2p} = 0$. Coefficient de $x^n$ : $(n + 1)a_{n+1} - (n - 1)a_{n-1} - a_{n-1} = (n + 1)a_{n+1} - na_{n-1}$, qui vaut $1$ pour $n = 0$ (donc $a_1 = 1$) et $0$ sinon : $a_{n+1} = \frac n{n + 1}a_{n-1}$.</p>
 <p><b>Étape 5 : Le terme général.</b> $a_3 = \frac23$, $a_5 = \frac45\times\frac23$, donc $a_{2p+1} = \frac{2\times4\cdots(2p)}{3\times5\cdots(2p + 1)} = \frac{(2^pp!)^2}{(2p + 1)!}$ (on multiplie en haut et en bas par $2\times4\cdots(2p) = 2^pp!$).</p>
-<p><b>Étape 6 : Conclusion.</b> $\cG{\frac{\arcsin x}{\sqrt{1 - x^2}} = \sum_{p\geq0}\frac{4^p(p!)^2}{(2p + 1)!}x^{2p+1}}$ sur $]-1, 1[$. Contrôle $p = 1$ : $\frac{4\times1}{6} = \frac23$.</p>
+<p><b>Étape 6 : Conclusion.</b> $\cG{\frac{\arcsin x}{\sqrt{1 - x^2}} = \sum_{p\geq0}\frac{4^p(p!)^2}{(2p + 1)!}x^{2p+1}}$ sur $]-1, 1[$.</p>
 
 <p class="ml">Exercice 4 : $x^2y'' + x(1 + x)y' - y = 0$</p>
 <p>Trouver une solution non nulle développable en série entière.</p>
@@ -6785,7 +6785,7 @@ $$\int_0^xf(t)\,dt = \sum_{n=0}^{+\infty}\frac{a_n}{n + 1}x^{n+1}\quad\text{pour
 <p><b>Étape 2 : Résolution directe.</b> On multiplie par $e^{-x^2}$ : $e^{-x^2}y' - 2xe^{-x^2}y = e^{-x^2}$, et le membre de gauche est $\big(e^{-x^2}y\big)'$ (dérivée d'un produit : $(e^{-x^2})' = -2xe^{-x^2}$). Donc $\big(e^{-x^2}y\big)' = e^{-x^2}$ ; on intègre de $0$ à $x$ avec $y(0) = 0$ : $e^{-x^2}f(x) = \int_0^xe^{-t^2}\,dt$, soit $f(x) = e^{x^2}\int_0^xe^{-t^2}\,dt$.</p>
 <p><b>Étape 3 : La récurrence.</b> $\sum_{n\geq0}(n + 1)a_{n+1}x^n - \sum_{n\geq1}2a_{n-1}x^n = 1$ : $n = 0$ donne $a_1 = 1$ ; $n\geq1$ donne $a_{n+1} = \frac2{n + 1}a_{n-1}$. Et $a_0 = f(0) = 0$, donc tous les $a_{2p} = 0$.</p>
 <p><b>Étape 4 : Le terme général.</b> $a_{2p+1} = \frac2{2p + 1}a_{2p-1} = \frac{2^p}{3\times5\cdots(2p + 1)} = \frac{2^p\times2^pp!}{(2p + 1)!} = \frac{4^pp!}{(2p + 1)!}$. Rayon $+\infty$ ($\frac{a_{2p+3}}{a_{2p+1}} = \frac2{2p + 3}\to0$).</p>
-<p><b>Étape 5 : Conclusion.</b> La somme résout le même problème de Cauchy : $\cG{e^{x^2}\int_0^xe^{-t^2}\,dt = \sum_{p\geq0}\frac{4^pp!}{(2p + 1)!}x^{2p+1}}$ sur $\mathbb R$. Contrôle $p = 1$ : $\frac{4}{6} = \frac23$, et $a_3 = \frac23a_1$.</p>
+<p><b>Étape 5 : Conclusion.</b> La somme résout le même problème de Cauchy : $\cG{e^{x^2}\int_0^xe^{-t^2}\,dt = \sum_{p\geq0}\frac{4^pp!}{(2p + 1)!}x^{2p+1}}$ sur $\mathbb R$.</p>
 
 <h2 id="se-arbre">L'arbre des séries entières</h2>
 <p>Lis-le de gauche à droite, et clique une conclusion pour aller à la méthode.</p>
@@ -6932,7 +6932,7 @@ $$\cG{\exists\varepsilon > 0,\ \forall\delta > 0,\ \exists x\in\mathbb R,\ |x - 
 <p><b>Déterminer toutes les fonctions $f:\mathbb R\to\mathbb R$ telles que $f(x) + 2f(-x) = x$ pour tout réel $x$.</b></p>
 <p><b>Étape 1 : Rappel.</b> Analyse : on remplace $x$ par $-x$ pour obtenir un système.</p>
 <p><b>Étape 2 : Analyse.</b> On a $f(x) + 2f(-x) = x$ (1) et, avec $-x$ : $f(-x) + 2f(x) = -x$ (2). (2)$\times2 - $(1) : $4f(x) - f(x) = -2x - x$, soit $3f(x) = -3x$, $f(x) = -x$.</p>
-<p><b>Étape 3 : Synthèse.</b> $f(x) = -x$ : $f(x) + 2f(-x) = -x + 2x = x$ ✓.</p>
+<p><b>Étape 3 : Synthèse.</b> $f(x) = -x$ : $f(x) + 2f(-x) = -x + 2x = x$.</p>
 <p><b>Étape 4 : Conclusion.</b> $\cG{\text{la seule solution est}\ f(x) = -x}$.</p>
 
 <h2 id="lg-cas">8. Disjonction de cas</h2>
@@ -6998,14 +6998,14 @@ $$\cG{\exists\varepsilon > 0,\ \forall\delta > 0,\ \exists x\in\mathbb R,\ |x - 
 <p><b>Étape 1 : Rappel.</b> On cherche la forme $u'u^\alpha$, dont une primitive est $\frac{u^{\alpha+1}}{\alpha + 1}$.</p>
 <p><b>Étape 2 : On repère $u$.</b> $\cB{u = x^2 + 1}$, $\cO{u' = 2x}$. Il manque un facteur $2$ : $f(x) = \frac12\times2x(x^2 + 1)^3 = \frac12u'u^3$.</p>
 <p><b>Étape 3 : On applique.</b> Une primitive de $u'u^3$ est $\frac{u^4}4$, donc une primitive de $f$ est $\frac12\times\frac{(x^2 + 1)^4}4$.</p>
-<p><b>Étape 4 : Conclusion.</b> $\cG{F(x) = \frac{(x^2 + 1)^4}8}$. Contrôle : $F'(x) = \frac{4(x^2 + 1)^3\times2x}8 = x(x^2 + 1)^3$.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{F(x) = \frac{(x^2 + 1)^4}8}$.</p>
 
 <p class="ml">Exemple 2 : un quotient $\frac{u'}u$</p>
 <p><b>Calculer une primitive de $f(x) = \tan x$ sur $\big]-\frac\pi2, \frac\pi2\big[$.</b></p>
 <p><b>Étape 1 : Rappel.</b> $\frac{u'}u$ a pour primitive $\ln|u|$.</p>
 <p><b>Étape 2 : On repère $u$.</b> $\tan x = \frac{\sin x}{\cos x}$ ; avec $\cB{u = \cos x}$, $\cO{u' = -\sin x}$, donc $\tan x = -\frac{u'}u$.</p>
 <p><b>Étape 3 : On applique.</b> Une primitive est $-\ln|\cos x|$, et $\cos x > 0$ sur l'intervalle.</p>
-<p><b>Étape 4 : Conclusion.</b> $\cG{F(x) = -\ln(\cos x)}$. Contrôle : $F'(x) = -\frac{-\sin x}{\cos x} = \tan x$.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{F(x) = -\ln(\cos x)}$.</p>
 
 <p class="ml">Exemple 3 : un $\arctan$ caché</p>
 <p><b>Calculer $\int_0^1\frac{dx}{x^2 + 4}$.</b></p>
@@ -7029,7 +7029,7 @@ $$\cG{\exists\varepsilon > 0,\ \forall\delta > 0,\ \exists x\in\mathbb R,\ |x - 
 <p><b>Étape 1 : Rappel.</b> On écrit $\ln x = 1\times\ln x$ et on dérive $\ln$.</p>
 <p><b>Étape 2 : Le choix.</b> $u' = 1$, $u = x$ ; $v = \ln x$, $v' = \frac1x$.</p>
 <p><b>Étape 3 : La formule.</b> $\int_1^x\ln t\,dt = \big[t\ln t\big]_1^x - \int_1^xt\times\frac1t\,dt = x\ln x - 0 - (x - 1)$.</p>
-<p><b>Étape 4 : Conclusion.</b> $\cG{F(x) = x\ln x - x}$. Contrôle : $F'(x) = \ln x + x\times\frac1x - 1 = \ln x$.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{F(x) = x\ln x - x}$.</p>
 
 <p class="ml">Exemple 6 : deux IPP et une équation</p>
 <p><b>Calculer $I = \int_0^\pi e^x\sin x\,dx$.</b></p>
@@ -7106,7 +7106,7 @@ $$\cG{\exists\varepsilon > 0,\ \forall\delta > 0,\ \exists x\in\mathbb R,\ |x - 
 <p><b>Étape 2 : Normaliser.</b> $y' - \frac1xy = x$.</p>
 <p><b>Étape 3 : Homogène.</b> $a(x) = -\frac1x$, $A(x) = -\ln x$, donc $y_H = \lambda e^{\ln x} = \lambda x$.</p>
 <p><b>Étape 4 : Variation.</b> $y = \lambda(x)x$, $y' = \lambda'x + \lambda$ : $\lambda'x + \lambda - \lambda = x$, donc $\lambda' = 1$, $\lambda(x) = x + \mu$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{y(x) = x^2 + \mu x,\ \mu\in\mathbb R}$. Contrôle : $x(2x + \mu) - (x^2 + \mu x) = x^2$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{y(x) = x^2 + \mu x,\ \mu\in\mathbb R}$.</p>
 
 <p class="ml">Exemple 15 : un problème de Cauchy</p>
 <p><b>Trouver la solution de $y' - y = e^x$ telle que $y(0) = 2$.</b></p>
@@ -7433,7 +7433,7 @@ $$\cG{\exists\varepsilon > 0,\ \forall\delta > 0,\ \exists x\in\mathbb R,\ |x - 
 <p><b>Étape 1 : Rappel.</b> Leibniz avec $u = x^2$ (dont les dérivées s'annulent à partir de l'ordre $3$) et $v = e^x$ (dont toutes les dérivées valent $e^x$). Il reste trois termes : $k = 0, 1, 2$.</p>
 <p><b>Étape 2 : Les dérivées de $u$.</b> $u = x^2$, $u' = 2x$, $u'' = 2$, $u^{(k)} = 0$ pour $k\geq3$.</p>
 <p><b>Étape 3 : Leibniz.</b> $f^{(n)} = \binom n0x^2e^x + \binom n1\,2x\,e^x + \binom n2\,2\,e^x = x^2e^x + 2nxe^x + n(n - 1)e^x$ (car $\binom n2\times2 = n(n - 1)$).</p>
-<p><b>Étape 4 : Conclusion.</b> $\cG{f^{(n)}(x) = \big(x^2 + 2nx + n(n - 1)\big)e^x}$. Contrôle $n = 1$ : $(x^2 + 2x)e^x$, c'est bien $2xe^x + x^2e^x$.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{f^{(n)}(x) = \big(x^2 + 2nx + n(n - 1)\big)e^x}$.</p>
 
 <h2 id="dv-conv">9. La convexité</h2>
 <div class="sbox"><ul class="sbl"><li>$f$ deux fois dérivable $:\ f$ convexe sur $I\iff f''\geq0$ sur $I$</li><li>$\displaystyle\text{convexe}\ \Longrightarrow\ \text{courbe au-dessus de ses tangentes}:\ f(x)\geq f(a) + f'(a)(x - a)$</li><li>$\displaystyle\text{convexe}\ \Longrightarrow\ \text{courbe sous ses cordes}$</li></ul></div>
@@ -7497,7 +7497,7 @@ $$\cG{\exists\varepsilon > 0,\ \forall\delta > 0,\ \exists x\in\mathbb R,\ |x - 
 <p><b>Étape 2 : Le coefficient en $\cB0$.</b> $\cO XF = \frac{X^2 + 1}{(X - 1)(X + 2)}$, en $X = 0$ : $\cV a = \frac1{(-1)\times2} = -\frac12$.</p>
 <p><b>Étape 3 : Le coefficient en $\cB1$.</b> $\cO{(X - 1)}F = \frac{X^2 + 1}{X(X + 2)}$, en $X = 1$ : $\cV b = \frac2{1\times3} = \frac23$.</p>
 <p><b>Étape 4 : Le coefficient en $\cB{-2}$.</b> $\cO{(X + 2)}F = \frac{X^2 + 1}{X(X - 1)}$, en $X = -2$ : $\cV c = \frac5{(-2)(-3)} = \frac56$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{F = -\frac1{2X} + \frac2{3(X - 1)} + \frac5{6(X + 2)}}$. Contrôle : $XF\to1$ en $+\infty$, et $-\frac12 + \frac23 + \frac56 = \frac{-3 + 4 + 5}6 = 1$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{F = -\frac1{2X} + \frac2{3(X - 1)} + \frac5{6(X + 2)}}$.</p>
 
 <h2 id="fr-pm">3. Les pôles multiples</h2>
 <div class="sbox"><ul class="sbl"><li>$\displaystyle\text{un pôle}\ a\ \text{d'ordre}\ m\ \text{donne}\ \frac{\cV{c_1}}{X - a} + \frac{\cV{c_2}}{(X - a)^2} + \cdots + \frac{\cV{c_m}}{(X - a)^m}$</li><li>$\displaystyle\cV{c_m} = \big[(X - a)^mF\big](a)\ \text{: le coefficient du plus haut ordre comme pour un pôle simple}$</li><li>$\displaystyle\text{les autres : limite de}\ xF(x)\ \text{en}\ +\infty,\ \text{ou évaluer en un point simple}$</li></ul></div>
@@ -7508,7 +7508,7 @@ $$\cG{\exists\varepsilon > 0,\ \forall\delta > 0,\ \exists x\in\mathbb R,\ |x - 
 <p><b>Étape 2 : Le coefficient $\cV b$.</b> $\cO{(X - 1)^2}F = \frac{X + 3}{X + 1}$, en $1$ : $b = \frac42 = 2$.</p>
 <p><b>Étape 3 : Le coefficient $\cV c$.</b> $\cO{(X + 1)}F = \frac{X + 3}{(X - 1)^2}$, en $-1$ : $c = \frac2{4} = \frac12$.</p>
 <p><b>Étape 4 : Le coefficient $\cV a$.</b> $xF(x) = \frac{x(x + 3)}{(x - 1)^2(x + 1)}\to0$ en $+\infty$ (degré $2$ contre $3$). Dans la décomposition, $xF(x)\to a + 0 + c$. Donc $a + c = 0$ et $a = -\frac12$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{F = -\frac1{2(X - 1)} + \frac2{(X - 1)^2} + \frac1{2(X + 1)}}$. Contrôle en $X = 0$ : $F(0) = \frac3{1\times1} = 3$ et $\frac12 + 2 + \frac12 = 3$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{F = -\frac1{2(X - 1)} + \frac2{(X - 1)^2} + \frac1{2(X + 1)}}$.</p>
 
 <h2 id="fr-irr">4. Les facteurs irréductibles de degré 2</h2>
 <div class="sbox"><ul class="sbl"><li>$\displaystyle\text{sur}\ \mathbb R,\ X^2 + pX + q\ (\Delta \lt 0)\ \text{donne}\ \frac{\cV aX + \cV b}{X^2 + pX + q}$</li><li>$\displaystyle\text{méthode : évaluer en une racine complexe, puis identifier parties réelle et imaginaire}$</li><li>$\displaystyle\text{ou : décomposer sur}\ \mathbb C\ \text{et regrouper les pôles conjugués}$</li></ul></div>
@@ -7519,7 +7519,7 @@ $$\cG{\exists\varepsilon > 0,\ \forall\delta > 0,\ \exists x\in\mathbb R,\ |x - 
 <p><b>Étape 2 : Le coefficient $\cV a$.</b> $\cO{(X - 1)}F = \frac1{X^2 + 1}$, en $1$ : $a = \frac12$.</p>
 <p><b>Étape 3 : En $i$.</b> $\cO{(X^2 + 1)}F = \frac1{X - 1}$, en $X = i$ : $bi + c = \frac1{i - 1} = \frac{-1 - i}{(i - 1)(-i - 1)} = \frac{-1 - i}{2}$ (car $(i - 1)(-i - 1) = -i^2 - i + i + 1 = 2$).</p>
 <p><b>Étape 4 : On identifie.</b> Partie réelle : $c = -\frac12$. Partie imaginaire : $b = -\frac12$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{F = \frac1{2(X - 1)} - \frac{X + 1}{2(X^2 + 1)}}$. Contrôle en $0$ : $F(0) = -1$ et $-\frac12 - \frac12 = -1$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{F = \frac1{2(X - 1)} - \frac{X + 1}{2(X^2 + 1)}}$.</p>
 
 <h2 id="fr-pp">5. La formule $\frac{P'}P$</h2>
 <div class="sbox"><ul class="sbl"><li>$\displaystyle P = \lambda\prod_{k=1}^n(X - x_k)\ \Longrightarrow\ \frac{P'}P = \sum_{k=1}^n\frac1{X - x_k}$</li><li>$\displaystyle\text{utile pour des sommes portant sur les racines d'un polynôme}$</li></ul></div>
@@ -7529,7 +7529,7 @@ $$\cG{\exists\varepsilon > 0,\ \forall\delta > 0,\ \exists x\in\mathbb R,\ |x - 
 <p><b>Étape 1 : Rappel.</b> Les $\omega_k$ sont les racines de $P = X^n - 1$, donc $\frac{P'}P = \sum_k\frac1{X - \omega_k}$. On évalue en $X = 2$.</p>
 <p><b>Étape 2 : La formule.</b> $P' = nX^{n-1}$, donc $\sum_k\frac1{X - \omega_k} = \frac{nX^{n-1}}{X^n - 1}$.</p>
 <p><b>Étape 3 : On évalue en $2$.</b> $S = \frac{n2^{n-1}}{2^n - 1}$.</p>
-<p><b>Étape 4 : Conclusion.</b> $\cG{S = \frac{n\,2^{n-1}}{2^n - 1}}$. Contrôle $n = 2$ : racines $\pm1$, $\frac11 + \frac13 = \frac43 = \frac{2\times2}{3}$.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{S = \frac{n\,2^{n-1}}{2^n - 1}}$.</p>
 
 <h2 id="fr-som">6. Les sommes télescopiques</h2>
 <div class="sbox"><ul class="sbl"><li>$\displaystyle\text{décomposer le terme général, puis écrire la somme : les termes s'annulent deux à deux}$</li><li>$\displaystyle\sum_{k=1}^n(a_k - a_{k+1}) = a_1 - a_{n+1}$</li></ul></div>
@@ -7637,7 +7637,7 @@ $$\cG{\exists\varepsilon > 0,\ \forall\delta > 0,\ \exists x\in\mathbb R,\ |x - 
 <p><b>Étape 1 : Rappel.</b> On calcule les deux dérivées partielles en $a$, puis le produit scalaire avec $h$.</p>
 <p><b>Étape 2 : Les dérivées.</b> $\partial_xf = 2x + 3y = 2 + 6 = 8$ et $\partial_yf = 3x = 3$ en $(1, 2)$, donc $\nabla f(a) = \begin{pmatrix}8\\ 3\end{pmatrix}$.</p>
 <p><b>Étape 3 : Le produit scalaire.</b> $\langle\nabla f(a), h\rangle = 8\times1 + 3\times(-1) = 5$.</p>
-<p><b>Étape 4 : Conclusion.</b> $\cG{D_hf(a) = 5}$. Contrôle : $f(1 + t, 2 - t) = (1 + t)^2 + 3(1 + t)(2 - t) = 7 + 5t + \dots$, de dérivée $5$ en $0$.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{D_hf(a) = 5}$.</p>
 
 <h2 id="dx-crit">6. Les points critiques</h2>
 <div class="sbox"><ul class="sbl"><li>$\displaystyle\text{points critiques}:\ \partial_xf = 0\ \text{et}\ \partial_yf = 0$</li><li>$\displaystyle\text{un extremum local à l'intérieur de l'ouvert est un point critique}$</li></ul></div>
@@ -7668,7 +7668,7 @@ $$\cG{\exists\varepsilon > 0,\ \forall\delta > 0,\ \exists x\in\mathbb R,\ |x - 
 <p><b>Étape 1 : Rappel.</b> On exprime $\partial_xf$ et $\partial_yf$ avec $\partial_ug$ et $\partial_vg$ (règle de la chaîne), on remplace dans l'équation, et on obtient une équation simple en $g$.</p>
 <p><b>Étape 2 : La chaîne.</b> $\partial_xu = 1$, $\partial_xv = 1$ : $\partial_xf = \partial_ug + \partial_vg$. $\partial_yu = 1$, $\partial_yv = -1$ : $\partial_yf = \partial_ug - \partial_vg$.</p>
 <p><b>Étape 3 : On remplace.</b> $\partial_xf - \partial_yf = 2\partial_vg = 0$, donc $\partial_vg = 0$ et $g(u, v) = \varphi(u)$ avec $\varphi$ de classe $\mathcal C^1$.</p>
-<p><b>Étape 4 : Conclusion.</b> $\cG{f(x, y) = \varphi(x + y),\ \varphi\in\mathcal C^1(\mathbb R)}$. Contrôle : $\partial_xf = \varphi'(x + y) = \partial_yf$.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{f(x, y) = \varphi(x + y),\ \varphi\in\mathcal C^1(\mathbb R)}$.</p>
 
 <h2 id="dx-erreurs">Les erreurs qui coûtent des points</h2>
 <div class="merr">
@@ -7710,7 +7710,7 @@ $$\cG{\exists\varepsilon > 0,\ \forall\delta > 0,\ \exists x\in\mathbb R,\ |x - 
 <p><b>Déterminer l'ordre de $\bar8$ dans le groupe $(\mathbb Z/12\mathbb Z, +)$.</b></p>
 <p><b>Étape 1 : Rappel.</b> Dans un groupe additif, $x^k$ s'écrit $k\cdot x$. On cherche le plus petit $k\geq1$ avec $8k\equiv0\ [12]$ ; la formule donne $\frac{12}{8\wedge12}$.</p>
 <p><b>Étape 2 : Le pgcd.</b> $8\wedge12 = 4$.</p>
-<p><b>Étape 3 : La formule.</b> $\frac{12}4 = 3$. Contrôle : $1\cdot\bar8 = \bar8$, $2\cdot\bar8 = \overline{16} = \bar4$, $3\cdot\bar8 = \overline{24} = \bar0$.</p>
+<p><b>Étape 3 : La formule.</b> $\frac{12}4 = 3$.</p>
 <p><b>Étape 4 : Conclusion.</b> $\cG{\bar8\ \text{est d'ordre}\ 3}$.</p>
 
 <p class="ml">Exemple 3 : le petit théorème de Fermat par Lagrange</p>
@@ -7728,7 +7728,7 @@ $$\cG{\exists\varepsilon > 0,\ \forall\delta > 0,\ \exists x\in\mathbb R,\ |x - 
 <p><b>Étape 1 : Rappel.</b> On fait l'algorithme d'Euclide entre $26$ et $7$ ; s'il finit sur $1$, on remonte les divisions pour écrire Bézout $7u + 26v = 1$, et $\bar u$ est l'inverse.</p>
 <p><b>Étape 2 : Euclide.</b> $26 = 3\times7 + 5$, $7 = 1\times5 + 2$, $5 = 2\times2 + 1$ : le pgcd vaut $1$.</p>
 <p><b>Étape 3 : On remonte.</b> $1 = 5 - 2\times2 = 5 - 2(7 - 5) = 3\times5 - 2\times7 = 3(26 - 3\times7) - 2\times7 = 3\times26 - 11\times7$.</p>
-<p><b>Étape 4 : L'inverse.</b> $\cV u = -11\equiv15\ [26]$. Contrôle : $7\times15 = 105 = 4\times26 + 1$.</p>
+<p><b>Étape 4 : L'inverse.</b> $\cV u = -11\equiv15\ [26]$.</p>
 <p><b>Étape 5 : Conclusion.</b> $\cG{\bar7^{-1} = \overline{15}\ \text{dans}\ \mathbb Z/26\mathbb Z}$.</p>
 
 <h2 id="ca-crt">4. Le théorème des restes chinois</h2>
@@ -7738,7 +7738,7 @@ $$\cG{\exists\varepsilon > 0,\ \forall\delta > 0,\ \exists x\in\mathbb R,\ |x - 
 <p><b>Résoudre dans $\mathbb Z$ le système $x\equiv2\ [3]$ et $x\equiv3\ [5]$.</b></p>
 <p><b>Étape 1 : Rappel.</b> $3\wedge5 = 1$ : il y a une unique solution modulo $15$. On écrit Bézout $3u + 5v = 1$ ; alors $5v\equiv1\ [3]$ et $\equiv0\ [5]$, $3u\equiv0\ [3]$ et $\equiv1\ [5]$, et on combine.</p>
 <p><b>Étape 2 : Bézout.</b> $2\times3 - 1\times5 = 1$ : $u = 2$, $v = -1$, donc $3u = 6$ et $5v = -5$.</p>
-<p><b>Étape 3 : On combine.</b> $x_0 = 2\times(-5) + 3\times6 = -10 + 18 = 8$. Contrôle : $8 = 2\times3 + 2$ et $8 = 5 + 3$.</p>
+<p><b>Étape 3 : On combine.</b> $x_0 = 2\times(-5) + 3\times6 = -10 + 18 = 8$.</p>
 <p><b>Étape 4 : Conclusion.</b> $\cG{x\equiv8\ [15]}$, soit $x = 8 + 15k$, $k\in\mathbb Z$.</p>
 
 <h2 id="ca-ann">5. Anneaux et idéaux</h2>
@@ -7760,7 +7760,7 @@ $$\cG{\exists\varepsilon > 0,\ \forall\delta > 0,\ \exists x\in\mathbb R,\ |x - 
 <p><b>Étape 2 : Le carré.</b> $A^2 = \begin{pmatrix}1 & 1\\ 0 & 2\end{pmatrix}\begin{pmatrix}1 & 1\\ 0 & 2\end{pmatrix} = \begin{pmatrix}1 & 1 + 2\\ 0 & 4\end{pmatrix} = \begin{pmatrix}1 & 3\\ 0 & 4\end{pmatrix}$.</p>
 <p><b>Étape 3 : La relation.</b> $A^2 - 3A + 2I_2 = \begin{pmatrix}1 - 3 + 2 & 3 - 3 + 0\\ 0 & 4 - 6 + 2\end{pmatrix} = \begin{pmatrix}0 & 0\\ 0 & 0\end{pmatrix}$.</p>
 <p><b>Étape 4 : On isole $I_2$.</b> $2I_2 = 3A - A^2 = A(3I_2 - A)$, donc $A\times\frac12(3I_2 - A) = I_2$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{A^{-1} = \frac12(3I_2 - A) = \frac12\begin{pmatrix}2 & -1\\ 0 & 1\end{pmatrix} = \begin{pmatrix}1 & -\frac12\\ 0 & \frac12\end{pmatrix}}$. Contrôle : $\begin{pmatrix}1 & 1\\ 0 & 2\end{pmatrix}\begin{pmatrix}1 & -\frac12\\ 0 & \frac12\end{pmatrix} = \begin{pmatrix}1 & -\frac12 + \frac12\\ 0 & 1\end{pmatrix} = I_2$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{A^{-1} = \frac12(3I_2 - A) = \frac12\begin{pmatrix}2 & -1\\ 0 & 1\end{pmatrix} = \begin{pmatrix}1 & -\frac12\\ 0 & \frac12\end{pmatrix}}$.</p>
 
 <p class="ml">Exemple 8 : les puissances par division euclidienne</p>
 <p>Avec la même matrice $A$. <b>Calculer $A^n$ pour tout $n\in\mathbb N$.</b></p>
@@ -7768,7 +7768,7 @@ $$\cG{\exists\varepsilon > 0,\ \forall\delta > 0,\ \exists x\in\mathbb R,\ |x - 
 <p><b>Étape 2 : En $X = 1$.</b> $1^n = a_n + b_n$.</p>
 <p><b>Étape 3 : En $X = 2$.</b> $2^n = 2a_n + b_n$. En soustrayant : $a_n = 2^n - 1$, puis $b_n = 1 - a_n = 2 - 2^n$.</p>
 <p><b>Étape 4 : On assemble.</b> $A^n = (2^n - 1)\begin{pmatrix}1 & 1\\ 0 & 2\end{pmatrix} + (2 - 2^n)\begin{pmatrix}1 & 0\\ 0 & 1\end{pmatrix} = \begin{pmatrix}2^n - 1 + 2 - 2^n & 2^n - 1\\ 0 & 2^{n+1} - 2 + 2 - 2^n\end{pmatrix}$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{A^n = \begin{pmatrix}1 & 2^n - 1\\ 0 & 2^n\end{pmatrix}}$. Contrôle $n = 2$ : $\begin{pmatrix}1 & 3\\ 0 & 4\end{pmatrix}$, c'est bien $A^2$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{A^n = \begin{pmatrix}1 & 2^n - 1\\ 0 & 2^n\end{pmatrix}}$.</p>
 
 <h2 id="ca-erreurs">Les erreurs qui coûtent des points</h2>
 <div class="merr">
@@ -8010,7 +8010,7 @@ $$\cR{\binom{28}5 = \frac{28\times27\times26\times25\times24}{5\times4\times3\ti
 <p><b>Étape 2 : Sur $\{a, b\}$.</b> Il y a $2^n$ applications. Les non surjectives n'atteignent qu'une valeur : ce sont les $\cR2$ applications constantes. Donc $2^n - 2$ surjections.</p>
 <p><b>Étape 3 : Sur $\{a, b, c\}$, ce qu'on retire.</b> $A_a$ = applications qui évitent $a$ : $|A_a| = 2^n$, de même pour $b$ et $c$. $A_a\cap A_b$ = constantes égales à $c$ : $1$. $A_a\cap A_b\cap A_c = \varnothing$.</p>
 <p><b>Étape 4 : Le crible.</b> $|A_a\cup A_b\cup A_c| = (2^n + 2^n + 2^n) - (1 + 1 + 1) + 0 = 3\times2^n - 3$, et les surjections sont les $3^n$ applications moins celles-là : $3^n - (3\times2^n - 3) = 3^n - 3\times2^n + 3$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{2^n - 2}$ et $\cG{3^n - 3\times2^n + 3}$ surjections. Contrôle $n = 3$ : $3^3 = 27$, $3\times2^3 = 24$, $27 - 24 + 3 = 6 = 3!$ (une surjection de $3$ sur $3$ est une bijection).</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{2^n - 2}$ et $\cG{3^n - 3\times2^n + 3}$ surjections.</p>
 
 <p class="ml">Exercice 2 : MISSISSIPPI</p>
 <p><b>Combien d'anagrammes le mot MISSISSIPPI possède-t-il ?</b></p>
@@ -8018,14 +8018,14 @@ $$\cR{\binom{28}5 = \frac{28\times27\times26\times25\times24}{5\times4\times3\ti
 <p><b>Étape 2 : Les lettres.</b> $n = 11$ : M ($1$), I ($4$), S ($4$), P ($2$).</p>
 <p><b>Étape 3 : Le calcul.</b></p>
 $$\frac{11!}{1!\,4!\,4!\,2!} = \frac{39\,916\,800}{1\times24\times24\times2} = \frac{39\,916\,800}{1152} = 34\,650\quad(4! = 24,\ 24\times24 = 576,\ 576\times2 = 1152).$$
-<p><b>Étape 4 : Conclusion.</b> $\cG{34\,650}$ anagrammes. Contrôle : places des I $\binom{11}4 = \frac{11\times10\times9\times8}{24} = 330$, des S parmi les $7$ restantes $\binom74 = 35$, des P parmi $3$ : $\binom32 = 3$ ; $330\times35 = 11\,550$, $11\,550\times3 = 34\,650$.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{34\,650}$ anagrammes.</p>
 
 <p class="ml">Exercice 3 : les diagonales d'un polygone</p>
 <p>Combien de diagonales a un polygone convexe à $n$ sommets ?</p>
 <p><b>Étape 1 : Rappel.</b> Un segment entre deux sommets = une paire de sommets : $\binom n2$.</p>
 <p><b>Étape 2 : Tous les segments.</b> Un segment = une paire de sommets : $\binom n2 = \frac{n(n - 1)}2$.</p>
 <p><b>Étape 3 : On retire les côtés.</b> Il y a $\cR n$ côtés.</p>
-<p><b>Étape 4 : Conclusion.</b> $\frac{n(n - 1)}2 - n = \frac{n(n - 1) - 2n}2 = \frac{n(n - 1 - 2)}2$ : $\cG{\frac{n(n - 3)}2}$. Contrôle : un carré, $n = 4$ : $\frac{4\times1}2 = 2$ diagonales.</p>
+<p><b>Étape 4 : Conclusion.</b> $\frac{n(n - 1)}2 - n = \frac{n(n - 1) - 2n}2 = \frac{n(n - 1 - 2)}2$ : $\cG{\frac{n(n - 3)}2}$.</p>
 
 <p class="ml">Exercice 4 : les applications strictement croissantes</p>
 <p>Combien d'applications strictement croissantes de $[\![1, p]\!]$ dans $[\![1, n]\!]$ ?</p>
@@ -8097,7 +8097,7 @@ $$\frac{11!}{1!\,4!\,4!\,2!} = \frac{39\,916\,800}{1\times24\times24\times2} = \
 <p><b>Étape 2 : On fait apparaître $n + 1$.</b> $(n + 1)(n - 1) = n^2 - 1$, donc $n^2 + 3 = (n^2 - 1) + 4 = (n + 1)(n - 1) + 4$.</p>
 <p><b>Étape 3 : On élimine.</b> $n + 1\mid(n + 1)(n - 1)$, donc : $n + 1\mid n^2 + 3\iff n + 1\mid4$.</p>
 <p><b>Étape 4 : Les diviseurs de $4$.</b> $n + 1\in\{-4, -2, -1, 1, 2, 4\}$, soit $n\in\{-5, -3, -2, 0, 1, 3\}$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{n\in\{-5, -3, -2, 0, 1, 3\}}$. Contrôle : $n = 3$, $n + 1 = 4$ et $n^2 + 3 = 9 + 3 = 12 = 4\times3$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{n\in\{-5, -3, -2, 0, 1, 3\}}$.</p>
 
 <h2 id="z-eucl">3. Division euclidienne</h2>
 <div class="sbox"><ul class="sbl"><li>$\displaystyle \cB a\in\mathbb Z,\ \cB b\in\mathbb N^*:\quad\exists!\,(q, r)\in\mathbb Z^2,\quad\cB a = \cB bq + r\quad\text{et}\quad0\leq r \lt \cB b$</li><li>$\displaystyle b\mid a\iff r = 0$</li></ul></div>
@@ -8136,7 +8136,7 @@ $$\textbf{Théorème de Bézout}:\ \cB a\wedge\cB b = 1\iff\exists\cO u, \cO v\i
 <p><b>Étape 3 : On isole $147$.</b> D'après $1071 = 2\times462 + 147$ : $\cR{147} = 1071 - 2\times462$.</p>
 <p><b>Étape 4 : On remplace et on regroupe.</b></p>
 $$21 = 462 - 3\,(1071 - 2\times462) = 462 - 3\times1071 + 6\times462 = 7\times462 - 3\times1071.$$
-<p><b>Étape 5 : Conclusion.</b> $\cG{\cO u = -3,\ \cO v = 7}$. Contrôle : $1071\times(-3) = -3213$, $462\times7 = 3234$, $-3213 + 3234 = 21$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{\cO u = -3,\ \cO v = 7}$.</p>
 
 <p class="ml">Exemple 6 : prouver $a\wedge b = 1$ par Bézout</p>
 <p>Montrer que $(2n + 1)\wedge(3n + 2) = 1$ pour tout $n\in\mathbb Z$.</p>
@@ -8173,7 +8173,7 @@ $$\text{Si}\ (x_0, y_0)\ \text{est solution}:\quad x = x_0 + k\frac bd,\quad y =
 <p><b>Étape 4 : On soustrait.</b> $5x + 7y = 3 = 5x_0 + 7y_0$ donne :</p>
 $$5(x + 12) = -7(y - 9).$$
 <p><b>Étape 5 : Gauss.</b> $7\mid5(x + 12)$ et $7\wedge5 = 1$, donc $7\mid x + 12$ : $x = -12 + 7k$. On remplace : $5\times7k = -7(y - 9)$, donc $y = 9 - 5k$.</p>
-<p><b>Étape 6 : Conclusion.</b> $\cG{\mathcal S = \{(-12 + 7k,\ 9 - 5k),\ k\in\mathbb Z\}}$. Contrôle $k = 2$ : $x = -12 + 14 = 2$, $y = 9 - 10 = -1$, et $15\times2 + 21\times(-1) = 30 - 21 = 9$.</p>
+<p><b>Étape 6 : Conclusion.</b> $\cG{\mathcal S = \{(-12 + 7k,\ 9 - 5k),\ k\in\mathbb Z\}}$.</p>
 
 <h2 id="z-ppcm">8. PPCM</h2>
 <div class="sbox"><ul class="sbl"><li>$a\vee b =$ le plus petit multiple commun $\geq0$</li><li>$\displaystyle a\mid m\ \text{et}\ b\mid m\iff a\vee b\mid m$</li><li>$\displaystyle (a\wedge b)\times(a\vee b) = |ab|$</li></ul></div>
@@ -8203,7 +8203,7 @@ $$5(x + 12) = -7(y - 9).$$
 <p><b>Étape 1 : Rappel.</b> $\wedge$ : exposants minimum. $\vee$ : exposants maximum.</p>
 <p><b>Étape 2 : Les décompositions</b>, en divisant par les premiers dans l'ordre : $360 = 2\times180 = 2\times2\times90 = 2\times2\times2\times45 = 2^3\times3\times15 = 2^3\times3^2\times5$. Et $84 = 2\times42 = 2\times2\times21 = 2^2\times3\times7$.</p>
 <p><b>Étape 3 : Le PGCD.</b> On prend le plus petit exposant de chaque premier : $2^{\min(3, 2)}\times3^{\min(2, 1)}\times5^{\min(1, 0)}\times7^{\min(0, 1)} = 2^2\times3^1\times5^0\times7^0 = 4\times3\times1\times1 = 12$.</p>
-<p><b>Étape 4 : Le PPCM.</b> $2^{\max(3, 2)}\times3^{\max(2, 1)}\times5\times7 = 8\times9\times5\times7 = 72\times35 = 2520$. Contrôle : $12\times2520 = 30\,240$ et $360\times84 = 30\,240$.</p>
+<p><b>Étape 4 : Le PPCM.</b> $2^{\max(3, 2)}\times3^{\max(2, 1)}\times5\times7 = 8\times9\times5\times7 = 72\times35 = 2520$.</p>
 <p><b>Étape 5 : Les diviseurs de $360$.</b> Un diviseur positif est $2^i3^j5^k$ avec $0\leq i\leq3$, $0\leq j\leq2$, $0\leq k\leq1$ : $4\times3\times2 = 24$ diviseurs.</p>
 <p><b>Étape 6 : Conclusion.</b> $\cG{360\wedge84 = 12,\ 360\vee84 = 2520}$, et $360$ a $24$ diviseurs positifs.</p>
 
@@ -8252,14 +8252,14 @@ $$\begin{aligned}26 &= 3\times7 + 5\\7 &= 1\times5 + 2\\5 &= 2\times2 + 1\end{al
 <p><b>Étape 3 : On remonte.</b></p>
 $$1 = 5 - 2\times2 = 5 - 2\,(7 - 5) = 3\times5 - 2\times7 = 3\,(26 - 3\times7) - 2\times7 = 3\times26 - 11\times7.$$
 <p><b>Étape 4 : On lit l'inverse.</b> $7\times(-11)\equiv1\ [26]$, et $-11\equiv15\ [26]$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{7^{-1}\equiv15\ [26]}$. Contrôle : $7\times15 = 105 = 4\times26 + 1$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{7^{-1}\equiv15\ [26]}$.</p>
 
 <p class="ml">Exemple 16 : résoudre $7x\equiv3\ [26]$</p>
 <p><b>Résoudre dans $\mathbb Z$ la congruence $7x\equiv3\ [26]$.</b></p>
 <p><b>Étape 1 : Rappel.</b> On multiplie les deux membres par l'inverse de $7$ (exemple 15).</p>
 <p><b>Étape 2 : On multiplie par $15$.</b> $15\times7x\equiv15\times3$, soit $x\equiv45\ [26]$.</p>
 <p><b>Étape 3 : On réduit.</b> $45 = 26 + 19$, donc $x\equiv19\ [26]$.</p>
-<p><b>Étape 4 : Conclusion.</b> $\cG{x\in19 + 26\mathbb Z}$. Contrôle : $7\times19 = 133 = 5\times26 + 3$.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{x\in19 + 26\mathbb Z}$.</p>
 
 <h2 id="z-fermat">12. Le petit théorème de Fermat</h2>
 <div class="sbox"><ul class="sbl"><li>$\displaystyle \cV p\ \text{premier}:\quad\forall a\in\mathbb Z,\ a^{\cV p}\equiv a\ [\cV p]$</li><li>$\displaystyle \cV p\nmid a\ \Longrightarrow\ a^{\cV p - 1}\equiv1\ [\cV p]$</li></ul>
@@ -8289,7 +8289,7 @@ $$\text{Lemme}:\ 1\leq k\leq p - 1\Rightarrow p\mid\binom pk.$$</div>
 <p><b>Étape 2 : La première.</b> $x = 2 + 3k$, $k\in\mathbb Z$.</p>
 <p><b>Étape 3 : Dans la seconde.</b> $2 + 3k\equiv3\ [5]\iff3k\equiv3 - 2 = 1\ [5]$. L'inverse de $3$ modulo $5$ est $2$ ($3\times2 = 6 = 5 + 1\equiv1$) ; on multiplie par $2$ : $6k\equiv2$, soit $k\equiv2\ [5]$ : $k = 2 + 5j$.</p>
 <p><b>Étape 4 : On remplace.</b> $x = 2 + 3(2 + 5j) = 2 + 6 + 15j = 8 + 15j$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{x\equiv8\ [15]}$. Contrôle : $8 = 2\times3 + 2$ et $8 = 5 + 3$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{x\equiv8\ [15]}$.</p>
 
 <h2 id="z-enonce">14. Ce que l'énoncé te donne, et ce que tu en déduis</h2>
 <div class="mrefl wide">
@@ -8737,7 +8737,7 @@ $$\|e_1\|^2 = \Big(\frac1{\sqrt2}\Big)^2 + \Big(\frac1{\sqrt2}\Big)^2 = \frac12 
 <p><b>Étape 3 : Les produits scalaires.</b> $x = (3, 1)$ :</p>
 $$\cO{\langle x, e_1\rangle} = 3\times\frac1{\sqrt2} + 1\times\frac1{\sqrt2} = \frac4{\sqrt2} = \frac{4\sqrt2}2 = \cO{2\sqrt2},\qquad\cO{\langle x, e_2\rangle} = 3\times\frac1{\sqrt2} + 1\times\Big(-\frac1{\sqrt2}\Big) = \frac2{\sqrt2} = \cO{\sqrt2}.$$
 <p>(Pour simplifier $\frac4{\sqrt2}$, on multiplie en haut et en bas par $\sqrt2$ : $\frac{4\sqrt2}{\sqrt2\sqrt2} = \frac{4\sqrt2}2$.)</p>
-<p><b>Étape 4 : Conclusion.</b> $\cG{x = 2\sqrt2\,e_1 + \sqrt2\,e_2}$. Contrôle : en BON, $\|x\|^2 = (2\sqrt2)^2 + (\sqrt2)^2 = 8 + 2 = 10$, et directement $\|x\|^2 = 3^2 + 1^2 = 9 + 1 = 10$.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{x = 2\sqrt2\,e_1 + \sqrt2\,e_2}$.</p>
 
 <h2 id="h-gs">6. Le procédé de Gram-Schmidt</h2>
 <div class="sbox"><ul class="sbl"><li>$\displaystyle e_1 = \frac{v_1}{\|v_1\|}$</li><li>$\displaystyle w_k = v_k - \sum_{j=1}^{k-1}\cO{\langle v_k, e_j\rangle}\,e_j$</li><li>$\displaystyle e_k = \frac{w_k}{\|w_k\|}$</li></ul>
@@ -8754,7 +8754,7 @@ $$w_2 = \Big(1 - \frac12,\ 0 - \frac12,\ 1 - 0\Big) = \Big(\frac12, -\frac12, 1\
 $$\cV{e_2 = \frac{w_2}{\sqrt{3/2}} = \frac1{\sqrt6}(1, -1, 2)}.$$
 <p><b>Étape 4 : $e_3$.</b> Les produits scalaires : $\cO{\langle v_3, e_1\rangle} = \frac1{\sqrt2}(0\times1 + 1\times1 + 1\times0) = \cO{\frac1{\sqrt2}}$ et $\cO{\langle v_3, e_2\rangle} = \frac1{\sqrt6}(0\times1 + 1\times(-1) + 1\times2) = \cO{\frac1{\sqrt6}}$. Les vecteurs à retirer : $\frac1{\sqrt2}e_1 = \frac12(1, 1, 0)$ et $\frac1{\sqrt6}e_2 = \frac16(1, -1, 2)$. Coordonnée par coordonnée : $x$ : $0 - \frac12 - \frac16 = -\frac23$ ; $y$ : $1 - \frac12 + \frac16 = \frac23$ ; $z$ : $1 - 0 - \frac26 = \frac23$.</p>
 $$w_3 = \Big(-\frac23, \frac23, \frac23\Big) = \frac23(-1, 1, 1),\quad\|w_3\| = \frac23\sqrt{1 + 1 + 1} = \frac23\sqrt3,\quad\cV{e_3 = \frac{w_3}{\|w_3\|} = \frac{\frac23(-1, 1, 1)}{\frac23\sqrt3} = \frac1{\sqrt3}(-1, 1, 1)}.$$
-<p><b>Étape 5 : Conclusion.</b> $\cG{(e_1, e_2, e_3)\ \text{est une BON}}$. Contrôle : $\langle(1, 1, 0), (-1, 1, 1)\rangle = -1 + 1 + 0 = 0$ et $\langle(1, -1, 2), (-1, 1, 1)\rangle = -1 - 1 + 2 = 0$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{(e_1, e_2, e_3)\ \text{est une BON}}$.</p>
 
 <p class="ml">Exemple 8 : sur les polynômes (Legendre)</p>
 <p>Orthonormaliser $(1, X, X^2)$ pour $\langle P, Q\rangle = \int_{-1}^1PQ$.</p>
@@ -8781,7 +8781,7 @@ $$\|n\|^2 = 1^2 + 1^2 + 1^2 = 1 + 1 + 1 = 3.$$
 $$\cO{\langle x, n\rangle} = 1\times1 + 2\times1 + 3\times1 = 1 + 2 + 3 = \cO6,\qquad\text{donc}\qquad\frac{\langle x, n\rangle}{\|n\|^2} = \frac63 = 2.$$
 <p><b>Étape 4 : Le projeté.</b> $2n = 2(1, 1, 1) = (2, 2, 2)$, puis on soustrait coordonnée par coordonnée :</p>
 $$p_P(x) = (1, 2, 3) - (2, 2, 2) = (1 - 2,\ 2 - 2,\ 3 - 2) = (-1, 0, 1).$$
-<p>Contrôle : $(-1, 0, 1)$ est bien dans $P$, car $-1 + 0 + 1 = 0$.</p>
+
 <p><b>Étape 5 : Conclusion.</b> $\cG{p_P(x) = (-1, 0, 1)}$. La distance : $\|n\| = \sqrt3$ et $d(x, P) = \frac{|\langle x, n\rangle|}{\|n\|} = \frac6{\sqrt3} = \frac{6\sqrt3}{\sqrt3\sqrt3} = \frac{6\sqrt3}3 = 2\sqrt3$.</p>
 
 <h2 id="h-dist">8. Distance à un sous-espace : les problèmes de minimisation</h2>
@@ -8962,7 +8962,7 @@ $$A = \frac1n\begin{pmatrix}1&1&\cdots&1\\1&1&\cdots&1\\\vdots&\vdots&\ddots&\vd
 <p><b>Étape 4 : La formule.</b> $p(u) = \frac{\langle a_1, u\rangle}6a_1 + \frac{\langle e_2, u\rangle}{30}e_2$, soit la matrice $\frac16a_1{}^ta_1 + \frac1{30}e_2{}^te_2$. Coefficient $(1, 1)$ : $\frac16 + \frac4{30} = \frac{5 + 4}{30} = \frac3{10}$.</p>
 <p><b>Étape 5 : Conclusion.</b></p>
 $$\cG{M(p) = \frac1{10}\begin{pmatrix}3&-4&-1&2\\-4&7&-2&-1\\-1&-2&7&-4\\2&-1&-4&3\end{pmatrix},\qquad M(s) = 2M(p) - I_4 = \frac15\begin{pmatrix}-2&-4&-1&2\\-4&2&-2&-1\\-1&-2&2&-4\\2&-1&-4&-2\end{pmatrix}}.$$
-<p>Contrôles : $M(p)$ est symétrique, $\operatorname{tr}M(p) = \frac{3 + 7 + 7 + 3}{10} = 2 = \dim P$.</p>
+
 
 <p class="ml">Exemple 31 : par la définition, sans base orthogonale</p>
 <p><b>Calculer le projeté orthogonal de $X^2$ sur $\mathbb R_1[X]$ pour $\langle P, Q\rangle = \int_0^1PQ$.</b></p>
@@ -9077,7 +9077,7 @@ $$\cG{M(p) = \frac1{10}\begin{pmatrix}3&-4&-1&2\\-4&7&-2&-1\\-1&-2&7&-4\\2&-1&-4
 <p><b>Étape 2 : Le normal.</b> On lit $\cR{n = (1, 1, 1)^\top}$ sur l'équation. $n^\top n = 1\times1 + 1\times1 + 1\times1 = 3$. Et $nn^\top$ (colonne fois ligne) a pour coefficient $(i, j)$ le produit $n_in_j = 1\times1 = 1$ : c'est $J$, la matrice remplie de $1$.</p>
 <p><b>Étape 3 : Le calcul.</b> $S = I_3 - \frac23J$ : sur la diagonale $1 - \frac23 = \frac13$, ailleurs $0 - \frac23 = -\frac23$. On factorise $\frac13$ :</p>
 $$S = I_3 - \frac23J = \frac13\begin{pmatrix}1&-2&-2\\-2&1&-2\\-2&-2&1\end{pmatrix}.$$
-<p><b>Étape 4 : Contrôle.</b> $Sn$ : chaque ligne de $3S$ fois $(1, 1, 1)$ donne $1 - 2 - 2 = -3$, donc $Sn = \frac13(-3, -3, -3) = -n$ (le normal est retourné). Et $3S(1, -1, 0)^\top = (1 + 2,\ -2 - 1,\ -2 + 2) = (3, -3, 0)$, donc $S(1, -1, 0)^\top = (1, -1, 0)^\top$ (un vecteur du plan est fixe).</p>
+
 <p><b>Étape 5 : Conclusion.</b> $\cG{S = \frac13\begin{pmatrix}1&-2&-2\\-2&1&-2\\-2&-2&1\end{pmatrix}}$, symétrique, orthogonale, de déterminant $-1$.</p>
 
 <h2 id="e-iso">4. Isométries (automorphismes orthogonaux)</h2>
@@ -9258,7 +9258,7 @@ $$\cG{3\times\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix} + 1\times\frac12\begin{
 <p><b>Étape 1 : Rappel.</b> Conserver la norme (ou le produit scalaire).</p>
 <p><b>Étape 2 : On calcule.</b> $\langle AM, AN\rangle = \operatorname{tr}({}^tM\,{}^tAAN)$, donc $f_A$ isométrie $\iff\operatorname{tr}\big({}^tM({}^tAA - I_n)N\big) = 0$ pour tous $M, N$, soit $\langle M, ({}^tAA - I_n)N\rangle = 0$.</p>
 <p><b>Étape 3 : Le seul vecteur orthogonal à tout est $0$.</b> $({}^tAA - I_n)N = 0$ pour tout $N$ ; avec $N = I_n$ : $\,{}^tAA = I_n$.</p>
-<p><b>Étape 4 : Conclusion.</b> $\cG{f_A\ \text{isométrie}\iff A\in O_n(\mathbb R)}$. Exemple : $A = \begin{pmatrix}0&-1\\1&0\end{pmatrix}$, $\,{}^tAA = \begin{pmatrix}0&1\\-1&0\end{pmatrix}\begin{pmatrix}0&-1\\1&0\end{pmatrix} = \begin{pmatrix}1&0\\0&1\end{pmatrix}$ ✓.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{f_A\ \text{isométrie}\iff A\in O_n(\mathbb R)}$. Exemple : $A = \begin{pmatrix}0&-1\\1&0\end{pmatrix}$, $\,{}^tAA = \begin{pmatrix}0&1\\-1&0\end{pmatrix}\begin{pmatrix}0&-1\\1&0\end{pmatrix} = \begin{pmatrix}1&0\\0&1\end{pmatrix}$.</p>
 
 <p class="ml">Exemple 18 : $\langle e_i, e_j\rangle = \langle f_i, f_j\rangle$ entraîne une isométrie $e_i\mapsto f_i$</p>
 <p>Soient $(e_1, \dots, e_n)$ une base et $(f_1, \dots, f_n)$ une famille d'un espace euclidien avec $\langle e_i, e_j\rangle = \langle f_i, f_j\rangle$ pour tous $i, j$. <b>Montrer que l'application linéaire $u$ définie par $u(e_i) = f_i$ est une isométrie.</b></p>
@@ -9284,7 +9284,7 @@ $$\begin{pmatrix}-1&2&-1\\-1&-1&2\\2&-1&-1\end{pmatrix}\begin{pmatrix}x\\y\\z\en
 <p><b>Étape 1 : Rappel.</b> C'est une symétrie orthogonale ($A^2 = {}^tAA = I_n$).</p>
 <p><b>Étape 2 : Orthogonale.</b> Normes des colonnes de $7A$ : $4 + 36 + 9 = 49$, $36 + 9 + 4 = 49$, $9 + 4 + 36 = 49$. Produits : $-12 + 18 - 6 = 0$, $6 + 12 - 18 = 0$, $-18 + 6 + 12 = 0$.</p>
 <p><b>Étape 3 : Les invariants.</b> $(7A - 7I_3)V = 0$ : ligne $1$ : $-9x + 6y - 3z = 0$, soit $3x - 2y + z = 0$ ; les lignes $2$ ($6x - 4y + 2z = 0$) et $3$ ($-3x + 2y - z = 0$) sont proportionnelles.</p>
-<p><b>Étape 4 : Conclusion.</b> $\cG{A\ \text{est la réflexion par rapport au plan}\ 3x - 2y + z = 0}$ (et $\operatorname{tr}A = \frac{-2 + 3 + 6}7 = 1 = 1 + 1 - 1$ ✓).</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{A\ \text{est la réflexion par rapport au plan}\ 3x - 2y + z = 0}$ (et $\operatorname{tr}A = \frac{-2 + 3 + 6}7 = 1 = 1 + 1 - 1$).</p>
 
 <p class="ml">Exemple 21 : un demi-tour</p>
 <p>$A = \frac19\begin{pmatrix}-7&4&4\\4&-1&8\\4&8&-1\end{pmatrix}$. <b>Montrer que $A$ est un demi-tour et préciser son axe.</b></p>
@@ -10016,7 +10016,7 @@ $$\frac{\partial g}{\partial r} = \cos\theta\,\frac{\partial f}{\partial x} + \s
 <p><b>Étape 2 : Le changement.</b> $(x, y)\mapsto(x + y, x - y)$ est une bijection linéaire de $\mathbb R^2$. On pose $f(x, y) = g(x + y, x - y)$.</p>
 <p><b>Étape 3 : Les dérivées.</b> $u = x + y$ et $v = x - y$, donc $\partial_xu = 1$, $\partial_xv = 1$, $\partial_yu = 1$, $\partial_yv = -1$. Règle de la chaîne : $\partial_xf = \partial_xu\,\partial_ug + \partial_xv\,\partial_vg = \partial_ug + \partial_vg$ et $\partial_yf = 1\cdot\partial_ug + (-1)\cdot\partial_vg = \partial_ug - \partial_vg$.</p>
 <p><b>Étape 4 : On remplace.</b> $\partial_xf + \partial_yf = (\partial_ug + \partial_vg) + (\partial_ug - \partial_vg) = 2\,\partial_ug$. L'équation devient $2\,\partial_ug = 0$, donc $\partial_ug = 0$ sur $\mathbb R^2$ : $g$ ne dépend que de $v$, $g(u, v) = C(v)$ avec $C$ de classe $\mathcal C^1$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{f(x, y) = C(x - y)}$, $C\in\mathcal C^1(\mathbb R)$. Contrôle : $\partial_xf + \partial_yf = C' - C' = 0$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{f(x, y) = C(x - y)}$, $C\in\mathcal C^1(\mathbb R)$.</p>
 
 <p class="ml">Exemple 11 : l'équation des ondes</p>
 <p>Résoudre $\frac{\partial^2f}{\partial x^2} = \frac{\partial^2f}{\partial y^2}$ ($f$ de classe $\mathcal C^2$), avec $u = x + y$, $v = x - y$.</p>
@@ -10218,7 +10218,7 @@ $$x\,\partial_xf(tx, ty) + y\,\partial_yf(tx, ty) = \alpha t^{\alpha - 1}f(x, y)
 <p><b>Étape 3 : On calcule.</b></p>
 $$\cV P\begin{pmatrix}e^3&0\\0&e\end{pmatrix} = \begin{pmatrix}1\times e^3 + 1\times0&1\times0 + 1\times e\\1\times e^3 + (-1)\times0&1\times0 + (-1)\times e\end{pmatrix} = \begin{pmatrix}e^3&e\\e^3&-e\end{pmatrix},$$
 $$e^A = \frac12\begin{pmatrix}e^3\times1 + e\times1&e^3\times1 + e\times(-1)\\e^3\times1 + (-e)\times1&e^3\times1 + (-e)\times(-1)\end{pmatrix} = \frac12\begin{pmatrix}e^3 + e&e^3 - e\\e^3 - e&e^3 + e\end{pmatrix}.$$
-<p><b>Étape 4 : Conclusion.</b> $\cG{e^A = \frac12\begin{pmatrix}e^3 + e&e^3 - e\\e^3 - e&e^3 + e\end{pmatrix}}$. Contrôle : $\det e^A = e^4 = e^{\operatorname{tr}A}$.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{e^A = \frac12\begin{pmatrix}e^3 + e&e^3 - e\\e^3 - e&e^3 + e\end{pmatrix}}$.</p>
 
 <p class="ml">Exemple 3 : $\lambda I + N$</p>
 <p>$A = \begin{pmatrix}2&1\\0&2\end{pmatrix}$. <b>Calculer $e^A$.</b></p>
@@ -10594,7 +10594,7 @@ $$P\ \text{est déterminée par les}\ p_\omega = P(\{\omega\})\geq0\ \text{avec}
 <p><b>Étape 1 : Rappel.</b> $P(R_1\cap R_2) = P(R_1)\,P_{R_1}(R_2)$.</p>
 <p><b>Étape 2 : Premier tirage.</b> $P(R_1) = \cO{\frac35}$.</p>
 <p><b>Étape 3 : Second tirage sachant $R_1$.</b> Il reste $2$ rouges sur $4$ : $P_{R_1}(R_2) = \cO{\frac24}$.</p>
-<p><b>Étape 4 : Conclusion.</b> Produit des branches : $\frac35\times\frac24 = \frac{3\times2}{5\times4} = \frac6{20} = \cG{\frac3{10}}$. Contrôle par dénombrement : $\binom32 = 3$ paires rouges, $\binom52 = \frac{5\times4}2 = 10$ paires en tout, $\frac3{10}$.</p>
+<p><b>Étape 4 : Conclusion.</b> Produit des branches : $\frac35\times\frac24 = \frac{3\times2}{5\times4} = \frac6{20} = \cG{\frac3{10}}$.</p>
 
 <h2 id="q-tot">5. La formule des probabilités totales</h2>
 <div class="sbox">$$\cR{(B_1, \dots, B_n)}\ \text{système complet}\ (\text{disjoints, de réunion}\ \Omega):\quad P(A) = \sum_{i=1}^nP(\cR{B_i})\,P_{\cR{B_i}}(A).$$</div>
@@ -10647,7 +10647,7 @@ $$P\ \text{est déterminée par les}\ p_\omega = P(\{\omega\})\geq0\ \text{avec}
 <p><b>Étape 1 : Rappel.</b> $(M\leq k) = (X_1\leq k)\cap(X_2\leq k)$, puis on fait la différence.</p>
 <p><b>Étape 2 : La fonction de répartition.</b> $(M\leq k) = (X_1\leq k)\cap(X_2\leq k)$. Un dé donne $\leq k$ pour $k$ faces sur $6$ : $P(X_i\leq k) = \frac k6$. Indépendance : $P(M\leq k) = \frac k6\times\frac k6 = \frac{k^2}{36}$.</p>
 <p><b>Étape 3 : La différence.</b> $k^2 - (k - 1)^2 = k^2 - (k^2 - 2k + 1) = 2k - 1$, donc $P(M = k) = \frac{k^2 - (k - 1)^2}{36} = \frac{2k - 1}{36}$, $k\in[\![1, 6]\!]$.</p>
-<p><b>Étape 4 : Conclusion.</b> $\cG{P(M = k) = \frac{2k - 1}{36}}$. Contrôle : $\sum_{k=1}^6(2k - 1) = 1 + 3 + 5 + 7 + 9 + 11 = 36$, donc les probabilités somment à $\frac{36}{36} = 1$.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{P(M = k) = \frac{2k - 1}{36}}$.</p>
 
 <h2 id="q-lois">9. Les lois usuelles</h2>
 <table class="mtab">
@@ -11334,7 +11334,7 @@ $$\textbf{Base incomplète}:\ \text{toute famille libre se complète en une base
 <p><b>Étape 2 : Base.</b> Degrés $0, 1, 2$ : libre (exemple 6). $\dim\mathbb R_2[X] = 3$ : c'est une base.</p>
 <p><b>Étape 3 : Les coordonnées.</b> On écrit $X = (X - 1) + 1$ et on développe :</p>
 $$X^2 = \big(\underbrace{(X - 1)}_{a} + \underbrace{1}_{b}\big)^2 = a^2 + 2ab + b^2 = (X - 1)^2 + 2(X - 1) + 1.$$
-<p>Contrôle : $(X - 1)^2 + 2(X - 1) + 1 = X^2 - 2X + 1 + 2X - 2 + 1 = X^2$.</p>
+
 <p><b>Étape 4 : Conclusion.</b> $\cG{X^2\ \text{a pour coordonnées}\ (1, 2, 1)\ \text{dans}\ \mathcal B}$ (c'est la formule de Taylor en $1$).</p>
 
 <h2 id="k-dimf">7. Sous-espaces en dimension finie</h2>
@@ -11445,7 +11445,7 @@ $$\begin{pmatrix}1&2&1\\2&1&m\\1&m&1\end{pmatrix}\ \longrightarrow\ \begin{pmatr
 <p><b>Étape 3 : Second pivot</b> $-3$ (constant). $L_3\leftarrow3L_3 + (m - 2)L_2$ : 2<sup>e</sup> case $3(m - 2) + (m - 2)(-3) = 0$, 3<sup>e</sup> case $3\times0 + (m - 2)(m - 2) = (m - 2)^2$.</p>
 $$\begin{pmatrix}1&2&1\\0&-3&m - 2\\0&0&(m - 2)^2\end{pmatrix}.$$
 <p><b>Étape 4 : Discussion.</b> Si $m\neq2$ : trois pivots non nuls, rang $3$. Si $m = 2$ : la dernière ligne est nulle, et $(1, 2, 1)$, $(0, -3, 0)$ ne sont pas colinéaires : rang $2$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{\operatorname{rg} = 3\ \text{si}\ m\neq2,\quad\operatorname{rg} = 2\ \text{si}\ m = 2}$. Contrôle $m = 2$ : $w = (1, 2, 1) = u$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{\operatorname{rg} = 3\ \text{si}\ m\neq2,\quad\operatorname{rg} = 2\ \text{si}\ m = 2}$.</p>
 
 <p class="ml">Exemple 22 : le déterminant</p>
 <p><b>Déterminer, selon $m\in\mathbb R$, le rang de $a = (m, 1, 1, 1)$, $b = (1, m, 1, 1)$, $c = (1, 1, m, 1)$, $d = (1, 1, 1, m)$ dans $\mathbb R^4$</b>, c'est-à-dire le rang de la matrice</p>
@@ -11472,7 +11472,7 @@ $$\begin{vmatrix}1&1&1&1\\1&m&1&1\\1&1&m&1\\1&1&1&m\end{vmatrix} = \begin{vmatri
 <p><b>Étape 2 : Le système.</b> $\alpha u + \beta v + \gamma w = (\alpha + \beta,\ \alpha + \gamma,\ \beta + \gamma)$, donc $x = \alpha + \beta$ (1), $y = \alpha + \gamma$ (2), $z = \beta + \gamma$ (3).</p>
 <p><b>Étape 3 : On additionne.</b> (1) + (2) + (3) : $x + y + z = 2(\alpha + \beta + \gamma)$, donc $\alpha + \beta + \gamma = \frac{x + y + z}2$.</p>
 <p><b>Étape 4 : On retire chaque équation.</b> $\gamma = \frac{x + y + z}2 - (\alpha + \beta) = \frac{x + y + z}2 - x = \frac{-x + y + z}2$. De même $\beta = \frac{x + y + z}2 - y = \frac{x - y + z}2$ et $\alpha = \frac{x + y + z}2 - z = \frac{x + y - z}2$.</p>
-<p><b>Étape 5 : Conclusion.</b> Une unique solution : $\cG{(u, v, w)\ \text{base},\ (x, y, z) = \tfrac{x + y - z}2u + \tfrac{x - y + z}2v + \tfrac{-x + y + z}2w}$. Contrôle $(2, 0, 0)$ : $u + v - w = (1 + 1 - 0, 1 + 0 - 1, 0 + 1 - 1) = (2, 0, 0)$.</p>
+<p><b>Étape 5 : Conclusion.</b> Une unique solution : $\cG{(u, v, w)\ \text{base},\ (x, y, z) = \tfrac{x + y - z}2u + \tfrac{x - y + z}2v + \tfrac{-x + y + z}2w}$.</p>
 
 <p class="ml">Exemple 25 : le cardinal et la dimension</p>
 <p>Montrer que $\big(1, X, X(X - 1), \dots, X(X - 1)\cdots(X - n + 1)\big)$ est une base de $\mathbb R_n[X]$.</p>
@@ -11720,7 +11720,7 @@ $$\varphi(\lambda P + Q) = \lambda P(1) + Q(1) + \lambda P'(0) + Q'(0) = \lambda
 $$f(1, 0, 0) = (1 - 0,\ 0 - 0,\ 0 - 1) = (1, 0, -1),\quad f(0, 1, 0) = (0 - 1,\ 1 - 0,\ 0 - 0) = (-1, 1, 0),\quad f(0, 0, 1) = (0, -1, 1).$$
 <p>Et $-(1, 0, -1) - (-1, 1, 0) = (-1 + 1,\ 0 - 1,\ 1 - 0) = (0, -1, 1) = f(e_3)$ : il est combinaison des deux autres. Donc $\operatorname{Im}f = \operatorname{Vect}\big((1, 0, -1), (-1, 1, 0)\big)$.</p>
 <p><b>Étape 4 : Une équation.</b> $(x - y) + (y - z) + (z - x) = 0$ : chaque vecteur image a ses coordonnées de somme nulle, donc $\cO{\operatorname{Im}f}\subset\{a + b + c = 0\}$. Les deux sont des plans (dimension $2$), donc égaux.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{\ker f = \mathbb R(1, 1, 1),\ \operatorname{Im}f = \{a + b + c = 0\}}$. Contrôle : $1 + 2 = 3$ (théorème du rang, §6).</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{\ker f = \mathbb R(1, 1, 1),\ \operatorname{Im}f = \{a + b + c = 0\}}$.</p>
 
 <p class="ml">Exemple 4 : la dérivation</p>
 <p>$D:\mathbb K[X]\to\mathbb K[X]$, $P\mapsto P'$. <b>$D$ est-elle injective ? surjective ?</b></p>
@@ -11751,7 +11751,7 @@ $$E\simeq F\iff\dim E = \dim F.\qquad\text{Si}\ \dim E = \dim F:\ f\ \text{injec
 <p><b>Étape 2 : On impose.</b> Pour $x = (a, b, c)$ : $x - \lambda(1, 0, 0) = (a - \lambda, b, c)\in P\iff a - \lambda + b + c = 0\iff\lambda = a + b + c$.</p>
 <p><b>Étape 3 : Le projeté.</b> $p(a, b, c) = (a - \lambda, b, c)$ avec $a - \lambda = a - (a + b + c) = -b - c$ : $p(a, b, c) = (-b - c,\ b,\ c)$.</p>
 <p><b>Étape 4 : La symétrie.</b> $s = 2p - \operatorname{id}$ : 1<sup>re</sup> coordonnée $2(-b - c) - a = -a - 2b - 2c$, 2<sup>e</sup> $2b - b = b$, 3<sup>e</sup> $2c - c = c$ : $s(a, b, c) = (-a - 2b - 2c,\ b,\ c)$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{p(a, b, c) = (-b - c, b, c)}$. Contrôle : $p(1, 0, 0) = (-0 - 0, 0, 0) = 0$ (vecteur de $D$) et $p(-1, 1, 0) = (-1 - 0, 1, 0) = (-1, 1, 0)$ (vecteur de $P$, inchangé).</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{p(a, b, c) = (-b - c, b, c)}$.</p>
 
 <p class="ml">Exemple 7 : reconnaître un projecteur</p>
 <p>$M = \begin{pmatrix}1&1\\0&0\end{pmatrix}$, endomorphisme $p$ de $\mathbb R^2$. <b>Montrer que $p$ est un projecteur, et préciser son image et son noyau.</b></p>

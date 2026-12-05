@@ -26,7 +26,7 @@ LEMME.exercises([
   decode: { donnees: [R`Chaque terme dépend des <b>deux</b> précédents.`], but: R`Prouver une formule explicite.`, cles: {} },
   steps: [
     { q: 1, t: "Pourquoi une récurrence double", h: R`<p>Pour calculer $u_{n+2}$, il faut connaître $u_{n+1}$ et $u_n$.</p>`, b: R`<p>La relation exprime $u_{n+2}$ à l'aide de $u_{n+1}$ <b>et</b> de $u_n$. Pour passer au rang suivant, il faut donc supposer la formule vraie aux <b>deux</b> rangs précédents : c'est une <b>récurrence double</b>.</p><p>On note $P(n)$ : « $u_n = 2^n+1$ et $u_{n+1} = 2^{n+1}+1$ » (on regroupe deux rangs consécutifs dans une seule propriété, ce qui ramène à une récurrence simple).</p>`, rappels: ["rc-double"] },
-    { q: 2, t: "Initialisation", h: R`<p>Vérifie $n = 0$ et $n = 1$.</p>`, b: R`<p>$u_0 = 2$ et $2^0+1 = 1+1 = 2$ ✓ ; $u_1 = 3$ et $2^1+1 = 3$ ✓. Donc $P(0)$ est vraie.</p>` },
+    { q: 2, t: "Initialisation", h: R`<p>Vérifie $n = 0$ et $n = 1$.</p>`, b: R`<p>$u_0 = 2$ et $2^0+1 = 1+1 = 2$ ; $u_1 = 3$ et $2^1+1 = 3$. Donc $P(0)$ est vraie.</p>` },
     { q: 3, t: "Hérédité", h: R`<p>Remplace $u_{n+1}$ et $u_n$ dans la relation.</p>`, b: R`<p>Soit $n\in\mathbb N$, supposons $P(n)$ : $u_n = 2^n+1$ et $u_{n+1} = 2^{n+1}+1$. Il faut montrer $u_{n+2} = 2^{n+2}+1$ (la partie « $u_{n+1}$ » de $P(n+1)$ est déjà connue).</p>$$u_{n+2} = 3u_{n+1}-2u_n = 3(2^{n+1}+1)-2(2^n+1) = 3\cdot2^{n+1}+3-2^{n+1}-2.$$<p>On a utilisé $2\cdot2^n = 2^{n+1}$. On regroupe : $3\cdot2^{n+1}-2^{n+1} = 2\cdot2^{n+1} = 2^{n+2}$, et $3-2 = 1$ :</p>$$u_{n+2} = 2^{n+2}+1.$$<p>Donc $P(n+1)$ est vraie.</p><div class="sbox">$$\forall n\in\mathbb N,\quad u_n = 2^n+1.$$</div>` }
   ],
   piege: R`Faire une récurrence simple : supposer seulement $u_n = 2^n+1$ ne permet pas de calculer $u_{n+1}$.`,
