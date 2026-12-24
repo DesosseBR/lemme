@@ -504,12 +504,21 @@ function chapterPage(id, y, i) {
     + `<div class="wrap layout"><div>${body}${pager}</div></div>`;
 }
 
+/* Icônes Phosphor (licence MIT, phosphoricons.com) : trait à l'encre, fond au surligneur. */
+const IC = Object.fromEntries(Object.entries({
+  check: '<path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" class="jn"/><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/>',
+  mark: '<path d="M192,48V224l-64-40L64,224V48a8,8,0,0,1,8-8H184A8,8,0,0,1,192,48Z" class="jn"/><path d="M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z"/>',
+  clock: '<path d="M216,136a88,88,0,1,1-88-88A88,88,0,0,1,216,136Z" class="jn"/><path d="M128,40a96,96,0,1,0,96,96A96.11,96.11,0,0,0,128,40Zm0,176a80,80,0,1,1,80-80A80.09,80.09,0,0,1,128,216ZM173.66,90.34a8,8,0,0,1,0,11.32l-40,40a8,8,0,0,1-11.32-11.32l40-40A8,8,0,0,1,173.66,90.34ZM96,16a8,8,0,0,1,8-8h48a8,8,0,0,1,0,16H104A8,8,0,0,1,96,16Z"/>',
+  doc: '<path d="M56 32a8 8 0 0 0-8 8v176a8 8 0 0 0 8 8h144a8 8 0 0 0 8-8V88l-56-56Z" class="jn"/><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/>',
+  cor: '<path d="M224,56V216l-32-16-32,16-32-16L96,216,64,200,32,216V56a8,8,0,0,1,8-8H216A8,8,0,0,1,224,56Z" class="jn"/><path d="M216,40H40A16,16,0,0,0,24,56V216a8,8,0,0,0,11.58,7.16L64,208.94l28.42,14.22a8,8,0,0,0,7.16,0L128,208.94l28.42,14.22a8,8,0,0,0,7.16,0L192,208.94l28.42,14.22A8,8,0,0,0,232,216V56A16,16,0,0,0,216,40Zm0,163.06-20.42-10.22a8,8,0,0,0-7.16,0L160,207.06l-28.42-14.22a8,8,0,0,0-7.16,0L96,207.06,67.58,192.84a8,8,0,0,0-7.16,0L40,203.06V56H216ZM60.42,167.16a8,8,0,0,0,10.74-3.58L76.94,152h38.12l5.78,11.58a8,8,0,1,0,14.32-7.16l-32-64a8,8,0,0,0-14.32,0l-32,64A8,8,0,0,0,60.42,167.16ZM96,113.89,107.06,136H84.94ZM136,128a8,8,0,0,1,8-8h16V104a8,8,0,0,1,16,0v16h16a8,8,0,0,1,0,16H176v16a8,8,0,0,1-16,0V136H144A8,8,0,0,1,136,128Z"/>',
+  print: '<path d="M232,96v80H192V152H64v24H24V96c0-8.84,7.76-16,17.33-16H214.67C224.24,80,232,87.16,232,96Z" class="jn"/><path d="M214.67,72H200V40a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8V72H41.33C27.36,72,16,82.77,16,96v80a8,8,0,0,0,8,8H56v32a8,8,0,0,0,8,8H192a8,8,0,0,0,8-8V184h32a8,8,0,0,0,8-8V96C240,82.77,228.64,72,214.67,72ZM72,48H184V72H72ZM184,208H72V160H184Zm40-40H200V152a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8v16H32V96c0-4.41,4.19-8,9.33-8H214.67c5.14,0,9.33,3.59,9.33,8Zm-24-52a12,12,0,1,1-12-12A12,12,0,0,1,200,116Z"/>'
+}).map(([k, d]) => [k, `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${d}</svg>`]));
 const favTxt = e => FAV.has(e.id) ? "Retirer de « À revoir »" : "Garder pour plus tard";
 function doneHtml(e) {
   const n = doneN(e.id);
   const cf = typeof confOf === "function" ? confOf(e.id) : 0;
-  return n ? `<button type="button" class="op on" data-done="1" aria-pressed="true">${n > 1 ? `Fait ${n} fois` : "Fait"}</button><span class="feelpick" role="group" aria-label="Ton ressenti">${[[1, "Facile"], [2, "Moyen"], [3, "Difficile"]].map(([v, l]) => `<button type="button" data-conf="${v}" aria-pressed="${cf === v}">${l}</button>`).join("")}</span><button type="button" class="linkbtn" data-done="-1">Annuler</button>`
-    : `<button type="button" class="op" data-done="1" aria-pressed="false">Marquer comme fait</button>`;
+  return n ? `<button type="button" class="op on" data-done="1" aria-pressed="true">${IC.check}${n > 1 ? `Fait ${n} fois` : "Fait"}</button><span class="feelpick" role="group" aria-label="Ton ressenti">${[[1, "Facile"], [2, "Moyen"], [3, "Difficile"]].map(([v, l]) => `<button type="button" data-conf="${v}" aria-pressed="${cf === v}">${l}</button>`).join("")}</span><button type="button" class="linkbtn" data-done="-1">Annuler</button>`
+    : `<button type="button" class="op" data-done="1" aria-pressed="false">${IC.check}Marquer comme fait</button>`;
 }
 function bindDone(e, root) {
   $$("[data-done]", root || app).forEach(b => b.addEventListener("click", () => {
@@ -758,12 +767,12 @@ function exercisePage(eid) {
   const opts = `<details class="exopt"><summary>Options</summary><div class="exopt-p">
       <p class="exopt-i">${[kind, e.time].filter(Boolean).map(esc).join(", ")}${ann ? "" : lvl(e.level)}</p>
       <div class="donebox">${doneHtml(e)}</div>
-      <button type="button" class="op" data-fav aria-pressed="${FAV.has(e.id)}"><span>${favTxt(e)}</span></button>
-      ${ann ? `<button type="button" class="op" data-chrono>Lancer le chrono</button>` : ""}
+      <button type="button" class="op" data-fav aria-pressed="${FAV.has(e.id)}">${IC.mark}<span>${favTxt(e)}</span></button>
+      ${ann ? `<button type="button" class="op" data-chrono>${IC.clock}Lancer le chrono</button>` : ""}
       <hr>
-      ${pdf ? `<a class="op" href="pdf/${pdf[0]}.pdf" target="_blank" rel="noopener">${pdf[1]}</a>` : ""}
-      ${cpdf ? `<a class="op" href="pdf/corrige-${e.id}.pdf" download>Corrigé en PDF</a>` : ""}
-      <button type="button" class="op" data-printex>Imprimer</button></div></details>`;
+      ${pdf ? `<a class="op" href="pdf/${pdf[0]}.pdf" target="_blank" rel="noopener">${IC.doc}${pdf[1]}</a>` : ""}
+      ${cpdf ? `<a class="op" href="pdf/corrige-${e.id}.pdf" download>${IC.cor}Corrigé en PDF</a>` : ""}
+      <button type="button" class="op" data-printex>${IC.print}Imprimer</button></div></details>`;
   const head = `<section class="exhead"><div class="wrap"><div class="extop"><a class="exback" href="${bh}">${I.left}${esc(bt)}</a>${opts}</div><h1 class="ttl">${ttl(e)}</h1>
     <nav class="qn" id="qn" aria-label="${e.qnav ? "Questions" : "Étapes"}"></nav></div></section>`;
   const about = ann && c.intro ? `<section class="more about"><h2>À propos de ce sujet</h2><p>${c.intro.includes("$") ? c.intro : c.intro.replace(/(?<=[A-Za-zΑ-ω])_(?:\{([^}]+)\}|([a-z]+))/g, (m, a, b) => `<sub>${a || b}</sub>`)}</p></section>` : "";

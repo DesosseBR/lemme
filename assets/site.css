@@ -1411,3 +1411,11 @@ body mjx-container mjx-assistive-mml{width:1px!important;height:1px!important;ov
 .cor .lnb > p:first-child > mjx-container[display="true"]:first-child{margin-top:4px!important}
 /* Menu Options : du texte seul, un filet entre les actions et les documents */
 .exopt-p hr{height:1px;margin:6px 10px;border:0;background:var(--line)}
+.op{gap:13px}
+.op svg{width:23px;height:23px;flex:none;color:var(--ink)}
+.op .jn{fill:#FFE04A;transition:fill .15s}
+html.dk .op .jn{fill:#8A7420}
+.op.on svg{color:var(--green)}
+.op.on .jn{fill:color-mix(in srgb,var(--green) 26%,transparent)}
+.op[data-fav][aria-pressed="true"] svg{color:var(--note)}
+.op[data-fav][aria-pressed="true"] .jn{fill:var(--note)}
