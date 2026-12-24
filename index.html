@@ -5,78 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lemme · Prépa scientifique</title>
 <meta name="description" content="Cours, résumés et corrigés interactifs pour la prépa scientifique, de la Sup à la Spé : maths, physique, chimie, SI, informatique et anglais.">
-<meta name="theme-color" content="#0F2557">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='9' fill='%230F2557'/%3E%3Crect x='7' y='20' width='20' height='6' rx='2' fill='%23FFC93C'/%3E%3Ctext x='17' y='22' font-family='Arial' font-weight='800' font-size='19' fill='%23F2F5FF' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@100,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css">
-<script>try{var t=localStorage.getItem("lemme-theme");if(t&&t!=="auto")document.documentElement.dataset.theme=t;var z=localStorage.getItem("lemme-size");if(z&&z!=="n")document.documentElement.dataset.size=z}catch(e){}</script>
+<meta name="theme-color" content="#FBFAF5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' fill='%23FBFAF5'/%3E%3Cpath d='M9 0v34' stroke='%23C8372D' stroke-width='2'/%3E%3Ctext x='21' y='25' font-family='Georgia,serif' font-weight='700' font-size='23' fill='%2317233F' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=412eba0b">
+<script>try{var t=localStorage.getItem("lemme-theme")||"auto",z=localStorage.getItem("lemme-size");if(t==="sombre"||t==="synthwave"||t==="ardoise"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dk");if(z&&z!=="n")document.documentElement.dataset.size=z}catch(e){}</script>
 </head>
-<body>
+<body data-search="content/search.js?v=9d555b0f">
 
 <header class="site-head">
   <div class="wrap head-row">
-    <a class="logo" href="#accueil" aria-label="Lemme, accueil"><span class="logo-mark" aria-hidden="true"></span><b>Lemme</b></a>
-    <div class="yearswitch" role="group" aria-label="Année"><span class="pill" aria-hidden="true"></span>
-      <button type="button" data-year="mpsi" aria-pressed="true">Sup</button>
-      <button type="button" data-year="mp" aria-pressed="false">Spé</button>
-    </div>
+    <a class="logo" href="#accueil" aria-label="Lemme, accueil">Lemme</a>
     <nav class="mainnav" id="mainnav" aria-label="Navigation principale">
-      <div class="dd">
-        <button class="navbtn" type="button" data-sec="cours" aria-expanded="false" aria-controls="dd-mat">Cours <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-        <div class="panel mega" id="dd-mat" hidden></div>
-      </div>
-      <div class="dd">
-        <button class="navbtn" type="button" data-sec="exos" aria-expanded="false" aria-controls="dd-train">Exercices <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-        <div class="panel" id="dd-train" hidden>
-          <a href="#exercices"><b>Exercices corrigés</b></a>
-          <a href="#classiques"><b>Classiques</b></a>
-          <a href="#a-revoir"><b>À revoir</b></a>
-          <a href="#kholles"><b>Khôlles</b></a>
-          <hr>
-          <a href="#dm"><b>Devoirs maison</b></a>
-          <a href="#ds"><b>Devoirs surveillés</b></a>
-        </div>
-      </div>
-      <div class="dd">
-        <button class="navbtn" type="button" data-sec="conc" aria-expanded="false" aria-controls="dd-conc">Concours <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-        <div class="panel" id="dd-conc" hidden>
-          <a href="#concours"><b>Écrits</b></a>
-          <a href="#oral"><b>Oraux</b></a>
-          <a href="#trouver"><b>Chercher un sujet</b></a>
-          <hr>
-          <a href="#commando"><b>Commando X-ENS</b></a>
-        </div>
-      </div>
-      <a class="navlink" data-sec="tab" href="#tableau">Tableau de bord</a>
+      <div class="dd"><button class="navbtn" type="button" data-sec="cours" aria-expanded="false" aria-controls="dd-mat">Cours <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div class="panel" id="dd-mat" hidden></div></div>
+      <div class="dd"><button class="navbtn" type="button" data-sec="exos" aria-expanded="false" aria-controls="dd-train">Exercices <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div class="panel" id="dd-train" hidden><a href="#exercices">Par chapitre</a><a href="#classiques">Classiques</a><a href="#kholles">Khôlles</a><a href="#dm">Devoirs maison</a><a href="#ds">Réussir un DS</a><hr><a href="#a-revoir">À revoir</a></div></div>
+      <div class="dd"><button class="navbtn" type="button" data-sec="conc" aria-expanded="false" aria-controls="dd-conc">Concours <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div class="panel" id="dd-conc" hidden><a href="#concours">Sujets d'écrits</a><a href="#oral">Oraux</a><a href="#commando">Exercices X-ENS</a></div></div>
+      <a class="navlink" data-sec="tab" href="#tableau">Mon suivi</a>
     </nav>
-    <button class="iconbtn" type="button" id="search-toggle" aria-label="Rechercher" aria-expanded="false" aria-controls="searchbar"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-    <div class="themebox"><button class="iconbtn" type="button" id="theme-toggle" aria-label="Apparence" aria-expanded="false" aria-controls="themepop"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.1-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10Z" stroke="currentColor" stroke-width="1.8"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15" cy="7.8" r="1.3" fill="currentColor"/></svg></button><div class="themepop" id="themepop" hidden><p>Apparence</p></div></div>
-    <div class="themebox"><button class="iconbtn" type="button" id="set-toggle" aria-label="Paramètres d'affichage" title="Paramètres" aria-expanded="false" aria-controls="setpop"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="17" r="2.2" stroke="currentColor" stroke-width="1.8"/></svg></button><div class="setpanel" id="setpop" role="dialog" aria-label="Paramètres" hidden></div></div>
-    <button class="iconbtn burger" type="button" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-  </div>
-  <div class="searchbar" id="searchbar" hidden>
-    <div class="wrap"><div class="search">
-      <svg class="lens" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-      <input id="q" type="search" placeholder="Réduction, Kepler, dichotomie…" autocomplete="off" aria-label="Rechercher un chapitre ou un exercice">
-      <div class="results" id="results" hidden></div>
-    </div></div>
+    <div class="head-end">
+      <div class="searchbar" id="searchbar"><label class="search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="sr-only">Rechercher un chapitre, un exercice ou un sujet</span><input id="q" type="search" placeholder="Diagonalisation, Kepler" autocomplete="off"></label><div class="results" id="results" hidden></div></div>
+      <button class="iconbtn" type="button" id="search-toggle" aria-label="Rechercher" aria-expanded="false" aria-controls="searchbar"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <div class="setbox"><button class="iconbtn" type="button" id="set-toggle" aria-label="Réglages d'affichage" title="Réglages" aria-expanded="false" aria-controls="setpop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button><div class="setpanel" id="setpop" hidden></div></div>
+      <button class="iconbtn burger" type="button" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
   </div>
 </header>
 
 <main id="app"></main>
 
-<footer class="site">
-  <div class="wrap foot">
-    <div><a class="logo" href="#accueil"><span class="logo-mark" aria-hidden="true"></span><b>Lemme</b></a><p class="tagline">Cours, résumés et corrigés pas à pas pour la prépa scientifique, de la Sup à la Spé.</p></div>
-    <div><h4>Cours</h4><ul id="foot-subj"></ul></div>
-    <div><h4>Exercices</h4><ul><li><a href="#exercices">Exercices corrigés</a></li><li><a href="#classiques">Classiques</a></li><li><a href="#dm">Devoirs maison</a></li><li><a href="#ds">Devoirs surveillés</a></li><li><a href="#kholles">Khôlles</a></li></ul></div>
-    <div><h4>Concours</h4><ul><li><a href="#concours">Écrits</a></li><li><a href="#oral">Oraux</a></li><li><a href="#trouver">Chercher un sujet</a></li><li><a href="#tableau">Tableau de bord</a></li><li><a href="#commando">Commando X-ENS</a></li></ul></div>
-  </div>
-  <div class="foot-bottom"><div class="wrap"><span>© 2026 Lemme · Projet indépendant, sans lien avec les concours cités.</span><span id="credits"></span></div></div>
-</footer>
+<footer class="site"><div class="wrap foot"><span>Lemme, projet indépendant, sans lien avec les concours cités</span><a href="#s-maths">Cours</a><a href="#exercices">Exercices</a><a href="#concours">Concours</a><a href="#tableau">Mon suivi</a></div></footer>
 
 <script>
 window.MathJax = {
@@ -88,216 +49,10 @@ window.MathJax = {
 };
 </script>
 <script src="vendor/mathjax/tex-svg.js" defer></script>
-<script src="content/core.js"></script>
-<script src="content/notions.js"></script>
-<script src="content/maths.js"></script>
-<script src="content/physique.js"></script>
-<script src="content/chimie.js"></script>
-<script src="content/si.js"></script>
-<script src="content/info.js"></script>
-<script src="content/anglais.js"></script>
-<script src="content/commando.js"></script>
-<script src="content/oraux.js"></script>
-<script src="content/oraux-analyse.js"></script>
-<script src="content/oraux-algebre-proba.js"></script>
-<script src="content/oraux-reduction.js"></script>
-<script src="content/kholles-mpsi.js"></script>
-<script src="content/kholles-mp.js"></script>
-<script src="content/kholles-mpsi-2.js"></script>
-<script src="content/kholles-calcul.js"></script>
-<script src="content/kholles-complexes.js"></script>
-<script src="content/kholles-reels.js"></script>
-<script src="content/kholles-suites.js"></script>
-<script src="content/pilote-redaction.js"></script>
-<script src="content/aides-complexes.js"></script>
-<script src="content/aides-reels.js"></script>
-<script src="content/aides-suites.js"></script>
-<script src="content/annales.js"></script>
-<script src="content/logique.js"></script>
-<script src="content/recurrence.js"></script>
-<script src="content/ensembles.js"></script>
-<script src="content/applications.js"></script>
-<script src="content/images.js"></script>
-<script src="content/relations.js"></script>
-<script src="content/applinear.js"></script>
-<script src="content/matrices.js"></script>
-<script src="content/determinants.js"></script>
-<script src="content/prehilbert-mpsi.js"></script>
-<script src="content/denombrement-mpsi.js"></script>
-<script src="content/espaces-vectoriels-mpsi.js"></script>
-<script src="content/cours-ensembles-mpsi.js"></script>
-<script src="content/probabilites-mpsi.js"></script>
-<script src="content/variables-aleatoires-mpsi.js"></script>
-<script src="content/calcul-algebrique-mpsi.js"></script>
-<script src="content/arithmetique-mpsi.js"></script>
-<script src="content/structures-algebriques-mpsi.js"></script>
-<script src="content/polynomes-mpsi.js"></script>
-<script src="content/fractions-mpsi.js"></script>
-<script src="content/annales-e3a25.js"></script>
-<script src="content/annales-cnc25-1.js"></script>
-<script src="content/annales-cnc25-2.js"></script>
-<script src="content/annales-ccinp25-1.js"></script>
-<script src="content/annales-ccinp25-2.js"></script>
-<script src="content/annales-mines23-1.js"></script>
-<script src="content/annales-mines22-p2.js"></script>
-<script src="content/annales-ccinp19-pc.js"></script>
-<script src="content/annales-ccinp19-ph.js"></script>
-<script src="content/annales-mines18-p1.js"></script>
-<script src="content/annales-centrale19-pc1.js"></script>
-<script src="content/annales-xens20-ph.js"></script>
-<script src="content/annales-centrale16-pc2.js"></script>
-<script src="content/annales-mines24-si.js"></script>
-<script src="content/annales-mines18-ch.js"></script>
-<script src="content/annales-mines24-ic.js"></script>
-<script src="content/annales-mines24-infomp.js"></script>
-<script src="content/annales-mines24-mpi1.js"></script>
-<script src="content/annales-mines24-mpi2.js"></script>
-<script src="content/annales-mines24-anglais.js"></script>
-<script src="content/annales-mines25-1.js"></script>
-<script src="content/annales-mines25-2.js"></script>
-<script src="content/annales-xens25-mb.js"></script>
-<script src="content/annales-xens24-ma.js"></script>
-<script src="content/annales-xens24-mb.js"></script>
-<script src="content/annales-cnc26-1.js"></script>
-<script src="content/annales-cnc26-2.js"></script>
-<script src="content/annales-cnc24-1.js"></script>
-<script src="content/annales-cnc24-2.js"></script>
-<script src="content/annales-cnaem19-ect.js"></script>
-<script src="content/annales-cnc23-1.js"></script>
-<script src="content/annales-cnc23-2.js"></script>
-<script src="content/annales-cnc22-1.js"></script>
-<script src="content/annales-cnc22-2.js"></script>
-<script src="content/annales-cnc21-1.js"></script>
-<script src="content/annales-cnc21-2.js"></script>
-<script src="content/annales-ccinp26-1.js"></script>
-<script src="content/annales-ccinp26-2.js"></script>
-<script src="content/annales-ccinp24-1.js"></script>
-<script src="content/annales-ccinp24-2.js"></script>
-<script src="content/annales-centrale26-1.js"></script>
-<script src="content/annales-centrale26-pc1.js"></script>
-<script src="content/annales-centrale26-pc2.js"></script>
-<script src="content/annales-mines20-si.js"></script>
-<script src="content/annales-ccinp20-sii.js"></script>
-<script src="content/annales-mines20-ch.js"></script>
-<script src="content/annales-mines26-ch.js"></script>
-<script src="content/annales-mines26-p1.js"></script>
-<script src="content/annales-mines26-p2.js"></script>
-<script src="content/annales-mines26-m1.js"></script>
-<script src="content/annales-mines26-m2.js"></script>
-<script src="content/annales-mines22-m1.js"></script>
-<script src="content/annales-mines22-m2.js"></script>
-<script src="content/annales-mines21-m1.js"></script>
-<script src="content/annales-mines21-m2.js"></script>
-<script src="content/reduction.js"></script>
-<script src="content/reduction2.js"></script>
-<script src="content/prehilbert.js"></script>
-<script src="content/topo.js"></script>
-<script src="content/topo2.js"></script>
-<script src="content/xens-groupes.js"></script>
-<script src="content/xens-sn.js"></script>
-<script src="content/xens-alternes.js"></script>
-<script src="content/xens-bezout.js"></script>
-<script src="content/xens-berlekamp.js"></script>
-<script src="content/xens-fourier.js"></script>
-<script src="content/xens-perm.js"></script>
-<script src="content/xens-caracteres.js"></script>
-<script src="content/xens-homographies.js"></script>
-<script src="content/xens-frobenius.js"></script>
-<script src="content/xens-polya.js"></script>
-<script src="content/xens-s4.js"></script>
-<script src="content/xens-circulaire.js"></script>
-<script src="content/xens-p2.js"></script>
-<script src="content/xens-compteur.js"></script>
-<script src="content/xens-vadh.js"></script>
-<script src="content/xens-cube.js"></script>
-<script src="content/xens-polaire.js"></script>
-<script src="content/xens-bruhat.js"></script>
-<script src="content/xens-deuxcarres.js"></script>
-<script src="content/xens-temperees.js"></script>
-<script src="content/xens-dobble.js"></script>
-<script src="content/xens-dunford.js"></script>
-<script src="content/xens-convon.js"></script>
-<script src="content/xens-chaleur.js"></script>
-<script src="content/xens-sylvester.js"></script>
-<script src="content/xens-exphomeo.js"></script>
-<script src="content/xens-fft.js"></script>
-<script src="content/xens-plancherel.js"></script>
-<script src="content/xens-fresnel.js"></script>
-<script src="content/xens-zolotarev.js"></script>
-<script src="content/xens-gale.js"></script>
-<script src="content/xens-polygones.js"></script>
-<script src="content/xens-isometries.js"></script>
-<script src="content/xens-recurrentes.js"></script>
-<script src="content/xens-hilbert.js"></script>
-<script src="content/xens-inversion.js"></script>
-<script src="content/xens-involutions.js"></script>
-<script src="content/xens-john.js"></script>
-<script src="content/xens-kakutani.js"></script>
-<script src="content/xens-kronecker.js"></script>
-<script src="content/xens-lacunes.js"></script>
-<script src="content/xens-laxmilgram.js"></script>
-<script src="content/xens-lecam.js"></script>
-<script src="content/xens-liapounov.js"></script>
-<script src="content/xens-periodique.js"></script>
-<script src="content/xens-iteratives.js"></script>
-<script src="content/xens-montecarlo.js"></script>
-<script src="content/xens-morse.js"></script>
-<script src="content/xens-newton.js"></script>
-<script src="content/xens-optimhilbert.js"></script>
-<script src="content/xens-partitions.js"></script>
-<script src="content/xens-pell.js"></script>
-<script src="content/xens-so3.js"></script>
-<script src="content/xens-reciprocite.js"></script>
-<script src="content/xens-rieszfischer.js"></script>
-<script src="content/xens-semisimple.js"></script>
-<script src="content/xens-harmonique.js"></script>
-<script src="content/xens-znz.js"></script>
-<script src="content/xens-polygones2.js"></script>
-<script src="content/xens-expsurj.js"></script>
-<script src="content/xens-vandermonde.js"></script>
-<script src="content/xens-weierstrass.js"></script>
-<script src="content/xens-weyl.js"></script>
-<script src="content/xens-normes.js"></script>
-<script src="content/xens-robots.js"></script>
-<script src="content/xens-klares.js"></script>
-<script src="content/xens-gaussres.js"></script>
-<script src="content/xens-gamma.js"></script>
-<script src="content/xens-cantorzass.js"></script>
-<script src="content/xens-jordan.js"></script>
-<script src="content/classique-wallis.js"></script>
-<script src="content/prehilbert2.js"></script>
-<script src="content/prehilbert3.js"></script>
-<script src="content/prehilbert4.js"></script>
-<script src="content/prehilbert5.js"></script>
-<script src="content/topo3.js"></script>
-<script src="content/topo4.js"></script>
-<script src="content/topo5.js"></script>
-<script src="content/topo6.js"></script>
-<script src="content/topo7.js"></script>
-<script src="content/topo8.js"></script>
-<script src="content/ipar1.js"></script>
-<script src="content/ipar2.js"></script>
-<script src="content/ipar3.js"></script>
-<script src="content/ipar4.js"></script>
-<script src="content/ipar5.js"></script>
-<script src="content/ipar6.js"></script>
-<script src="content/ipar7.js"></script>
-<script src="content/ipar8.js"></script>
-<script src="content/xens-coniques.js"></script>
-<script src="content/xens-normcauchy.js"></script>
-<script src="content/xens-fcmoments.js"></script>
-<script src="content/xens-distingues.js"></script>
-<script src="content/xens-burnside.js"></script>
-<script src="content/xens-bioche.js"></script>
-<script src="content/xens-billard.js"></script>
-<script src="content/signal.js"></script>
-<script src="content/signal2.js"></script>
-<script src="content/signal3.js"></script>
-<script src="content/titles.js"></script>
-<script src="content/methodes.js"></script>
-<script src="content/exmeth.js"></script>
-<script src="content/pdfs.js"></script>
-<script src="assets/figs.js"></script>
-<script src="assets/app.js"></script>
+<script src="content/core.js?v=3f2e8ee2"></script>
+<script src="content/index.js?v=fd6ec908"></script>
+<script src="content/pdfs.js?v=ff3e51f4"></script>
+<script src="assets/figs.js?v=922a698a"></script>
+<script src="assets/app.js?v=abaf1951"></script>
 </body>
 </html>

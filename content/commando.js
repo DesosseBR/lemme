@@ -3,7 +3,7 @@
    Les sous-chapitres sont dans years.mp ; le résumé PDF d'un sous-chapitre se rédige dans tex/resumes/xens-mp-<nn>.tex. */
 
 LEMME.subject({
-  id: "xens", name: "Commando X-ENS", short: "X-ENS", sym: "⚔", hidden: true,
+  id: "xens", name: "Exercices X-ENS", short: "X-ENS", sym: "⚔", hidden: true,
   intro: "Exercices de niveau X-ENS, corrigés sans sauter une seule étape.",
   part: "Topologie des espaces métriques et vectoriels normés",
   years: {

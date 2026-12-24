@@ -66,16 +66,6 @@ LEMME.notions({
   "proba-cond": { p: "probabilités? conditionnelles?|lois? conditionnelles?", t: "Probabilité conditionnelle", b: R`<div class="sbox">$$P(A\mid B) = \frac{P(A\cap B)}{P(B)}\quad(P(B)>0),\qquad P(A\cap B) = P(B)\,P(A\mid B).$$</div>` }
 });
 
-/* Diagramme en bâtons pour une loi discrète */
-window.__LA.BARS = (vals, labs, cap, label, o = {}) => {
-  const { FIG, S, f1 } = window.__LA;
-  const w = o.w || 420, h = o.h || 210, l = 40, b = 30, t = 16, n = vals.length, M = o.max || Math.max(...vals) * 1.15;
-  const X = k => l + (k + 0.5) * (w - l - 16) / n, Y = v => h - b - v / M * (h - b - t), bw = Math.min(34, (w - l - 16) / n * 0.55);
-  let s = `<line class="ax" x1="${l}" y1="${h - b}" x2="${w - 8}" y2="${h - b}"/>`;
-  vals.forEach((v, k) => { s += `<rect x="${f1(X(k) - bw / 2)}" y="${f1(Y(v))}" width="${f1(bw)}" height="${f1(h - b - Y(v))}" class="mass"/>` + S(X(k), h - b + 16, labs[k], "middle") + S(X(k), Y(v) - 5, o.fmt ? o.fmt(v) : String(+v.toFixed(3)).replace(".", ","), "middle"); });
-  return FIG(w, h, s, cap, label);
-};
-
 /* ===== Algèbre linéaire (chap. 1) et réduction (chap. 2) ===== */
 (() => {
 const { FIG, S, ARR, PL, GRAPH, f1 } = window.__LA;

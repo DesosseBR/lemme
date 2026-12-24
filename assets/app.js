@@ -19,20 +19,6 @@ const pad = n => String(n).padStart(2, "0");
 const plural = (n, w) => `${n} ${w}${n > 1 ? "s" : ""}`;
 
 /* ---------- Photos (Unsplash, licence libre) ---------- */
-const PHOTOS = {
-  hero: ["photo-1758685734643-db77920292bc", "Vitaly Gariev"],
-  maths: ["photo-1509228468518-180dd4864904", "Antoine Dautry"],
-  physique: ["photo-1509869175650-a1d97972541a", "JESHOOTS.COM"],
-  chimie: ["photo-1532094349884-543bc11b234d", "Hans Reniers"],
-  si: ["photo-1524514587686-e2909d726e9b", "Isis França"],
-  info: ["photo-1675602488453-c3897a475af5", "Bermix Studio"],
-  anglais: ["photo-1530608031805-8e170c1b793a", "Jonathan Singer"],
-  oral: ["photo-1758685845906-6f705cde4fb7", "Vitaly Gariev"],
-  commando: ["photo-1588450248442-1c8357368dba", "Simon Infanger"]
-};
-const src = (k, w) => `https://images.unsplash.com/${PHOTOS[k][0]}?auto=format&fit=crop&w=${w}&q=72`;
-const img = (k, sizes = "100vw", eager = false) => `<img src="${src(k, 1200)}" srcset="${src(k, 640)} 640w, ${src(k, 1200)} 1200w, ${src(k, 2000)} 2000w" sizes="${sizes}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" class="fi" onload="this.classList.add('ld')" onerror="this.style.visibility='hidden'">`;
-
 /* ---------- Icônes ---------- */
 const I = {
   arrow: `<svg class="go" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
@@ -70,7 +56,7 @@ const MT = (() => {
     if (/^[A-Za-z]{1,2}\d+$/.test(core) && !/^Q\d/.test(core)) return true;
     return false;
   };
-  const conv = s => s.replace(SYMRE, m => SYM[m]).replace(/\b([A-Za-z]+)\b/g, (m, w) => FN[w] || m).replace(/\^\(([^()]*)\)/g, "^{$1}").replace(/_([A-Za-z0-9])/g, "_{$1}").replace(/\^(-?[A-Za-z0-9]+)/g, "^{$1}");
+  const conv = s => s.replace(SYMRE, m => SYM[m].replace(/^([_^])(-?\w)$/, "$1{$2}")).replace(/\b([A-Za-z]+)\b/g, (m, w) => FN[w] || m).replace(/\^\(([^()]*)\)/g, "^{$1}").replace(/_([A-Za-z0-9])/g, "_{$1}").replace(/\^(-?[A-Za-z0-9]+)/g, "^{$1}").replace(/([_^])\{[^{}]*\}(?:\s*\1\{[^{}]*\})+/g, (m, k) => k + "{" + m.replace(/[_^{}\s]/g, "") + "}");
   return function (t) {
     if (!t || t.includes("$")) return null;
     const ws = t.split(/\s+/).filter(Boolean);
@@ -84,12 +70,14 @@ const MT = (() => {
     const out = [];
     for (let i = 0; i < ws.length;) {
       if (cls[i] !== true) { out.push(ws[i]); i++; continue; }
-      let j = i; while (j + 1 < ws.length && cls[j + 1] === true) j++;
+      let j = i; const ouv = () => { const x = ws.slice(i, j + 1).join(""); return (x.match(/[({]/g) || []).length > (x.match(/[)}]/g) || []).length; };
+      while (j + 1 < ws.length && (cls[j + 1] === true || (ouv() && /^[A-Za-z0-9]{1,3}[)}]+[.,;:]?$/.test(ws[j + 1])))) j++;
       let seg = ws.slice(i, j + 1).join(" ");
       let pre = "", post = "";
       const pm = seg.match(/^«+/); if (pm) { pre = pm[0]; seg = seg.slice(pre.length); }
-      const qm = seg.match(/[».,;:!?]+$/); if (qm) { post = qm[0]; seg = seg.slice(0, -post.length); }
+      const qm = seg.match(/[».,;:?]+$/); if (qm) { post = qm[0]; seg = seg.slice(0, -post.length); }
       if (seg.endsWith(")") && (seg.match(/\(/g) || []).length < (seg.match(/\)/g) || []).length) { seg = seg.slice(0, -1); post = ")" + post; }
+      if (seg.endsWith("}") && (seg.match(/\{/g) || []).length < (seg.match(/\}/g) || []).length) { seg = seg.slice(0, -1); post = "}" + post; }
       if (seg.startsWith("(") && (seg.match(/\(/g) || []).length > (seg.match(/\)/g) || []).length) { seg = seg.slice(1); pre += "("; }
       out.push(pre + "$" + conv(seg).trim() + "$" + post);
       i = j + 1;
@@ -99,22 +87,7 @@ const MT = (() => {
 })();
 const ttl = e => e.tt || esc(MT(e.title) || e.title);
 const stt = t => esc(MT(t) || t);
-const CC_SHORT = { ccinp: "CCINP", mt: "Mines-Télécom", c1: "Centrale", mp: "Mines-Ponts", x: "X-ENS" };
-const BANK_MARK = { "X-ENS": ["X", "x"], "Mines-Ponts": ["MP", "mp"], "Centrale-Supélec": ["CS", "c1"], "CCINP": ["CCINP", "ccinp"], "e3a-Polytech": ["e3a", "e3a"], "CNC": ["CNC", "cnc"] };
-const bankMark = (name, big) => { const m = BANK_MARK[name] || [name.slice(0, 2), ""]; return `<span class="bmark${big ? " big" : ""}" data-cc="${m[1]}" aria-hidden="true">${m[0]}</span>`; };
-const BANK_PHOTO = {
-  "X-ENS": "Ecole_polytechnique_former_building_entrance.jpg",
-  "Mines-Ponts": "P1250413_Paris_VI_bd_St-Michel_ecole_des_Mines_rwk.jpg",
-  "Centrale-Supélec": "Châtenay-Malabry_-_l'école_Centrale.JPG",
-  "CCINP": "ENSEEIHT_-_01.jpg",
-  "e3a-Polytech": "Polytech_Nice_Sophia.jpg"
-};
-const BANK_PHOTO_CAP = { "X-ENS": "Ancienne entrée de l'École polytechnique, Paris", "Mines-Ponts": "Mines Paris, boulevard Saint-Michel", "Centrale-Supélec": "Ancien campus de Centrale, Châtenay-Malabry", "CCINP": "ENSEEIHT, Toulouse INP (école du concours CCINP)", "e3a-Polytech": "Polytech Nice Sophia" };
-const wsrc = (f, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=${w}`;
-const wimg = (f, eager) => `<img src="${wsrc(f, 1600)}" srcset="${wsrc(f, 800)} 800w, ${wsrc(f, 1600)} 1600w" sizes="100vw" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`;
-const wcredit = f => `<a class="wcredit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f)}" target="_blank" rel="noopener">Photo : Wikimedia Commons, licence libre (auteur et licence)</a>`;
 const ICHECK = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const tile = (href, num, title, foot, cls) => `<a class="tile${cls ? " " + cls : ""}" href="${href}">${num ? `<span class="tnum">${num}</span>` : ""}<span class="tt">${title}</span>${foot ? `<span class="tfoot">${foot}</span>` : ""}</a>`;
 /* Difficulté sur 3 étoiles, par demi-étoiles : 1 → 1, 2 → 1,5, 3 → 2, 4 → 2,5, 5 → 3 */
 const lv3 = n => Math.max(1, Math.min(3, ((n || 3) + 1) / 2));
 const lvl = n => { const v = lv3(n); return `<span class="lvl" style="--v:${v}" role="img" aria-label="Difficulté ${String(v).replace(".", ",")} sur 3"></span>`; };
@@ -143,14 +116,77 @@ const smooth = fn => {
   if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return fn();
   quietVT(document.startViewTransition(() => { fn(); }));
 };
-/* Formules trop larges : on réduit la taille au lieu d'afficher une barre de défilement */
+/* Formules trop larges : on réduit un peu ; si cela ne suffit pas, on passe à la ligne avant un signe =, ≤, ⇒…
+   En dernier recours la formule défile, elle ne devient jamais illisible. */
+const FIT_MIN = .8;
+const RELTEX = /^\\(?:leqslant|geqslant|le|ge|leq|geq|lt|gt|neq|ne|equiv|sim|simeq|approx|iff|implies|Rightarrow|Longrightarrow|Leftrightarrow|Longleftrightarrow|to|longrightarrow|rightarrow|subset|subseteq|underset|overset|xrightarrow|mathrel)(?![a-zA-Z])/;
+/* Découpe un code TeX au premier niveau (hors accolades, \left…\right et environnements). */
+function cutTex(t, plus) {
+  const P = []; let d = 0, from = 0, prevRel = false, bar = 0;
+  const cut = (i, k) => { const x = t.slice(from, i); if (x.trim()) { P.push([x, k0]); } from = i; k0 = k; }; let k0 = "";
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (c === "{" || c === "(") { d++; prevRel = false; continue; } if (c === "}" || c === ")") { d = Math.max(0, d - 1); continue; }
+    if (c === "|" && d === bar) { bar = 1 - bar; d += bar ? 1 : -1; continue; }
+    if (c === "\\") {
+      const m = t.slice(i).match(/^\\(?:[a-zA-Z]+|[\s\S])/)[0];
+      if (m === "\\left" || m === "\\begin") d++;
+      if (d === 0 && m === "\\\\") return null;
+      if (d === 0 && (m === "\\qquad" || m === "\\quad")) { cut(i, "q"); from = i + m.length; prevRel = false; }
+      else if (d === 0 && RELTEX.test(t.slice(i)) && !prevRel) { cut(i, "r"); prevRel = !/^\\(?:under|over)set|^\\x/.test(m); }
+      else if (!/^\\[,;:! ]$/.test(m)) prevRel = false;
+      if (m === "\\right" || m === "\\end") { d--; if (m === "\\right") { const n = t.slice(i + 6).match(/^\s*(?:\\[a-zA-Z]+|\\.|.)/); if (n) { i += 6 + n[0].length - 1; continue; } } }
+      i += m.length - 1; continue;
+    }
+    if (d === 0 && (c === "=" || c === "<" || c === ">") && !prevRel) { cut(i, "r"); prevRel = true; continue; }
+    if (plus && d === 0 && (c === "+" || c === "-") && !prevRel && t.slice(from, i).trim()) { cut(i, "p"); continue; }
+    if (!/\s/.test(c)) prevRel = false;
+  }
+  cut(t.length, ""); return d ? null : P;
+}
+const texLen = t => t.replace(/\\(?:left|right|displaystyle|text|mathrm|mathbf|mathbb|mathcal|operatorname|[dt]?frac|,|;|:|!)/g, "").replace(/\\[a-zA-Z]+/g, "x").replace(/[{}^_\s&]/g, "").length;
+function foldTex(t, max, plus) {
+  const one = r => {
+    const p = cutTex(r.replace(/&/g, ""), plus); if (!p || p.length < 2) return [r.includes("&") ? r : "&" + r];
+    const L = []; let head = !p[0][1] && p[1][1] === "r" && texLen(p[0][0]) < max * .4 ? p.shift()[0] : "", cur = null, n = texLen(head);
+    p.forEach(([x, k]) => { const l = texLen(x); if (cur !== null && n + l > max) { L.push(cur); cur = null; n = 2; } cur = cur === null ? (L.length ? "&" + (k === "p" ? "\\quad " : "") + x : head + "&" + x) : cur + (k === "q" ? "\\quad " : "") + x; n += l; });
+    L.push(cur); return L;
+  };
+  const m = t.trim().match(/^\\begin\{(aligned|align\*?|gathered)\}([\s\S]*)\\end\{\1\}\s*([.,;]?)$/);
+  let rows = [t.trim()], end = "";
+  if (m) { if (/\\begin|\\left(?![\s\S]*\\right)/.test(m[2])) return null; rows = m[2].split(/\\\\(?:\[[^\]]*\])?/); end = m[3]; if (rows.some(r => (r.match(/&/g) || []).length > 1)) return null; }
+  const out = rows.flatMap(one); if (out.length === rows.length) return null;
+  return `\\begin{aligned}${out.join("\\\\[5pt]")}${end}\\end{aligned}`;
+}
 function fitMath(root) {
-  (root || document).querySelectorAll('mjx-container[display="true"]').forEach(c => {
-    c.style.removeProperty("font-size");
-    const w = c.clientWidth; if (!w) return;
-    const need = c.scrollWidth; if (need <= w + 1) return;
-    c.style.setProperty("font-size", (105 * Math.max(.5, w / need * .97)).toFixed(1) + "%", "important");
+  root = root || document;
+  const fold = (c, w, need, display) => {
+    if (w / need >= FIT_MIN || !window.MathJax || !MathJax.tex2svg || c.closest(".fig")) return need;
+    const it = MathJax.startup.document.getMathItemsWithin([c])[0], t = it && it.math, n0 = need;
+    if (t) for (const [q, plus] of [[1], [.75], [1, 1], [.7, 1], [.5, 1]]) {
+      const n = foldTex(t, Math.max(8, texLen(t) * w / n0 * 1.1 * q), plus); if (!n) { if (plus) break; continue; }
+      let g; try { g = MathJax.tex2svg(n, { display }).querySelector("svg"); } catch (_) { break; }
+      if (!g || g.querySelector('[data-mml-node="merror"]')) break;
+      const old = c.querySelector("svg"); if (!c.__svg) c.__svg = old; old.replaceWith(g);
+      need = g.getBoundingClientRect().width; if (w / need >= FIT_MIN) break;
+    }
+    return need;
+  };
+  const L = [...root.querySelectorAll('mjx-container[display="true"], .formulaire mjx-container, .ttl mjx-container, .sj-t mjx-container, .prose mjx-container, .sheet mjx-container, .sbox mjx-container')];
+  L.forEach(c => { c.style.removeProperty("font-size"); c.classList.remove("defile"); if (c.__svg) { c.querySelector("svg").replaceWith(c.__svg); c.__svg = null; } });
+  /* on mesure tout, puis on corrige : évite des recalculs en chaîne */
+  L.map(c => {
+    const dis = c.getAttribute("display") === "true", g = c.querySelector("svg"); if (!g) return null;
+    let w = c.clientWidth;
+    if (!dis) { const b = c.closest("p, li, td, .sbox, .sj-t, .ttl, div"); if (!b) return null; const cs = getComputedStyle(b); w = b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); }
+    const need = g.getBoundingClientRect().width; return w > 0 && need > w + 1 ? [c, w, need, dis] : null;
+  }).filter(Boolean).forEach(([c, w, need, dis]) => {
+    need = fold(c, w, need, dis); if (need <= w + 1) return;
+    const k = Math.max(FIT_MIN * .9, w / need * .985); c.style.setProperty("font-size", (105 * k).toFixed(1) + "%", "important");
+    if (need * k > w + 1) c.classList.add("defile");
   });
+  /* étiquette d'une figure qui dépasse à droite : on la ramène */
+  root.querySelectorAll(".viz-ov > *").forEach(x => { x.style.marginLeft = ""; const d = x.getBoundingClientRect().right - x.parentElement.getBoundingClientRect().right; if (d > 0) x.style.marginLeft = -Math.ceil(d) + "px"; });
 }
 let fitT = 0;
 window.addEventListener("resize", () => { clearTimeout(fitT); fitT = setTimeout(() => fitMath(document), 150); });
@@ -160,26 +196,28 @@ window.__lemmeTypeset = () => typeset(app);
 /* ---------- Année ---------- */
 let year = "mpsi";
 try { const y = localStorage.getItem("lemme-year"); if (y in YEARS) year = y; } catch (e) {}
-const ysw = $(".yearswitch"), pill = $(".yearswitch .pill");
-function paintYear() {
-  document.documentElement.dataset.year = year;
-  $$(".yearswitch button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.year === year)));
-  const b = $(`.yearswitch button[data-year="${year}"]`);
-  if (b) { pill.style.width = b.offsetWidth + "px"; pill.style.transform = `translateX(${b.offsetLeft - 3}px)`; }
-}
-function setYear(y) { year = y; try { localStorage.setItem("lemme-year", y); } catch (e) {} paintYear(); }
-$$(".yearswitch button").forEach(b => b.addEventListener("click", () => {
-  if (b.dataset.year === year) return;
-  const m = location.hash.match(/^#c-([a-z]+)-(mpsi|mp)-\d+$/);
-  if (m) { setYear(b.dataset.year); location.hash = "s-" + m[1]; }
-  else smooth(() => { setYear(b.dataset.year); render(true); });
+function setYear(y) { year = y; try { localStorage.setItem("lemme-year", y); } catch (e) {} }
+/* Le choix Sup / Spé n'apparaît que sur les pages où il change quelque chose. */
+const yearSeg = () => `<div class="segm yr" role="group" aria-label="Année">${Object.entries(YEARS).map(([k, l]) => `<button type="button" data-year="${k}" aria-pressed="${year === k}">${l}</button>`).join("")}</div>`;
+document.addEventListener("click", ev => {
+  const b = ev.target.closest(".yr [data-year]"); if (!b || b.dataset.year === year) return;
+  setYear(b.dataset.year); const y = scrollY; render(true); scrollTo(0, y);
+  const n = $(`.yr [data-year="${year}"]`); if (n) n.focus({ preventScroll: true });
+});
+
+/* ---------- Chargement du contenu à la demande ----------
+   content/index.js donne la fiche de chaque exercice ; le texte complet arrive quand on ouvre la page. */
+const FILES = window.LEMME.FILES || [], GOT = new Map();
+const loadJs = src => new Promise((ok, ko) => { const x = document.createElement("script"); x.src = src; x.async = false; x.onload = ok; x.onerror = () => { x.remove(); ko(new Error(src)); }; document.head.append(x); });
+const missing = ids => [...new Set(ids)].filter(i => GOT.get(i) !== true).sort((a, b) => a - b);
+const loadFiles = ids => Promise.all(missing(ids).map(i => {
+  if (!GOT.has(i)) GOT.set(i, loadJs("content/" + FILES[i]).then(() => { GOT.set(i, true); }, er => { GOT.delete(i); throw er; }));
+  return GOT.get(i);
 }));
-window.addEventListener("resize", paintYear);
+const exByHash = h => { const m = h.match(/^e-([a-z0-9-]+)$/); if (!m) return null; const id = (window.LEMME.ALIAS || {})[m[1]] || m[1]; return EXERCISES.find(x => x.id === id) || null; };
 
 /* ---------- Menus ---------- */
 $("#dd-mat").innerHTML = VISIBLE.map(s => `<a href="#s-${s.id}"><b>${s.name}</b></a>`).join("");
-{ const _x = $("#foot-subj"); if (_x) _x.innerHTML = VISIBLE.map(s => `<li><a href="#s-${s.id}">${s.name}</a></li>`).join(""); }
-{ const _x = $("#credits"); if (_x) _x.textContent = "Photos : Unsplash · " + [...new Set(Object.values(PHOTOS).map(p => p[1]))].join(", "); }
 const ddBtns = $$(".dd > .navbtn");
 function closeMenus(except) { ddBtns.forEach(b => { if (b !== except) { b.setAttribute("aria-expanded", "false"); $("#" + b.getAttribute("aria-controls")).hidden = true; } }); }
 ddBtns.forEach(b => b.addEventListener("click", e => {
@@ -206,78 +244,53 @@ function chronoTick() {
 setInterval(chronoTick, 1000);
 const hintsOn = () => { try { return localStorage.getItem("lemme-hints") !== "0"; } catch (_) { return true; } };
 /* ---------- Apparence ---------- */
-const THEMES = [["auto", "Automatique", "linear-gradient(135deg,#F5F7FC 50%,#0A1230 50%)"], ["clair", "Clair", "#F5F7FC"], ["sombre", "Sombre", "#12151c"], ["papier", "Papier", "#F6F1E7"], ["synthwave", "Synthwave", "linear-gradient(135deg,#ff4fd8,#5b2bd6 55%,#1a1033)"], ["verre", "Verre", "linear-gradient(135deg,#c9d6ff,#fbd3e9)"], ["ardoise", "Tableau noir", "#22302a"]];
-{
-  const tb = $("#theme-toggle"), tp = $("#themepop");
-  const cur = () => { try { return localStorage.getItem("lemme-theme") || "auto"; } catch (_) { return "auto"; } };
-  const gs = (k, d) => { try { return localStorage.getItem(k) || d; } catch (_) { return d; } };
-  const paintT = () => { tp.innerHTML = `<p>Apparence</p>` + THEMES.map(([k, l, sw]) => `<button type="button" data-theme-k="${k}" aria-pressed="${cur() === k}"><i style="background:${sw}"></i>${l}</button>`).join("")
-    + `<p>Taille du texte</p><div class="tsize">${[["p", "A−"], ["n", "A"], ["g", "A+"]].map(([k, l]) => `<button type="button" data-size-k="${k}" aria-pressed="${gs("lemme-size", "n") === k}">${l}</button>`).join("")}</div>`
-    + `<p>Corrigé</p><button type="button" data-hints aria-pressed="${hintsOn()}"><i class="sw ${hintsOn() ? "on" : ""}"></i>Indice avant le corrigé</button>`; };
-  paintT();
-  tb.addEventListener("click", ev => { ev.stopPropagation(); const o = tp.hidden; tp.hidden = !o; tb.setAttribute("aria-expanded", String(o)); });
-  tp.addEventListener("click", ev => {
-    ev.stopPropagation();
-    const sz = ev.target.closest("[data-size-k]"); if (sz) { const k = sz.dataset.sizeK; try { localStorage.setItem("lemme-size", k); } catch (_) {} if (k === "n") delete document.documentElement.dataset.size; else document.documentElement.dataset.size = k; paintT(); return; }
-    if (ev.target.closest("[data-hints]")) { try { localStorage.setItem("lemme-hints", hintsOn() ? "0" : "1"); } catch (_) {} paintT(); return; }
-    const b = ev.target.closest("[data-theme-k]"); if (!b) return;
-    const k = b.dataset.themeK; try { localStorage.setItem("lemme-theme", k); } catch (_) {}
-    if (k === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = k;
-    paintT();
-  });
-  document.addEventListener("click", () => { tp.hidden = true; tb.setAttribute("aria-expanded", "false"); });
+const MQD = matchMedia("(prefers-color-scheme: dark)");
+const lsGet = (k, d) => { try { return localStorage.getItem(k) || d; } catch (_) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+const THEMES = [["auto", "Automatique"], ["clair", "Clair"], ["sombre", "Sombre"]];
+const themeOf = () => { const t = lsGet("lemme-theme", "auto"); return t === "sombre" || t === "synthwave" || t === "ardoise" ? "sombre" : t === "auto" ? "auto" : "clair"; };
+function applyTheme() {
+  const t = themeOf(), dk = t === "sombre" || (t === "auto" && MQD.matches);
+  document.documentElement.classList.toggle("dk", dk);
+  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = dk ? "#10141F" : "#FBFAF5";
+  window.dispatchEvent(new Event("lemme-theme"));
 }
-/* ---------- Paramètres : quelles présentations l'élève veut voir dans un exercice ---------- */
-const UIDEF = { rmots: true, rtab: true, decode: "onglets", cor: "copie", page: "colonnes", deux: true, declic: true, hs: true, trou: true, bareme: true, jury: true, phrases: true, prereq: true, annales: true, suivi: true };
-const UI = (() => { let o = {}; try { o = JSON.parse(localStorage.getItem("lemme-ui") || "{}") || {}; } catch (_) {} return Object.assign({}, UIDEF, o); })();
+MQD.addEventListener("change", applyTheme); applyTheme();
+/* Une seule présentation, la même pour tous : ces réglages internes ne sont plus proposés à l'élève. */
+const UI = { rmots: true, deux: true, declic: true, hs: true, trou: true, bareme: true, jury: true, phrases: true, annales: true, suivi: true };
 {
   const sb = $("#set-toggle"), sp = $("#setpop");
-  const AIDES = [["deux", "Ma copie / Dans ma tête", "Deux lectures du même corrigé."], ["declic", "Pourquoi j'y pense", "Le déclic de l'étape, en languette."], ["phrases", "Phrases types", "Les tournures de rédaction surlignées."], ["hs", "Indices gradués", "Trois indices, du plus vague au plus précis."], ["trou", "Étapes à trous", "Une question avant de voir le corrigé."], ["bareme", "Barème", "Les points de la question, en languette."], ["jury", "Rapport du jury", "Les erreurs qui coûtent des points."], ["prereq", "Test de prérequis", "Les notions à avoir en tête avant de commencer."], ["annales", "Annales liées", "Les questions de concours où l'outil sert."], ["suivi", "Suivi élève et parents", "Carte des chapitres dans le tableau de bord."]];
-  let view = "main";
-  const sw = (k, l, d) => `<button type="button" class="sp-sw" data-ui="${k}" role="switch" aria-checked="${!!UI[k]}"><span class="sp-l"><b>${l}</b>${d ? `<small>${d}</small>` : ""}</span><i class="tg" aria-hidden="true"></i></button>`;
-  const seg = (k, lab, os) => `<div class="sp-f"><span class="sp-t">${lab}</span><div class="sp-seg" role="radiogroup" aria-label="${lab}">${os.map(([v, l]) => `<button type="button" role="radio" data-ui="${k}" data-v="${v}" aria-checked="${UI[k] === v}">${l}</button>`).join("")}</div></div>`;
-  const back = t => `<div class="sp-h"><button type="button" class="sp-back" data-view="main" aria-label="Retour aux paramètres">‹</button><b>${t}</b></div>`;
-  const paint = () => {
-    const nOn = AIDES.filter(([k]) => UI[k]).length;
-    sp.innerHTML = view === "aides"
-      ? back("Aides à la rédaction") + `<div class="sp-b"><div class="sp-all"><button type="button" data-all="1">Tout activer</button><button type="button" data-all="0">Tout couper</button></div><div class="sp-card">${AIDES.map(([k, l, d]) => sw(k, l, d)).join("")}</div></div>`
-      : view === "keys"
-        ? back("Raccourcis clavier") + `<div class="sp-b">${KEYS.map(([g, l]) => `<p class="sp-t">${g}</p><div class="sp-card sp-keys">${l.map(([k, d]) => `<div><span>${d}</span><span>${k.split(" ").map(x => x === "à" ? x : `<kbd>${x}</kbd>`).join(" ")}</span></div>`).join("")}</div>`).join("")}</div>`
-        : `<div class="sp-h"><b>Paramètres</b><kbd title="Raccourci">S</kbd></div><div class="sp-b">`
-          + seg("cor", "Corrigé", [["copie", "Copie de concours"], ["classique", "Classique"]])
-          + seg("page", "Disposition", [["colonnes", "Colonnes"], ["reglable", "Réglable"], ["tiroir", "Tiroir"]])
-          + seg("decode", "Données et but", [["onglets", "Onglets"], ["marge", "Marge"], ["plis", "Volets"]])
-          + `<p class="sp-t">Rappels de cours</p><div class="sp-card">${sw("rmots", "Mots du corrigé cliquables")}${sw("rtab", "Languettes au bord de l'écran")}</div>`
-          + `<div class="sp-card sp-navs"><button type="button" class="sp-nav" data-view="aides"><span class="sp-l"><b>Aides à la rédaction</b><small>${nOn} sur ${AIDES.length} activées</small></span><i aria-hidden="true">›</i></button><button type="button" class="sp-nav" data-view="keys"><span class="sp-l"><b>Raccourcis clavier</b><small>Touche ? sur une page d'exercice</small></span><i aria-hidden="true">›</i></button></div></div>`;
-  };
-  if (sb && sp) {
-    paint();
-    sb.addEventListener("click", ev => { ev.stopPropagation(); const o = sp.hidden; if (o) { view = "main"; paint(); } sp.hidden = !o; sb.setAttribute("aria-expanded", String(o)); const tp = $("#themepop"); if (tp) tp.hidden = true; });
-    sp.addEventListener("click", ev => {
-      ev.stopPropagation();
-      const vw = ev.target.closest("[data-view]"); if (vw) { view = vw.dataset.view; paint(); const f = $("button", sp); if (f) f.focus(); return; }
-      const al = ev.target.closest("[data-all]");
-      const b = ev.target.closest("[data-ui]"); if (!b && !al) return;
-      if (al) AIDES.forEach(([k]) => { UI[k] = al.dataset.all === "1"; });
-      else { const k = b.dataset.ui; UI[k] = b.dataset.v !== undefined ? b.dataset.v : !UI[k]; }
-      try { localStorage.setItem("lemme-ui", JSON.stringify(UI)); } catch (_) {}
-      paint(); const hh = location.hash.slice(1); if (/^e-/.test(hh)) uiRefresh(); else if (hh === "tableau") render(true);
-    });
-    $("#theme-toggle").addEventListener("click", () => { sp.hidden = true; sb.setAttribute("aria-expanded", "false"); });
-    document.addEventListener("click", () => { sp.hidden = true; sb.setAttribute("aria-expanded", "false"); });
-  }
+  const seg = (key, lab, cur, os) => `<div class="sp-f"><span>${lab}</span><div class="segm" role="group" aria-label="${lab}">${os.map(([v, l]) => `<button type="button" data-set="${key}" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`).join("")}</div></div>`;
+  const paint = () => { sp.innerHTML = seg("lemme-theme", "Apparence", themeOf(), THEMES) + seg("lemme-size", "Taille du texte", lsGet("lemme-size", "n"), [["p", "Petite"], ["n", "Normale"], ["g", "Grande"]]) + seg("lemme-hints", "Avant le corrigé", hintsOn() ? "1" : "0", [["1", "Un indice"], ["0", "Rien"]]) + `<button type="button" class="lk" data-keys-open>Raccourcis clavier</button>`; };
+  const close = () => { sp.hidden = true; sb.setAttribute("aria-expanded", "false"); };
+  sb.addEventListener("click", ev => { ev.stopPropagation(); closeMenus(); const o = sp.hidden; paint(); sp.hidden = !o; sb.setAttribute("aria-expanded", String(o)); });
+  sp.addEventListener("click", ev => {
+    ev.stopPropagation();
+    if (ev.target.closest("[data-keys-open]")) { close(); openKeys(); return; }
+    const b = ev.target.closest("[data-set]"); if (!b) return;
+    const k = b.dataset.set, v = b.dataset.v; lsSet(k, v);
+    if (k === "lemme-theme") applyTheme();
+    if (k === "lemme-size") { if (v === "n") delete document.documentElement.dataset.size; else document.documentElement.dataset.size = v; }
+    paint(); const n = $(`[data-set="${k}"][data-v="${v}"]`, sp); if (n) n.focus();
+  });
+  document.addEventListener("click", close);
 }
 
 /* ---------- Recherche ---------- */
 const sbar = $("#searchbar"), stog = $("#search-toggle"), q = $("#q"), results = $("#results");
-stog.addEventListener("click", () => { const o = sbar.hidden; sbar.hidden = !o; stog.setAttribute("aria-expanded", String(o)); if (o) q.focus(); });
+const sOpen = o => { sbar.classList.toggle("open", o); stog.setAttribute("aria-expanded", String(o)); };
+stog.addEventListener("click", ev => { ev.stopPropagation(); const o = !sbar.classList.contains("open"); sOpen(o); if (o) q.focus(); });
+/* Les mots des énoncés arrivent au premier clic dans la recherche. */
+let searchAsked = false;
+const askSearch = () => { if (searchAsked) return; searchAsked = true; loadJs(document.body.dataset.search).then(() => { INDEX = null; SUJ = null; if (q.value.trim()) q.dispatchEvent(new Event("input")); const t = $("[data-tq]"); if (t && t.value.trim()) t.dispatchEvent(new Event("input")); }, () => { searchAsked = false; }); };
+q.addEventListener("focus", askSearch);
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 /* Moteur de recherche : sans accents ni majuscules, début de mot suffit (« diag » trouve « diagonalisation »),
    une faute de frappe est tolérée, et le titre compte plus que le texte. */
 const STOPQ = new Set("le la les de des du un une et en au aux pour par sur dans avec qui que est sont ou on se ce cette ces son sa ses d l".split(" "));
 const qwords = s => norm(String(s || "")).split(/[^a-z0-9]+/).filter(w => w.length > 1 && !STOPQ.has(w));
 const plainOf = h => String(h || "").replace(/<[^>]+>/g, " ").replace(/\\[a-zA-Z]+/g, " ");
-function mkItem(title, body) { const tw = qwords(title), all = [...new Set(tw.concat(qwords(body)))]; return { tset: new Set(tw), toks: all, set: new Set(all) }; }
+function mkItem(title, body) { const tw = qwords(title), all = [...new Set(tw.concat(qwords(body)))]; return { tt: tw, tset: new Set(tw), toks: all, set: new Set(all) }; }
 function near(a, b) {
   if (Math.abs(a.length - b.length) > 1) return false;
   let i = 0, j = 0, d = 0;
@@ -286,6 +299,7 @@ function near(a, b) {
 }
 function wscore(it, w) {
   if (it.tset.has(w)) return 1.6;
+  if (w.length >= 3 && it.tt.some(t => t.startsWith(w))) return 1.5;
   if (it.set.has(w)) return 1.2;
   if (it.toks.some(t => t.startsWith(w))) return 1;
   if (w.length >= 5 && it.toks.some(t => t.length >= 5 && w.startsWith(t.slice(0, Math.max(5, t.length - 2))))) return .9;
@@ -308,8 +322,8 @@ let INDEX = null;
 function headIndex() {
   if (INDEX) return INDEX;
   INDEX = [];
-  SUBJECTS.forEach(s => ["mpsi", "mp"].forEach(y => (s.years[y] || []).forEach((c, i) => INDEX.push({ href: `#c-${s.id}-${y}-${i}`, label: c.t, meta: `${s.name} · ${YEARS[y]}`, it: mkItem(c.t, (c.n || "") + " " + s.name) }))));
-  EXERCISES.forEach(e => INDEX.push({ href: `#e-${e.id}`, label: e.title, meta: `${sid(e.subj).name} · ${YEARS[e.year]}`, it: mkItem(e.title, sid(e.subj).name + " " + (e.steps || []).map(st => st.t).join(" ") + " " + plainOf(e.enonce).slice(0, 1500)) }));
+  SUBJECTS.filter(s => s.id !== "annales").forEach(s => ["mpsi", "mp"].forEach(y => (s.years[y] || []).forEach((c, i) => INDEX.push({ href: `#c-${s.id}-${y}-${i}`, label: c.t, meta: `${s.name} · ${YEARS[y]}`, it: mkItem(c.t, (c.n || "") + " " + s.name) }))));
+  EXERCISES.forEach(e => { const c = e.subj === "annales" && ANN()[e.chap], m = c ? `${c.bank} ${c.annee}, ${c.epreuve}` : ""; INDEX.push({ href: `#e-${e.id}`, label: c ? c.titre : e.title, meta: c ? esc(m) : `${sid(e.subj).name} · ${YEARS[e.year]}`, it: mkItem(c ? c.titre + " " + m : e.title, sid(e.subj).name + " " + ((window.LEMME.SEARCH || {})[e.id] || "")) }); });
   return INDEX;
 }
 q.addEventListener("input", () => {
@@ -319,17 +333,17 @@ q.addEventListener("input", () => {
   results.innerHTML = hits.length ? hits.map(h => `<a href="${h.href}"><span>${esc(h.label)}</span><small>${h.meta}</small></a>`).join("") : `<p>Aucun résultat pour « ${esc(q.value)} ».</p>`;
   results.hidden = false;
 });
-results.addEventListener("click", e => { if (e.target.closest("a")) { sbar.hidden = true; stog.setAttribute("aria-expanded", "false"); q.value = ""; results.hidden = true; } });
+results.addEventListener("click", e => { if (e.target.closest("a")) { sOpen(false); q.value = ""; results.hidden = true; } });
 
 /* ---------- Composants ---------- */
 const exOf = (s, y, c) => EXERCISES.filter(e => e.subj === s && e.year === y && (c === undefined || e.chap === c));
 function crumbs(list) { return `<nav class="crumbs" aria-label="Fil d'Ariane"><a href="#accueil">Accueil</a>${list.map(c => `<span class="sep" aria-hidden="true">/</span>${c[1] ? `<a href="${c[1]}">${esc(c[0])}</a>` : `<span>${esc(c[0])}</span>`}`).join("")}</nav>`; }
-function phead({ crumb, title, meta = "", tabs = "", photo, tall, wiki }) {
-  return `<section class="phead${photo || wiki ? " has-photo" : ""}${tall ? " tall" : ""}">${wiki ? `<div class="photo">${wimg(wiki, true)}</div>${wcredit(wiki)}` : photo ? `<div class="photo">${img(photo, "100vw", true)}</div>` : ""}<div class="wrap">${crumbs(crumb)}<h1>${title}</h1>${meta ? `<div class="meta">${meta}</div>` : ""}${tabs}</div></section>`;
+function phead({ crumb, title, meta = "", tabs = "", side = "" }) {
+  return `<section class="phead"><div class="wrap">${crumbs(crumb)}<div class="ph-row"><h1>${title}</h1>${side}</div>${meta ? `<div class="meta">${meta}</div>` : ""}${tabs}</div></section>`;
 }
 function exCard(e) {
   const n = doneN(e.id);
-  return `<a class="excard${n ? " done" : ""}" href="#e-${e.id}"${e.concours ? ` data-cc="${e.concours}"` : ""}>${rib(e.level)}<b class="ttl">${ttl(e)}</b><span class="cf">${FAV.has(e.id) ? `<span class="fv" title="À revoir">${IBM}</span>` : ""}${n ? `<span class="dn">${ICHECK}Fait</span>` : ""}${lvl(e.level)}</span></a>`;
+  return `<a class="excard${n ? " done" : ""}" href="#e-${e.id}"${e.concours ? ` data-cc="${e.concours}"` : ""}><b class="ttl">${ttl(e)}</b><span class="cf">${FAV.has(e.id) ? `<span class="fv" title="À revoir">${IBM}</span>` : ""}${n ? `<span class="dn">${ICHECK}Fait</span>` : ""}${lvl(e.level)}</span></a>`;
 }
 const FAV = (() => { try { return new Set(JSON.parse(localStorage.getItem("lemme-fav") || "[]")); } catch (_) { return new Set(); } })();
 const favSave = () => { try { localStorage.setItem("lemme-fav", JSON.stringify([...FAV])); } catch (_) {} };
@@ -343,23 +357,23 @@ function diffBar(list) {
 }
 function exList(list, emptyHtml) {
   const f = byDiff(list);
-  return diffBar(list) + (f.length ? `<div class="exgrid stagger">${f.map(exCard).join("")}</div>` : empty("Rien à ce niveau", ""));
+  return diffBar(list) + (f.length ? `<div class="exgrid">${f.map(exCard).join("")}</div>` : empty("Rien à ce niveau", ""));
 }
 function plusList(list) {
   if (!list.length) return empty("Bientôt", "");
   const ids = [...new Set(list.map(e => e.plus))];
   return `<div class="plist">` + ids.map(k => {
     const parts = list.filter(e => e.plus === k), f = parts[0];
-    const nq = parts.reduce((a, e) => a + new Set(e.steps.map(st => st.q)).size, 0);
+    const nq = parts.reduce((a, e) => a + (e.nq || 0), 0);
     if (parts.length === 1) return `<a class="prow${doneN(f.id) ? " done" : ""}" href="#e-${f.id}"><span class="prt">${esc(f.title)}</span><span class="prm">${nq} questions${f.time ? " · " + f.time : ""}</span>${doneN(f.id) ? `<span class="dn">${ICHECK}</span>` : ""}${I.arrow}</a>`;
     return `<div class="pgroup"><div class="prow head"><span class="prt">${esc(f.sujet || f.title)}</span><span class="prm">${nq} questions</span></div>${parts.map(e => `<a class="prow sub${doneN(e.id) ? " done" : ""}" href="#e-${e.id}"><span class="prt">${esc(e.part)} · ${ttl(e)}</span><span class="prm">${qrange(e)}</span>${doneN(e.id) ? `<span class="dn">${ICHECK}</span>` : ""}${I.arrow}</a>`).join("")}</div>`;
   }).join("") + `</div>`;
 }
 function tabsHtml(list, cur) { if (!list.length) return ""; return `<div class="tabs" role="tablist">${list.map(t => `<button type="button" role="tab" data-tab="${t[0]}" aria-selected="${t[0] === cur}">${t[1]}${t[2] !== undefined ? `<span class="n">${t[2]}</span>` : ""}</button>`).join("")}</div>`; }
 /* Précédent / suivant : deux grands boutons, aussi au clavier (← →) */
-const METH = window.LEMME.METHODES || {};
+const METH = () => window.LEMME.METHODES || {}, METH_T = new Set(window.LEMME.METH_T || []), METH_F = window.LEMME.METH_F || [];
 /* les rappels de cours utilisés dans les exercices d'un chapitre, sans doublon */
-const chapRappels = list => [...new Set(list.flatMap(e => (e.steps || []).flatMap(st => st.rappels || [])))].filter(k => RAPPELS[k]);
+const chapRappels = list => [...new Set(list.flatMap(e => e.raps || []))];
 function pagerHtml(prev, next) {
   if (!prev && !next) return "";
   const one = (x, dir) => x ? `<a class="pager-btn ${dir}" href="${x[0]}" data-key="${dir === "prev" ? "ArrowLeft" : "ArrowRight"}"><span class="pk">${dir === "prev" ? `${I.left} Précédent` : `Suivant ${I.arrow}`}</span><span class="pt">${stt(x[1])}</span></a>` : `<span class="pager-btn off" aria-hidden="true"></span>`;
@@ -368,56 +382,48 @@ function pagerHtml(prev, next) {
 function empty(title, text) { return `<div class="empty"><b>${title}</b>${text}</div>`; }
 
 /* ---------- Pages ---------- */
+const nEx = n => n ? plural(n, "exercice") : "";
+const DOMS = ["Fondamentaux", "Algèbre", "Analyse", "Probabilités"];
+const byDom = list => { const g = {}; list.forEach((c, i) => { const k = domOf(c.t); (g[k] = g[k] || []).push({ c, i }); }); return DOMS.filter(k => g[k]).map(k => [k, g[k]]); };
 function home() {
-  const demo = EXERCISES.find(e => e.id === "ex-rc");
-  const st = demo.steps[1];
+  const m = sid("maths"), nm = EXERCISES.filter(e => e.subj === "maths").length, suj = sujList().slice(0, 6);
+  const L = DS.get("lemme-last", null), le = L && EXERCISES.find(x => x.id === L.id);
   return `
-  <section class="hero"><div class="photo">${img("hero", "100vw", true)}</div><div class="wrap">
-    <h1><span class="line"><span>Toute ta prépa,</span></span><span class="line"><span><span class="mark">corrigée</span></span></span><span class="line"><span>pas à pas</span></span></h1>
-    <p>Cours, résumés et corrigés interactifs pour la prépa scientifique, de la Sup à la Spé.</p>
-    <div class="ctas"><a class="btn btn-yellow" href="#s-maths">Explorer les matières ${I.arrow}</a><a class="btn btn-glass" href="#e-ex-recurrence">Essayer un corrigé</a></div>
-  </div></section>
-
-  <section class="sec"><div class="wrap">
-    <div class="sec-title"><h2>Les matières</h2><a href="#exercices">Tous les exercices ${I.arrow}</a></div>
-    <div class="subjects stagger">${VISIBLE.map(s => `<a class="scard" href="#s-${s.id}">${img(s.id, "(max-width:560px) 100vw, (max-width:900px) 50vw, 33vw")}<span class="in"><h3>${s.name}</h3></span></a>`).join("")}</div>
-  </div></section>
-
-  <section class="sec"><div class="wrap showcase">
-    <div>
-      <h2>Un corrigé qu'on suit, pas qu'on survole</h2>
-      <p>Chaque correction avance étape par étape, et le rappel de cours utilisé est à un clic.</p>
-      <div class="keys"><kbd>←</kbd><kbd>→</kbd><span>pour avancer ou revenir</span></div>
-      <a class="btn btn-navy" href="#e-${demo.id}">Ouvrir cet exercice ${I.arrow}</a>
+  <section class="wrap ho">
+    <div class="ho-t">
+      <h1>Le corrigé que tu aurais voulu écrire</h1>
+      <p>Cours, exercices et sujets de concours pour la prépa scientifique. Chaque question est rédigée comme sur une copie, avec la raison de chaque étape.</p>
+      <div class="ctas"><a class="btn btn-navy" href="#concours">Ouvrir un sujet de concours</a>${le ? `<a class="txl" href="#e-${le.id}" data-resume="${le.id}">Reprendre « ${ttl(le)} »</a>` : `<a class="txl" href="#s-maths">Choisir un chapitre</a>`}</div>
     </div>
-    <div class="panelbox player" aria-label="Aperçu d'un corrigé">
-      <div class="prog" aria-hidden="true">${demo.steps.map((_, k) => `<button tabindex="-1" class="${k <= 1 ? "done" : ""}"></button>`).join("")}<button tabindex="-1"></button></div>
-      <div class="step"><span class="count">Étape 2 sur ${demo.steps.length}</span><h3>${stt(st.t)}</h3><div class="prose">${st.b}</div>
-      <div class="rappels"><span class="lab">Rappels utilisés</span>${(st.rappels || []).map(r => rchip(r)).join("")}</div></div>
-    </div>
+    <article class="sheet" aria-label="Exemple de corrigé">
+      <h2>$\\sqrt2$ est irrationnel</h2>
+      <div class="ln"><p class="mn">On annonce la méthode</p><p>Raisonnons par l'absurde : supposons $\\sqrt2=\\frac pq$, fraction irréductible.</p></div>
+      <div class="ln"><p class="mn">Le carré d'un impair est impair</p><p>Alors $p^2=2q^2$. Donc $p^2$ est pair, et $p$ aussi : on écrit $p=2k$.</p></div>
+      <div class="ln"><p class="mn">Même argument que pour $p$</p><p>D'où $4k^2=2q^2$, soit $q^2=2k^2$ : $q$ est pair à son tour.</p></div>
+      <div class="ln"><p class="mn">Contradiction nommée</p><p>$p$ et $q$ sont tous deux pairs : la fraction n'était pas irréductible.</p></div>
+      <div class="sbox">$\\sqrt2\\notin\\mathbb Q$</div>
+    </article>
+  </section>
+
+  <section class="band w"><div class="wrap ho-m">
+    <div class="ho-maths"><div class="rule"><h2><a href="#s-maths">Mathématiques</a></h2><span>${nm} exercices corrigés</span>${yearSeg()}</div>
+      <div class="doms">${(g => [["Algèbre"], ["Analyse"], ["Fondamentaux", "Probabilités"]].map(col => `<div>${col.filter(k => g[k]).map(k => `<h3>${k}</h3><ul>${g[k].map(({ c, i }) => `<li><a href="#c-maths-${year}-${i}">${esc(c.t)}</a></li>`).join("")}</ul>`).join("")}</div>`).join(""))(Object.fromEntries(byDom(m.years[year])))}</div></div>
+    <div class="ho-o"><h2>Les autres matières</h2><ul>${VISIBLE.filter(x => x.id !== "maths").map(x => `<li><a href="#s-${x.id}">${x.name}</a></li>`).join("")}</ul></div>
   </div></section>
 
-  <section class="sec"><div class="wrap"><div class="band">
-    <div class="list"><h2>S'entraîner</h2><ul>
-      <li><a href="#classiques">Classiques${I.arrow}</a></li>
-      <li><a href="#dm">Devoirs maison${I.arrow}</a></li>
-      <li><a href="#kholles">Khôlles${I.arrow}</a></li>
-      <li><a href="#concours">Concours${I.arrow}</a></li>
-      <li><a href="#oral">Oraux${I.arrow}</a></li>
-    </ul></div>
-    <div class="photo">${img("oral", "(max-width:860px) 100vw, 50vw")}</div>
-  </div></div></section>`;
+  <section class="band"><div class="wrap">
+    <div class="rule"><h2><a href="#concours">Sujets de concours</a></h2><a class="txl" href="#concours">Les ${ANN().length} sujets corrigés</a></div>
+    <div class="rows">${suj.map(x => sujRow(x)).join("")}</div>
+  </div></section>`;
 }
 function wireHome() {
-  const i = $("#hq"), r = $("#hres"); if (!i) return;
-  i.addEventListener("input", () => {
-    const v = i.value.trim(); if (!v) { r.hidden = true; return; }
-    const hits = qsearch(headIndex(), v, x => x.it).list.slice(0, 8);
-    r.innerHTML = hits.length ? hits.map(h => `<a href="${h.href}"><span>${esc(h.label)}</span><small>${h.meta}</small></a>`).join("") : `<p>Rien trouvé.</p>`;
-    r.hidden = false;
-  });
   $$("[data-resume]", app).forEach(a => a.addEventListener("click", () => { try { sessionStorage.setItem("lemme-resume", a.dataset.resume); } catch (_) {} }));
 }
+/* Les sujets, du plus récent au plus ancien. Un clic ouvre directement le corrigé. */
+const sujEx = i => EXERCISES.find(e => e.subj === "annales" && e.chap === i);
+const rgE = c => { const k = ["mathem", "physique", "chimie", "si", "scienc", "info"].findIndex(x => norm(c.epreuve).startsWith(x)); return k < 0 ? 9 : k; };
+const sujList = () => { const L = ANN().map((c, i) => ({ c, i, e: sujEx(i) })), last = {}; L.forEach(x => { last[x.c.annee + x.c.bank] = x.i; }); return L.sort((a, b) => b.c.annee - a.c.annee || last[b.c.annee + b.c.bank] - last[a.c.annee + a.c.bank] || rgE(a.c) - rgE(b.c) || norm(a.c.epreuve).localeCompare(norm(b.c.epreuve))); };
+const sujRow = ({ c, i, e }, sansAn) => `<a class="sj${e && doneN(e.id) ? " done" : ""}" href="${e ? "#e-" + e.id : "#c-annales-mp-" + i}"><span class="sj-m">${esc(c.bank)}${sansAn === true ? "" : " " + c.annee}, ${esc(c.epreuve)}</span><span class="sj-t">${esc(c.titre)}</span><span class="sj-n">${e && doneN(e.id) ? `<span class="dn">${ICHECK}Fait</span>` : ""}${e ? plural(e.nq, "question") : ""}</span></a>`;
 
 /* Domaine d'un chapitre de maths, pour ranger Sup et Spé en Algèbre / Analyse / Probabilités */
 function domOf(t) {
@@ -432,16 +438,14 @@ function subjectPage(id) {
   const list = s.years[year];
   const classics = EXERCISES.filter(e => e.subj === id && e.year === year && e.classique).sort((a, b) => (b.kind === "probleme") - (a.kind === "probleme"));
   const tabs = tabsHtml([["chapitres", "Chapitres", list.length], ["classiques", "Classiques", classics.length]], subjTab);
+  const row = (c, i) => { const xs = exOf(id, year, i), n = xs.length, d = xs.filter(e => doneN(e.id)).length, r = c.r || PDFS.has(`resume-${id}-${year}-${pad(i + 1)}`) || PDFS.has(`cours-${id}-${year}-${pad(i + 1)}`); return chRow(`#c-${id}-${year}-${i}`, c.t, n ? (d ? `${d} sur ${n} faits` : nEx(n)) : r ? "Résumé" : "En préparation", !n && !r); };
   const body = subjTab === "classiques"
-    ? (classics.length ? `<div class="exgrid stagger">${classics.map(exCard).join("")}</div>` : empty("Bientôt", ` Les classiques de ${s.name.toLowerCase()} en ${YEARS[year]} sont en préparation.`))
-    : (() => { const tile = (c, i) => { const n = exOf(id, year, i).length, r = PDFS.has(`resume-${id}-${year}-${pad(i + 1)}`) || PDFS.has(`cours-${id}-${year}-${pad(i + 1)}`); const dn = n ? exOf(id, year, i).filter(e => doneN(e.id)).length : 0; return `<a class="chaptile${n || c.r || r ? "" : " soon"}" href="#c-${id}-${year}-${i}"><span class="tt">${esc(c.t)}</span>${n ? `<span class="cbar" title="${dn} sur ${n} faits"><i style="width:${Math.round(100 * dn / n)}%"></i></span>` : ""}</a>`; };
-        if (id !== "maths") return `<div class="chaptiles stagger">${list.map(tile).join("")}</div>`;
-        const G = ["Fondamentaux", "Algèbre", "Analyse", "Probabilités"], gr = {};
-        list.forEach((c, i) => { const g = domOf(c.t); (gr[g] = gr[g] || []).push(tile(c, i)); });
-        return G.filter(g => gr[g]).map(g => `<section class="dom cbox"><h2 class="cbt"><span>${g}</span><span>${gr[g].length} chapitre${gr[g].length > 1 ? "s" : ""}</span></h2><div class="chaptiles stagger">${gr[g].join("")}</div></section>`).join(""); })();
-  return phead({ crumb: [["Matières"], [s.name]], title: s.name, tabs, photo: id, tall: true })
-    + `<div class="wrap layout full">${body}</div>`;
+    ? (classics.length ? `<div class="exgrid">${classics.map(exCard).join("")}</div>` : empty("Bientôt", ` Les classiques de ${s.name.toLowerCase()} en ${YEARS[year]} sont en préparation.`))
+    : id !== "maths" ? `<div class="chl">${list.map(row).join("")}</div>`
+      : byDom(list).map(([k, l]) => `<section class="dom"><h2>${k}</h2><div class="chl">${l.map(({ c, i }) => row(c, i)).join("")}</div></section>`).join("");
+  return phead({ crumb: [[s.name]], title: s.name, tabs, side: yearSeg() }) + `<div class="wrap layout">${body}</div>`;
 }
+const chRow = (href, t, note, soon) => `<a class="chr${soon ? " soon" : ""}" href="${href}"><span class="tt">${esc(t)}</span><span class="rm">${note}</span></a>`;
 
 let chapTab = null;
 function chapterPage(id, y, i) {
@@ -459,27 +463,29 @@ function chapterPage(id, y, i) {
   } else {
     if (PDFS.has(cs)) tabs.push(["cours", "Cours"]);
     tabs.push(["resume", "Résumé"]);
-    if (id === "maths" && METH[c.t]) tabs.push(["methode", "Méthode"]);
+    if (id === "maths" && METH_T.has(c.t)) tabs.push(["methode", "Méthode"]);
     if (exs.length) tabs.push(["exercices", "Exercices", exs.length]);
     if (id === "xens") tabs.push(["plus", "Aller plus loin", new Set(plus.map(e => e.plus)).size]);
     if (chapRappels(all).length > 1) tabs.push(["formulaire", "Formulaire"], ["cartes", "Cartes"]);
     if (!chapTab || !tabs.find(t => t[0] === chapTab)) chapTab = PDFS.has(cs) ? "cours" : (PDFS.has(rs) ? "resume" : (exs.length ? "exercices" : plus.length ? "plus" : "resume"));
   }
   let body;
-  if (oral) { const ce = exs.filter(e => e.concours === chapTab); body = ce.length ? `<div class="exgrid stagger">${ce.map(exCard).join("")}</div>` : empty("Exercices en préparation", ` Les exercices ${CONC[chapTab] || ""} de ce chapitre arrivent bientôt.`); }
+  const want = missing(chapTab === "methode" ? METH_F : chapTab === "formulaire" || chapTab === "cartes" ? all.flatMap(e => e.f) : []);
+  if (want.length) { const h0 = location.hash; body = `<p class="wait">Chargement</p>`; loadFiles(want).then(() => { if (location.hash === h0) render(true); }, () => { const w = $(".wait"); if (w) w.textContent = "Le chargement a échoué. Vérifie ta connexion, puis recharge la page."; }); }
+  else if (oral) { const ce = exs.filter(e => e.concours === chapTab); body = ce.length ? `<div class="exgrid">${ce.map(exCard).join("")}</div>` : empty("Exercices en préparation", ` Les exercices ${CONC[chapTab] || ""} de ce chapitre arrivent bientôt.`); }
   else if (chapTab === "cours") body = `<div data-pdf="${cs}" data-title="Cours · ${esc(c.t)}"></div>`;
   else if (chapTab === "resume") body = c.r
     ? `<article class="panelbox resume"><p class="rs-prog"><b>Au programme</b>${esc(c.n)}</p><h2>L'essentiel</h2><div class="prose">${c.r}</div>${PDFS.has(rs) ? `<a class="btn btn-ghost btn-sm rs-dl" href="pdf/${rs}.pdf" download>${I.dl}Télécharger en PDF</a>` : ""}</article>`
     : (PDFS.has(rs) ? `<div data-pdf="${rs}" data-title="Résumé · ${esc(c.t)}"></div>` : empty("Résumé en préparation", "")) + `<p style="margin:20px 4px 0;color:var(--muted);font-size:14.5px"><b style="color:var(--ink)">Au programme :</b> ${esc(c.n)}.</p>`;
   else if (chapTab === "plus") body = plusList(plus);
-  else if (chapTab === "methode") { EXT = c.t; const mm = METH[c.t], nv = (mm.match(/<nav class="msum">[\s\S]*?<\/nav>/) || [""])[0]; body = `<article class="panelbox methode"><div class="prose">${nv}${annotate(mm.replace(nv, ""), null)}</div></article>`; }
+  else if (chapTab === "methode") { EXT = c.t; const mm = METH()[c.t], nv = (mm.match(/<nav class="msum">[\s\S]*?<\/nav>/) || [""])[0]; body = `<article class="panelbox methode"><div class="prose">${nv}${annotate(mm.replace(nv, ""), null)}</div></article>`; }
   else if (chapTab === "formulaire") body = `<div class="formulaire"><div class="fm-top"><button type="button" class="btn btn-ghost btn-sm" data-print>Imprimer</button></div>${chapRappels(all).map(k => `<section><h3>${esc(RAPPELS[k].t)}</h3><div class="body course">${aerate(RAPPELS[k].b, true)}</div></section>`).join("")}</div>`;
   else if (chapTab === "cartes") { const ks = chapRappels(all); body = `<div class="flash" data-n="${ks.length}">${ks.map((k, j) => `<button type="button" class="fcard" data-j="${j}"${j ? " hidden" : ""} aria-label="Retourner la carte"><span class="ff">${esc(RAPPELS[k].t)}<small>Clique pour voir la réponse</small></span><span class="fb body course">${aerate(RAPPELS[k].b, true)}</span></button>`).join("")}<div class="fnav"><button type="button" class="btn btn-ghost" data-fl="-1">${I.left} Précédente</button><span class="fpos">1 / ${ks.length}</span><button type="button" class="btn btn-ghost" data-fl="1">Suivante ${I.arrow}</button></div></div>`; }
   else body = exs.length ? exList(exs) : empty("Exercices en préparation", "");
   const prev = list[i - 1], next = list[i + 1];
   const pager = pagerHtml(prev && [`#c-${id}-${y}-${i - 1}`, prev.t], next && [`#c-${id}-${y}-${i + 1}`, next.t]);
   return phead({ crumb: id === "kholles" ? [["Khôlles", "#kholles"]] : s.hidden ? [parentOf(s), [s.name, homeOf(s)]] : [[s.name, `#s-${id}`], [YEARS[y]]], title: esc(c.t), meta: `<details class="chsw"><summary>Changer de chapitre</summary><ul>${list.map((x, j) => `<li><a href="#c-${id}-${y}-${j}"${j === i ? ' aria-current="page"' : ""}>${esc(x.t)}</a></li>`).join("")}</ul></details>`, tabs: oral ? tabsHtml(tabs, chapTab).replace(/data-tab="(\w+)"/g, 'data-tab="$1" data-cc="$1"') : (tabs.length > 1 ? tabsHtml(tabs, chapTab) : "") })
-    + `<div class="wrap layout full"><div>${body}${pager}</div></div>`;
+    + `<div class="wrap layout"><div>${body}${pager}</div></div>`;
 }
 
 function doneHtml(e) {
@@ -508,17 +514,6 @@ const VUE = () => { try { return localStorage.getItem("lemme-vue") || "tete"; } 
    dans le fichier de contenu (hs, bareme, prereq, themes) n'est jamais écrasé. */
 const rapTitle = id => ((RAPPELS[id] || {}).t || "").replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
 const firstPara = b => { const m = String(b || "").match(/<p>[\s\S]*?<\/p>/); return m ? m[0] : ""; };
-function baremeAuto(st) {
-  const b = st.b || "", nm = Math.floor((b.match(/\$\$/g) || []).length / 2), np = (b.match(/<p>/g) || []).length, box = /class="sbox"/.test(b);
-  const size = nm + np, ids = (st.rappels || []).filter(r => RAPPELS[r]);
-  const outil = ids.length ? `Outil du cours nommé et utilisé à bon escient : ${esc(rapTitle(ids[0]))}` : "Méthode annoncée avant de calculer";
-  const calc = "Calculs menés étape par étape, sans saut ni signe perdu";
-  const hyp = "Hypothèses vérifiées avant d'appliquer une formule ou un théorème";
-  const res = box ? "Résultat de la question énoncé clairement et encadré" : "Conclusion de la question rédigée en une phrase";
-  if (size <= 3) return { sur: 2, auto: 1, l: [[1, outil], [1, `${calc}, puis ${res.charAt(0).toLowerCase()}${res.slice(1)}`]] };
-  if (size <= 7) return { sur: 3, auto: 1, l: [[1, outil], [1, calc], [1, res]] };
-  return { sur: 4, auto: 1, l: [[1, outil], [1, hyp], [1, calc], [1, res]] };
-}
 function enrich(e) {
   if (!e || e._enr) return; e._enr = 1;
   (e.steps || []).forEach(st => {
@@ -529,30 +524,12 @@ function enrich(e) {
       const p = firstPara(st.b); if (p && plainOf(p).trim() !== plainOf(st.h).trim()) L.push(`<p><i>Début de la rédaction.</i></p>${p}`);
       if (L.length >= 2) st.hs = L;
     }
-    if (!st.bareme && st.b) st.bareme = baremeAuto(st);
   });
-  if (!e.prereq && !e.prereqAuto) {
-    const cnt = new Map(); e.steps.forEach(st => (st.rappels || []).forEach(r => RAPPELS[r] && cnt.set(r, (cnt.get(r) || 0) + 1)));
-    const ids = [...cnt.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(x => x[0]);
-    if (ids.length >= 2) e.prereqAuto = ids;
-  }
-}
-let ANNALL = null;
-function themesOf(e) {
-  if (e.themes) return e.themes;
-  if (e.subj === "annales" || e._th) return e._th || [];
-  if (!ANNALL) ANNALL = EXERCISES.filter(x => x.subj === "annales").flatMap(x => x.steps.map(st => norm(plainOf(st.t + " " + st.b))));
-  const ids = [...new Set((e.steps || []).flatMap(st => st.rappels || []))].filter(r => RAPPELS[r]);
-  const cand = [...new Set(ids.map(rapTitle).filter(t => t.length >= 6 && !/[$\\^_{}]/.test(t)))];
-  const lim = Math.max(3, Math.floor(ANNALL.length * .12));
-  e._th = cand.map(t => [t, ANNALL.reduce((a, x) => a + (x.includes(norm(t)) ? 1 : 0), 0)]).filter(([, n]) => n >= 1 && n <= lim).sort((a, b) => a[1] - b[1]).slice(0, 6).map(x => x[0]);
-  return e._th;
 }
 function stepAids(e, st, i, veil) {
-  const declic = "";
   let hint = "";
-  if (st.hs && UI.hs && hintsOn()) hint = `<div class="hints">${st.hs.map((h, k) => `<div class="hstep" data-hk="${k}" hidden><span class="hn">Indice ${k + 1}</span><div class="prose">${annotate(h, e)}</div></div>`).join("")}<button type="button" class="btn btn-ghost btn-sm hnext" data-hnext><span class="hint-ico">?</span>Indice 1 sur ${st.hs.length} <kbd>I</kbd></button></div>`;
-  else if (st.h && hintsOn()) hint = `<details class="hint"${veil ? " open" : ""}><summary><span class="hint-ico">?</span>Indice</summary><div class="prose">${annotate(st.h, e)}</div></details>`;
+  if (st.hs && UI.hs && hintsOn()) hint = `<div class="hints">${st.hs.map((h, k) => `<div class="hstep" data-hk="${k}" hidden><span class="hn">Indice ${k + 1}</span><div class="prose">${annotate(h, e)}</div></div>`).join("")}<button type="button" class="btn btn-ghost btn-sm hnext" data-hnext>Indice 1 sur ${st.hs.length}</button></div>`;
+  else if (st.h && hintsOn()) hint = `<details class="hint"${veil ? " open" : ""}><summary>Indice</summary><div class="prose">${annotate(st.h, e)}</div></details>`;
   const done = (PIL().trou || {})[e.id + ":" + i];
   const trouOn = !!(st.trou && UI.trou && !done);
   const trou = trouOn ? `<div class="trou" data-trou><p class="tk">À toi de compléter</p><div class="prose tq">${annotate(st.trou.q, e)}</div><div class="tc">${st.trou.c.map((c, k) => `<button type="button" data-tc="${k}"><kbd>${k + 1}</kbd>${c}</button>`).join("")}</div><div class="tfb prose" hidden></div><button type="button" class="linkbtn" data-tskip>Passer et voir le corrigé</button></div>` : "";
@@ -561,19 +538,16 @@ function stepAids(e, st, i, veil) {
   let body = two
     ? `<div class="vue2" role="tablist" aria-label="Lecture du corrigé"><button type="button" role="tab" data-vue-b="tete" aria-selected="${v === "tete"}">Dans ma tête <kbd>T</kbd></button><button type="button" role="tab" data-vue-b="copie" aria-selected="${v === "copie"}">Ce que j'écris sur ma copie <kbd>C</kbd></button></div><div class="prose" data-vue="tete"${v === "tete" ? "" : " hidden"}>${tete}</div><div class="prose copie-v${UI.phrases ? " ph-on" : ""}" data-vue="copie"${v === "copie" ? "" : " hidden"}>${annotate(st.copie, e)}${UI.phrases ? `<button type="button" class="linkbtn phall" data-phall>Toutes les phrases types</button>` : ""}</div>`
     : `<div class="prose">${tete}</div>`;
-  if (false) body += `<details class="bareme" open><summary>Barème de la question <span class="pts">${st.bareme.sur} points</span></summary><ul>${st.bareme.l.map(([p, t]) => `<li><b>${p} pt</b><span>${annotate(t, e)}</span></li>`).join("")}</ul></details>`;
-  if (false) body += `<div class="jury"><p class="jh">Rapport du jury <span>remarques fréquentes des correcteurs, reformulées</span></p>${st.jury.map(j => `<div class="ji"><p class="je">${annotate(j.e, e)}</p><p class="jp">${annotate(j.p, e)}</p></div>`).join("")}</div>`;
   const hide = trouOn || veil;
-  body = hide ? `${trouOn ? "" : `<button type="button" class="btn btn-ghost reveal" data-reveal>Voir le corrigé</button>`}<div class="veiled" hidden>${body}</div>` : body;
-  const raps = (st.rappels || []).length ? `<details class="fold fold-sm"><summary>Rappels utilisés (${st.rappels.length})</summary><div class="rappels">${st.rappels.map(r => rchip(r, e)).join("")}</div></details>` : "";
-  return declic + hint + trou + body + raps;
+  body = hide ? `${trouOn ? "" : `<button type="button" class="btn btn-navy reveal" data-reveal>Voir le corrigé</button>`}<div class="veiled" hidden>${body}</div>` : body;
+  return hint + trou + body;
 }
 function bindAids(e, st, i, host, unveil) {
   const hb = $("[data-hnext]", host);
   if (hb) hb.addEventListener("click", () => {
     const next = $(".hstep[hidden]", host); if (next) next.hidden = false;
     const left = $$(".hstep[hidden]", host).length, k = st.hs.length - left;
-    if (!left) hb.remove(); else hb.innerHTML = `<span class="hint-ico">?</span>Indice ${k + 1} sur ${st.hs.length} <kbd>I</kbd>`;
+    if (!left) hb.remove(); else hb.textContent = `Indice ${k + 1} sur ${st.hs.length}`;
   });
   const tr = $("[data-trou]", host);
   if (tr) {
@@ -598,9 +572,9 @@ function bindAids(e, st, i, host, unveil) {
 }
 /* Raccourcis de la page d'exercice. Renvoie true si la touche a servi. */
 const KEYS = [
-  ["Navigation", [["← →", "étape précédente / suivante"], ["F", "mode concentration"], ["/", "chercher"], ["E", "énoncé en tiroir"], ["S", "paramètres"], ["?", "cette aide"], ["Échap", "fermer"]]],
-  ["Lire le corrigé", [["T", "« Dans ma tête »"], ["C", "« Ce que j'écris sur ma copie »"], ["V", "basculer entre les deux"], ["I", "indice suivant"], ["1 à 4", "répondre à l'étape à trous"], ["L", "phrases types"]]],
-  ["Languettes", [["R", "rappels de cours"], ["P", "pourquoi j'y pense"], ["A", "fausses pistes"], ["B", "barème"], ["J", "rapport du jury"]]],
+  ["Navigation", [["← →", "question précédente / suivante"], ["F", "mode concentration"], ["/", "chercher"], ["S", "réglages"], ["?", "cette aide"], ["Échap", "fermer"]]],
+  ["Lire le corrigé", [["I", "indice suivant"], ["R", "rappels de cours"], ["T", "« Dans ma tête »"], ["C", "« Ce que j'écris sur ma copie »"], ["1 à 4", "répondre à l'étape à trous"], ["L", "phrases types"]]],
+  ["Compléments, quand ils existent", [["P", "pourquoi j'y pense"], ["A", "fausses pistes"], ["B", "barème"], ["J", "rapport du jury"]]],
   ["Exercice", [["M", "marquer comme fait"], ["G", "garder pour plus tard"]]]
 ];
 function openKeys() {
@@ -614,9 +588,8 @@ function exKey(e) {
   if (K === "S") { const b = $("#set-toggle"); if (b) { e.preventDefault(); b.click(); return true; } }
   if (!/^e-/.test(location.hash.slice(1))) return false;
   const P = $("#player"), click = el => { if (!el) return false; e.preventDefault(); el.click(); return true; };
-  if (K === "E" && $(".split.pm-tiroir")) { e.preventDefault(); enDrawer(); return true; }
   const edge = EDGES.find(x => x[2] === K);
-  if (edge && $(`#edgetabs [data-edge="${edge[0]}"]`)) { e.preventDefault(); openEdge(edge[0]); return true; }
+  if (edge && $(`.extras [data-edge="${edge[0]}"]`)) { e.preventDefault(); openEdge(edge[0]); return true; }
   if (K === "T") return click(P && $('[data-vue-b="tete"]', P));
   if (K === "C") return click(P && $('[data-vue-b="copie"]', P));
   if (K === "V") return click(P && $('[data-vue-b][aria-selected="false"]', P));
@@ -635,60 +608,10 @@ function openPhrases(id) {
   mountDrawer(dr);
   (typeset(dr) || Promise.resolve()).then(() => { const on = $(".ph-i.on", dr); if (on) on.scrollIntoView({ block: "center" }); });
 }
-function prereqScreen(e, host, start) {
-  const qs = e.prereq, ans = [];
-  host.innerHTML = `<div class="prereq"><span class="count">Avant de commencer</span><h3>Test de prérequis</h3><p class="pl">${qs.length} questions rapides sur ce qui sert dans le corrigé. Si tu bloques, on te montre les rappels utiles.</p>${qs.map((q, k) => `<fieldset class="pq" data-pq="${k}"><legend><b>${k + 1}.</b> ${q.q}</legend><div class="tc">${q.c.map((c, j) => `<button type="button" data-pc="${j}" aria-pressed="false">${c}</button>`).join("")}</div><div class="pfb" hidden></div></fieldset>`).join("")}<div class="pres" hidden></div><div class="nav"><button type="button" class="btn btn-ghost" data-pskip>Passer le test</button><button type="button" class="btn btn-yellow" data-pgo disabled>Voir mon résultat ${I.arrow}</button></div></div>`;
-  $$("[data-pq]", host).forEach(fs => $$("[data-pc]", fs).forEach(b => b.addEventListener("click", () => {
-    if (fs.dataset.lock) return; ans[+fs.dataset.pq] = +b.dataset.pc;
-    $$("[data-pc]", fs).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    $("[data-pgo]", host).disabled = ans.filter(x => x !== undefined).length < qs.length;
-  })));
-  $("[data-pskip]", host).addEventListener("click", () => { pilSave(o => { (o.pre = o.pre || {})[e.id] = { skip: true, t: Date.now() }; }); start(); });
-  $("[data-pgo]", host).addEventListener("click", ev => {
-    const btn = ev.currentTarget;
-    if (btn.dataset.done) { start(); return; }
-    let sc = 0;
-    $$("[data-pq]", host).forEach(fs => {
-      const k = +fs.dataset.pq, q = qs[k], ok = ans[k] === q.ok; if (ok) sc++;
-      fs.dataset.lock = "1"; $$("[data-pc]", fs).forEach(x => { x.disabled = true; if (+x.dataset.pc === q.ok) x.classList.add("ok"); else if (+x.dataset.pc === ans[k]) x.classList.add("ko"); });
-      const fb = $(".pfb", fs); fb.hidden = false; fb.innerHTML = ok ? `<span class="pok">Juste.</span>` : `<span class="pko">À revoir :</span> ${rchip(q.r, e)}`;
-    });
-    pilSave(o => { (o.pre = o.pre || {})[e.id] = { s: sc, n: qs.length, t: Date.now() }; });
-    const r = $(".pres", host); r.hidden = false;
-    r.innerHTML = `<p><b>${sc} / ${qs.length}.</b> ${sc === qs.length ? "Tu as les outils : place au corrigé." : "Ouvre les rappels signalés avant de te lancer : ils servent directement dans le corrigé."}</p>`;
-    btn.dataset.done = "1"; btn.innerHTML = `Commencer le corrigé ${I.arrow}`; $("[data-pskip]", host).remove();
-  });
-  typeset(host);
-}
-function prereqAuto(e, host, start) {
-  const ids = e.prereqAuto, ans = [];
-  host.innerHTML = `<div class="prereq"><span class="count">Avant de commencer</span><h3>Ce que tu dois avoir en tête</h3><p class="pl">Pour chaque notion, dis honnêtement si tu peux l'énoncer sans regarder. Si non, ouvre le rappel : il sert directement dans le corrigé.</p>${ids.map((r, k) => `<fieldset class="pq" data-pq="${k}"><legend>${esc(RAPPELS[r].t)}</legend><div class="tc"><button type="button" data-pc="1" aria-pressed="false">Je sais l'énoncer</button><button type="button" data-pc="0" aria-pressed="false">À revoir</button></div><div class="pfb" hidden></div></fieldset>`).join("")}<div class="pres" hidden></div><div class="nav"><button type="button" class="btn btn-ghost" data-pskip>Passer</button><button type="button" class="btn btn-yellow" data-pgo disabled>Commencer le corrigé ${I.arrow}</button></div></div>`;
-  $$("[data-pq]", host).forEach(fs => $$("[data-pc]", fs).forEach(b => b.addEventListener("click", () => {
-    const k = +fs.dataset.pq, v = +b.dataset.pc; ans[k] = v;
-    $$("[data-pc]", fs).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    const fb = $(".pfb", fs); fb.hidden = false; fb.innerHTML = v ? `<span class="pok">Parfait : la rédaction du corrigé te sera familière.</span>` : `<span class="pko">À revoir :</span> ${rchip(ids[k], e)}`;
-    $("[data-pgo]", host).disabled = ans.filter(x => x !== undefined).length < ids.length;
-  })));
-  $("[data-pskip]", host).addEventListener("click", () => { pilSave(o => { (o.pre = o.pre || {})[e.id] = { skip: true, t: Date.now() }; }); start(); });
-  $("[data-pgo]", host).addEventListener("click", () => { const sc = ans.filter(x => x === 1).length; pilSave(o => { (o.pre = o.pre || {})[e.id] = { s: sc, n: ids.length, t: Date.now() }; }); start(); });
-  typeset(host);
-}
-const ANNTXT = new Map();
-function annLinks(e) {
-  const keys = themesOf(e).map(t => [t, norm(t)]);
-  return EXERCISES.filter(x => x.subj === "annales").map(x => {
-    let T = ANNTXT.get(x.id); if (!T) { T = x.steps.map(st => norm(plainOf(st.t + " " + st.b))); ANNTXT.set(x.id, T); }
-    let best = -1, bh = [], bn = 0, tot = new Set();
-    T.forEach((txt, i) => { const h = keys.filter(([, k]) => txt.includes(k)); h.forEach(([t]) => tot.add(t)); const n = h.reduce((a, [, k]) => a + txt.split(k).length - 1, 0); if (h.length > bh.length || (h.length === bh.length && n > bn)) { best = i; bh = h.map(([t]) => t); bn = n; } });
-    return { x, i: best, hit: [...tot], bh, n: bn };
-  }).filter(r => r.i >= 0).sort((a, b) => b.hit.length - a.hit.length || b.n - a.n).slice(0, 4);
-}
+/* Le même outil dans les sujets de concours : liens calculés par scripts/build-index.js. */
 function annSection(e) {
-  if (!UI.annales || !themesOf(e).length) return "";
-  const L = annLinks(e);
-  if (!L.length) return "";
-  const qlab = (x, i) => { const st = x.steps[i], q = st.q || stepQ(x, i); return q ? `Question ${q}` : `Étape ${i + 1}`; };
-  return `<section class="more annl"><h2>Ce thème dans les annales</h2><p class="annl-s">${L.length ? "Un clic t'emmène directement à la question du sujet où l'outil sert." : "Aucun sujet de concours du site n'utilise encore ces outils."}</p>${L.length ? `<div class="annl-g">${L.map(r => { const c = ANN()[r.x.chap] || {}; return `<a class="annl-i" href="#e-${r.x.id}" data-jump="${r.x.id}" data-jumpi="${r.i}"><span class="annl-e">${esc(c.epreuve || "Annale")}</span><b>${ttl(r.x)}</b><span class="annl-q">${qlab(r.x, r.i)} · ${stt(r.x.steps[r.i].t)}</span><span class="annl-k">${r.bh.map(esc).join(" · ")}</span></a>`; }).join("")}</div>` : ""}</section>`;
+  if (!e.ann || !e.ann.length) return "";
+  return `<section class="more"><h2>Ce thème dans les annales</h2><div class="rows">${e.ann.map(([id, i, qn, t]) => { const x = EXERCISES.find(y => y.id === id), c = x && ANN()[x.chap]; return c ? `<a class="sj" href="#e-${id}" data-jump="${id}" data-jumpi="${i}"><span class="sj-m">${esc(c.bank)} ${c.annee}, ${esc(c.epreuve)}</span><span class="sj-t">${stt(t)}</span><span class="sj-n">${qn == null ? "" : "Question " + qn}</span></a>` : ""; }).join("")}</div></section>`;
 }
 function suiviHtml(M) {
   const conf = DS.get("lemme-conf", {}), pil = PIL();
@@ -709,14 +632,6 @@ function suiviHtml(M) {
   const resume = `Cette semaine : ${wk} exercice${wk > 1 ? "s" : ""} terminé${wk > 1 ? "s" : ""}.` + (good.length ? ` Chapitres solides : ${good.slice(0, 4).join(", ")}.` : "") + (bad.length ? ` À retravailler : ${bad.slice(0, 4).join(", ")}.` : "") + (pn ? ` Tests de prérequis : ${ps} bonnes réponses sur ${pn}.` : "") + (tr.length ? ` Étapes à trous : ${tok} réussie${tok > 1 ? "s" : ""} sur ${tr.length}.` : "");
   return `<section class="db-card suivi"><h2>Suivi par chapitre</h2><p class="sv-s">Vert : solide. Orange : en cours. Rouge : ressenti difficile ou exercices marqués à revoir.</p>${rows.length ? `<div class="sv-g">${rows.map(r => `<a class="sv-c sv-${r.st}" href="${r.href}"><span class="sv-t">${esc(r.t)}</span><span class="sv-m">${esc(r.s)} · ${r.n}/${r.tot} faits · ${lab[r.st]}</span></a>`).join("")}</div>` : `<p class="sv-s">La carte se remplit dès le premier exercice marqué comme fait.</p>`}
     <div class="sv-p"><h3>Résumé pour les parents</h3><p data-resume>${esc(resume)}</p><div class="sv-b"><button type="button" class="btn btn-ghost btn-sm" data-copyres>Copier le résumé</button></div></div></section>`;
-}
-const enW = () => { let f = .46; try { f = +localStorage.getItem("lemme-enw") || .46; } catch (_) {} return (Math.min(.65, Math.max(.25, f)) * 100).toFixed(1) + "%"; };
-function uiRefresh() { const i = player ? player.i : 0; render(true); if (player && i > 0) player.go(i); }
-function enDrawer(force) {
-  const sp = $(".split.pm-tiroir"); if (!sp) return;
-  const o = sp.classList.toggle("en-open", force === undefined ? !sp.classList.contains("en-open") : force);
-  const t = $("#entab"); if (t) t.setAttribute("aria-expanded", String(o));
-  if (o) $(".side-en", sp).focus({ preventScroll: true }); else if (t) t.focus({ preventScroll: true });
 }
 /* Rappels sur les mots du corrigé : le titre du rappel (« Borne supérieure », « Somme géométrique »…) est cherché dans le texte de l'étape,
    hors formules. La première occurrence devient un lien numéroté qui ouvre le rappel. */
@@ -761,11 +676,6 @@ function rapWire(e, st, host, last) {
   const ids = last || !st ? [] : (st.rappels || []).filter(r => RAPPELS[r]);
   const found = new Set();
   if (UI.rmots && ids.length) $$(".step .prose", host).filter(p => !p.closest(".hints, .hint, .trou, .declic, .jury, .bareme, .tete, .copie-v")).forEach(p => wrapTerms(p, ids, e, found));
-  const fold = $$(".step > details.fold-sm", host).find(d => /^Rappels/.test($("summary", d).textContent));
-  if (fold) {
-    if (UI.rtab) fold.remove();
-    else if (found.size) { $$(".rchip", fold).forEach(c => { if (found.has(c.dataset.r)) c.remove(); }); const left = $$(".rchip", fold).length; if (!left) fold.remove(); else $("summary", fold).textContent = `Autres rappels (${left})`; }
-  }
   edgeTabs(e, last ? {} : st || {}, ids);
 }
 /* Languettes au bord droit : Rappels, Déclic, Fausses pistes, Barème, Jury (celles qui existent pour l'étape) */
@@ -775,17 +685,17 @@ const EDGES = [
 ];
 function edgeTabs(e, st, ids) {
   EDGE = { e, st: st || {}, ids };
-  const all = [...new Set(e.steps.flatMap(x => x.rappels || []))].filter(r => RAPPELS[r]);
-  const S = EDGE.st;
-  const on = { rap: UI.rtab && all.length, declic: UI.declic && S.declic, tete: UI.deux && S.tete, bareme: UI.bareme && S.bareme, jury: UI.jury && S.jury };
-  const badge = { rap: ids.length || "", declic: "", tete: "", bareme: S.bareme ? S.bareme.sur + " pts" : "", jury: S.jury ? S.jury.length : "" };
-  let box = $("#edgetabs");
-  const list = EDGES.filter(([k]) => on[k]);
-  document.body.classList.toggle("has-edge", !!list.length);
-  if (!list.length) { if (box) box.remove(); return; }
-  if (!box) { box = document.createElement("nav"); box.id = "edgetabs"; box.setAttribute("aria-label", "Compléments de l'étape"); document.body.append(box); box.addEventListener("click", ev => { const b = ev.target.closest("[data-edge]"); if (b) openEdge(b.dataset.edge); }); }
-  box.innerHTML = list.map(([k, l, key]) => `<button type="button" class="edge edge-${k}" data-edge="${k}" title="${l} (touche ${key})" aria-label="${l}, touche ${key}"><span>${l}</span>${badge[k] !== "" ? `<b>${badge[k]}</b>` : ""}</button>`).join("");
+  const box = $("#player .extras"); if (!box) return;
+  const S = EDGE.st, all = [...new Set(e.steps.flatMap(x => x.rappels || []))].filter(r => RAPPELS[r]);
+  const L = [];
+  if (ids.length === 1) L.push(["rap", `Rappel : ${esc(RAPPELS[ids[0]].t)}`]); else if (ids.length) L.push(["rap", `Rappels de cours (${ids.length})`]); else if (all.length && !S.b) L.push(["rap", "Rappels de cours"]);
+  if (S.declic) L.push(["declic", "Pourquoi j'y pense"]);
+  if (S.tete) L.push(["tete", "Fausses pistes"]);
+  if (S.bareme) L.push(["bareme", "Barème"]);
+  if (S.jury) L.push(["jury", "Rapport du jury"]);
+  box.innerHTML = L.map(([k, l]) => `<button type="button" class="lk" data-edge="${k}">${l}</button>`).join("");
 }
+document.addEventListener("click", ev => { const b = ev.target.closest(".extras [data-edge]"); if (b) openEdge(b.dataset.edge); });
 function openEdge(k) {
   if (!EDGE) return;
   if (k === "rap") return openRapList();
@@ -821,28 +731,21 @@ function exercisePage(eid) {
   const others = EXERCISES.filter(x => x.subj === e.subj && x.id !== e.id && x.year === e.year && x.chap === e.chap).slice(0, 3);
   if (e.concours) lastConc = e.concours;
   const ann = e.subj === "annales";
-  const cr = ann ? [...bqCrumbs(c), [c.epreuve]] : e.subj === "kholles" ? [["Khôlles", "#kholles"], [c.t, `#c-${s.id}-${e.year}-${e.chap}`]] : s.hidden ? [[s.name, homeOf(s)], [c.t, `#c-${s.id}-${e.year}-${e.chap}`]].concat(e.plus ? [["Aller plus loin"], [e.part]] : []) : [[s.name, `#s-${s.id}`], [c.t, `#c-${s.id}-${e.year}-${e.chap}`]];
-  const kind = ann ? qrange(e) : e.subj === "kholles" ? "Khôlle" : e.concours ? "Oral " + CONC[e.concours] : (pb ? "Problème" : "Exercice");
-  const meta = [`<span class="k"${e.concours ? ` data-cc="${e.concours}"` : ""}>${kind}</span>`, ann ? "" : (s.hidden ? s.name : s.name + " · " + YEARS[e.year]), e.time || "", ann ? "" : lvl(e.level)].filter(Boolean).join(`<span class="dot" aria-hidden="true">·</span>`);
-  const head = `<section class="exhead"><div class="wrap wrap-wide">${crumbs(cr)}<div class="exh-row"><div class="exh-t"><h1 class="ttl">${ttl(e)}</h1><div class="exmeta">${meta}</div></div><div class="exright"><div class="donebox">${doneHtml(e)}</div><div class="exacts"><button type="button" class="ib" data-fav aria-pressed="${FAV.has(e.id)}" title="${FAV.has(e.id) ? "À revoir · clique pour retirer" : "Garder pour plus tard"}" aria-label="Garder pour plus tard">${IC.mark}</button>${ann ? `<button type="button" class="ib" data-chrono title="Chrono ${esc(c.duree || "4 h")}" aria-label="Lancer le chrono">${IC.clock}</button>` : ""}<button type="button" class="ib" data-printex title="Imprimer" aria-label="Imprimer">${IC.print}</button></div></div></div></div></section>`;
-  const segPdf = hasPdf ? `<span class="seg" role="group" aria-label="Affichage de l'énoncé"><button type="button" data-mode="interactif" aria-pressed="${enonceMode === "interactif"}">Interactif</button><button type="button" data-mode="pdf" aria-pressed="${enonceMode === "pdf"}">PDF</button></span>` : "";
-  const nDon = (d.donnees || []).length, dm = nDon || d.but ? UI.decode : "none";
-  const enHead = dm === "onglets"
-    ? `<div class="pane-h entabs-h"><h2 id="h-en" class="sr-only">Énoncé</h2><div class="entabs" role="tablist" aria-label="Énoncé et lecture guidée"><button type="button" role="tab" data-entab="e" aria-selected="true">Énoncé</button>${nDon ? `<button type="button" role="tab" data-entab="d" aria-selected="false">Données</button>` : ""}${d.but ? `<button type="button" role="tab" data-entab="b" aria-selected="false">But</button>` : ""}</div>${segPdf}</div>`
-    : `<h2 id="h-en" class="pane-h">Énoncé ${segPdf}</h2>`;
-  const enText = `<div class="prose enonce">${annotate(e.enonce, e)}</div>`;
-  const enInner = dm === "onglets"
-    ? `<div data-enpane="e">${enText}</div>${nDon ? `<div data-enpane="d" hidden><ul class="declist">${d.donnees.map(x => `<li>${x}</li>`).join("")}</ul></div>` : ""}${d.but ? `<div data-enpane="b" hidden><div class="decbut">${d.but}</div></div>` : ""}`
-    : dm === "marge"
-      ? `<div class="enmarge"><aside class="mg" aria-label="Lecture guidée">${nDon ? `<div class="mg-d"><span class="mg-t">Données</span>${d.donnees.map(x => `<p>${x}</p>`).join("")}</div>` : ""}${d.but ? `<div class="mg-b"><span class="mg-t">But</span><p>${d.but}</p></div>` : ""}</aside>${enText}</div>`
-      : enText + (dm === "plis" ? `<div class="decode">
-        ${nDon ? `<details class="fold"><summary>Ce que l'énoncé te donne</summary><ul>${d.donnees.map(x => `<li>${x}</li>`).join("")}</ul></details>` : ""}
-        ${d.but ? `<details class="fold"><summary>Ce qu'on te demande</summary><div>${d.but}</div></details>` : ""}
-      </div>` : "");
-  const enBody = `<div id="en-int" ${enonceMode === "pdf" && hasPdf ? "hidden" : ""}>${enInner}</div>
-    ${hasPdf ? `<div id="en-pdf" ${enonceMode === "pdf" ? "" : "hidden"}><div data-pdf="enonce-${e.id}" data-title="${esc(e.title)}" data-lazy="1"></div></div>` : ""}`;
-  const legend = `<span class="legend" aria-hidden="true"><span class="lg lg-n">notion de cours</span>${Object.keys(d.cles || {}).length ? `<span class="lg lg-k">mot expliqué</span>` : ""}${e.side ? `<span class="lg lg-s">donné par l'énoncé</span>` : ""}</span>`;
-  const cor = `<section class="panelbox pane-cor cor-${UI.cor}" aria-labelledby="h-cor"><h2 id="h-cor" class="pane-h cor-h"><span class="cor-lab">Corrigé</span> ${legend}${PDFS.has("corrige-" + e.id) ? `<a class="btn btn-ghost btn-sm" style="margin-left:auto" href="pdf/corrige-${e.id}.pdf" download aria-label="Télécharger le corrigé en PDF">${I.dl} PDF</a>` : ""}</h2><div id="player" class="player"></div></section>`;
+  const cr = ann ? [...bqCrumbs(c), [c.epreuve]] : e.subj === "kholles" ? [["Khôlles", "#kholles"], [c.t, `#c-${s.id}-${e.year}-${e.chap}`]] : s.hidden ? [[s.name, homeOf(s)], [c.t, `#c-${s.id}-${e.year}-${e.chap}`]].concat(e.plus ? [["Aller plus loin"], ...(e.part ? [[e.part]] : [])] : []) : [[s.name, `#s-${s.id}`], [c.t, `#c-${s.id}-${e.year}-${e.chap}`]];
+  const kind = ann ? "" : e.subj === "kholles" ? "Khôlle" : e.concours ? "Oral " + CONC[e.concours] : (pb ? "Problème" : "");
+  const meta = [ann ? `${esc(c.bank)} ${c.annee}, ${esc(c.epreuve)}` : kind, ann ? esc(c.filiere) : (s.hidden ? "" : s.name + ", " + YEARS[e.year]), e.time || "", ann ? "" : lvl(e.level)].filter(Boolean).map(x => `<span>${x}</span>`).join("");
+  const pdf = ann && c.pdf ? [c.pdf, "Sujet en PDF"] : hasPdf ? ["enonce-" + e.id, "Énoncé en PDF"] : null, cpdf = PDFS.has("corrige-" + e.id);
+  const head = `<section class="exhead"><div class="wrap">${crumbs(cr)}<div class="ph-row"><h1 class="ttl">${ttl(e)}</h1><div class="exright"><div class="donebox">${doneHtml(e)}</div><button type="button" class="ib" data-fav aria-pressed="${FAV.has(e.id)}" title="${FAV.has(e.id) ? "À revoir · clique pour retirer" : "Garder pour plus tard"}" aria-label="Garder pour plus tard">${IC.mark}</button>${ann ? `<button type="button" class="ib" data-chrono title="Chrono ${esc(c.duree || "4 h")}" aria-label="Lancer le chrono">${IC.clock}</button>` : ""}<button type="button" class="ib" data-printex title="Imprimer" aria-label="Imprimer">${IC.print}</button></div></div>
+    <div class="exmeta">${meta}${pdf ? `<a class="txl" href="pdf/${pdf[0]}.pdf" target="_blank" rel="noopener">${pdf[1]}</a>` : ""}${cpdf ? `<a class="txl" href="pdf/corrige-${e.id}.pdf" download>Corrigé en PDF</a>` : ""}</div>
+    ${ann && c.intro ? `<details class="about"><summary>À propos de ce sujet</summary><p>${c.intro}</p></details>` : ""}
+    <nav class="qn" id="qn" aria-label="${e.qnav ? "Questions" : "Étapes"}"></nav></div></section>`;
+  const nDon = (d.donnees || []).length, guide = nDon || d.but;
+  const en = `<section class="side-en" aria-labelledby="h-en" tabindex="-1"><h2 id="h-en" class="sr-only">Énoncé</h2>
+    <div class="entabs" role="tablist" aria-label="Énoncé"><button type="button" role="tab" data-entab="q" aria-selected="false" hidden></button><button type="button" role="tab" data-entab="e" aria-selected="true">${e.qnav ? "Tout l'énoncé" : "Énoncé"}</button>${guide ? `<button type="button" role="tab" data-entab="d" aria-selected="false">Données et but</button>` : ""}</div>
+    <div data-enpane="q" class="prose enonce" hidden></div>
+    <div data-enpane="e"><div class="prose enonce en-full">${annotate(e.enonce, e)}</div><button type="button" class="lk en-more" hidden>Voir tout l'énoncé</button></div>
+    ${guide ? `<div data-enpane="d" class="prose" hidden>${nDon ? `<h3>Ce que l'énoncé donne</h3><ul>${d.donnees.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}${d.but ? `<h3>Ce qu'on demande</h3><div>${d.but}</div>` : ""}</div>` : ""}</section>`;
+  const cor = `<section class="sheet pane-cor" aria-labelledby="h-cor"><h2 id="h-cor" class="sr-only">Corrigé</h2><div id="player" class="player"></div></section>`;
   const viz = [].concat(e.viz || []).map((v, k) => `<section class="panelbox" aria-labelledby="h-viz${k}"><h2 id="h-viz${k}" class="pane-h">${v.title || "Visualiser"}</h2><div id="viz${k ? k : ""}"></div></section>`).join("");
   const plab = q => (/^(Exercice|Partie|Problème|Question|Thème)/.test(q) ? "" : "Partie ") + q;
   let more;
@@ -853,37 +756,43 @@ function exercisePage(eid) {
     const card = (x, dir) => x ? `<a class="pnav ${dir}" href="#e-${x.id}"><span class="pdir">${dir === "prev" ? "← Partie précédente" : "Partie suivante →"}</span><span class="plab">${esc(plab(x.part))}</span><span class="ptt">${ttl(x)}</span></a>` : `<span class="pnav ${dir} off"><span class="pdir">${dir === "prev" ? "Début du sujet" : "Fin du sujet"}</span><a class="plab" href="${home}">Retour au sujet</a></span>`;
     more = sib.length > 1 ? `<section class="more"><h2>${esc(plab(e.part))} sur ${sib.length}</h2><div class="pnavs">${card(pv, "prev")}${card(nx, "next")}</div></section>` : "";
   } else more = others.length ? `<section class="more"><h2>Dans le même chapitre</h2><div class="exgrid">${others.map(exCard).join("")}</div></section>` : "";
-  return head + `<div class="wrap wrap-wide"><div class="ex-layout wide">
-      <div class="split pm-${UI.page}"${UI.page === "reglable" ? ` style="--enw:${enW()}"` : ""}><section class="panelbox side-en dm-${dm}" aria-labelledby="h-en" tabindex="-1">${UI.page === "tiroir" ? `<button class="iconbtn en-close" type="button" data-enclose aria-label="Fermer l'énoncé">${I.close}</button>` : ""}${enHead}${enBody}</section>${UI.page === "reglable" ? `<div class="splitter" role="separator" aria-orientation="vertical" aria-label="Largeur de l'énoncé (flèches gauche et droite)" tabindex="0"><i></i></div>` : ""}${cor}</div>
-      ${viz}${annSection(e)}${more}
-    </div></div>`;
+  return head + `<div class="wrap ex-layout"><div class="split">${en}${cor}</div>${viz}${annSection(e)}${more}</div>`;
 }
 
-let exFilter = "all";
+let exFilter = lsGet("lemme-exmat", "maths");
+const EXOPEN = (() => { try { return new Set(JSON.parse(sessionStorage.getItem("lemme-exopen") || "[]")); } catch (_) { return new Set(); } })();
 function exercisesPage(onlyClassics) {
-  const list = EXERCISES.filter(e => e.year === year && !sid(e.subj).hidden && (exFilter === "all" || e.subj === exFilter) && (!onlyClassics || e.classique));
-  const title = onlyClassics ? "Classiques" : "Exercices corrigés";
-  return phead({ crumb: [[title]], title })
-  + `<div class="wrap layout full"><div>
-    <div class="filters" role="group" aria-label="Filtrer par matière"><button type="button" class="chip" data-f="all" aria-pressed="${exFilter === "all"}">Toutes</button>${VISIBLE.map(s => `<button type="button" class="chip" data-f="${s.id}" aria-pressed="${exFilter === s.id}">${s.name}</button>`).join("")}</div>
-    ${list.length ? exList(list) : empty("Rien pour l'instant", ` Essaie une autre matière ou passe en ${year === "mpsi" ? "Spé" : "Sup"}.`)}
-  </div></div>`;
+  const s = sid(exFilter) || sid("maths"), list = EXERCISES.filter(e => e.year === year && e.subj === s.id && (!onlyClassics || e.classique)), f = byDiff(list);
+  const chips = `<div class="segm big" role="group" aria-label="Matière">${VISIBLE.map(x => `<button type="button" data-f="${x.id}" aria-pressed="${s.id === x.id}">${x.short || x.name}</button>`).join("")}</div>`;
+  const none = empty("Rien pour l'instant", ` Essaie une autre matière ou passe en ${year === "mpsi" ? "Spé" : "Sup"}.`);
+  const ch = (c, i) => { const xs = f.filter(e => e.chap === i); if (!xs.length) return ""; const k = `${s.id}-${year}-${i}`, d = xs.filter(e => doneN(e.id)).length, o = EXOPEN.has(k); return `<details class="exch" data-exch="${k}"${o ? " open" : ""}><summary><span class="tt">${esc(c.t)}</span><span class="rm">${d ? `${d} sur ${xs.length} faits` : nEx(xs.length)}</span></summary><div class="exgrid">${o ? xs.map(exCard).join("") : ""}</div></details>`; };
+  const L = s.years[year] || [];
+  const groups = s.id === "maths" ? byDom(L).map(([k, l]) => { const h = l.map(({ c, i }) => ch(c, i)).join(""); return h ? `<section class="dom"><h2>${k}</h2>${h}</section>` : ""; }).join("") : `<section class="dom">${L.map(ch).join("")}</section>`;
+  return phead({ crumb: [[onlyClassics ? "Classiques" : "Exercices corrigés"]], title: onlyClassics ? "Classiques" : "Exercices corrigés", side: yearSeg() })
+    + `<div class="wrap layout">${chips}${list.length ? diffBar(list) + (f.length ? (onlyClassics ? `<div class="exgrid">${f.map(exCard).join("")}</div>` : groups) : empty("Rien à ce niveau", "")) : none}</div>`;
 }
+document.addEventListener("toggle", ev => {
+  const d = ev.target; if (!d.matches || !d.matches("[data-exch]")) return;
+  const k = d.dataset.exch; if (d.open) EXOPEN.add(k); else EXOPEN.delete(k);
+  try { sessionStorage.setItem("lemme-exopen", JSON.stringify([...EXOPEN])); } catch (_) {}
+  const g = $(".exgrid", d); if (!d.open || g.children.length) return;
+  const [sj, y, i] = k.split("-"); g.innerHTML = byDiff(exOf(sj, y, +i)).map(exCard).join(""); typeset(g);
+}, true);
 
 let dmSel = 0;
 function dmPage() {
   if (!DM[dmSel]) dmSel = 0;
   const d = DM[dmSel], s = d && sid(d.subj);
   return phead({ crumb: [["Devoirs maison"]], title: "Devoirs maison" })
-  + `<div class="wrap layout full"><div>
+  + `<div class="wrap layout"><div>
     <div class="filters" role="group" aria-label="Choisir un devoir">${DM.map((x, k) => `<button type="button" class="chip" data-dm="${k}" aria-pressed="${k === dmSel}">${esc(x.title)} · ${YEARS[x.year]}</button>`).join("")}</div>
     ${d ? `<div data-pdf="dm-${d.subj}-${d.year}-${dmSel + 1}" data-title="${esc(d.title)} · ${s.name} ${YEARS[d.year]}"></div>
-    ${d.corrige ? `<div style="margin-top:20px"><a class="btn btn-yellow" href="#e-${d.corrige}">Voir le corrigé pas à pas ${I.arrow}</a></div>` : ""}` : ""}
+    ${d.corrige ? `<div style="margin-top:20px"><a class="btn btn-navy" href="#e-${d.corrige}">Voir le corrigé pas à pas ${I.arrow}</a></div>` : ""}` : ""}
   </div></div>`;
 }
 
 function dsPage() {
-  return phead({ crumb: [["Devoirs surveillés"]], title: "Réussir un DS" }) + `<div class="wrap layout full"><article class="prose">
+  return phead({ crumb: [["Réussir un DS"]], title: "Réussir un DS" }) + `<div class="wrap layout"><article class="prose">
     <h2>Un plan pour quatre heures</h2>
     <ul class="steps-list">
       <li><b>0 h 00 · 0 h 15</b><span>Lire tout le sujet. Repérer les parties indépendantes et les questions de cours.</span></li>
@@ -898,22 +807,7 @@ function dsPage() {
 
 function khollesPage() {
   const s = sid("kholles"), list = (s && s.years[year]) || [];
-  return phead({ crumb: [["Khôlles"]], title: "Khôlles", photo: "oral" }) + `<div class="wrap layout full"><div>
-    ${list.length ? `<div class="chaptiles stagger">${list.map((c, i) => `<a class="chaptile${exOf("kholles", year, i).length ? "" : " soon"}" href="#c-kholles-${year}-${i}"><span class="tt">${esc(c.t)}</span>${I.arrow}</a>`).join("")}</div>` : empty("Bientôt", "")}
-  </div></div>`;
-}
-
-function concoursPage(f) {
-  if (f) curFil = f;
-  if (!f) return phead({ crumb: [["Concours"]], title: "Préparer les écrits" }) + `<div class="wrap layout full"><div>
-    <h2 class="pick-h">Choisis ta filière</h2>
-    <div class="filpick">${Object.keys(FILE).map(k => `<a class="filcard" href="#concours-${k}"><b>${FILE[k]}</b>${I.arrow}</a>`).join("")}</div>
-  </div></div>`;
-  const seg = `<div class="filseg" role="group" aria-label="Filière">${Object.keys(FILE).map(k => `<a href="#concours-${k}"${k === f ? ' aria-current="page"' : ""}>${FILE[k]}</a>`).join("")}</div>`;
-  return phead({ crumb: [["Concours", "#concours"], [FILE[f]]], title: `Écrits · ${FILE[f]}` }) + `<div class="wrap layout full"><div>
-    ${seg}
-    <div class="banklist">${BANKS.filter(b => b.fil ? b.fil === f : f !== "ect").map(b => { const n = sujetsOf(b.name, f).length; return n ? `<a class="bkrow" href="#banque-${bslug(b.name)}-${f}"><span class="bkn">${b.name}</span>${I.arrow}</a>` : `<div class="bkrow off"><span class="bkn">${b.name}</span><span class="bks">Bientôt</span></div>`; }).join("")}</div>
-  </div></div>`;
+  return phead({ crumb: [["Khôlles"]], title: "Khôlles", side: yearSeg() }) + `<div class="wrap layout">${list.length ? `<div class="chl">${list.map((c, i) => { const n = exOf("kholles", year, i).length; return chRow(`#c-kholles-${year}-${i}`, c.t, n ? nEx(n) : "En préparation", !n); }).join("")}</div>` : empty("Bientôt", "")}</div>`;
 }
 
 const bslug = n => norm(n).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -923,80 +817,24 @@ const FIL = { mp: "MP", mpi: "MPI", pc: "PC", psi: "PSI" };
 const FILE = Object.assign({}, FIL, { ect: "ECT" });
 let curFil = "mp";
 const fils = c => String(c.filiere || "").split(/\s*,\s*/);
-const filOf = c => fils(c).includes(FILE[curFil]) ? curFil : (Object.keys(FILE).find(k => fils(c).includes(FILE[k])) || "mp");
-const sujetsOf = (bank, f) => ANN().map((c, i) => ({ c, i })).filter(x => x.c.bank === bank && (!f || fils(x.c).includes(FILE[f])));
 const qrange = e => { const q = e.steps.map(st => st.q).filter(Boolean); return q.length ? `Q${Math.min(...q)} à Q${Math.max(...q)}` : ""; };
 const MATS = ["Mathématiques", "Physique", "Chimie", "Sciences industrielles", "Informatique", "Langues"];
 const matOf = c => MATS.find(m => norm(c.epreuve).startsWith(norm(m).slice(0, 6))) || "Autres";
-function byYearMat(list) {
-  const years = [...new Set(list.map(x => x.c.annee))].sort((a, b) => b - a);
-  return years.map(y => {
-    const ly = list.filter(x => x.c.annee === y);
-    const mats = [...MATS, "Autres"].filter(m => ly.some(x => matOf(x.c) === m));
-    return `<section class="yblock"><h2 class="ytitle">${y}</h2>${mats.map(m => `<div class="mblock"><h3 class="mtitle">${m}</h3><div class="tiles ann vault stagger">${ly.filter(x => matOf(x.c) === m).map(({ c, i }) => tile(`#c-annales-mp-${i}`, esc(c.epreuve), esc(c.titre), esc(c.filiere))).join("")}</div></div>`).join("")}</section>`;
-  }).join("");
-}
-function bqCrumbs(c) {
-  const f = filOf(c), sl = bslug(c.bank), mi = [...MATS, "Autres"].indexOf(matOf(c));
-  return [["Concours", "#concours"], [FILE[f], "#concours-" + f], [c.bank, `#bq/${sl}/${f}`], [matOf(c), `#bq/${sl}/${f}/${mi}`], [String(c.annee), `#bq/${sl}/${f}/${mi}/${c.annee}`]];
-}
-function banquePage(slug, f, mi, year) {
-  const b = BANKS.find(x => bslug(x.name) === slug); if (!b) return notFound();
-  if (f) curFil = f;
-  const fk = f || "tous";
-  const list = sujetsOf(b.name, f);
-  const ALLM = [...MATS, "Autres"];
-  const m = mi == null ? null : ALLM[mi];
-  const base = `#bq/${slug}/${fk}`;
-  const crumb = [["Concours", "#concours"]].concat(f ? [[FILE[f], "#concours-" + f]] : []).concat([[b.name, m ? base : null]]).concat(m ? [[m, year ? `${base}/${mi}` : null]] : []).concat(year ? [[String(year)]] : []).map(x => x[1] ? x : [x[0]]);
-  const ph = phead({ crumb, title: esc(b.name), meta: `<span class="tag y">Écrits</span>${f ? `<span class="tag">Filière ${FILE[f]}</span>` : ""}${m ? `<span class="tag">${m}</span>` : ""}${year ? `<span class="tag">${year}</span>` : ""}` });
-  let body;
-  if (!list.length) body = empty("Bientôt", f ? ` Pas encore de sujet ${b.name} corrigé en ${FILE[f]}.` : "");
-  else if (!m) {
-    const mats = ALLM.map((x, k) => ({ x, k, n: list.filter(e => matOf(e.c) === x).length })).filter(o => o.n);
-    body = `<h2 class="steph">Choisis la matière</h2><div class="tiles vault stagger">${mats.map(o => tile(`${base}/${o.k}`, "Matière", o.x, plural(o.n, "sujet"))).join("")}</div>`;
-  } else {
-    const lm = list.filter(e => matOf(e.c) === m);
-    if (!year) {
-      const years = [...new Set(lm.map(e => e.c.annee))].sort((a, c) => c - a);
-      body = `<h2 class="steph">${m} : choisis l'année</h2><div class="tiles vault stagger">${years.map(y => tile(`${base}/${mi}/${y}`, "Session", String(y), plural(lm.filter(e => e.c.annee === y).length, "sujet"))).join("")}</div>`;
-    } else {
-      const ly = lm.filter(e => e.c.annee === year);
-      body = ly.length ? `<h2 class="steph">${m} · ${year}</h2><div class="tiles ann vault stagger">${ly.map(({ c, i }) => tile(`#c-annales-mp-${i}`, esc(c.epreuve), esc(c.titre), esc(c.filiere))).join("")}</div>` : empty("Aucun sujet", "");
-    }
-  }
-  return ph + `<div class="wrap layout full"><div>
-    ${f ? "" : `<div class="filters" role="group" aria-label="Filière">${Object.keys(FILE).map(k => `<a class="chip" href="#banque-${slug}-${k}">${FILE[k]}</a>`).join("")}</div>`}
-    ${body}
-  </div></div>`;
-}
+const bqCrumbs = c => [["Sujets de concours", "#concours"], [c.bank, "#banque-" + bslug(c.bank)]];
+/* Fiche d'un sujet : elle ne sert que si le corrigé n'est pas encore en ligne. */
 function sujetPage(i) {
   const c = ANN()[i]; if (!c) return notFound();
-  const parts = exOf("annales", "mp", i);
-  return phead({ crumb: bqCrumbs(c).concat([[c.epreuve]]), title: esc(c.titre), meta: `<span class="tag y">${esc(c.bank)} ${c.annee}</span><span class="tag">${esc(c.epreuve)} · ${esc(c.filiere)}</span><span class="tag">${esc(c.duree)}</span>` }) + `<div class="wrap layout full"><div>
-    <p class="sj-intro">${c.intro}</p>
-    <div class="sj-go">${parts.map(e => `<a class="btn btn-yellow" href="#e-${e.id}">Ouvrir le sujet et son corrigé ${I.arrow}</a>${doneN(e.id) ? `<span class="tdone">${ICHECK}Fait</span>` : ""}`).join("")}</div>
-    ${c.pdf ? `<details class="sj-pdf"><summary><span>Voir le sujet original</span><small>PDF · ${esc(c.bank)} ${c.annee}</small></summary><div data-pdf="${c.pdf}" data-title="${esc(c.bank)} ${c.annee} · ${esc(c.epreuve)} ${esc(c.filiere)}" data-lazy="1"></div><a class="btn btn-ghost btn-sm" href="pdf/${c.pdf}.pdf" download>${I.dl}Télécharger le sujet</a></details>` : ""}
-  </div></div>`;
+  return phead({ crumb: bqCrumbs(c), title: esc(c.titre), meta: `${esc(c.bank)} ${c.annee}, ${esc(c.epreuve)}` }) + `<div class="wrap layout"><p class="sj-intro">${c.intro || ""}</p>${empty("Corrigé en préparation", "")}</div>`;
 }
 
 function oralPage() {
-  return phead({ crumb: [["Oraux"]], title: "Réussir les oraux", photo: "oral" }) + `<div class="wrap layout full"><div>
-    <div class="filpick oral-pick">
-      <a class="filcard" href="#oraux-maths"><b>Mathématiques</b>${I.arrow}</a>
-      <div class="filcard off"><b>Physique</b><span>Bientôt</span></div>
-      <div class="filcard off"><b>Python</b><span>Bientôt</span></div>
-      <div class="filcard off"><b>TIPE</b><span>Bientôt</span></div>
-    </div>
-  </div></div>`;
+  return phead({ crumb: [["Oraux"]], title: "Oraux" }) + `<div class="wrap layout"><div class="chl one">${chRow("#oraux-maths", "Mathématiques", nEx(EXERCISES.filter(e => e.subj === "oraux").length))}${["Physique", "Python", "TIPE"].map(t => `<div class="chr soon"><span class="tt">${t}</span><span class="rm">En préparation</span></div>`).join("")}</div></div>`;
 }
 
 function orauxMathsPage() {
   const s = sid("oraux"), list = s.years.mp;
-  return phead({ crumb: [["Oraux", "#oral"], ["Mathématiques"]], title: "Oraux de mathématiques", photo: "oral" })
-  + `<div class="wrap layout full"><div>
-    <div class="chaptiles stagger">${list.map((c, i) => `<a class="chaptile${EXERCISES.some(e => e.subj === "oraux" && e.chap === i) ? "" : " soon"}" href="#c-oraux-mp-${i}"><span class="tt">${esc(c.t)}</span>${I.arrow}</a>`).join("")}</div>
-  </div></div>`;
+  return phead({ crumb: [["Oraux", "#oral"], ["Mathématiques"]], title: "Oraux de mathématiques" })
+  + `<div class="wrap layout"><div class="chl">${list.map((c, i) => { const n = exOf("oraux", "mp", i).length; return chRow(`#c-oraux-mp-${i}`, c.t, n ? nEx(n) : "En préparation", !n); }).join("")}</div></div>`;
 }
 
 function xparts(s) {
@@ -1004,25 +842,14 @@ function xparts(s) {
   s.years.mp.forEach((c, i) => { const name = c.p || s.part; let g = out.find(x => x.name === name); if (!g) out.push(g = { name, items: [] }); g.items.push({ c, i }); });
   return out;
 }
-function xpos(s, i) { const P = xparts(s); for (let g = 0; g < P.length; g++) { const j = P[g].items.findIndex(x => x.i === i); if (j >= 0) return { g, j, name: P[g].name }; } return { g: 0, j: i, name: s.part }; }
-function commandoPage() {
-  return `
-  <section class="hero hero-cmd"><div class="photo">${img("commando", "100vw", true)}</div><div class="wrap">
-    <h1><span class="line"><span>Formation</span></span><span class="line"><span><span class="mark">commando</span></span></span><span class="line"><span>X-ENS</span></span></h1>
-    <p>Les exercices les plus durs du programme, corrigés sans sauter une étape.</p>
-    <div class="ctas"><a class="btn btn-yellow" href="#xens-chapitres">Commencer l'entraînement ${I.arrow}</a><a class="btn btn-glass" href="#banque-x-ens">Les sujets X-ENS</a></div>
-  </div></section>`;
-}
-/* Les chapitres du commando, dans l'ordre : un chapitre, puis ses parties */
+/* X-ENS : un chapitre, puis ses parties */
 function commandoChaps() {
   const s = sid("xens");
-  return phead({ crumb: [["Commando X-ENS", "#commando"], ["Chapitres"]], title: "L'entraînement" }) + `<div class="wrap layout full"><div class="xchaps">
-    ${xparts(s).map((g, gi) => `<section class="xch"><h2>${esc(g.name)}</h2><div class="chaptiles">${g.items.map(({ c, i }) => { const ready = exOf("xens", "mp", i).length || PDFS.has(`resume-xens-mp-${pad(i + 1)}`); return `<a class="chaptile${ready ? "" : " soon"}" href="#c-xens-mp-${i}"><span class="tt">${esc(c.t)}</span>${I.arrow}</a>`; }).join("")}</div></section>`).join("")}
-  </div></div>`;
+  return phead({ crumb: [["X-ENS"]], title: "Exercices X-ENS", meta: "Les exercices les plus durs du programme, corrigés sans sauter une étape.", side: `<a class="txl" href="#banque-x-ens">Les sujets X-ENS</a>` }) + `<div class="wrap layout">${xparts(s).map(g => `<section class="dom"><h2>${esc(g.name)}</h2><div class="chl">${g.items.map(({ c, i }) => { const n = exOf("xens", "mp", i).length; return chRow(`#c-xens-mp-${i}`, c.t, n ? nEx(n) : "En préparation", !n); }).join("")}</div></section>`).join("")}</div>`;
 }
 
 function notFound() {
-  return phead({ crumb: [["Page introuvable"]], title: "Cette page n'existe pas" }) + `<div class="wrap layout full"><div><a class="btn btn-yellow" href="#accueil">Retour à l'accueil</a></div></div>`;
+  return phead({ crumb: [["Page introuvable"]], title: "Cette page n'existe pas" }) + `<div class="wrap layout"><div><a class="btn btn-navy" href="#accueil">Retour à l'accueil</a></div></div>`;
 }
 
 /* ---------- Rappels de cours ---------- */
@@ -1255,7 +1082,9 @@ function promote(inner, tag, strong) {
     let t = parts[k]; if (!t) continue;
     if (t[0] === "<") { if (!/^<br\b/i.test(t)) { if (/^<\//.test(t)) depth = Math.max(0, depth - 1); else if (!/\/>$/.test(t)) depth++; } out += t; continue; }
     if (t[0] !== "$") { par = Math.max(0, par + (t.match(/\(/g) || []).length - (t.match(/\)/g) || []).length); out += t; continue; }
-    if (t[1] !== "$" && !depth && (!par || strong) && (heavy(t.slice(1, -1)) || (strong && heavyCourse(t.slice(1, -1))))) {
+    /* Hors rappels, une formule ne quitte sa phrase que si elle la termine, ou si elle est trop longue pour tenir en ligne. */
+    const tail = parts.slice(k + 1).join(""), ends = /^\s*(?:[.;:](?!\w)|$)/.test(tail.replace(/<[^>]+>/g, "")), wide = t.replace(/\\(?:d?frac|sqrt|left|right|[bB]igl?|[bB]igr?|mathrm|mathbb|operatorname|displaystyle|text|[,;!: ])/g, "").replace(/\\[a-zA-Z]+/g, "x").replace(/[{}\s_^$]/g, "").length > 52;
+    if (t[1] !== "$" && !depth && (!par || strong) && (strong || ends || wide) && (heavy(t.slice(1, -1)) || (strong && heavyCourse(t.slice(1, -1))))) {
       let f = t.slice(1, -1).trim(); const nx = parts[k + 1] || ""; const m = nx.match(/^\s*([.,;:])/);
       if (m) { f += m[1] === ":" ? "\\;:" : m[1]; parts[k + 1] = nx.slice(m[0].length); }
       out += `$$${f}$$`; continue;
@@ -1268,21 +1097,23 @@ function promote(inner, tag, strong) {
 /* Listes de résultats : « $$W_3 = …,$$ $$W_4 = …$$ » ou « $$W_3 = …, W_4 = …$$ » deviennent un bloc aligné, une égalité par ligne. */
 const RELTOK = /^(?:=|<|>|\\(?:leqslant|geqslant|leq|geq|lt|gt|sim|approx|equiv|iff|Rightarrow|Longrightarrow|to|xrightarrow)(?![a-zA-Z]))/;
 function topSplit(f) {
-  const out = []; let d = 0, a = 0;
+  const out = [], P = []; let d = 0, a = 0;
   for (let i = 0; i < f.length; i++) {
     const c = f[i];
     if (c === "\\") { if (/^\\(left|big|Big|bigg|Bigg)l?[([{|.]/.test(f.slice(i))) d++; else if (/^\\(right|big|Big|bigg|Bigg)r?[)\]}|.]/.test(f.slice(i))) d = Math.max(0, d - 1); i++; continue; }
-    if ("({[".includes(c)) d++; else if (")}]".includes(c)) d = Math.max(0, d - 1);
-    else if (c === "," && !d && f[i - 1] !== "\\") { out.push(f.slice(a, i)); a = i + 1; }
+    if (c === "{") { P.push(d); d = 0; } else if (c === "}") d = P.pop() || 0;
+    else if ("([".includes(c)) d++; else if (")]".includes(c)) d = Math.max(0, d - 1);
+    else if (c === "," && !d && !P.length && f[i - 1] !== "\\") { out.push(f.slice(a, i)); a = i + 1; }
   }
   out.push(f.slice(a)); return out.map(x => x.trim()).filter(Boolean);
 }
 function alignAmp(f) {
-  let d = 0;
+  let d = 0; const P = [];
   for (let i = 0; i < f.length; i++) {
     const c = f[i];
-    if ("({[".includes(c)) d++; else if (")}]".includes(c)) d--;
-    else if (!d && RELTOK.test(f.slice(i)) && !(c === "\\" && /^\\(?:left|right)/.test(f.slice(i)))) return f.slice(0, i) + "&" + f.slice(i);
+    if (c === "{") { P.push(d); d = 0; } else if (c === "}") d = P.pop() || 0;
+    else if ("([".includes(c)) d++; else if (")]".includes(c)) d = Math.max(0, d - 1);
+    else if (!d && !P.length && RELTOK.test(f.slice(i)) && !(c === "\\" && /^\\(?:left|right)/.test(f.slice(i)))) return f.slice(0, i) + "&" + f.slice(i);
     if (c === "\\") { const m = f.slice(i).match(/^\\[a-zA-Z]+/); if (m) i += m[0].length - 1; else i++; }
   }
   return "&" + f;
@@ -1321,6 +1152,7 @@ function aerateInner(inner, tag, strong) {
   if (/<(p|div|ol|ul|li|figure|table|pre|h\d)\b/i.test(inner)) return inner;
   const bare = inner.replace(/\$\$[\s\S]*?\$\$|\$[^$]*?\$|<[^>]+>/g, "").replace(/[\s.,;:]/g, "");
   if (!(tag === "li" && bare.length < 4)) inner = listify(promote(inner, tag, strong));
+  if (!strong) return glue(inner);
   const parts = inner.split(/(\$\$[\s\S]*?\$\$|\$[^$]*?\$|<[^>]+>)/);
   const cuts = []; let depth = 0, pos = 0;
   const startsSentence = rest => /^\s+(?=[A-ZÀ-ÖØ-Ý«(\[$<]|\d+\)|$)/.test(rest);
@@ -1350,7 +1182,7 @@ function aerateInner(inner, tag, strong) {
   return segs.length < 2 ? glue(inner) : segs.map(s => `<span class="sn">${glue(s)}</span>`).join("");
 }
 /* Une formule et la ponctuation qui la suit restent sur la même ligne. */
-const glue = h => h.replace(/(\$\$[\s\S]*?\$\$)|\$([^$]+?)\$([.,;:!?)]+)/g, (m, d, f, q) => d ? d : `<span class="nw">$${f}$${q}</span>`);
+const glue = h => h.replace(/(\$\$[\s\S]*?\$\$)|\$([^$]+?)\$([.,;:!?)]*)/g, (m, d, f, q) => d ? d : !q ? m : `<span class="nw">$${f}$${q}</span>`);
 /* « Si (i) …, (ii) …, (iii) …, alors … » devient une liste à puces. */
 function enumList(html) {
   return html.replace(/<p>([\s\S]*?)<\/p>/g, (m, inner) => {
@@ -1418,22 +1250,11 @@ function annotate(html, ex, used, strong) {
 }
 /* Lien avec l'exercice : la phrase où le mot apparaît, et les étapes qui l'utilisent */
 const curEx = () => { const m = location.hash.match(/^#e-([a-z0-9-]+)$/); return m ? EXERCISES.find(x => x.id === m[1]) : null; };
-const plainTxt = h => String(h || "").replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ");
 function stepLinks(ex, pred, label) {
   if (!ex || !ex.steps) return "";
   const ks = ex.steps.map((st, k) => pred(st) ? k : -1).filter(k => k >= 0).slice(0, 6);
   if (!ks.length) return "";
   return `<div class="here-steps"><h4>${label}</h4>${ks.map(k => { const st = ex.steps[k]; const pos = ex.qnav ? qpos(ex, k) : null; return `<button type="button" class="here-go" data-go-step="${k}">${st.q ? `Q${st.q}` : `Étape ${k + 1}`}${pos && pos[1] > 1 ? ` · étape ${pos[0]}` : ""} — ${stt(st.t)}</button>`; }).join("")}</div>`;
-}
-function excerpt(src) {
-  if (!src || src.closest(".drawer")) return null;
-  const blk = src.closest("li, p, td, .sbox, .decode > div") ; if (!blk) return null;
-  const c = blk.cloneNode(true);
-  c.querySelectorAll("button, .labo-btn, figure").forEach(x => x.remove());
-  const i = [...blk.querySelectorAll("[data-n], [data-k]")].indexOf(src);
-  const twin = i >= 0 ? c.querySelectorAll("[data-n], [data-k]")[i] : null; if (twin) twin.classList.add("here-word");
-  const w = document.createElement("div"); w.className = "here-quote"; w.appendChild(c.tagName === "LI" ? Object.assign(document.createElement("div"), { innerHTML: c.innerHTML }) : c);
-  return w;
 }
 function wireHere(dr) {
   $$("[data-go-step]", dr).forEach(b => b.addEventListener("click", () => { const k = +b.dataset.goStep; closeRappel(true); if (player && player.go) player.go(k); }));
@@ -1527,7 +1348,8 @@ function bindSrc(root) {
 
 /* Rédaction complète d'un corrigé, et sa vue en grand */
 function redaction(e) {
-  if (e.qnav) return e.steps.map((st, k) => `${k === 0 || e.steps[k - 1].q !== st.q ? `<h3 class="rq">Question ${st.q}</h3>` : ""}<p class="rt"><b>Étape ${qpos(e, k)[0]} · ${stt(st.t)}</b></p>${annotate(st.b, e)}`).join("");
+  const nu = t => stt(String(t).replace(/^\s*Q\s*\d+(?:\.\d+)?\s*[.:]\s*/, ""));
+  if (e.qnav) return e.steps.map((st, k) => { const [j, m] = qpos(e, k); return `${j === 1 ? `<h3 class="rq">Question ${st.q}</h3>` : ""}<p class="rt"><b>${m > 1 ? `Étape ${j}. ` : ""}${nu(st.t)}</b></p>${annotate(st.b, e)}`; }).join("");
   return e.steps.map((st, k) => `<p class="rt"><b>${/^\d+[a-z]?\)/.test(st.t) ? "" : k + 1 + ". "}${stt(st.t)}</b></p>${annotate(st.b, e)}`).join("");
 }
 function qpos(e, k) { const q = e.steps[k].q, same = e.steps.map((st, j) => [st, j]).filter(x => x[0].q === q); return [same.findIndex(x => x[1] === k) + 1, same.length]; }
@@ -1558,71 +1380,101 @@ function stepQ(e, i) {
   }
   return 0;
 }
+/* La raison de chaque étape passe dans la marge : « <b>Limites.</b> Par définition… » devient une note et son paragraphe. */
+function toMargin(root) {
+  $$(":scope > p, :scope > div:not(.sbox):not([class]) > p", root).forEach(p => {
+    const b = p.firstElementChild; if (!b || b.tagName !== "B" || (p.firstChild !== b && p.firstChild.textContent.trim())) return;
+    let nx = b.nextSibling, t = b.textContent.trim(); if (t.length > 90 || !nx) return;
+    if (!/[.:]$/.test(t)) { if (nx.nodeType === 3 && /^\s*[.:](\s|$)/.test(nx.data)) nx.data = nx.data.replace(/^\s*[.:]\s*/, ""); else return; }
+    if (!p.textContent.slice(b.textContent.length).trim() && !$("mjx-container, svg", p)) return;
+    b.innerHTML = b.innerHTML.replace(/\s*[.:]\s*$/, "").replace(/\s*[.:]\s*\$$/, "$");
+    const n = document.createElement("p"); n.className = "mn"; n.append(...b.childNodes); b.remove();
+    const f = p.firstChild; if (f && f.nodeType === 3) f.data = f.data.replace(/^\s+/, "").replace(/^\p{Ll}/u, c => c.toUpperCase());
+    const w = document.createElement("div"); w.className = "ln"; p.replaceWith(w); w.append(n, p);
+  });
+}
+/* Découpe l'énoncé question par question, pour n'afficher que celle qu'on lit. */
+function splitEnonce(root, e) {
+  const M = new Map(), want = new Set(e.steps.map(st => String(st.q))); let cur = null;
+  const add = (k, h) => { if (!M.has(k)) M.set(k, []); M.get(k).push(h); };
+  const num = el => { const b = $("b", el), t = b && !el.textContent.trim().indexOf(b.textContent.trim()) ? b.textContent.trim() : ""; const m = t.match(/^(?:Q(?:uestion)?\s*)?(\d+(?:\.\d+)?)(?=$|[\s.)°:a-z▷])/i); return m ? m[1] : null; };
+  const walk = el => {
+    for (const x of el.children) {
+      if (x.tagName === "OL" && !x.getAttribute("type")) {
+        const s = +(x.getAttribute("start") || 1), lis = [...x.children];
+        if (cur === null || s === +cur + 1) { lis.forEach((li, k) => { cur = String(s + k); add(cur, `<div>${li.innerHTML}</div>`); }); continue; }
+      }
+      const q = num(x);
+      if (q && want.has(q) && !M.has(q)) { cur = q; add(cur, x.outerHTML); continue; }
+      if (/^H\d$/.test(x.tagName) || x.classList.contains("pl-part") || (x.classList.contains("pl-pre") && /^\s*(?:Partie|Notations|[IVX]+[.\s])/.test(x.textContent))) { cur = null; continue; }
+      if (cur !== null) add(cur, x.outerHTML);
+    }
+  };
+  walk(root);
+  const n = [...want].filter(q => M.has(q)).length;
+  return n >= want.size * .9 ? M : null;
+}
 let player = null;
 function mountPlayer(e, host) {
   enrich(e);
-  const n = e.steps.length;
-  const all = [...new Set(e.steps.flatMap(s => s.rappels || []))];
-  const state = { i: -1 };
+  const n = e.steps.length, state = { i: -1 }, seen = new Set();
+  const qs = e.qnav ? [...new Set(e.steps.map(x => x.q))] : [];
+  const nav = $("#qn"), full = $(".en-full"), qp = $('[data-enpane="q"]'), qt = $('[data-entab="q"]');
+  const QM = e.qnav && full ? splitEnonce(full, e) : null;
+  let tab = null;
+  /* sur téléphone, un long énoncé est replié : le corrigé reste à portée de pouce */
+  const more = $(".en-more"); let court = matchMedia("(max-width: 940px)").matches;
+  const plier = () => { if (!full || !more) return; full.classList.remove("court"); const l = court && full.scrollHeight > 460; full.classList.toggle("court", l); more.hidden = !l; };
+  if (more) more.addEventListener("click", () => { court = false; plier(); });
+  const setTab = k => { $$("[data-entab]").forEach(x => x.setAttribute("aria-selected", String(x.dataset.entab === k))); $$("[data-enpane]").forEach(p => { p.hidden = p.dataset.enpane !== k; }); const p = $(`[data-enpane="${k}"]`); if (p) fitMath(p); if (k === "e") { if (tab === "e") court = false; plier(); } };
+  $$("[data-entab]").forEach(b => b.addEventListener("click", () => { tab = b.dataset.entab; setTab(tab); }));
   function intro() {
     let k = 0;
     try { if (sessionStorage.getItem("lemme-resume") === e.id) { sessionStorage.removeItem("lemme-resume"); const l = DS.get("lemme-last", null); if (l && l.id === e.id) k = Math.min(l.i, n); } } catch (_) {}
-    if ((e.prereq || e.prereqAuto) && UI.prereq && !(PIL().pre || {})[e.id] && !k) { (e.prereq ? prereqScreen : prereqAuto)(e, host, () => show(0, 1)); return; }
     show(k, 0, true);
     let jump = false; try { jump = sessionStorage.getItem("lemme-jump") === "1"; sessionStorage.removeItem("lemme-jump"); } catch (_) {}
-    if (jump) setTimeout(() => { const pb = host.closest(".panelbox"); if (pb) pb.scrollIntoView({ block: "start" }); }, 350);
+    if (jump) setTimeout(() => $(".split").scrollIntoView({ block: "start" }), 350);
   }
-  const seen = new Set();
-  function show(i, dir, quiet) { if (quiet) return showNow(i, dir, quiet); smooth(() => showNow(i, dir, quiet)); }
+  const label = k => k >= n ? "Bilan" : !e.qnav ? `Étape ${k + 1}` : e.steps[k].q !== (e.steps[state.i] || {}).q ? `Question ${e.steps[k].q}` : `Étape ${qpos(e, k)[0]}`;
+  function show(i, dir, quiet) { if (quiet || i >= n || state.i >= n) return showNow(i, dir, quiet); smooth(() => showNow(i, dir, quiet)); }
   function showNow(i, dir, quiet) {
     state.i = Math.max(0, Math.min(n, i));
-    const last = state.i === n;
-    const st = e.steps[state.i];
+    const last = state.i === n, st = e.steps[state.i];
     DS.set("lemme-last", { id: e.id, i: state.i });
     /* indices d'abord : le corrigé de l'étape reste caché tant qu'on ne l'a pas demandé */
     const veil = !last && st.h && hintsOn() && !seen.has(state.i);
-    const qs = e.qnav ? [...new Set(e.steps.map(x => x.q))] : [];
-    const curQ = last ? null : st.q;
-    const qi = qs.indexOf(curQ);
-    const copie = UI.cor === "copie";
-    const topnav = `${qs.length ? `<div class="qnav" role="group" aria-label="Aller à une question">${qs.map((q, k) => `<button type="button" data-q="${q}" class="${last || k < qi ? "done" : ""}" aria-pressed="${q === curQ}">Q${q}</button>`).join("")}<button type="button" data-go="${n}" class="qb" aria-pressed="${last}">Bilan</button></div>` : ""}
-      <div class="prog"${qs.length ? " hidden" : ""}>${Array.from({ length: n + 1 }, (_, k) => `<button type="button" class="${k <= state.i ? "done" : ""}" data-go="${k}" aria-label="${k === n ? "Bilan" : "Étape " + (k + 1)}"></button>`).join("")}</div>`;
-    host.innerHTML = `${copie ? "" : topnav}
-      <div class="stage" aria-live="polite">
-        <div class="step" style="--anim:${dir < 0 ? "stepback" : "stepin"}">
-          ${last
-            ? `<span class="count">Bilan</span><div class="redac"><div class="redac-head"><h4>La rédaction complète</h4><button class="btn btn-ghost btn-sm" type="button" data-big>${I.full} Voir en grand</button></div><div class="prose">${redaction(e)}</div></div><div class="folds">${e.piege ? `<details class="fold f-trap"><summary>Le piège</summary><div>${annotate(e.piege, e)}</div></details>` : ""}${e.methode ? `<details class="fold f-meth"><summary>La méthode</summary><div>${annotate(e.methode, e)}</div></details>` : ""}${all.length ? `<details class="fold"><summary>Tous les rappels utilisés (${all.length})</summary><div class="rappels">${all.map(r => rchip(r, e)).join("")}</div></details>` : ""}</div>`
-            : `${e.qnav ? (qpos(e, state.i)[1] > 1 ? `<span class="count">Étape ${qpos(e, state.i)[0]} / ${qpos(e, state.i)[1]}</span>` : "") : `<span class="count">${st.q ? `Question ${st.q} · ` : ""}Étape ${state.i + 1} sur ${n}</span>`}<h3>${stt(st.t)}</h3>${stepAids(e, st, state.i, veil)}`}
-        </div>
-      </div>
-      ${copie ? `<div class="nav copybar">${topnav}<span class="ccount">${last ? "Bilan" : `${state.i + 1} / ${n}`}</span><span class="cgrow"></span><button type="button" class="ckeys" data-keys aria-label="Raccourcis clavier" title="Raccourcis clavier (?)">?</button><button class="btn btn-ghost btn-sm cprev" type="button" data-step="-1" aria-label="Étape précédente" ${state.i === 0 ? "disabled" : ""}>${I.left}</button>${last ? `<button class="btn btn-navy" type="button" data-step="restart">Recommencer</button>` : `<button class="btn btn-yellow" type="button" data-step="1">${state.i === n - 1 ? "Voir le bilan" : "Étape suivante"} ${I.arrow}</button>`}</div>` : `
-      <div class="nav">
-        <button class="btn btn-ghost" type="button" data-step="-1" ${state.i === 0 ? "disabled style=\"opacity:.4;cursor:default\"" : ""}>${I.left} Précédent</button>
-        <span class="keys-hint" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> naviguer · <kbd>F</kbd> concentration · <kbd>/</kbd> chercher · <kbd>?</kbd> tous les raccourcis</span>
-        ${last ? `<button class="btn btn-navy" type="button" data-step="restart">Recommencer</button>` : `<button class="btn btn-yellow" type="button" data-step="1">${state.i === n - 1 ? "Voir le bilan" : "Étape suivante"} ${I.arrow}</button>`}
-      </div>`}`;
-    const rv = $("[data-reveal]", host); if (rv) rv.addEventListener("click", () => { seen.add(state.i); rv.remove(); const v = $(".veiled", host); v.hidden = false; const h = $(".hint", host); if (h) h.open = false; typeset(v); });
-    $$("[data-q]", host).forEach(b => b.addEventListener("click", () => { const k = e.steps.findIndex(x => String(x.q) === b.dataset.q); show(k, k >= state.i ? 1 : -1); }));
-    $$("[data-go]", host).forEach(b => b.addEventListener("click", () => show(+b.dataset.go, +b.dataset.go >= state.i ? 1 : -1)));
-    const big = $("[data-big]", host); if (big) big.addEventListener("click", () => openBig(e));
-    const kb = $("[data-keys]", host); if (kb) kb.addEventListener("click", openKeys);
-    $$("[data-step]", host).forEach(b => b.addEventListener("click", () => {
-      const v = b.dataset.step;
-      if (v === "restart") show(0, -1); else show(state.i + (+v), +v);
-    }));
-    closeTip(); bindKeys(host, e); bindSrc(host); if (!last) bindAids(e, st, state.i, host, () => { const rb = $("[data-reveal]", host); if (rb) rb.remove(); const v = $(".veiled", host); if (v && v.hidden) { seen.add(state.i); v.hidden = false; typeset(v); } }); rapWire(e, st, host, last);
-    {
-      const q = last ? 0 : stepQ(e, state.i);
-      const lis = $$(".side-en .enonce ol > li").filter(li => !li.parentElement.closest("li"));
-      const num = li => { const ol = li.parentElement; return (ol.hasAttribute("start") ? +ol.getAttribute("start") : 1) + [...ol.children].indexOf(li); };
-      lis.forEach(li => li.classList.toggle("qon", num(li) === q));
-      const on = lis.find(li => num(li) === q), box = $(".side-en");
-      if (on && box && box.scrollHeight > box.clientHeight) box.scrollTo({ top: Math.max(0, on.offsetTop - 80), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    const curQ = last ? null : st.q, qi = qs.indexOf(curQ);
+    if (nav) {
+      nav.innerHTML = (e.qnav ? qs.map((q, k) => `<button type="button" data-q="${q}" class="${last || k < qi ? "done" : ""}"${q === curQ ? ' aria-current="step"' : ""} aria-label="Question ${q}">${q}</button>`) : e.steps.map((_, k) => `<button type="button" data-go="${k}" class="${k < state.i ? "done" : ""}"${k === state.i ? ' aria-current="step"' : ""} aria-label="Étape ${k + 1}">${k + 1}</button>`)).join("") + `<button type="button" class="qb" data-go="${n}"${last ? ' aria-current="step"' : ""}>Bilan</button>`;
+      const on = $('[aria-current]', nav); if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - nav.clientWidth / 2;
     }
-    typeset(host);
+    const pos = e.qnav && !last ? qpos(e, state.i) : null;
+    host.innerHTML = `<div class="step" aria-live="polite">${last
+        ? `<h3>La rédaction complète</h3><div class="prose">${redaction(e)}</div><div class="folds">${e.piege ? `<details class="fold"><summary>Le piège</summary><div>${annotate(e.piege, e)}</div></details>` : ""}${e.methode ? `<details class="fold"><summary>La méthode</summary><div>${annotate(e.methode, e)}</div></details>` : ""}</div>`
+        : `${pos && pos[1] > 1 ? `<p class="count">Question ${curQ}, étape ${pos[0]} sur ${pos[1]}</p>` : ""}<div class="ln qt"><p class="mn qno" aria-hidden="true">${e.qnav ? curQ : state.i + 1}.</p><h3>${stt(st.t)}</h3></div>${stepAids(e, st, state.i, veil)}`}</div>
+      <div class="extras">${last ? `<button class="lk" type="button" data-big>Lire en grand</button>` : ""}</div>
+      <div class="copybar">${state.i ? `<button class="btn btn-ghost" type="button" data-step="-1">${I.left} ${label(state.i - 1)}</button>` : "<span></span>"}${last ? `<button class="btn btn-navy" type="button" data-step="restart">Recommencer</button>` : `<button class="btn btn-navy" type="button" data-step="1">${label(state.i + 1)} ${I.arrow}</button>`}</div>`;
+    const ti = $(".step .qt h3", host); if (ti && !last) ti.innerHTML = ti.innerHTML.replace(/^\s*Q\s*\d+(?:\.\d+)?\s*[.:]?\s*/, "");
+    $$(".step .prose", host).filter(p => !p.closest(".hints, .hint, .trou")).forEach(toMargin);
+    const reveal = () => { seen.add(state.i); const rb = $("[data-reveal]", host); if (rb) rb.remove(); const v = $(".veiled", host); if (v && v.hidden) { v.hidden = false; typeset(v); } $$(".hints, .hint", host).forEach(x => x.remove()); };
+    const rv = $("[data-reveal]", host); if (rv) rv.addEventListener("click", reveal);
+    $$("[data-q]", nav || host).forEach(b => b.addEventListener("click", () => { const k = e.steps.findIndex(x => String(x.q) === b.dataset.q); show(k, 1); }));
+    [nav, host].forEach(z => z && $$("[data-go]", z).forEach(b => b.addEventListener("click", () => show(+b.dataset.go, 1))));
+    const big = $("[data-big]", host); if (big) big.addEventListener("click", () => openBig(e));
+    $$("[data-step]", host).forEach(b => b.addEventListener("click", () => { const v = b.dataset.step; if (v === "restart") show(0, -1); else show(state.i + (+v), +v); }));
+    closeTip(); bindKeys(host, e); bindSrc(host); if (!last) bindAids(e, st, state.i, host, reveal); if (!last) rapWire(e, st, host, last);
+    /* l'énoncé suit la question */
+    const has = QM && !last && QM.has(String(curQ));
+    if (qt) { qt.hidden = !has; if (has) { qt.textContent = "Question " + curQ; qp.innerHTML = QM.get(String(curQ)).join(""); bindKeys(qp, e); if (!quiet) typeset(qp); } }
+    setTab(tab && tab !== "q" ? tab : has ? "q" : "e");
+    if (!has) {
+      const qn = last ? 0 : stepQ(e, state.i), lis = $$(".en-full > ol > li"), num = li => { const ol = li.parentElement; return (ol.hasAttribute("start") ? +ol.getAttribute("start") : 1) + [...ol.children].indexOf(li); };
+      lis.forEach(li => li.classList.toggle("qon", num(li) === qn));
+      const on = lis.find(li => num(li) === qn), box = $(".side-en"); if (on && box && box.scrollHeight > box.clientHeight) box.scrollTo({ top: Math.max(0, on.offsetTop - 80) });
+    }
     if (quiet) return;
-    const top = host.closest(".panelbox").getBoundingClientRect().top;
-    if (top < 72 || top > innerHeight * .6) host.closest(".panelbox").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    typeset(host); if (nav) typeset(nav);
+    const top = $(".split").getBoundingClientRect().top; if (top < 0) window.scrollTo(0, scrollY + top - 76);
   }
   player = {
     get i() { return state.i; },
@@ -1637,7 +1489,7 @@ function mountPlayer(e, host) {
   intro();
 }
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { const spp = $("#setpop"); if (spp && !spp.hidden) { spp.hidden = true; const sbt = $("#set-toggle"); sbt.setAttribute("aria-expanded", "false"); sbt.focus(); return; } if ($(".split.en-open") && !$("#drawer")) { enDrawer(false); return; } closeMenus(); closeTip(); results.hidden = true; if ($("#drawer")) popDrawer(); else if ($("#bigread")) closeBig(); return; }
+  if (e.key === "Escape") { const spp = $("#setpop"); if (spp && !spp.hidden) { spp.hidden = true; const sbt = $("#set-toggle"); sbt.setAttribute("aria-expanded", "false"); sbt.focus(); return; } closeMenus(); sOpen(false); closeTip(); results.hidden = true; if ($("#drawer")) popDrawer(); else if ($("#bigread")) closeBig(); return; }
   const t = e.target, typing = t && (t.matches("input,textarea,select") || t.isContentEditable);
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); return; }
   if (!typing && !e.altKey && !e.ctrlKey && !e.metaKey && $("#drawer") && drawerStack.length === 1) { const kd = drawerStack[0].dr.dataset.kind, hit = EDGES.find(x => x[0] === kd) || (kd === "phr" ? [0, 0, "L"] : kd === "keys" ? [0, 0, "?"] : null); if (hit && e.key.toUpperCase() === hit[2]) { e.preventDefault(); popDrawer(); return; } }
@@ -1660,7 +1512,7 @@ document.addEventListener("keydown", e => {
   if (pb) { e.preventDefault(); press(pb); setTimeout(() => { location.hash = pb.getAttribute("href"); }, 140); }
 });
 
-function openSearch() { if ($("#hq")) { $("#hq").focus(); return; } sbar.hidden = false; stog.setAttribute("aria-expanded", "true"); q.focus(); q.select(); }
+function openSearch() { sOpen(true); q.focus(); q.select(); }
 function flashGo(fl, d) {
   const cs = $$(".fcard", fl), k = cs.findIndex(c => !c.hidden), j = Math.max(0, Math.min(cs.length - 1, k + d));
   const b = $(`[data-fl="${d}"]`, fl); if (b) press(b);
@@ -1674,7 +1526,6 @@ const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b,
 const Fr = (n, d = 1) => { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); return { n: n / g, d: d / g }; };
 const fadd = (a, b) => Fr(a.n * b.d + b.n * a.d, a.d * b.d), fmul = (a, b) => Fr(a.n * b.n, a.d * b.d), fdiv = (a, b) => Fr(a.n * b.d, a.d * b.n);
 const ftex = f => f.d === 1 ? String(f.n) : `${f.n < 0 ? "-" : ""}\\frac{${Math.abs(f.n)}}{${f.d}}`;
-const fstr = f => f.d === 1 ? String(f.n) : `${f.n}/${f.d}`;
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pm = (rows, cls = "") => `<table class="mx ${cls}">${rows.map((r, i) => `<tr>${r.map((v, j) => `<td data-i="${i}" data-j="${j}">${v}</td>`).join("")}</tr>`).join("")}</table>`;
 const mmul = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
@@ -1770,7 +1621,7 @@ function mlExos(host) {
     for (;;) { const a = rnd(-3, 4), b = rnd(-3, 4), c = rnd(-3, 4), d = rnd(-3, 4), D = a * d - b * c; if (!D) continue; const x = rnd(-4, 4), y = rnd(-4, 4); const e1 = a * x + b * y, e2 = c * x + d * y; return { q: `Résous $\\left\\{\\begin{aligned}${a}x + (${b})y&= ${e1}\\\\${c}x + (${d})y&= ${e2}\\end{aligned}\\right.$ : donne $x$ puis $y$.`, ans: [x, y], shape: [2, 1], sol: `$$\\det A = ${D}\\neq0:\\ \\text{une seule solution},\\qquad x = ${x},\\quad y = ${y}.$$` }; }
   };
   const draw = () => {
-    host.innerHTML = `<div class="mlseg">${KINDS.map((t, i) => `<button type="button" data-k="${i}" aria-pressed="${i === kind}">${t}</button>`).join("")}</div><p class="mlq">${ex.q}</p><div class="mlin" style="grid-template-columns:repeat(${ex.shape[1]},80px)">${ex.ans.map((_, i) => `<input inputmode="decimal" aria-label="Case ${i + 1}" data-a="${i}">`).join("")}</div><div class="mlnav"><button type="button" class="btn btn-yellow btn-sm" data-check>Vérifier</button><button type="button" class="btn btn-ghost btn-sm" data-sol>Voir la correction</button><button type="button" class="btn btn-ghost btn-sm" data-new>Un autre</button></div><p class="mlres"></p><div class="mlsol" hidden>${ex.sol}</div>`;
+    host.innerHTML = `<div class="mlseg">${KINDS.map((t, i) => `<button type="button" data-k="${i}" aria-pressed="${i === kind}">${t}</button>`).join("")}</div><p class="mlq">${ex.q}</p><div class="mlin" style="grid-template-columns:repeat(${ex.shape[1]},80px)">${ex.ans.map((_, i) => `<input inputmode="decimal" aria-label="Case ${i + 1}" data-a="${i}">`).join("")}</div><div class="mlnav"><button type="button" class="btn btn-navy btn-sm" data-check>Vérifier</button><button type="button" class="btn btn-ghost btn-sm" data-sol>Voir la correction</button><button type="button" class="btn btn-ghost btn-sm" data-new>Un autre</button></div><p class="mlres"></p><div class="mlsol" hidden>${ex.sol}</div>`;
     $$("[data-k]", host).forEach(b => b.addEventListener("click", () => { kind = +b.dataset.k; ex = gen(); draw(); }));
     $("[data-check]", host).addEventListener("click", () => {
       let ok = 0; $$("[data-a]", host).forEach(i => { const v = parse(i.value), good = Math.abs(v - ex.ans[+i.dataset.a]) < 1e-9; i.classList.toggle("ok", good); i.classList.toggle("ko", !good); ok += good; });
@@ -1904,7 +1755,6 @@ function mlChg(host) {
 
 /* ---------- Labos : réduction ---------- */
 const randUni = n => { let P = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => +(i === j))); for (let t = 0; t < 5; t++) { const i = rnd(0, n - 1), j = rnd(0, n - 1), k = [-1, 1, 2][rnd(0, 2)]; if (i !== j) P = P.map((r, a) => a === i ? r.map((v, b) => v + k * P[j][b]) : r); } return P; };
-const inv2 = P => { const d = det2(P); return [[P[1][1] / d, -P[0][1] / d], [-P[1][0] / d, P[0][0] / d]]; };
 /* inverse exacte d'une matrice unimodulaire (det ±1), par la comatrice */
 const invUni = P => { const n = P.length, d = detN(P); return Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => ((i + j) % 2 ? -1 : 1) * detN(minor(P, j, i)) / d)); };
 /* aides pour les calculs détaillés de la réduction */
@@ -1934,7 +1784,6 @@ function kerSteps(M) {
   return { R: R.filter(row => row.some(v => v.n)), ops, free, expr, basis };
 }
 /* Arbre « accolades de manuel » : on réécrit l'ancien .tree (chaînes question / oui / non) */
-const BRACE = '<svg class="brc" viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M14 1C6 1 8 10 8 25S8 45 2 50C8 55 8 60 8 75S6 99 14 99" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>';
 /* Bouton « revenir à l'arbre » : apparaît après un clic dans l'arbre, ramène à l'endroit cliqué */
 function backTo(a) {
   let b = document.getElementById("treeback");
@@ -2177,7 +2026,7 @@ $$\\chi_A = ${chi}$$
       `<p class="mlstep">5. Les vecteurs propres en colonnes, les valeurs propres dans le même ordre :</p>$$P = \\begin{pmatrix}${[0, 1, 2].map(i => [0, 1, 2].map(j => cv(Dl[j], P[i][j])).join("&")).join("\\\\")}\\end{pmatrix},\\qquad D = \\begin{pmatrix}${[0, 1, 2].map(i => [0, 1, 2].map(j => i === j ? cv(Dl[j], Dl[j]) : "0").join("&")).join("\\\\")}\\end{pmatrix}$$`,
       `<p class="mlstep">6. On vérifie $AP = PD$ sans calculer $P^{-1}$ :</p>$$AP = ${texM(A)}${texM(P)} = ${texM(AP)}$$$$PD = ${texM(P)}${texM(Dl.map((v, i) => Dl.map((_, j) => i === j ? v : 0)))} = ${texM(PD)}$$<p class="mlres">${JSON.stringify(AP) === JSON.stringify(PD) ? "Les deux sont égaux" : "Erreur"}, donc $A = PDP^{-1}$ : $A$ est diagonalisable.</p>`
     ];
-    host.innerHTML = `<p class="mlt">Diagonaliser pas à pas</p>${steps.slice(0, k + 1).join("")}<div class="mlnav"><button type="button" class="btn btn-ghost btn-sm" data-g="-1"${k ? "" : " disabled"}>${I.left} Avant</button><span class="mlpos">${k + 1} / ${steps.length}</span><button type="button" class="btn btn-yellow btn-sm" data-g="1"${k < steps.length - 1 ? "" : " disabled"}>Étape suivante ${I.arrow}</button><button type="button" class="btn btn-ghost btn-sm" data-all>Tout afficher</button><button type="button" class="btn btn-ghost btn-sm" data-new>Autre matrice</button></div>`;
+    host.innerHTML = `<p class="mlt">Diagonaliser pas à pas</p>${steps.slice(0, k + 1).join("")}<div class="mlnav"><button type="button" class="btn btn-ghost btn-sm" data-g="-1"${k ? "" : " disabled"}>${I.left} Avant</button><span class="mlpos">${k + 1} / ${steps.length}</span><button type="button" class="btn btn-navy btn-sm" data-g="1"${k < steps.length - 1 ? "" : " disabled"}>Étape suivante ${I.arrow}</button><button type="button" class="btn btn-ghost btn-sm" data-all>Tout afficher</button><button type="button" class="btn btn-ghost btn-sm" data-new>Autre matrice</button></div>`;
     $$("[data-g]", host).forEach(bt => bt.addEventListener("click", () => { k += +bt.dataset.g; draw(); }));
     $("[data-all]", host).addEventListener("click", () => { k = steps.length - 1; draw(); });
     $("[data-new]", host).addEventListener("click", () => { gen(); draw(); });
@@ -2198,7 +2047,7 @@ function mlExRed(host) {
   };
   const draw = () => {
     const { A } = ex;
-    host.innerHTML = `<p class="mlq">$A = ${texM(A)}$. Donne ses valeurs propres (avec multiplicité) et dis si elle est diagonalisable.</p><div class="mlin" style="grid-template-columns:repeat(2,80px)"><input data-v="0" aria-label="Valeur propre 1" inputmode="numeric"><input data-v="1" aria-label="Valeur propre 2" inputmode="numeric"></div><div class="mlseg"><button type="button" data-d="1">Diagonalisable</button><button type="button" data-d="0">Pas diagonalisable</button></div><div class="mlnav"><button type="button" class="btn btn-yellow btn-sm" data-check>Vérifier</button><button type="button" class="btn btn-ghost btn-sm" data-sol>Correction</button><button type="button" class="btn btn-ghost btn-sm" data-new>Une autre</button></div><p class="mlres"></p><div class="mlsol" hidden><p>$$\\operatorname{tr}A = ${par(A[0][0])} + ${par(A[1][1])} = ${ex.tr},\\qquad\\det A = ${par(A[0][0])}\\times${par(A[1][1])} - ${par(A[0][1])}\\times${par(A[1][0])} = ${ex.det}$$</p><p>$$\\chi_A = X^2 - \\operatorname{tr}(A)X + \\det A = ${polyTex([1, -ex.tr, ex.det])},\\qquad\\Delta = ${par(ex.tr)}^2 - 4\\times${par(ex.det)} = ${ex.tr * ex.tr - 4 * ex.det}$$</p><p>$$\\chi_A = (X - ${par(ex.a)})(X - ${par(ex.b)})$$</p>${ex.a === ex.b ? `<p>$$A - ${par(ex.a)}I_2 = ${texM(A.map((r, i) => r.map((x, j) => x - (i === j ? ex.a : 0))))}$$</p>` : ""}<p>${ex.a !== ex.b ? "Deux valeurs propres distinctes : diagonalisable." : ex.scal ? `Une seule valeur propre et $A = ${ex.a}I_2$ : diagonale, donc diagonalisable.` : `Une seule valeur propre $${ex.a}$ et $A\\neq${ex.a}I_2$ : pas diagonalisable. On peut la trigonaliser.`}</p></div>`;
+    host.innerHTML = `<p class="mlq">$A = ${texM(A)}$. Donne ses valeurs propres (avec multiplicité) et dis si elle est diagonalisable.</p><div class="mlin" style="grid-template-columns:repeat(2,80px)"><input data-v="0" aria-label="Valeur propre 1" inputmode="numeric"><input data-v="1" aria-label="Valeur propre 2" inputmode="numeric"></div><div class="mlseg"><button type="button" data-d="1">Diagonalisable</button><button type="button" data-d="0">Pas diagonalisable</button></div><div class="mlnav"><button type="button" class="btn btn-navy btn-sm" data-check>Vérifier</button><button type="button" class="btn btn-ghost btn-sm" data-sol>Correction</button><button type="button" class="btn btn-ghost btn-sm" data-new>Une autre</button></div><p class="mlres"></p><div class="mlsol" hidden><p>$$\\operatorname{tr}A = ${par(A[0][0])} + ${par(A[1][1])} = ${ex.tr},\\qquad\\det A = ${par(A[0][0])}\\times${par(A[1][1])} - ${par(A[0][1])}\\times${par(A[1][0])} = ${ex.det}$$</p><p>$$\\chi_A = X^2 - \\operatorname{tr}(A)X + \\det A = ${polyTex([1, -ex.tr, ex.det])},\\qquad\\Delta = ${par(ex.tr)}^2 - 4\\times${par(ex.det)} = ${ex.tr * ex.tr - 4 * ex.det}$$</p><p>$$\\chi_A = (X - ${par(ex.a)})(X - ${par(ex.b)})$$</p>${ex.a === ex.b ? `<p>$$A - ${par(ex.a)}I_2 = ${texM(A.map((r, i) => r.map((x, j) => x - (i === j ? ex.a : 0))))}$$</p>` : ""}<p>${ex.a !== ex.b ? "Deux valeurs propres distinctes : diagonalisable." : ex.scal ? `Une seule valeur propre et $A = ${ex.a}I_2$ : diagonale, donc diagonalisable.` : `Une seule valeur propre $${ex.a}$ et $A\\neq${ex.a}I_2$ : pas diagonalisable. On peut la trigonaliser.`}</p></div>`;
     let pick = null;
     $$("[data-d]", host).forEach(b => b.addEventListener("click", () => { pick = b.dataset.d === "1"; $$("[data-d]", host).forEach(x => x.setAttribute("aria-pressed", x === b)); }));
     $("[data-check]", host).addEventListener("click", () => {
@@ -2221,7 +2070,7 @@ const fsum = pairs => { let s = ""; for (const [f, v] of pairs) s += fterm(typeo
 const exT = m => m === 0 ? "" : `e^{${m === 1 ? "" : m === -1 ? "-" : m}t}`;
 const ftx = f => ftex(typeof f === "number" ? Fr(f) : f);
 const fpar = f => { f = typeof f === "number" ? Fr(f) : f; return f.n < 0 ? `\\left(${ftex(f)}\\right)` : ftex(f); };
-const labNav = (host, k, n, go, re, all) => `<div class="mlnav"><button type="button" class="btn btn-ghost btn-sm" data-g="-1"${k ? "" : " disabled"}>${I.left} Avant</button><span class="mlpos">${k + 1} / ${n}</span><button type="button" class="btn btn-yellow btn-sm" data-g="1"${k < n - 1 ? "" : " disabled"}>Étape suivante ${I.arrow}</button><button type="button" class="btn btn-ghost btn-sm" data-all>Tout afficher</button><button type="button" class="btn btn-ghost btn-sm" data-new>Un autre</button></div>`;
+const labNav = (host, k, n, go, re, all) => `<div class="mlnav"><button type="button" class="btn btn-ghost btn-sm" data-g="-1"${k ? "" : " disabled"}>${I.left} Avant</button><span class="mlpos">${k + 1} / ${n}</span><button type="button" class="btn btn-navy btn-sm" data-g="1"${k < n - 1 ? "" : " disabled"}>Étape suivante ${I.arrow}</button><button type="button" class="btn btn-ghost btn-sm" data-all>Tout afficher</button><button type="button" class="btn btn-ghost btn-sm" data-new>Un autre</button></div>`;
 function stepLab(host, title, gen, build) {
   let ex, k = 0;
   const draw = () => {
@@ -2576,7 +2425,7 @@ function mlNature(host) {
   let i = rnd(0, NAT.length - 1), pick = null;
   const draw = () => {
     const [u, cv, sol] = NAT[i];
-    host.innerHTML = `<p class="mlt">Convergente ou divergente ?</p><p class="mlq">$$\\sum_{n}u_n,\\qquad u_n = ${u}$$</p><div class="mlseg"><button type="button" data-c="1">Converge</button><button type="button" data-c="0">Diverge</button></div><div class="mlnav"><button type="button" class="btn btn-yellow btn-sm" data-check>Vérifier</button><button type="button" class="btn btn-ghost btn-sm" data-sol>Correction</button><button type="button" class="btn btn-ghost btn-sm" data-new>Une autre</button></div><p class="mlres"></p><div class="mlsol" hidden><p>${sol}</p></div>`;
+    host.innerHTML = `<p class="mlt">Convergente ou divergente ?</p><p class="mlq">$$\\sum_{n}u_n,\\qquad u_n = ${u}$$</p><div class="mlseg"><button type="button" data-c="1">Converge</button><button type="button" data-c="0">Diverge</button></div><div class="mlnav"><button type="button" class="btn btn-navy btn-sm" data-check>Vérifier</button><button type="button" class="btn btn-ghost btn-sm" data-sol>Correction</button><button type="button" class="btn btn-ghost btn-sm" data-new>Une autre</button></div><p class="mlres"></p><div class="mlsol" hidden><p>${sol}</p></div>`;
     $$("[data-c]", host).forEach(b => b.addEventListener("click", () => { pick = b.dataset.c === "1"; $$("[data-c]", host).forEach(x => x.setAttribute("aria-pressed", x === b)); }));
     $("[data-check]", host).addEventListener("click", () => { const r = $(".mlres", host); r.textContent = pick === null ? "Choisis d'abord une réponse." : pick === cv ? "Juste." : "Non : regarde la correction."; });
     $("[data-sol]", host).addEventListener("click", () => { const s = $(".mlsol", host); s.hidden = false; typeset(s); });
@@ -2662,7 +2511,7 @@ function mlDlEx(host) {
   let i = rnd(0, DLEX.length - 1), k = -1;
   const draw = () => {
     const [q, st] = DLEX[i];
-    host.innerHTML = `<p class="mlt">Limites par DL : cherche, puis dévoile étape par étape</p><p class="mlq">$$${q}$$</p>${st.slice(0, k + 1).map((s, j) => `<p class="mlstep">${j + 1}. ${s}</p>`).join("")}<div class="mlnav"><button type="button" class="btn btn-yellow btn-sm" data-g${k < st.length - 1 ? "" : " disabled"}>${k < 0 ? "Indice" : "Étape suivante"} ${I.arrow}</button><button type="button" class="btn btn-ghost btn-sm" data-new>Une autre</button></div>`;
+    host.innerHTML = `<p class="mlt">Limites par DL : cherche, puis dévoile étape par étape</p><p class="mlq">$$${q}$$</p>${st.slice(0, k + 1).map((s, j) => `<p class="mlstep">${j + 1}. ${s}</p>`).join("")}<div class="mlnav"><button type="button" class="btn btn-navy btn-sm" data-g${k < st.length - 1 ? "" : " disabled"}>${k < 0 ? "Indice" : "Étape suivante"} ${I.arrow}</button><button type="button" class="btn btn-ghost btn-sm" data-new>Une autre</button></div>`;
     $("[data-g]", host).addEventListener("click", () => { k++; draw(); });
     $("[data-new]", host).addEventListener("click", () => { let j = i; while (j === i) j = rnd(0, DLEX.length - 1); i = j; k = -1; draw(); });
     typeset(host);
@@ -3840,7 +3689,7 @@ function mlExDet(host) {
     return { q: `Donne la signature de $\\sigma = \\begin{pmatrix}1&2&3&4&5&6\\\\${p.join("&")}\\end{pmatrix}$ ($1$ ou $-1$).`, a: N % 2 ? -1 : 1, sol: `$$\\sigma = ${cs.length ? cs.map(c => `(${c.join("\\ ")})`).join("") : "\\mathrm{id}"},\\qquad\\varepsilon(\\sigma) = (-1)^{${cs.map(c => c.length - 1).join(" + ") || 0}} = ${N % 2 ? -1 : 1}$$` };
   };
   const draw = () => {
-    host.innerHTML = `<div class="mlseg">${KINDS.map((t, i) => `<button type="button" data-k="${i}" aria-pressed="${i === kind}">${t}</button>`).join("")}</div><p class="mlq">${ex.q}</p><div class="mlin" style="grid-template-columns:100px"><input inputmode="numeric" aria-label="Ta réponse" data-a></div><div class="mlnav"><button type="button" class="btn btn-yellow btn-sm" data-check>Vérifier</button><button type="button" class="btn btn-ghost btn-sm" data-sol>Voir la correction</button><button type="button" class="btn btn-ghost btn-sm" data-new>Un autre</button></div><p class="mlres"></p><div class="mlsol" hidden>${ex.sol}</div>`;
+    host.innerHTML = `<div class="mlseg">${KINDS.map((t, i) => `<button type="button" data-k="${i}" aria-pressed="${i === kind}">${t}</button>`).join("")}</div><p class="mlq">${ex.q}</p><div class="mlin" style="grid-template-columns:100px"><input inputmode="numeric" aria-label="Ta réponse" data-a></div><div class="mlnav"><button type="button" class="btn btn-navy btn-sm" data-check>Vérifier</button><button type="button" class="btn btn-ghost btn-sm" data-sol>Voir la correction</button><button type="button" class="btn btn-ghost btn-sm" data-new>Un autre</button></div><p class="mlres"></p><div class="mlsol" hidden>${ex.sol}</div>`;
     $$("[data-k]", host).forEach(b => b.addEventListener("click", () => { kind = +b.dataset.k; ex = gen(); draw(); }));
     $("[data-check]", host).addEventListener("click", () => { const i = $("[data-a]", host), ok = Number(i.value.trim()) === ex.a && i.value.trim() !== ""; i.classList.toggle("ok", ok); i.classList.toggle("ko", !ok); $(".mlres", host).textContent = ok ? "Juste." : "Pas encore : vérifie les signes."; });
     $("[data-sol]", host).addEventListener("click", () => { const s = $(".mlsol", host); s.hidden = false; typeset(s); });
@@ -4101,7 +3950,7 @@ function labXi(host) {
   const mulX = c => { const r = {}; Object.keys(c).forEach(k => r[+k + 1] = c[k]); return r; };
   const proj = c => { const r = {}; Object.keys(c).forEach(k => { if (+k < 0) r[k] = c[k]; }); return r; };
   function draw() {
-    const ctl = labSegH("v", [["op", L`Calculer $\xi(F)$ (Q3)`], ["ker", L`Noyau de $\xi^n$ (Q4, Q5)`]], st.v) + (st.v === "op" ? labSegH("p", presets.map((p, i) => [i, `$${texF(p)}$`]), st.p) + `<button type="button" class="btn btn-yellow btn-sm" data-op="xi">Appliquer $\\xi$</button><button type="button" class="btn btn-ghost btn-sm" data-op="r">Recommencer</button>` : stepper("n", L`$n$`, st.n, 1, 5));
+    const ctl = labSegH("v", [["op", L`Calculer $\xi(F)$ (Q3)`], ["ker", L`Noyau de $\xi^n$ (Q4, Q5)`]], st.v) + (st.v === "op" ? labSegH("p", presets.map((p, i) => [i, `$${texF(p)}$`]), st.p) + `<button type="button" class="btn btn-navy btn-sm" data-op="xi">Appliquer $\\xi$</button><button type="button" class="btn btn-ghost btn-sm" data-op="r">Recommencer</button>` : stepper("n", L`$n$`, st.n, 1, 5));
     if (st.v === "op") {
       const F = st.c, XF = mulX(F), R = proj(XF);
       labShell(host, {
@@ -4202,8 +4051,8 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-labo
 /* ---------- Visualisations ---------- */
 function tokens() {
   const cs = getComputedStyle(document.documentElement), g = k => cs.getPropertyValue(k).trim();
-  const dark = matchMedia("(prefers-color-scheme: dark)").matches || document.documentElement.dataset.zone === "commando";
-  return { line: g("--line"), muted: g("--muted"), ink: g("--ink"), bg: g("--bg"), c: dark ? [g("--yellow"), "#8FB3FF", "#C9D2EA"] : [g("--navy"), "#E0A200", "#7C88A8"] };
+  const dark = document.documentElement.classList.contains("dk");
+  return { line: g("--line"), muted: g("--muted"), ink: g("--ink"), bg: g("--bg"), c: dark ? ["#F2DC5D", "#9DBBFF", "#F0867B"] : [g("--ink"), "#C8372D", "#5B78B8"] };
 }
 function niceStep(range, target) { const raw = range / target, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; }
 const fmt = v => { const a = Math.abs(v); return (a !== 0 && (a < 0.01 || a >= 1e4)) ? v.toExponential(1) : String(+v.toFixed(3)).replace(".", ","); };
@@ -4282,7 +4131,7 @@ function mountViz(host, spec) {
     labs(L);
   }
   new ResizeObserver(draw).observe(cv);
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+  window.addEventListener("lemme-theme", draw);
   draw();
 }
 function mountDicho(host) {
@@ -4305,7 +4154,7 @@ function mountDicho(host) {
       <div class="cells">${L.map((v, k) => `<div class="cell ${(k < g || k > d) && !(done && k === m && L[m] === x) ? "out" : ""} ${k === m ? (L[m] === x ? "hit" : "m") : ""}">${v}</div>`).join("")}</div>
       <div class="idx">${L.map((_, k) => `<span>${[k === g ? "g" : "", k === m ? "m" : "", k === d ? "d" : ""].filter(Boolean).join(" ")}</span>`).join("")}</div>
       <p class="log" aria-live="polite">${log}</p>
-      <div class="row"><button class="btn btn-yellow btn-sm" type="button" data-a="tour" ${done ? "disabled style=\"opacity:.45\"" : ""}>Tour suivant ${I.arrow}</button><button class="btn btn-ghost btn-sm" type="button" data-a="reset">Recommencer</button><span style="margin-left:auto;font-size:13.5px;color:var(--muted)">${count} tour${count > 1 ? "s" : ""} · au plus ${Math.floor(Math.log2(L.length)) + 1}</span></div>
+      <div class="row"><button class="btn btn-navy btn-sm" type="button" data-a="tour" ${done ? "disabled style=\"opacity:.45\"" : ""}>Tour suivant ${I.arrow}</button><button class="btn btn-ghost btn-sm" type="button" data-a="reset">Recommencer</button><span style="margin-left:auto;font-size:13.5px;color:var(--muted)">${count} tour${count > 1 ? "s" : ""} · au plus ${Math.floor(Math.log2(L.length)) + 1}</span></div>
     </div>`;
     $$("[data-x]", host).forEach(b => b.addEventListener("click", () => { x = +b.dataset.x; count = 0; reset(); paint(); }));
     $("[data-a=tour]", host).addEventListener("click", tour);
@@ -4337,7 +4186,7 @@ const tok = () => { const cs = getComputedStyle(document.documentElement), v = k
 function mountTige(host, spec) {
   const params = spec.params || [], p = {}; params.forEach(x => p[x.k] = x.v);
   host.innerHTML = animControls(host, params, p) + `<canvas class="viz-canvas anim" role="img" aria-label="Animation de la perle sur la tige en rotation, vue de dessus"></canvas>
-    <div class="anim-bar"><button class="btn btn-yellow btn-sm" type="button" data-play>Lancer</button><button class="btn btn-ghost btn-sm" type="button" data-reset>Recommencer</button><span class="anim-info" aria-live="polite"></span></div>
+    <div class="anim-bar"><button class="btn btn-navy btn-sm" type="button" data-play>Lancer</button><button class="btn btn-ghost btn-sm" type="button" data-reset>Recommencer</button><span class="anim-info" aria-live="polite"></span></div>
     <div class="viz-legend"><span><i style="background:var(--red)"></i>Force d'inertie d'entraînement</span><span><i style="background:var(--gold-ink)"></i>Force de Coriolis</span><span><i style="background:var(--blue)"></i>Trajectoire vue du sol</span></div>`;
   const cv = $("canvas", host), info = $(".anim-info", host), play = $("[data-play]", host), labs = texLayer(cv);
   const L = spec.l, r0 = spec.r0, l0 = spec.l0 || 0;
@@ -4385,7 +4234,7 @@ function mountTige(host, spec) {
   play.addEventListener("click", () => { if (out) reset(); running = !running; play.textContent = running ? "Pause" : "Reprendre"; last = performance.now(); if (running) requestAnimationFrame(loop); });
   $("[data-reset]", host).addEventListener("click", reset);
   bindSliders(host, params, p, reset);
-  new ResizeObserver(draw).observe(cv); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+  new ResizeObserver(draw).observe(cv); window.addEventListener("lemme-theme", draw);
   reset();
 }
 
@@ -4393,7 +4242,7 @@ function mountTige(host, spec) {
 function mountSismo(host, spec) {
   const params = spec.params || [], p = {}; params.forEach(x => p[x.k] = x.v);
   host.innerHTML = animControls(host, params, p) + `<canvas class="viz-canvas anim tall" role="img" aria-label="Animation du sismomètre et de son enregistrement"></canvas>
-    <div class="anim-bar"><button class="btn btn-yellow btn-sm" type="button" data-play>Pause</button><span class="anim-info" aria-live="polite"></span></div>
+    <div class="anim-bar"><button class="btn btn-navy btn-sm" type="button" data-play>Pause</button><span class="anim-info" aria-live="polite"></span></div>
     <div class="viz-legend"><span><i style="background:var(--muted)"></i>Mouvement du sol $z_s(t)$</span><span><i style="background:var(--blue)"></i>Enregistrement $X(t)$</span></div>`;
   const cv = $("canvas", host), info = $(".anim-info", host), play = $("[data-play]", host), labs = texLayer(cv);
   let t = 0, running = true, last = performance.now();
@@ -4531,26 +4380,8 @@ function ring(score, size = 132) {
   const r = size / 2 - 9, c = 2 * Math.PI * r, [k] = status(score);
   return `<svg class="ring ${k}" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" class="rtrack"/>${score > 0 ? "" : "<!--"}<circle cx="${size / 2}" cy="${size / 2}" r="${r}" class="rval" stroke-dasharray="${(c * score / 100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>${score > 0 ? "" : "-->"}</svg>`;
 }
-const badge = score => { const [k, lab, d] = status(score); return `<span class="rbadge ${k}"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${lab}</span>`; };
-const meter = (lab, v, hint) => `<div class="dmeter"${tipAttr(hint)}><span class="dml">${lab}</span><span class="dmbar"><span style="width:${Math.round(v * 100)}%"></span></span><span class="dmv">${Math.round(v * 100)} %</span></div>`;
 
 /* Exercices faits par semaine (8 semaines) avec la ligne d'objectif */
-function weekBars(M) {
-  const now = new Date(); now.setHours(0, 0, 0, 0);
-  const mon = now.getTime() - ((now.getDay() + 6) % 7) * DAY, N = 8;
-  const weeks = [...Array(N)].map((_, i) => { const a = mon - (N - 1 - i) * 7 * DAY, b = a + 7 * DAY; const n = M.log.filter(([t, , d]) => t >= a && t < b).reduce((s, [, , d]) => s + d, 0); return { a, n: Math.max(0, n) }; });
-  const H = 170, X0 = 34, BW = 34, G = 22, max = Math.max(M.pref.goal, ...weeks.map(w => w.n), 4), Y = v => 26 + (H - 26) * (1 - v / max);
-  const ticks = [0, Math.round(max / 2), max];
-  let s = ticks.map(v => `<line class="grid" x1="${X0}" x2="${X0 + N * (BW + G)}" y1="${Y(v)}" y2="${Y(v)}"/><text class="axt" x="${X0 - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join("");
-  weeks.forEach((w, i) => {
-    const x = X0 + 10 + i * (BW + G), y = Y(w.n), hgt = H - y;
-    s += hgt > 0 ? `<path class="bar${i === N - 1 ? " cur" : ""}" d="M${x},${H} V${y + 4} q0,-4 4,-4 h${BW - 8} q4,0 4,4 V${H} Z"${tipAttr(`Semaine du ${fmtDate(w.a)} : ${w.n} exercice${w.n > 1 ? "s" : ""}`)}/>` : `<rect class="hit" x="${x}" y="${H - 6}" width="${BW}" height="6"${tipAttr(`Semaine du ${fmtDate(w.a)} : aucun exercice`)}/>`;
-    s += `<text class="axt" x="${x + BW / 2}" y="${H + 18}" text-anchor="middle">${fmtDate(w.a)}</text>`;
-  });
-  s += `<line class="goal" x1="${X0}" x2="${X0 + N * (BW + G)}" y1="${Y(M.pref.goal)}" y2="${Y(M.pref.goal)}"/><text class="goalt" x="${X0 + N * (BW + G)}" y="${Y(M.pref.goal) - 6}" text-anchor="end">objectif : ${M.pref.goal}</text>`;
-  const table = `<details class="dtable"><summary>Voir les données</summary><table class="vals"><tr><th>Semaine du</th><th>Exercices faits</th></tr>${weeks.map(w => `<tr><td>${fmtDate(w.a)}</td><td>${w.n}</td></tr>`).join("")}</table></details>`;
-  return `<svg class="wbars" viewBox="0 0 ${X0 + N * (BW + G) + 6} ${H + 28}" role="img" aria-label="Exercices faits par semaine, huit dernières semaines">${s}<line class="base" x1="${X0}" x2="${X0 + N * (BW + G)}" y1="${H}" y2="${H}"/></svg>${table}`;
-}
 
 /* Rythme et projection vers « prêt » pour le concours visé */
 function projection(M, R) {
@@ -4612,7 +4443,7 @@ function dashPage() {
   const bankOpts = BANKS.filter(b => !b.fil).map(b => `<option${b.name === P.bank ? " selected" : ""}>${esc(b.name)}</option>`).join("");
   const stat = (v, l) => `<div class="dbs-i"><b>${v}</b><span>${l}</span></div>`;
 
-  return phead({ crumb: [["Tableau de bord"]], title: "Tableau de bord" }) + `<div class="wrap db">${heatHtml()}
+  return phead({ crumb: [["Mon suivi"]], title: "Mon suivi" }) + `<div class="wrap db">${heatHtml()}
 ${M.done.length ? `
   <section class="db-sum">
     <div class="db-main">
@@ -4702,7 +4533,7 @@ function wireDash() {
   $("[data-dimport]", host).addEventListener("change", ev => {
     const f = ev.target.files[0]; if (!f) return;
     f.text().then(t => { const d = JSON.parse(t); if (d.app !== "lemme") throw 0; KEYS.forEach(k => { if (d[k] != null) DS.set(k, d[k]); }); location.reload(); })
-      .catch(() => { msg.textContent = "Ce fichier n'est pas une sauvegarde Lemme. Choisis le fichier .json exporté depuis ce tableau de bord."; });
+      .catch(() => { msg.textContent = "Ce fichier n'est pas une sauvegarde Lemme. Choisis le fichier .json exporté depuis cette page."; });
   });
   $("[data-dreset]", host).addEventListener("click", ev => {
     const b = ev.currentTarget;
@@ -4719,104 +4550,70 @@ function wireDash() {
   });
 }
 
-/* ---------- Trouver un sujet ou un exercice (recherche + filtres) ---------- */
-const TF = (() => { try { return JSON.parse(sessionStorage.getItem("lemme-trouver")) || {}; } catch (e) { return {}; } })();
-const tfSave = () => { try { sessionStorage.setItem("lemme-trouver", JSON.stringify(TF)); } catch (e) {} };
-const TFD = { mode: "sujets", q: "", fil: "", mat: "", bank: "", an: "", diff: "", yr: "", chap: "", sort: "recent" };
-for (const k in TFD) if (!(k in TF) || Array.isArray(TF[k]) || TF[k] == null) TF[k] = TFD[k];
-const strip = s => String(s || "").replace(/<[^>]+>/g, " ").replace(/\$[^$]*\$/g, " ");
-let SUJ = null, EXS = null;
+/* ---------- Sujets de concours (recherche + filtres) ---------- */
+const TFD = { q: "", fil: "", mat: "", bank: "", an: "", diff: "", sort: "recent" };
+const TF = Object.assign({}, TFD, (() => { try { return JSON.parse(sessionStorage.getItem("lemme-sujets")) || {}; } catch (e) { return {}; } })());
+const tfSave = () => { try { sessionStorage.setItem("lemme-sujets", JSON.stringify(TF)); } catch (e) {} };
+let SUJ = null;
 function tfIndex() {
   if (SUJ) return;
-  SUJ = ANN().map((c, i) => {
-    const parts = EXERCISES.filter(e => e.subj === "annales" && e.chap === i);
-    const lv = parts.length ? Math.round(parts.reduce((a, e) => a + (e.level || 3), 0) / parts.length) : 3;
-    return { c, i, parts, lv, mat: matOf(c), fils: fils(c), it: mkItem(c.titre + " " + c.bank + " " + c.annee, [c.t, c.n, plainOf(c.intro), c.epreuve, c.filiere, ...parts.map(e => e.title + " " + (e.part || "") + " " + e.steps.map(st => st.t).join(" ") + " " + plainOf(e.enonce))].join(" ")) };
-  });
-  EXS = EXERCISES.filter(e => e.subj !== "annales").map(e => { const sj = sid(e.subj) || {}, ch = ((sj.years || {})[e.year] || [])[e.chap] || {}; return { e, mat: matOfEx(e) || "Mathématiques", it: mkItem(e.title, [sj.name, ch.t, ch.n, e.steps.map(st => st.t).join(" "), plainOf(e.enonce), [...new Set(e.steps.flatMap(st => st.rappels || []))].map(r => (RAPPELS[r] || {}).t || "").join(" ")].join(" ")) }; });
+  SUJ = sujList().map(x => ({ ...x, lv: x.e ? x.e.level || 3 : 3, mat: matOf(x.c), fils: fils(x.c), it: mkItem(x.c.titre + " " + x.c.bank + " " + x.c.annee, [x.c.t, x.c.n, plainOf(x.c.intro), x.c.epreuve, x.c.filiere, x.e ? (window.LEMME.SEARCH || {})[x.e.id] || "" : ""].join(" ")) }));
 }
-
-function trouverPage() {
-  return phead({ crumb: [["Trouver"]], title: "Trouver un sujet ou un exercice" }) + `<div class="wrap tf">
-  <div class="tfmode" role="tablist" aria-label="Que cherches-tu ?">
-    <button type="button" role="tab" data-tmode="sujets" aria-selected="${TF.mode === "sujets"}">Sujets de concours</button>
-    <button type="button" role="tab" data-tmode="exos" aria-selected="${TF.mode === "exos"}">Exercices</button>
-  </div>
-  <label class="tfsearch"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Mots-clés</span><input type="search" data-tq value="${esc(TF.q)}" placeholder="Un mot-clé : diagonalisation, Kepler…" autocomplete="off"></label>
-  <div class="tffilters"></div>
-  <section class="tfres" aria-live="polite"></section>
-</div>`;
+function concoursPage() {
+  return phead({ crumb: [["Sujets de concours"]], title: "Sujets de concours", meta: "Un clic ouvre le sujet et son corrigé, question par question." }) + `<div class="wrap layout tf">
+  <div class="tfbar"><label class="search">${LENS}<span class="sr-only">Mots-clés</span><input type="search" data-tq value="${esc(TF.q)}" placeholder="Diagonalisation, Kepler" autocomplete="off"></label><div class="tffilters"></div></div>
+  <section class="tfres" aria-live="polite"></section></div>`;
 }
-
+const LENS = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 function tfFilters() {
   const sel = (key, label, opts) => `<label class="tfsel${TF[key] ? " on" : ""}"><span class="sr-only">${label}</span><select data-tsel="${key}"><option value="">${label}</option>${opts.map(([v, l]) => `<option value="${esc(String(v))}"${String(TF[key]) === String(v) ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></label>`;
-  const dsel = sel("diff", "Difficulté", DIFFS.slice(1));
-  let out;
-  if (TF.mode === "sujets") {
-    const years = [...new Set(SUJ.map(s => s.c.annee))].sort((a, b) => b - a);
-    out = sel("fil", "Filière", Object.values(FILE).map(f => [f, f]))
-      + sel("mat", "Matière", [...MATS, "Autres"].filter(m => SUJ.some(s => s.mat === m)).map(m => [m, m]))
-      + sel("bank", "Concours", BANKS.filter(b => SUJ.some(s => s.c.bank === b.name)).map(b => [b.name, b.name]))
-      + sel("an", "Année", years.map(y => [y, String(y)])) + dsel;
-  } else {
-    const mats = DMATS.filter(d => EXS.some(x => x.mat === d.m));
-    const one = TF.mat ? DMATS.find(d => d.m === TF.mat) : null, subj = one && sid(one.subj[0]);
-    let chs = [];
-    if (subj && !subj.hidden) (TF.yr ? [TF.yr] : ["mpsi", "mp"]).forEach(y => subj.years[y].forEach((c, i) => { if (EXS.some(x => x.e.subj === subj.id && x.e.year === y && x.e.chap === i)) chs.push([`${subj.id}-${y}-${i}`, (TF.yr ? "" : YEARS[y] + " · ") + c.t]); }));
-    out = sel("mat", "Matière", mats.map(d => [d.m, d.m])) + sel("yr", "Année", [["mpsi", "Sup"], ["mp", "Spé"]]) + (chs.length ? sel("chap", "Chapitre", chs) : "") + dsel;
-  }
-  const any = ["fil", "mat", "bank", "an", "diff", "yr", "chap"].some(k => TF[k]);
-  return out + (any ? `<button type="button" class="tfclear" data-treset>Effacer</button>` : "");
+  const years = [...new Set(SUJ.map(s => s.c.annee))].sort((a, b) => b - a);
+  return sel("bank", "Concours", BANKS.filter(b => SUJ.some(s => s.c.bank === b.name)).map(b => [b.name, b.name]))
+    + sel("fil", "Filière", Object.values(FILE).filter(f => SUJ.some(s => s.fils.includes(f))).map(f => [f, f]))
+    + sel("mat", "Matière", [...MATS, "Autres"].filter(m => SUJ.some(s => s.mat === m)).map(m => [m, m]))
+    + sel("an", "Année", years.map(y => [y, String(y)])) + sel("diff", "Difficulté", DIFFS.slice(1))
+    + (["fil", "mat", "bank", "an", "diff"].some(k => TF[k]) ? `<button type="button" class="lk" data-treset>Effacer</button>` : "");
 }
-
 function tfResults() {
-  const q = TF.q;
-  let L, near = false;
-  if (TF.mode === "sujets") {
-    L = SUJ.filter(s => (!TF.fil || s.fils.includes(TF.fil)) && (!TF.mat || s.mat === TF.mat) && (!TF.bank || s.c.bank === TF.bank) && (!TF.an || String(s.c.annee) === String(TF.an)) && (!TF.diff || dOf(s.lv) === TF.diff));
-    if (q) ({ list: L, near } = qsearch(L, q, x => x.it));
-    if (!q || TF.sort !== "recent") L = L.sort(TF.sort === "facile" ? (a, b) => a.lv - b.lv : TF.sort === "dur" ? (a, b) => b.lv - a.lv : (a, b) => b.c.annee - a.c.annee);
-    const card = s => { const d = s.parts.filter(e => doneN(e.id)).length; return `<a class="sjc${d ? " done" : ""}" href="#c-annales-mp-${s.i}">${rib(s.lv)}<span class="sjm">${esc(s.c.bank)} ${s.c.annee} · ${esc(s.c.epreuve)}</span><b class="sjt">${esc(s.c.titre)}</b><span class="cf">${lvl(s.lv)}${d ? `<span class="dn">${ICHECK}Fait</span>` : ""}</span></a>`; };
-    return tfHead(L.length, "sujet", near) + (L.length ? `<div class="sjgrid">${L.map(card).join("")}</div>` : tfEmpty());
-  }
-  L = EXS.filter(x => (!TF.mat || x.mat === TF.mat) && (!TF.yr || x.e.year === TF.yr) && (!TF.chap || `${x.e.subj}-${x.e.year}-${x.e.chap}` === TF.chap) && (!TF.diff || dOf(x.e.level) === TF.diff));
-  if (q) ({ list: L, near } = qsearch(L, q, x => x.it));
-  if (TF.sort !== "recent") L = L.sort(TF.sort === "facile" ? (a, b) => (a.e.level || 3) - (b.e.level || 3) : (a, b) => (b.e.level || 3) - (a.e.level || 3));
-  const shown = L.slice(0, 60);
-  return tfHead(L.length, "exercice", near) + (L.length ? `<div class="exgrid">${shown.map(x => exCard(x.e)).join("")}</div>${L.length > 60 ? `<p class="tfhint">Les 60 premiers. Ajoute un mot-clé pour affiner.</p>` : ""}` : tfEmpty());
+  let L = SUJ.filter(s => (!TF.fil || s.fils.includes(TF.fil)) && (!TF.mat || s.mat === TF.mat) && (!TF.bank || s.c.bank === TF.bank) && (!TF.an || String(s.c.annee) === String(TF.an)) && (!TF.diff || dOf(s.lv) === TF.diff)), near = false;
+  if (TF.q) ({ list: L, near } = qsearch(L, TF.q, x => x.it));
+  if (!L.length) return `<div class="empty"><b>Aucun sujet ne correspond</b> <button type="button" class="lk" data-treset>Effacer la recherche</button></div>`;
+  const n = `<p class="tfn">${near ? "Résultats proches" : plural(L.length, "sujet")}</p>`;
+  if (TF.q) return n + `<div class="rows">${L.map(x => sujRow(x)).join("")}</div>`;
+  return n + [...new Set(L.map(s => s.c.annee))].map(y => `<section class="yb"><h2>${y}</h2><div class="rows">${L.filter(s => s.c.annee === y).map(x => sujRow(x, true)).join("")}</div></section>`).join("");
 }
-const tfHead = (n, w, near) => `<div class="tfhead"><p>${near && n ? "Résultats proches" : `${n} ${w}${n > 1 ? "s" : ""}`}</p><label class="tfsort"><span class="sr-only">Trier</span><select data-tsort><option value="recent"${TF.sort === "recent" ? " selected" : ""}>${TF.q ? "Pertinence" : TF.mode === "sujets" ? "Plus récents" : "Ordre du cours"}</option><option value="facile"${TF.sort === "facile" ? " selected" : ""}>Plus faciles</option><option value="dur"${TF.sort === "dur" ? " selected" : ""}>Plus difficiles</option></select></label></div>`;
-const tfEmpty = () => `<div class="tfempty"><p>Rien trouvé.</p><button type="button" class="btn btn-ghost btn-sm" data-treset>Tout effacer</button></div>`;
-
 function wireTrouver() {
   const host = $(".tf", app); if (!host) return;
   tfIndex();
-  const fl = $(".tffilters", host), res = $(".tfres", host);
-  const reset = () => { Object.assign(TF, { q: "", fil: "", mat: "", bank: "", an: "", diff: "", yr: "", chap: "" }); $("[data-tq]", host).value = ""; paint(); };
-  const paintRes = () => {
-    res.innerHTML = tfResults(); tfSave();
-    const so = $("[data-tsort]", res); if (so) so.addEventListener("change", () => { TF.sort = so.value; paintRes(); });
-    $$("[data-treset]", res).forEach(b => b.addEventListener("click", reset));
-    typeset(res);
-  };
+  const fl = $(".tffilters", host), res = $(".tfres", host), inp = $("[data-tq]", host);
+  const reset = () => { Object.assign(TF, TFD); inp.value = ""; paint(); };
+  const paintRes = () => { tfIndex(); res.innerHTML = tfResults(); tfSave(); $$("[data-treset]", res).forEach(b => b.addEventListener("click", reset)); typeset(res); };
   const paint = () => {
     fl.innerHTML = tfFilters();
-    $$("[data-tsel]", fl).forEach(se => se.addEventListener("change", () => { const k = se.dataset.tsel; TF[k] = se.value; if (k === "mat" || k === "yr") TF.chap = ""; paint(); }));
+    $$("[data-tsel]", fl).forEach(se => se.addEventListener("change", () => { const k = se.dataset.tsel; TF[k] = se.value; paint(); const x = $(`[data-tsel="${k}"]`, fl); if (x) x.focus(); }));
     $$("[data-treset]", fl).forEach(b => b.addEventListener("click", reset));
     paintRes();
   };
-  $$("[data-tmode]", host).forEach(b => b.addEventListener("click", () => { TF.mode = b.dataset.tmode; TF.mat = ""; TF.chap = ""; $$("[data-tmode]", host).forEach(x => x.setAttribute("aria-selected", x === b)); paint(); }));
-  let t; $("[data-tq]", host).addEventListener("input", ev => { clearTimeout(t); t = setTimeout(() => { TF.q = ev.target.value.trim(); paintRes(); }, 140); });
+  let t; inp.addEventListener("focus", askSearch); inp.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { TF.q = inp.value.trim(); paintRes(); }, 140); });
+  if (TF.q) askSearch();
   paint();
 }
 
-/* Sujets de concours réunis : titre et durée du sujet complet */
-EXERCISES.forEach(e => { if (e.__ann) { const c = ANN()[e.chap]; if (c) { e.title = c.titre; e.tt = undefined; if (c.duree) e.time = c.duree; } } });
 /* ---------- Routeur ---------- */
 let lastRoute = "", dashSeen = false;
 const tabMem = (() => { try { return JSON.parse(sessionStorage.getItem("lemme-tabs") || "{}"); } catch (_) { return {}; } })();
 let lastTs = null, booted = false;
 function route(keepScroll) {
+  /* le texte d'un exercice arrive avant l'affichage de sa page */
+  const h0 = location.hash, e0 = exByHash(h0.slice(1)), w0 = e0 && e0.lite ? e0.f : [];
+  if (w0.length) {
+    const slow = setTimeout(() => { if (location.hash === h0) app.classList.add("loading"); }, 250);
+    loadFiles(w0).then(() => { delete e0.lite; }, er => { console.error(er); }).then(() => { clearTimeout(slow); app.classList.remove("loading"); if (location.hash !== h0) return; if (e0.lite) { app.innerHTML = phead({ crumb: [["Chargement interrompu"]], title: "La page n'a pas pu se charger" }) + `<div class="wrap layout"><p>Vérifie ta connexion, puis réessaie.</p><button type="button" class="btn btn-navy" onclick="location.reload()">Réessayer</button></div>`; return; } go(keepScroll); });
+    return;
+  }
+  go(keepScroll);
+}
+function go(keepScroll) {
   const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!booted || rm || !document.startViewTransition) { booted = true; return render(keepScroll); }
   quietVT(document.startViewTransition(() => { render(keepScroll); return Promise.race([lastTs || Promise.resolve(), new Promise(r => setTimeout(r, 260))]); }));
@@ -4831,18 +4628,17 @@ function render(keepScroll) {
   }
   lastRoute = h;
   if (typeof trackRoute === "function") trackRoute(h);
-  player = null; closeRappel(true); closeBig(true); closeTip(); ["#edgetabs", "#entab", "#kbhelp"].forEach(x => { const el = $(x); if (el) el.remove(); }); document.body.classList.remove("has-edge");
+  player = null; closeRappel(true); closeBig(true); closeTip(); 
   let html, m, ex = null;
   if (h === "accueil") html = home();
-  else if (h === "commando" || h === "s-xens") html = commandoPage();
-  else if (h === "xens-chapitres") html = commandoChaps();
+  else if (h === "commando" || h === "s-xens" || h === "xens-chapitres") html = commandoChaps();
   else if (h === "oraux-maths" || h === "s-oraux") html = orauxMathsPage();
   else if ((m = h.match(/^s-([a-z]+)$/))) html = subjectPage(m[1]);
-  else if ((m = h.match(/^bq\/([a-z0-9-]+)\/(mp|mpi|pc|psi|ect|tous)(?:\/(\d+))?(?:\/(\d{4}))?$/))) html = banquePage(m[1], m[2] === "tous" ? null : m[2], m[3] == null ? null : +m[3], m[4] ? +m[4] : null);
-  else if ((m = h.match(/^banque-([a-z0-9-]+)-(mp|mpi|pc|psi|ect)$/)) && BANKS.some(x => bslug(x.name) === m[1])) html = banquePage(m[1], m[2]);
-  else if ((m = h.match(/^banque-([a-z0-9-]+)$/))) html = banquePage(m[1]);
-  else if ((m = h.match(/^concours-(mp|mpi|pc|psi|ect)$/))) html = concoursPage(m[1]);
-  else if ((m = h.match(/^c-annales-mp-(\d+)$/))) html = sujetPage(+m[1]);
+  else if (h === "concours" || h === "trouver") html = concoursPage();
+  /* anciennes adresses : elles ouvrent la liste des sujets déjà filtrée */
+  else if ((m = h.match(/^(?:bq\/|banque-)([a-z0-9-]+?)(?:[/-](mp|mpi|pc|psi|ect|tous))?(?:\/(\d+))?(?:\/(\d{4}))?$/)) && BANKS.some(x => bslug(x.name) === m[1])) { Object.assign(TF, TFD, { bank: BANKS.find(x => bslug(x.name) === m[1]).name, fil: FILE[m[2]] || "", mat: m[3] ? [...MATS, "Autres"][+m[3]] || "" : "", an: m[4] || "" }); html = concoursPage(); }
+  else if ((m = h.match(/^concours-(mp|mpi|pc|psi|ect)$/))) { Object.assign(TF, TFD, { fil: FILE[m[1]] }); html = concoursPage(); }
+  else if ((m = h.match(/^c-annales-mp-(\d+)$/))) { const x = sujEx(+m[1]); if (x) { location.replace("#e-" + x.id); return; } html = sujetPage(+m[1]); }
   else if ((m = h.match(/^c-([a-z]+)-(mpsi|mp)-(\d+)$/))) html = chapterPage(m[1], m[2], +m[3]);
   else if ((m = h.match(/^e-([a-z0-9-]+)$/))) { const al = (window.LEMME.ALIAS || {})[m[1]]; if (al) { location.replace("#e-" + al); return; } ex = EXERCISES.find(x => x.id === m[1]); html = exercisePage(m[1]); }
   else if (h === "exercices") html = exercisesPage(false);
@@ -4850,29 +4646,25 @@ function render(keepScroll) {
   else if (h === "dm") html = dmPage();
   else if (h === "ds") html = dsPage();
   else if (h === "kholles") html = khollesPage();
-  else if (h === "a-revoir") { const L = EXERCISES.filter(e => FAV.has(e.id)); html = phead({ crumb: [["À revoir"]], title: "À revoir" }) + `<div class="wrap layout full"><div>${L.length ? `<div class="exgrid">${L.map(exCard).join("")}</div>` : empty("Rien pour l'instant", " Sur un exercice, clique sur « Garder pour plus tard ».")}</div></div>`; }
-  else if (h === "concours") html = concoursPage();
+  else if (h === "a-revoir") { const L = EXERCISES.filter(e => FAV.has(e.id)); html = phead({ crumb: [["À revoir"]], title: "À revoir" }) + `<div class="wrap layout"><div>${L.length ? `<div class="exgrid">${L.map(exCard).join("")}</div>` : empty("Rien pour l'instant", " Sur un exercice, clique sur « Garder pour plus tard ».")}</div></div>`; }
   else if (h === "oral") html = oralPage();
   else if (h === "tableau") html = dashPage();
-  else if (h === "trouver") html = trouverPage();
   else html = notFound();
-  const zone = h === "commando" || h === "xens-chapitres" || /^(s|c)-xens/.test(h) || (ex && ex.subj === "xens");
-  if (zone) document.documentElement.dataset.zone = "commando"; else delete document.documentElement.dataset.zone;
-  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = zone ? "#05070C" : "#0F2557";
   const sec = /^(s|c)-/.test(h) && !/^c-annales/.test(h) && !/^(s|c)-(xens|oraux|kholles)/.test(h) ? "cours" : /^(exercices|classiques|kholles|dm|ds|c-kholles)/.test(h) ? "exos" : /^(concours|oral|trouver|bq\/|banque|c-annales|commando|xens-chapitres|s-xens|c-xens|oraux|s-oraux|c-oraux)/.test(h) ? "conc" : h === "tableau" ? "tab" : "";
   $$("[data-sec]").forEach(x => x.classList.toggle("on", x.dataset.sec === sec));
   $$(".panel a").forEach(a => { if (a.getAttribute("href") === "#" + h) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   head.classList.remove("scrolled");
+  try { if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([app]); } catch (_) {}
   app.innerHTML = html;
   $$("img.fi", app).forEach(im => { if (im.complete && im.naturalWidth) im.classList.add("ld"); });
   closeMenus(); nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false");
   document.title = h === "accueil" ? "Lemme · Prépa scientifique" : (ex ? ex.title : (($("h1", app) || {}).textContent || "Lemme")) + " · Lemme";
   wire(ex);
   if (h === "tableau") wireDash();
-  if (h === "trouver") wireTrouver();
+  if ($(".tf", app)) wireTrouver();
   if (h === "accueil") wireHome();
   lastTs = typeset(app);
-  const back = fromEx && !keepScroll && app.querySelector(`.excard[href="#e-${fromEx}"]`);
+  const back = fromEx && !keepScroll && app.querySelector(`:is(.excard, .sj)[href="#e-${fromEx}"]`);
   if (back) {
     back.classList.add("was");
     const r = back.getBoundingClientRect();
@@ -4887,7 +4679,7 @@ function wire(ex) {
     if (/^#s-/.test(location.hash)) subjTab = b.dataset.tab; else chapTab = b.dataset.tab; if (/^#c-/.test(location.hash)) { tabMem[location.hash.slice(1)] = chapTab; try { sessionStorage.setItem("lemme-tabs", JSON.stringify(tabMem)); } catch (_) {} }
     route(true);
   }));
-  $$(".filters [data-f]", app).forEach(b => b.addEventListener("click", () => { exFilter = b.dataset.f; route(true); }));
+  $$("[data-f]", app).forEach(b => b.addEventListener("click", () => { exFilter = b.dataset.f; lsSet("lemme-exmat", exFilter); route(true); }));
   $$(".diffbar [data-diff]", app).forEach(b => b.addEventListener("click", () => {
     diff = b.dataset.diff;
     try { localStorage.setItem("lemme-diff", diff); } catch (_) {}
@@ -4909,33 +4701,7 @@ function wire(ex) {
   $$("[data-pdf]:not([data-lazy])", app).forEach(mountPdf);
   $$(".sj-pdf", app).forEach(d => d.addEventListener("toggle", () => { const lz = d.open && $("[data-lazy]", d); if (lz) { lz.removeAttribute("data-lazy"); mountPdf(lz); } }));
   if (ex) {
-    const seg = $$(".seg button", app);
-    seg.forEach(b => b.addEventListener("click", () => {
-      enonceMode = b.dataset.mode;
-      seg.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-      $("#en-int").hidden = enonceMode !== "interactif"; $("#en-pdf").hidden = enonceMode !== "pdf";
-      const lz = $("#en-pdf [data-lazy]"); if (enonceMode === "pdf" && lz) { lz.removeAttribute("data-lazy"); mountPdf(lz); }
-    }));
-    bindKeys($(".enonce", app), ex);
-    $$("[data-entab]", app).forEach(b => b.addEventListener("click", () => { $$("[data-entab]", app).forEach(x => x.setAttribute("aria-selected", String(x === b))); $$("[data-enpane]", app).forEach(p => { p.hidden = p.dataset.enpane !== b.dataset.entab; }); }));
-    if ($(".split.pm-tiroir", app)) {
-      const t = document.createElement("button"); t.id = "entab"; t.type = "button"; t.setAttribute("aria-expanded", "false"); t.title = "Énoncé (E)"; t.innerHTML = `${IC.doc}<span>Énoncé</span>`;
-      document.body.append(t); t.addEventListener("click", () => enDrawer());
-      $("[data-enclose]", app).addEventListener("click", () => enDrawer(false));
-    }
-    const spl = $(".splitter", app);
-    if (spl) {
-      const box = spl.parentElement;
-      const set = f => { f = Math.min(.65, Math.max(.25, f)); box.style.setProperty("--enw", (f * 100).toFixed(1) + "%"); try { localStorage.setItem("lemme-enw", String(f)); } catch (_) {} };
-      const cur = () => (parseFloat(box.style.getPropertyValue("--enw")) || 46) / 100;
-      let drag = false;
-      spl.addEventListener("pointerdown", ev => { drag = true; spl.setPointerCapture(ev.pointerId); document.body.classList.add("resizing"); });
-      spl.addEventListener("pointermove", ev => { if (!drag) return; const r = box.getBoundingClientRect(); set((ev.clientX - r.left) / r.width); });
-      const end = () => { drag = false; document.body.classList.remove("resizing"); };
-      spl.addEventListener("pointerup", end); spl.addEventListener("pointercancel", end);
-      spl.addEventListener("keydown", ev => { if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") { ev.preventDefault(); ev.stopPropagation(); set(cur() + (ev.key === "ArrowLeft" ? -.03 : .03)); } });
-      spl.addEventListener("dblclick", () => set(.46));
-    }
+    bindKeys($(".en-full", app), ex);
     [].concat(ex.viz || []).forEach((v, k) => mountViz($("#viz" + (k ? k : "")), v));
     mountPlayer(ex, $("#player"));
     bindDone(ex, $(".exhead .donebox", app));
@@ -4945,8 +4711,6 @@ function wire(ex) {
   }
 }
 
-paintYear();
-requestAnimationFrame(paintYear);
 window.addEventListener("hashchange", () => route());
 route();
 })();

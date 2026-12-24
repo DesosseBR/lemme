@@ -1402,7 +1402,7 @@ $$\cG{A^{-1} = I_2 - \frac14A = \frac14(4I_2 - A) = \frac14\begin{pmatrix}4 - 1&
 
 <p class="ml">Exemple 6 : la matrice compagnon</p>
 $$C = \begin{pmatrix}0&0&\cdots&0&-a_0\\1&0&\cdots&0&-a_1\\0&1&\ddots&\vdots&\vdots\\\vdots&\ddots&\ddots&0&-a_{n-2}\\0&\cdots&0&1&-a_{n-1}\end{pmatrix}.$$
-<p>$P = X^n + \sum_{i<n}a_iX^i$, $C$ sa matrice compagnon (des $1$ sous la diagonale, dernière colonne $-a_0, \dots, -a_{n-1}$). Éléments propres, et quand $C$ est-elle diagonalisable ?</p>
+<p>$P = X^n + \sum_{i\lt n}a_iX^i$, $C$ sa matrice compagnon (des $1$ sous la diagonale, dernière colonne $-a_0, \dots, -a_{n-1}$). Éléments propres, et quand $C$ est-elle diagonalisable ?</p>
 <p><b>Étape 1 : Rappel.</b> $\chi_C = P$ (fiche Déterminants, développement selon la dernière colonne). $C$ et $\,{}^tC$ ont les mêmes valeurs propres.</p>
 <p><b>Étape 2 : $\,{}^tCX = \lambda X$.</b> Les lignes donnent $x_2 = \lambda x_1$, $x_3 = \lambda x_2$, …, $x_n = \lambda x_{n-1}$, et la dernière $-a_0x_1 - \dots - a_{n-1}x_n = \lambda x_n$.</p>
 <p><b>Étape 3 : On résout.</b> $x_i = \lambda^{i-1}x_1$ ; la dernière équation devient $P(\lambda)x_1 = 0$, automatique si $P(\lambda) = 0$. Donc $E_\lambda({}^tC) = \operatorname{Vect}(1, \lambda, \dots, \lambda^{n-1})$ : dimension $1$.</p>

@@ -14,16 +14,23 @@ const LEMME = window.LEMME = {
     { name: "CNC", desc: "Concours National Commun (Maroc) : l'écrit commun aux grandes écoles d'ingénieurs marocaines." },
     { name: "CNAEM", fil: "ect", desc: "Concours national des écoles de management (Maroc) : épreuve de mathématiques de la filière ECT." }
   ],
-  subject(s) { this.SUBJECTS.push(s); },
+  subject(s) { if (!this.SUBJECTS.some(x => x.id === s.id)) this.SUBJECTS.push(s); },
+  /* Site : content/index.js donne une fiche légère par exercice (lite: 1). Quand le fichier complet arrive, la fiche est complétée sur place. */
+  put(e) {
+    const o = this.lazy && this.EXERCISES.find(x => x.id === e.id);
+    if (!o) { this.EXERCISES.push(e); return; }
+    const keep = { title: o.title, tt: o.tt, time: o.time };
+    Object.assign(o, e, keep); delete o.lite;
+  },
   exercises(list) {
     const rest = [], touched = new Set();
     for (const e of list) { if (e.subj === "annales" && e.part && !e.plus) { const k = "ann-" + e.chap; (this.__ann[k] = this.__ann[k] || []).push(e); touched.add(k); } else rest.push(e); }
-    this.EXERCISES.push(...this.mergeParts(rest));
+    this.mergeParts(rest).forEach(e => this.put(e));
     for (const k of touched) {
       const ps = this.__ann[k], m = ps.length > 1 ? this.mergeGroup(ps) : ps[0];
       m.__ann = k;
       const i = this.EXERCISES.findIndex(x => x.__ann === k);
-      if (i >= 0) this.EXERCISES[i] = m; else this.EXERCISES.push(m);
+      if (this.lazy) this.put(m); else if (i >= 0) this.EXERCISES[i] = m; else this.EXERCISES.push(m);
     }
   },
   __ann: {},
@@ -76,8 +83,8 @@ const LEMME = window.LEMME = {
       return m;
     }
   },
-  dm(list) { this.DM.push(...list); },
-  kholles(list) { this.KHOLLES.push(...list); },
+  dm(list) { if (!this.lazy) this.DM.push(...list); },
+  kholles(list) { if (!this.lazy) this.KHOLLES.push(...list); },
   rappels(map) { Object.assign(this.RAPPELS, map); },
   notions(map) { Object.assign(this.NOTIONS, map); }
 };

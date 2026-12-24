@@ -1,0 +1,99 @@
+#!/usr/bin/env node
+/* Construit content/index.js (fiches légères de tous les exercices, chapitres, notions) et content/search.js (mots pour la recherche),
+   puis met à jour les numéros de version dans index.html.
+   À lancer après toute modification dans content/ ou assets/ :  node scripts/build-index.js
+   La liste des fichiers de contenu est dans content/ORDRE.txt. */
+const fs = require("fs"), path = require("path"), vm = require("vm"), crypto = require("crypto");
+const ROOT = path.resolve(__dirname, ".."), C = f => path.join(ROOT, "content", f + ".js");
+const ORDER = fs.readFileSync(path.join(ROOT, "content/ORDRE.txt"), "utf8").split("\n").map(x => x.trim()).filter(x => x && x[0] !== "#");
+const hash = p => crypto.createHash("sha1").update(fs.readFileSync(p)).digest("hex").slice(0, 8);
+
+/* ---------- 1. Tout charger, en notant quel fichier apporte quoi ---------- */
+const ctx = { console }; ctx.window = ctx; vm.createContext(ctx);
+const defs = new Map(), raps = new Map(), meth = {}, patch = new Map();
+let cur = "";
+const add = (m, k, v) => { if (!m.has(k)) m.set(k, new Set()); m.get(k).add(v); };
+for (const f of ORDER) {
+  cur = f;
+  const src = fs.readFileSync(C(f), "utf8"), L0 = ctx.LEMME;
+  const patches = f !== "core" && /LEMME\.EXERCISES/.test(src);
+  const before = patches ? new Map(L0.EXERCISES.map(e => [e.id, JSON.stringify(e)])) : null;
+  vm.runInContext(src, ctx, { filename: f + ".js" });
+  const L = ctx.LEMME;
+  if (f === "core") {
+    const ex = L.exercises, ra = L.rappels;
+    L.exercises = function (l) { l.forEach(e => add(defs, e.id, cur)); return ex.call(this, l); };
+    L.rappels = function (m) { Object.keys(m).forEach(k => add(raps, k, cur)); return ra.call(this, m); };
+    Object.keys(L.RAPPELS).forEach(k => add(raps, k, "core"));
+  }
+  if (patches) L.EXERCISES.forEach(e => { if (f !== "titles" && before.has(e.id) && before.get(e.id) !== JSON.stringify(e)) add(patch, e.id, f); });
+}
+const L = ctx.LEMME;
+const A = L.SUBJECTS.find(s => s.id === "annales").years.mp;
+L.EXERCISES.forEach(e => { if (e.__ann && A[e.chap]) { const c = A[e.chap]; e.title = c.titre; e.tt = undefined; if (c.duree) e.time = c.duree; } });
+
+/* ---------- 2. Fichiers nécessaires à chaque exercice ---------- */
+const FILES = ORDER.filter(f => !["core", "pdfs"].includes(f)), pos = new Map(ORDER.map((f, i) => [f, i]));
+const from = {}; for (const [id, main] of Object.entries(L.ALIAS)) (from[main] = from[main] || []).push(id);
+/* Outils partagés entre fichiers (window.__LA, etc.) : un fichier qui s'en sert a besoin de ceux qui les définissent. */
+const SRC = new Map(ORDER.map(f => [f, fs.readFileSync(C(f), "utf8")])), DEP = new Map();
+const makers = {}; for (const [f, s] of SRC) for (const m of s.matchAll(/window\.(__\w+)(?:\.\w+)?\s*(?:\|\|)?=(?!=)/g)) (makers[m[1]] = makers[m[1]] || new Set()).add(f);
+for (const [f, s] of SRC) { const d = new Set(); for (const m of s.matchAll(/\b(__[A-Za-z]\w*)/g)) (makers[m[1]] || []).forEach(x => { if (x !== f && pos.get(x) < pos.get(f)) d.add(x); }); DEP.set(f, d); }
+const close = s => { const st = [...s]; while (st.length) for (const d of DEP.get(st.pop()) || []) if (!s.has(d)) { s.add(d); st.push(d); } return s; };
+const need = e => {
+  const s = new Set();
+  [e.id, ...(from[e.id] || [])].forEach(id => { (defs.get(id) || []).forEach(f => s.add(f)); (patch.get(id) || []).forEach(f => s.add(f)); });
+  e.steps.forEach(st => (st.rappels || []).forEach(r => (raps.get(r) || []).forEach(f => s.add(f))));
+  (e.prereq || []).forEach(p => p.r && (raps.get(p.r) || []).forEach(f => s.add(f)));
+  close(s); s.delete("core"); return [...s].sort((a, b) => pos.get(a) - pos.get(b)).map(f => FILES.indexOf(f));
+};
+
+/* ---------- 3. Lien avec les sujets de concours (calculé ici : il faut lire tous les sujets) ---------- */
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const plain = h => String(h || "").replace(/<[^>]+>/g, " ").replace(/\\[a-zA-Z]+/g, " ");
+const rt = id => ((L.RAPPELS[id] || {}).t || "").replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+const ANN = L.EXERCISES.filter(x => x.subj === "annales").map(x => ({ x, T: x.steps.map(st => norm(plain(st.t + " " + st.b))) }));
+const ALL = ANN.flatMap(a => a.T), lim = Math.max(3, Math.floor(ALL.length * .12)), cnt = new Map();
+const freq = t => { const k = norm(t); if (!cnt.has(k)) cnt.set(k, ALL.reduce((a, x) => a + (x.includes(k) ? 1 : 0), 0)); return cnt.get(k); };
+function links(e) {
+  if (e.subj === "annales") return [];
+  const th = e.themes || [...new Set([...new Set(e.steps.flatMap(st => st.rappels || []))].filter(r => L.RAPPELS[r]).map(rt).filter(t => t.length >= 6 && !/[$\\^_{}]/.test(t)))].map(t => [t, freq(t)]).filter(([, n]) => n >= 1 && n <= lim).sort((a, b) => a[1] - b[1]).slice(0, 6).map(x => x[0]);
+  const keys = th.map(t => [t, norm(t)]); if (!keys.length) return [];
+  return ANN.map(({ x, T }) => {
+    let best = -1, bh = [], bn = 0; const tot = new Set();
+    T.forEach((txt, i) => { const h = keys.filter(([, k]) => txt.includes(k)); h.forEach(([t]) => tot.add(t)); const n = h.reduce((a, [, k]) => a + txt.split(k).length - 1, 0); if (h.length > bh.length || (h.length === bh.length && n > bn)) { best = i; bh = h.map(([t]) => t); bn = n; } });
+    return { x, i: best, hit: tot.size, bh, n: bn };
+  }).filter(r => r.i >= 0).sort((a, b) => b.hit - a.hit || b.n - a.n).slice(0, 3).map(r => { const st = r.x.steps[r.i]; return [r.x.id, r.i, st.q == null ? null : st.q, st.t, r.bh]; });
+}
+
+/* ---------- 4. Écrire ---------- */
+const KEEP = ["id", "subj", "year", "chap", "classique", "level", "time", "title", "tt", "kind", "concours", "plus", "sujet", "part", "__ann"];
+const stubs = L.EXERCISES.map(e => {
+  const o = {}; KEEP.forEach(k => { if (e[k] !== undefined && e[k] !== null) o[k] = e[k]; });
+  const qs = e.steps.map(s => s.q).filter(q => q != null);
+  o.nq = new Set(qs).size || e.steps.length; if (qs.length) o.qr = [qs[0], qs[qs.length - 1]];
+  const r = [...new Set(e.steps.flatMap(s => s.rappels || []))].filter(k => L.RAPPELS[k]); if (r.length) o.raps = r;
+  const l = links(e); if (l.length) o.ann = l;
+  o.f = need(e); o.lite = 1; return o;
+});
+const mf = ORDER.filter(f => /LEMME\.(METHODES|EXMETH)\b/.test(SRC.get(f)));
+const data = { SUBJECTS: L.SUBJECTS, ALIAS: L.ALIAS, NOTIONS: L.NOTIONS, PHRASES: L.PHRASES, CONCOURS: L.CONCOURS, DM: L.DM, KHOLLES: L.KHOLLES };
+const out = `/* Généré par scripts/build-index.js. Ne pas modifier à la main. */
+Object.assign(LEMME, ${JSON.stringify(data)});
+LEMME.lazy = true;
+LEMME.FILES = ${JSON.stringify(FILES.map(f => `${f}.js?v=${hash(C(f))}`))};
+LEMME.METH_T = ${JSON.stringify(Object.keys(L.METHODES || {}))};
+LEMME.METH_F = ${JSON.stringify(mf.map(f => FILES.indexOf(f)))};
+LEMME.EXERCISES = ${JSON.stringify(stubs)};
+`;
+fs.writeFileSync(path.join(ROOT, "content/index.js"), out);
+const STOP = new Set("le la les de des du un une et en au aux pour par sur dans avec qui que est sont ou on se ce cette ces son sa ses d l".split(" "));
+const words = s => [...new Set(norm(plain(s)).split(/[^a-z0-9]+/).filter(w => w.length > 2 && !STOP.has(w)))].join(" ");
+const search = {}; L.EXERCISES.forEach(e => { search[e.id] = words([e.title, ...e.steps.map(s => s.t), ...(e.steps.flatMap(s => s.rappels || []).map(rt)), plain(e.enonce).slice(0, 1500)].join(" ")); });
+fs.writeFileSync(path.join(ROOT, "content/search.js"), `/* Généré par scripts/build-index.js. */\nLEMME.SEARCH = ${JSON.stringify(search)};\n`);
+let html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+html = html.replace(/(src|href)="((?:assets|content)\/[a-z0-9-]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"/g, (m, a, f) => `${a}="${f}?v=${hash(path.join(ROOT, f))}"`);
+html = html.replace(/data-search="[^"]*"/, `data-search="content/search.js?v=${hash(path.join(ROOT, "content/search.js"))}"`);
+fs.writeFileSync(path.join(ROOT, "index.html"), html);
+const dup = [...raps].filter(([, s]) => s.size > 1).length;
+console.log(`${stubs.length} exercices, index ${Math.round(out.length / 1024)} Ko, rappels définis deux fois : ${dup}`);

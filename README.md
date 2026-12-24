@@ -5,10 +5,14 @@ Cours, résumés et corrigés interactifs pour la prépa MPSI et MP. Site statiq
 ## Organisation
 
 ```
-index.html            Coquille de la page (ne change pas quand on ajoute du contenu)
+index.html            Coquille de la page (les ?v= sont mis à jour par build-index.js)
 assets/site.css       Design
 assets/app.js         Navigation, lecteur PDF, visualisations, corrigé pas à pas
 content/core.js       Socle commun et rappels partagés
+content/ORDRE.txt     Liste ordonnée des fichiers de contenu : tout nouveau fichier s'ajoute ici
+content/index.js      Généré : fiches de tous les exercices (le texte complet se charge à l'ouverture)
+content/search.js     Généré : mots de la recherche
+content/outils.js     Fonctions de figures partagées
 content/<matiere>.js  Chapitres, résumés, rappels, exercices, problèmes, DM, khôlles
 content/kholles-*.js  Exercices classiques de khôlle (sujet caché « kholles », visibles seulement page Khôlles)
 content/annales.js    Sujets de concours (sujet caché « annales ») : PDF d'origine pdf/sujet-*.pdf + corrigé par partie, visibles depuis Concours > banque
@@ -17,12 +21,19 @@ tex/lemme.sty         Style LaTeX commun des PDF
 tex/cours/            Cours complets écrits à la main (optionnel)
 pdf/                  PDF générés (résumés, énoncés, DM, cours)
 scripts/build-pdf.js  Génère les PDF
+scripts/build-index.js  Génère content/index.js et content/search.js, met à jour les versions
 vendor/               MathJax et pdf.js, hébergés avec le site
 ```
 
 ## Ajouter du contenu
 
-Tout se fait dans `content/<matiere>.js`, puis on régénère les PDF :
+Tout se fait dans `content/<matiere>.js`. Après **toute** modification dans `content/` ou `assets/` :
+
+```
+node scripts/build-index.js
+```
+
+Sans cette commande, le site garde l'ancienne version. Pour les PDF :
 
 ```
 node scripts/build-pdf.js maths     # seulement ce qui a changé dans une matière
@@ -95,3 +106,9 @@ Les 58 exercices d'analyse CCINP sont dans `content/oraux-analyse.js` (identifia
 ## Demande type pour Claude
 
 > Dans le repo DesosseBR/lemme, ajoute 3 exercices corrigés au chapitre « Séries entières » (Maths MP), dans content/maths.js uniquement, puis régénère les PDF de maths.
+
+## Identité « La copie »
+
+Papier `#FBFAF5`, encre `#17233F`, filet de marge `#C8372D`, notes rouges `#B3261E`. Le surligneur `#FFE866` sert seulement aux résultats encadrés.
+Titres et corrigés en Source Serif 4, interface en Instrument Sans. Les couleurs sont en tête de `assets/site.css`.
+Dans un corrigé, un paragraphe qui commence par `<b>Raison.</b>` voit cette raison passer en note rouge dans la marge.
