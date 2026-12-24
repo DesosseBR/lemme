@@ -256,3 +256,7 @@ pb-liouville
 pb-newton
 pb-pointfixe
 pb-cesaro
+pb-laplace
+pb-poisson
+pb-kolmogorov
+pb-bernoulli
