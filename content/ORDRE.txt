@@ -127,6 +127,8 @@ annales-centrale26-pcp1
 annales-centrale26-pcp2
 annales-centrale26-pcch
 jury-centrale26-pc
+annales-centrale26-psim1
+annales-centrale26-psim2
 reduction
 reduction2
 prehilbert
