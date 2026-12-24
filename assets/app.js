@@ -365,8 +365,6 @@ function exCard(e) {
 }
 const FAV = (() => { try { return new Set(JSON.parse(localStorage.getItem("lemme-fav") || "[]")); } catch (_) { return new Set(); } })();
 const favSave = () => { try { localStorage.setItem("lemme-fav", JSON.stringify([...FAV])); } catch (_) {} };
-const SVGI = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const IC = { check: SVGI('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), mark: SVGI('<path d="M7 4h10v16l-5-3.5L7 20z"/>'), print: SVGI('<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/>'), clock: SVGI('<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.8M10 3h4"/>'), doc: SVGI('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>') };
 const IBM = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v12l-4-3-4 3z" fill="currentColor"/></svg>`;
 let diff = (() => { try { return localStorage.getItem("lemme-diff") || ""; } catch (_) { return ""; } })();
 const byDiff = list => diff ? list.filter(e => dOf(e.level) === diff) : list;
@@ -510,8 +508,8 @@ const favTxt = e => FAV.has(e.id) ? "Retirer de « À revoir »" : "Garder pour 
 function doneHtml(e) {
   const n = doneN(e.id);
   const cf = typeof confOf === "function" ? confOf(e.id) : 0;
-  return n ? `<button type="button" class="op on" data-done="1" aria-pressed="true">${IC.check}${n > 1 ? `Fait ${n} fois` : "Fait"}</button><span class="feelpick" role="group" aria-label="Ton ressenti">${[[1, "Facile"], [2, "Moyen"], [3, "Difficile"]].map(([v, l]) => `<button type="button" data-conf="${v}" aria-pressed="${cf === v}">${l}</button>`).join("")}</span><button type="button" class="linkbtn" data-done="-1">Annuler</button>`
-    : `<button type="button" class="op" data-done="1" aria-pressed="false">${IC.check}Marquer comme fait</button>`;
+  return n ? `<button type="button" class="op on" data-done="1" aria-pressed="true">${n > 1 ? `Fait ${n} fois` : "Fait"}</button><span class="feelpick" role="group" aria-label="Ton ressenti">${[[1, "Facile"], [2, "Moyen"], [3, "Difficile"]].map(([v, l]) => `<button type="button" data-conf="${v}" aria-pressed="${cf === v}">${l}</button>`).join("")}</span><button type="button" class="linkbtn" data-done="-1">Annuler</button>`
+    : `<button type="button" class="op" data-done="1" aria-pressed="false">Marquer comme fait</button>`;
 }
 function bindDone(e, root) {
   $$("[data-done]", root || app).forEach(b => b.addEventListener("click", () => {
@@ -760,11 +758,12 @@ function exercisePage(eid) {
   const opts = `<details class="exopt"><summary>Options</summary><div class="exopt-p">
       <p class="exopt-i">${[kind, e.time].filter(Boolean).map(esc).join(", ")}${ann ? "" : lvl(e.level)}</p>
       <div class="donebox">${doneHtml(e)}</div>
-      <button type="button" class="op" data-fav aria-pressed="${FAV.has(e.id)}">${IC.mark}<span>${favTxt(e)}</span></button>
-      ${ann ? `<button type="button" class="op" data-chrono>${IC.clock}Lancer le chrono</button>` : ""}
-      ${pdf ? `<a class="op" href="pdf/${pdf[0]}.pdf" target="_blank" rel="noopener">${IC.doc}${pdf[1]}</a>` : ""}
-      ${cpdf ? `<a class="op" href="pdf/corrige-${e.id}.pdf" download>${IC.doc}Corrigé en PDF</a>` : ""}
-      <button type="button" class="op" data-printex>${IC.print}Imprimer</button></div></details>`;
+      <button type="button" class="op" data-fav aria-pressed="${FAV.has(e.id)}"><span>${favTxt(e)}</span></button>
+      ${ann ? `<button type="button" class="op" data-chrono>Lancer le chrono</button>` : ""}
+      <hr>
+      ${pdf ? `<a class="op" href="pdf/${pdf[0]}.pdf" target="_blank" rel="noopener">${pdf[1]}</a>` : ""}
+      ${cpdf ? `<a class="op" href="pdf/corrige-${e.id}.pdf" download>Corrigé en PDF</a>` : ""}
+      <button type="button" class="op" data-printex>Imprimer</button></div></details>`;
   const head = `<section class="exhead"><div class="wrap"><div class="extop"><a class="exback" href="${bh}">${I.left}${esc(bt)}</a>${opts}</div><h1 class="ttl">${ttl(e)}</h1>
     <nav class="qn" id="qn" aria-label="${e.qnav ? "Questions" : "Étapes"}"></nav></div></section>`;
   const about = ann && c.intro ? `<section class="more about"><h2>À propos de ce sujet</h2><p>${c.intro.includes("$") ? c.intro : c.intro.replace(/(?<=[A-Za-zΑ-ω])_(?:\{([^}]+)\}|([a-z]+))/g, (m, a, b) => `<sub>${a || b}</sub>`)}</p></section>` : "";

@@ -1258,9 +1258,7 @@ body mjx-container mjx-assistive-mml{width:1px!important;height:1px!important;ov
 .exopt-i{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px;padding:0 10px 10px;border-bottom:1px solid var(--line);color:var(--muted);font-size:14px}
 .op{display:flex;align-items:center;gap:11px;width:100%;min-height:42px;padding:6px 10px;border:0;border-radius:4px;background:none;color:var(--ink);font:500 15px var(--f-display);text-align:left;text-decoration:none;cursor:pointer}
 .op:hover{background:var(--bg-2)}
-.op svg{width:18px;height:18px;flex:none;color:var(--muted)}
-.op.on,.op.on svg{color:var(--green)}
-.op[data-fav][aria-pressed="true"] svg path{fill:currentColor}
+.op.on{color:var(--green)}
 .feelpick{display:flex;margin:0 10px}
 .feelpick button{flex:1;min-height:36px;padding:4px 6px;border:0;border-bottom:2px solid var(--line);background:none;color:var(--muted);font:500 14px var(--f-display);cursor:pointer}
 .feelpick button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--rule)}
@@ -1411,3 +1409,5 @@ body mjx-container mjx-assistive-mml{width:1px!important;height:1px!important;ov
 .cor .lnb > :last-child{margin-bottom:0}
 .cor .ln{margin-bottom:22px}
 .cor .lnb > p:first-child > mjx-container[display="true"]:first-child{margin-top:4px!important}
+/* Menu Options : du texte seul, un filet entre les actions et les documents */
+.exopt-p hr{height:1px;margin:6px 10px;border:0;background:var(--line)}
