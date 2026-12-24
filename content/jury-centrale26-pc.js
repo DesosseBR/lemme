@@ -86,4 +86,45 @@ LEMME.jury("centrale26-pcp1-p1", { src: SRC, gen: [
   49: R`Cette question et la suivante rapportent beaucoup de points, mais elles sont trop peu traitées.`,
   50: R`Même remarque : question peu traitée, mais bien payée.`
 }});
+
+/* ---------- Physique 2 : télescope James Webb ---------- */
+LEMME.jury("centrale26-pcp2-p1", { src: SRC, gen: [
+  ["L'impression du jury", [R`Plutôt bonne. Le sujet est progressif : un candidat sérieux peut prendre des points dans chaque partie.`]],
+  ["Les graphiques", [R`Trop de courbes sont incomplètes. Nomme les axes, place les zéros et les maximums, écris leurs abscisses ($\pi$, $2\pi$…).`, R`Respecte les tangentes horizontales, par exemple aux zéros d'un sinus cardinal au carré.`]],
+  ["Le Python", [R`Beaucoup sautent ces questions. Ceux qui les traitent réussissent souvent.`]],
+  ["Les calculs", [R`Beaucoup d'erreurs dans les applications numériques : unités fausses ou oubliées.`, R`Une analyse dimensionnelle n'est pas une démonstration.`]],
+  ["Réviser", [R`Ne néglige pas le programme de première année.`]]
+], q: {
+  1: R`Beaucoup parlent de l'encombrement. Peu pensent au stigmatisme, aux aberrations et à la dispersion des lentilles.`,
+  2: [R`Le théorème de Malus et le principe du retour inverse sont trop peu cités.`, R`Ne fais pas l'approximation des petits angles : elle est fausse avec un réseau.`],
+  3: R`Beaucoup confondent notation réelle et notation complexe. $I = \underline s\,\underline s^*$, pas $\underline s^2$.`,
+  4: R`Appuie-toi sur un schéma clair.`,
+  5: [R`Confusion fréquente entre amplitude et intensité.`, R`La formule de Fresnel vaut seulement pour <b>deux</b> ondes.`],
+  7: R`Question souvent commencée, mais pas finie.`,
+  8: R`L'énoncé demande un schéma. Sans schéma, tu n'as pas tous les points.`,
+  9: R`Souvent pas terminée, ou avec beaucoup d'erreurs.`,
+  10: R`Question intéressante, mais souvent mal comprise.`,
+  11: R`Même remarque.`,
+  12: [R`Beaucoup dessinent des pointes aux zéros. La tangente doit y être horizontale.`, R`Le critère qui dit si la diffraction est visible est mal connu : il faut comparer $a$ et $\lambda$.`],
+  13: R`Peu de candidats savent que l'ordre $0$ ne disperse pas la lumière.`,
+  14: R`Beaucoup trop d'erreurs de trigonométrie.`,
+  15: R`Question peu traitée.`,
+  17: R`Beaucoup confondent la longueur du ressort et la position de ses extrémités.`,
+  18: R`Trop d'erreurs de calcul, et des unités fausses ou absentes.`,
+  19: R`Une analyse dimensionnelle ne démontre pas la formule. Il faut un développement limité.`,
+  20: R`Le lien entre niveaux d'énergie quantifiés et longueurs d'onde absorbées est mal compris.`,
+  23: R`Approche bien traitée, sauf un détail : la continuité de $\underline\phi'$ doit être justifiée par un saut <b>fini</b> du potentiel.`,
+  24: R`Peu traitée, mais souvent bien quand elle l'est.`,
+  25: R`Question peu traitée.`,
+  26: R`Beaucoup d'erreurs de calcul. La surface d'une sphère, $4\pi R^2$, doit être connue.`,
+  29: R`Écris du Python, pas un algorithme en français.`,
+  30: R`Exagère l'indentation sur ta copie : le correcteur doit voir ce qui est dans la boucle.`,
+  32: R`L'opérateur $(\vec v\cdot\overrightarrow{\mathrm{grad}})\,\vec v$ est souvent mal écrit, avec des parenthèses mal placées, ou oublié.`,
+  35: R`L'équation est souvent juste, mais les conditions aux limites sont mal justifiées. Il faut partir de là : paroi immobile, donc vitesse nulle.`,
+  37: R`L'hypothèse « gaz parfait » est trop souvent oubliée.`,
+  38: R`Question très peu traitée. Pense à la dérivée logarithmique.`,
+  40: R`Le diagramme est souvent juste, mais le sens de parcours est faux, ou les points sont mal placés.`,
+  41: R`Question proche du cours, rarement bien traitée en entier.`,
+  43: R`L'efficacité de Carnot est rarement calculée correctement.`
+}});
 })();
