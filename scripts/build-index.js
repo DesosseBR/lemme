@@ -49,7 +49,22 @@ const US = {}, gras = s => s.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\
     US[id].push([gras(c[0]), c[1].trim(), gras(c[2]), c[3].trim(), sens]);
   });
 }
-fs.writeFileSync(path.join(ROOT, "content/usages.js"), `/* Généré par scripts/build-index.js à partir de content/usages.txt. */\nLEMME.USAGES = ${JSON.stringify(US)};\n`);
+/* content/pourquoi.txt : pourquoi une propriété est vraie dans une étape précise. « @ exercice », puis « étape notion ¦ ce qu'on affirme ¦ la raison » (« // » sépare les lignes). */
+const PQ = {};
+{
+  let id = "", ex = null;
+  fs.readFileSync(path.join(ROOT, "content/pourquoi.txt"), "utf8").split("\n").forEach((l, i) => {
+    const err = m => { throw new Error(`pourquoi.txt ligne ${i + 1} : ${m}`); };
+    if (!l.trim() || l[0] === "#") return;
+    if (l.startsWith("@ ")) { id = l.slice(2).trim(); ex = L.EXERCISES.find(e => e.id === id); if (!ex) err("exercice inconnu " + id); PQ[id] = PQ[id] || {}; return; }
+    const c = l.split(" ¦ "); if (c.length !== 3) err(c.length + " champs");
+    const [k, n] = c[0].trim().split(" "), st = ex.steps[+k], N = L.NOTIONS[n]; if (!st || !N) err("étape ou notion inconnue");
+    if (!new RegExp("(?<![\\p{L}\\p{N}-])(?:" + N.p + ")(?![\\p{L}\\p{N}-])", "iu").test(String(st.b).replace(/\$[^$]*\$/g, " "))) err(`« ${n} » n'est pas dans l'étape ${k} de ${id}`);
+    if (/<(?!\/?b>)/.test(c[1] + c[2]) || (c[1].split("$").length + c[2].split("$").length) % 2) err("écrire \\lt, et fermer les $");
+    PQ[id][k + "|" + n] = [gras(c[1].trim()), gras(c[2].trim())];
+  });
+}
+fs.writeFileSync(path.join(ROOT, "content/usages.js"), `/* Généré par scripts/build-index.js à partir de content/usages.txt et content/pourquoi.txt. */\nLEMME.USAGES = ${JSON.stringify(US)};\nLEMME.POURQUOI = ${JSON.stringify(PQ)};\n`);
 const A = L.SUBJECTS.find(s => s.id === "annales").years.mp;
 L.EXERCISES.forEach(e => { if (e.__ann && A[e.chap]) { const c = A[e.chap]; e.title = c.titre; e.tt = undefined; if (c.duree) e.time = c.duree; } });
 

@@ -1,0 +1,399 @@
+# Pourquoi une propriété est vraie, dans une étape précise d'un exercice. S'affiche quand on clique sur le mot souligné.
+# @ identifiant de l'exercice
+# numéro de l'étape (à partir de 0) notion ¦ ce qu'on affirme ¦ la raison ( // : nouvelle ligne)
+
+# ---------------------------------------------------------------- X-ENS 2026 A
+@ xens26-ma-p0
+0 ferme ¦ $\Sigma$ est fermé ¦ La norme $\nu:x\mapsto\|x\|$ est continue sur $\mathbb C^n$. // $\Sigma = \{x\mid\|x\| = 1\} = \nu^{-1}(\{1\})$. // $\{1\}$ est un fermé de $\mathbb R$, et l'image réciproque d'un fermé par une application continue est un fermé.
+0 majoree ¦ $\Sigma$ est borné ¦ Tout $x\in\Sigma$ vérifie $\|x\| = 1$. // Donc $\|x\|\leqslant1$ pour tout $x\in\Sigma$ : $\Sigma$ est contenu dans la boule fermée de centre $0$ et de rayon $1$.
+0 compact ¦ $\Sigma$ est compact ¦ $\Sigma$ est fermé : c'est l'image réciproque de $\{1\}$ par la norme, qui est continue. // $\Sigma$ est borné : $\|x\| = 1$ pour tout $x\in\Sigma$. // $\mathbb C^n$ est de dimension finie : dans ce cas, fermé et borné donne compact.
+0 dimension ¦ $\mathbb C^n$ est de dimension finie ¦ La base canonique $(e_1,\dots,e_n)$ a $n$ vecteurs : $\mathbb C^n$ est de dimension $n$ sur $\mathbb C$ (et de dimension $2n$ sur $\mathbb R$).
+0 continuite ¦ $x\mapsto\|Ax\|$ est continue ¦ $x\mapsto Ax$ est linéaire et $\mathbb C^n$ est de dimension finie, donc elle est continue. // La norme $y\mapsto\|y\|$ est continue. // $x\mapsto\|Ax\|$ est la composée des deux.
+5 orthogonal ¦ Les colonnes $C_3,\dots,C_n$ sont orthogonales entre elles, et à $C_1$ et $C_2$ ¦ $C_j = e_{j-1}$ pour $j\geqslant3$, et la base canonique est orthonormale. // $C_1$ et $C_2$ n'ont de coordonnées non nulles qu'en positions $1$ et $n$. Les $C_j$ avec $j\geqslant3$ ont leur seule coordonnée non nulle en position $2,\dots,n-1$. Les produits sont donc nuls.
+8 majoree ¦ $|p(z)|\leqslant\|p(U)e_1\|$ ¦ Si $y = (y_1,\dots,y_n)$, alors $\|y\|^2 = |y_1|^2+\dots+|y_n|^2\geqslant|y_1|^2$. // Donc $|y_1|\leqslant\|y\|$. On l'applique à $y = p(U)e_1$, dont la première coordonnée est $p(z)$.
+10 compact ¦ $S$ est compact ¦ L'énoncé dit que $S$ est un fermé borné de $\mathbb C$. // $\mathbb C$ est de dimension finie (dimension $2$ sur $\mathbb R$), donc fermé et borné donne compact.
+10 continuite ¦ $|p|$ est continue ¦ $z\mapsto p(z)$ est un polynôme, donc elle est continue. Le module est continu. // $|p|$ est la composée des deux.
+25 continuite ¦ $\Psi:x\mapsto\langle Ax|x\rangle$ est continue ¦ $\langle Ax|x\rangle = \sum_{i,j}a_{i,j}x_j\overline{x_i}$. // C'est un polynôme en les parties réelles et imaginaires des coordonnées de $x$, donc une fonction continue.
+25 compact ¦ $\Sigma$ est compacte ¦ $\Sigma = \{x\mid\|x\| = 1\}$ est fermée (image réciproque de $\{1\}$ par la norme, continue) et bornée ($\|x\| = 1$). // $\mathbb C^n$ est de dimension finie, donc $\Sigma$ est compacte.
+25 ferme ¦ $\mathcal H(A)$ est fermé ¦ $\mathcal H(A) = \Psi(\Sigma)$ est l'image d'un compact par une application continue, donc c'est un compact. // Tout compact est fermé.
+25 majoree ¦ $\mathcal H(A)$ est borné ¦ $\mathcal H(A) = \Psi(\Sigma)$ est compact, et tout compact est borné. // On peut aussi le voir directement : $|\langle Ax|x\rangle|\leqslant\|Ax\|\,\|x\|$, qui est majoré par la norme subordonnée de $A$ quand $\|x\| = 1$.
+27 norme ¦ $\frac z{\|z\|}$ est de norme $1$ ¦ Par homogénéité, $\Big\|\frac1{\|z\|}z\Big\| = \frac1{\|z\|}\times\|z\| = 1$.
+34 norme ¦ $r(A)\gt0$ si $A\neq0$ ¦ $r$ est une norme (question 24). // Par séparation, $r(A) = 0$ seulement si $A = 0$.
+38 norme ¦ $r(A) = 0$ entraîne $A = 0$ ¦ $r$ est une norme (question 24) : c'est la propriété de séparation.
+
+# ---------------------------------------------------------------- X-ENS 2026 B
+@ xens26-mb-p1
+4 classe-c ¦ $\varphi:\theta\mapsto2\cos\theta$ est de classe $\mathcal C^1$ ¦ $\cos$ est dérivable et sa dérivée $-\sin$ est continue. On multiplie par la constante $2$.
+4 monotone ¦ $\varphi$ est strictement décroissante sur $]0,\pi[$ ¦ $\varphi'(\theta) = -2\sin\theta$ et $\sin\theta\gt0$ sur $]0,\pi[$. Donc $\varphi'\lt0$.
+4 bijective ¦ $\varphi$ est bijective de $]0,\pi[$ sur $]{-2},2[$ ¦ $\varphi$ est continue et strictement décroissante sur $]0,\pi[$. // Ses limites sont $2\cos0 = 2$ et $2\cos\pi = -2$. // Le théorème de la bijection donne une bijection sur $]{-2},2[$.
+7 continuite ¦ $g:t\mapsto f(2\cos(\pi t))$ est continue sur $[0,1]$ ¦ $t\mapsto2\cos(\pi t)$ est continue et à valeurs dans $[-2,2]$. // $f$ est continue sur $[-2,2]$ (énoncé). // $g$ est la composée des deux.
+8 monotone ¦ $\cos$ est strictement décroissante sur $[0,\pi]$ ¦ Sa dérivée $-\sin$ est strictement négative sur $]0,\pi[$.
+14 monotone ¦ $\cos$ est strictement décroissante sur $]0,\pi[$ ¦ Sa dérivée $-\sin$ est strictement négative sur $]0,\pi[$. // Donc des angles $\theta_k$ distincts donnent des nombres $2\cos\theta_k$ distincts.
+17 inversible ¦ $Q = \operatorname{diag}(c,c^2,\dots,c^n)$ est inversible ¦ $Q$ est diagonale et $c\neq0$ : ses coefficients diagonaux $c,c^2,\dots,c^n$ sont tous non nuls. // Son inverse est $\operatorname{diag}(c^{-1},c^{-2},\dots,c^{-n})$.
+19 continuite ¦ $g:x\mapsto f(a+\sqrt{bc}\,x)$ est continue ¦ $x\mapsto a+\sqrt{bc}\,x$ est affine, donc continue. // $f$ est continue sur $\mathbb R$ (énoncé). // $g$ est la composée des deux.
+23 continuite ¦ $f$ est continue sur $[-1,1]$ ¦ C'est une hypothèse de l'énoncé.
+24 incompatibles ¦ On peut choisir $\eta$ pour que les intervalles soient deux à deux disjoints ¦ Les $c_i$ sont distincts et en nombre fini. // Soit $m\gt0$ le plus petit écart entre deux $c_i$. Il suffit de prendre $2\eta\lt m$.
+28 independantes ¦ Les $W_{i,i}$ sont indépendantes ¦ L'énoncé dit que toutes les variables $W_{i,j}$ avec $i\leqslant j$ sont indépendantes. Les $W_{i,i}$ en font partie.
+
+# ---------------------------------------------------------------- X-ENS 2023 A
+@ xens23-ma-p1
+0 sous-espace ¦ $\mathbb H$ est un sous-espace vectoriel réel ¦ L'énoncé l'admet : c'est l'ensemble des combinaisons linéaires réelles de $E,I,J,K$.
+2 base ¦ $(E,I,J,K)$ est une base de $\mathbb H$ ¦ L'énoncé l'admet. // Conséquence : deux éléments de $\mathbb H$ sont égaux si, et seulement si, leurs quatre coordonnées sont égales.
+4 sous-groupe ¦ $S$ est un sous-groupe de $\mathbb H^\times$ ¦ $N:\mathbb H^\times\to\mathbb R_+^*$ est un morphisme de groupes, car $N(ZZ') = N(Z)N(Z')$. // $S = \{Z\mid N(Z) = 1\}$ est son noyau, et un noyau est un sous-groupe.
+7 base ¦ $(E,I,J,K)$ est une base de $\mathbb H$ ¦ L'énoncé l'admet. // Donc si $(a^2-N(V))E+2aV = \mu E$ avec $V\in\operatorname{Vect}(I,J,K)$, les coordonnées de $2aV$ sont nulles.
+8 ferme ¦ $S$ est fermée ¦ $S = \{Z\mid\|Z\| = 1\}$ est l'image réciproque de $\{1\}$ par la norme. // La norme est continue et $\{1\}$ est un fermé de $\mathbb R$ : $S$ est un fermé.
+8 continuite ¦ $Z\mapsto\|Z\|$ est continue ¦ Une norme est toujours continue : $\big|\|Z\|-\|Z'\|\big|\leqslant\|Z-Z'\|$.
+8 connexe-arcs ¦ $S$ est connexe par arcs ¦ Deux points $a,b$ de $S$ sont dans un même plan, de base orthonormée $(a,a')$, et $b = \cos\theta\,a+\sin\theta\,a'$. // Le chemin $\gamma(s) = \cos(s\theta)a+\sin(s\theta)a'$ est continu, reste dans $S$ et va de $a$ à $b$.
+14 continuite ¦ $\det\circ\alpha$ est continue ¦ $\alpha$ est continue (étape précédente). // Le déterminant est continu : c'est un polynôme en les coefficients. // On compose.
+15 orthogonal ¦ $E$ et $v$ sont orthogonaux ¦ $(E,I,J,K)$ est une base orthonormée et $v\in\operatorname{Vect}(I,J,K)$. Donc $\langle E,v\rangle = 0$.
+15 norme ¦ $E$ et $v$ sont de norme $1$ ¦ $\|Z\|^2 = N(Z)$. // $N(E) = |1|^2+|0|^2 = 1$, et $N(v) = 1$ car $v\in S$.
+19 isometrie ¦ $r'$ est une isométrie ¦ $r' = \alpha(a,E)^{-1}\circ r$ est la composée de deux éléments du groupe $\operatorname{SO}(\mathbb H)$ : $r$ par hypothèse, et $\alpha(a,E)$ d'après la question 7.
+20 groupe ¦ $S$ est un groupe ¦ On l'a montré en 2b : $S$ est le noyau du morphisme $N$. // Donc le produit $u_1au_1^{-1}$ de trois éléments de $S$ est dans $S$.
+26 majoree ¦ $\mathcal K$ est bornée ¦ Les normes de $\mathbb R^2$ sont équivalentes : $\|y\|_2\leqslant m\|y\|$. // Si $A\in\mathcal K$, alors $\|Ax\|_2\leqslant m\|Ax\|\leqslant m\|x\|_2$ pour tout $x$. // La norme subordonnée de $A$ est donc au plus $m$, le même $m$ pour toutes les matrices de $\mathcal K$.
+26 ferme ¦ $\mathcal K$ est fermée ¦ On prend une suite $(A_k)$ de $\mathcal K$ qui converge vers $A$. // Pour tout $x$, $\|A_kx\|\leqslant\|x\|_2$ et $\|A_kx\|\to\|Ax\|$. L'inégalité large passe à la limite : $\|Ax\|\leqslant\|x\|_2$. // Donc $A\in\mathcal K$ : la limite reste dans $\mathcal K$.
+26 convexe ¦ $\mathcal K$ est convexe ¦ On prend $A,B\in\mathcal K$ et $s\in[0,1]$. // $\|(sA+(1-s)B)x\|\leqslant s\|Ax\|+(1-s)\|Bx\|\leqslant s\|x\|_2+(1-s)\|x\|_2 = \|x\|_2$. // Donc $sA+(1-s)B\in\mathcal K$.
+26 compact ¦ $\mathcal K$ est compacte ¦ $\mathcal K$ est fermée et bornée (démontré dans cette étape). // $\mathcal M_2(\mathbb R)$ est de dimension $4$, donc finie : fermé et borné donne compact.
+27 compact ¦ $\mathcal K$ est compacte ¦ C'est la question 14a : $\mathcal K$ est fermée et bornée dans $\mathcal M_2(\mathbb R)$, qui est de dimension finie.
+28 compact ¦ $\mathcal C$ est compact ¦ $\mathcal C = \{x\mid\|x\|_2 = 1\}$ est le cercle unité. // Il est fermé (image réciproque de $\{1\}$ par une norme, continue) et borné. $\mathbb R^2$ est de dimension finie.
+28 continuite ¦ $x\mapsto\|Ax\|$ est continue ¦ $x\mapsto Ax$ est linéaire en dimension finie, donc continue. // La norme $\|\cdot\|$ est continue (toutes les normes de $\mathbb R^2$ sont équivalentes). On compose.
+28 inversible ¦ $A$ est inversible ¦ On vient de montrer que $\det A\gt0$, donc $\det A\neq0$.
+29 convexe ¦ $\mathcal K$ est convexe ¦ C'est la question 14a. // Ici, on l'utilise avec $s = \frac12$ : le milieu de deux éléments de $\mathcal K$ est dans $\mathcal K$.
+31 compact ¦ $\mathcal C$ est compact ¦ C'est le cercle unité : fermé et borné dans $\mathbb R^2$, qui est de dimension finie. // On peut donc extraire de toute suite de $\mathcal C$ une suite qui converge dans $\mathcal C$.
+32 dense ¦ Les points $\frac k{2^m}\frac\pi2$ sont denses dans $[0,\frac\pi2]$ ¦ À $m$ fixé, deux points voisins sont à distance $\frac1{2^m}\frac\pi2$. // Tout $t\in[0,\frac\pi2]$ est donc à distance au plus $\frac1{2^m}\frac\pi2$ de l'un d'eux, et ce nombre tend vers $0$.
+32 ferme ¦ $T$ est fermée ¦ C'est une hypothèse de l'énoncé de la question 18. // On l'utilise ainsi : $g(t)$ est la limite d'une suite de points de $T$, donc $g(t)\in T$.
+33 ferme ¦ $T$ est fermée ¦ C'est une hypothèse de l'énoncé. // Ici, $g$ est continue, donc la valeur de $g$ au bord de l'intervalle est une limite de points de $T$.
+34 ferme ¦ $T = \{x\in\mathcal C\mid\|Ax\| = 1\}$ est fermée ¦ $h:x\mapsto\|Ax\|$ est continue, donc $h^{-1}(\{1\})$ est fermé. // $\mathcal C$ est fermé. // $T = \mathcal C\cap h^{-1}(\{1\})$ est l'intersection de deux fermés.
+34 continuite ¦ $x\mapsto\|Ax\|$ est continue ¦ $x\mapsto Ax$ est linéaire en dimension finie, donc continue, et la norme est continue. On compose.
+37 libre ¦ $(1,j)$ est libre ¦ $j\notin\mathbb R$, car $j^2 = -1$ et le carré d'un réel est positif. // Donc $j$ n'est pas un multiple réel de $1$.
+42 sous-espace ¦ $\beta U$ est un sous-espace vectoriel ¦ C'est l'image du sous-espace $U$ par l'application linéaire $x\mapsto\beta x$.
+47 dimension ¦ $V = \mathbb R+\mathbb Rx$ est de dimension $2$ ¦ $(1,x)$ engendre $V$. // Cette famille est libre, car $x\notin\mathbb R$.
+
+# ---------------------------------------------------------------- X-ENS 2023 B
+@ xens23-mb-p1
+0 convergente ¦ Les deux séries convergent pour $t\in U_\rho$ ¦ C'est la définition de $\mathcal D_\rho(\mathbb R)$ : le développement en série entière est valable en tout point de $U_\rho$.
+1 cv-absolue ¦ Les deux séries convergent absolument pour $t\in U_\rho$ ¦ Le rayon de convergence est au moins $\rho$, et $|t|\lt\rho$. // Une série entière converge absolument à l'intérieur de son intervalle de convergence.
+2 injective ¦ La restriction est injective ¦ C'est une application linéaire dont le noyau est $\{0\}$.
+8 convergente ¦ $\sum a_nr_0^n$ converge ¦ $r_0\lt\rho$ et la série entière de $f$ converge en tout point de $U_\rho$.
+8 majoree ¦ La suite $(a_nr_0^n)$ est bornée ¦ $\sum a_nr_0^n$ converge, donc $a_nr_0^n\to0$. // Une suite convergente est bornée.
+26 continuite ¦ $g$ est continue ¦ $g\in\mathcal D_r(\mathbb R)$ est la somme d'une série entière sur $U_r$ : elle est continue sur cet intervalle.
+27 symetrique ¦ $M_{|t=0}$ est symétrique réelle ¦ $M\in\mathcal D_\rho(\mathcal S_n(\mathbb R))$ : par définition, $M_{|t=a}$ est symétrique réelle pour tout $a$. On prend $a = 0$.
+32 inversible ¦ $Q_{|t=a}$ est inversible ¦ $a\in U_{\rho_2}$, et la question 21 donne $Q\in\operatorname{GL}_n(\mathcal D_{\rho_2}(\mathbb R))$.
+35 orthogonal ¦ $\operatorname{im}(B_aU)$ et $\operatorname{im}(A_aV)$ sont orthogonaux ¦ Ces espaces sont $\operatorname{im}(B_a)$ et $\ker(B_a)$ (question 22b). // $B_a$ est symétrique : $\langle B_ax,y\rangle = \langle x,B_ay\rangle = 0$ si $y\in\ker(B_a)$.
+36 libre ¦ $q_1,\dots,q_d$ sont libres ¦ Ce sont des colonnes de $Q_{|t=a}$, qui est inversible pour $a\in U_{\rho_2}$ (question 21). // Les colonnes d'une matrice inversible forment une famille libre.
+
+# ---------------------------------------------------------------- CNC
+@ cnc18-2-ex1
+45 ferme ¦ La sphère unité est fermée ¦ $\{x\in F\mid\|x\| = 1\}$ est l'image réciproque du fermé $\{1\}$ par la norme, qui est continue.
+45 majoree ¦ La sphère unité est bornée ¦ Tous ses points vérifient $\|x\| = 1$ : elle est contenue dans la boule fermée de centre $0$ et de rayon $1$.
+45 compact ¦ La sphère unité de $F$ est compacte ¦ Elle est fermée (image réciproque de $\{1\}$ par la norme, continue) et bornée ($\|x\| = 1$). // $F$ est de dimension finie : fermé et borné donne compact.
+@ cnc23-2-ex
+24 ferme ¦ $O_n(\mathbb R)$ est fermée ¦ $f:M\mapsto M^\top M$ est continue et $O_n(\mathbb R) = f^{-1}(\{I_n\})$. // C'est l'image réciproque d'un fermé par une application continue.
+24 majoree ¦ $O_n(\mathbb R)$ est bornée ¦ Les colonnes d'une matrice orthogonale sont de norme $1$. // Donc tous ses coefficients sont entre $-1$ et $1$.
+
+# ---------------------------------------------------------------- Mines, Centrale, X-ENS
+@ mines23-1-a
+0 ferme ¦ La sphère unité est fermée ¦ $\{x\in E\mid\|x\| = 1\}$ est l'image réciproque du fermé $\{1\}$ par la norme, qui est continue.
+0 majoree ¦ La sphère unité est bornée ¦ Tous ses points vérifient $\|x\| = 1$ : elle est contenue dans la boule fermée de centre $0$ et de rayon $1$.
+0 compact ¦ La sphère unité est compacte ¦ Elle est fermée (image réciproque de $\{1\}$ par la norme, continue) et bornée ($\|x\| = 1$). // $E$ est de dimension finie : fermé et borné donne compact.
+@ xens24-mb-1
+7 convexe ¦ La boule $B(a,r')$ est convexe ¦ Si $x,y\in B(a,r')$ et $s\in[0,1]$, alors $\|sx+(1-s)y-a\| = \|s(x-a)+(1-s)(y-a)\|\leqslant s\|x-a\|+(1-s)\|y-a\|\lt r'$.
+9 ferme ¦ $\overline B(a,r)$ est fermée ¦ $\overline B(a,r) = \{x\mid\|x-a\|\leqslant r\}$ est l'image réciproque du fermé $[0,r]$ par $x\mapsto\|x-a\|$, qui est continue.
+9 majoree ¦ $\overline B(a,r)$ est bornée ¦ Si $\|x-a\|\leqslant r$, alors $\|x\|\leqslant\|a\|+r$.
+9 compact ¦ $\overline B(a,r)$ est compacte ¦ Elle est fermée (image réciproque de $[0,r]$ par $x\mapsto\|x-a\|$, continue) et bornée ($\|x\|\leqslant\|a\|+r$). // L'espace est de dimension finie : fermé et borné donne compact.
+36 ferme ¦ $V$ est fermé ¦ $V$ est un sous-espace vectoriel d'un espace de dimension finie. // Tout sous-espace de dimension finie est fermé.
+@ xens25-mb-1
+5 dense ¦ $[a,b]\setminus\{t_1,\dots,t_m\}$ est dense dans $[a,b]$ ¦ On n'enlève qu'un nombre fini de points. // Autour de chaque $t_i$, tout intervalle contient une infinité de points de $[a,b]$, donc au moins un qui n'a pas été enlevé.
+@ centrale26-1-pa1
+35 ferme ¦ La boule $\mathcal B$ est fermée ¦ C'est une boule fermée : l'image réciproque du fermé $[0,1]$ par la norme, qui est continue.
+@ mines26-m1-1
+5 ferme ¦ Le segment $[x_A,x_B]$ est fermé ¦ Si $x_A\leqslant x_n\leqslant x_B$ et $x_n\to\ell$, alors $x_A\leqslant\ell\leqslant x_B$ : les inégalités larges passent à la limite.
+@ mines26-m2-1
+16 ferme ¦ $SL_n(\mathbb R)$ est fermé ¦ $SL_n(\mathbb R) = \{M\mid\det M = 1\} = \det^{-1}(\{1\})$. // $\det$ est continu (polynôme en les coefficients) et $\{1\}$ est fermé.
+18 compact ¦ $\varphi(\mathbb U)$ est compact ¦ $\mathbb U$ est le cercle unité : fermé et borné dans $\mathbb C$, donc compact. // $\varphi$ est continue, et l'image d'un compact par une application continue est compacte.
+27 compact ¦ $\varphi(\mathbb U)$ est compacte ¦ $\mathbb U$ est compact (cercle unité) et $\varphi$ est continue : l'image continue d'un compact est compacte.
+@ mines21-m2-1
+17 compact ¦ $O_n(\mathbb R)$ est compact ¦ Fermé : $O_n(\mathbb R) = g^{-1}(\{I_n\})$ avec $g:M\mapsto M^\top M$ continue. // Borné : les coefficients d'une matrice orthogonale sont entre $-1$ et $1$. // $\mathcal M_n(\mathbb R)$ est de dimension finie : fermé et borné donne compact.
+18 compact ¦ $O_n(\mathbb R)$ est compact ¦ C'est la question 18 : $O_n(\mathbb R)$ est fermé et borné dans $\mathcal M_n(\mathbb R)$, de dimension finie.
+
+# ---------------------------------------------------------------- Oraux et khôlles
+@ x-boule-adh
+0 ouvert ¦ $B(a,r)$ s'appelle « boule ouverte » ¦ L'inégalité $d(a,x)\lt r$ est stricte. C'est bien un ouvert : si $x\in B(a,r)$ et $\rho = r-d(a,x)$, alors $B(x,\rho)\subset B(a,r)$ par l'inégalité triangulaire.
+0 ferme ¦ $B_f(a,r)$ s'appelle « boule fermée » ¦ L'inégalité $d(a,x)\leqslant r$ est large. On démontre que c'est un fermé dans les étapes 3 à 5.
+5 ferme ¦ $B_f(a,r)$ est un fermé ¦ On vient de montrer que son complémentaire $U = \{x\mid d(a,x)\gt r\}$ est ouvert.
+@ x-separation
+1 ouvert ¦ $]{-\infty},\frac12[$ et $]\frac12,+\infty[$ sont des ouverts ¦ Ce sont des intervalles ouverts. Si $x\lt\frac12$, on prend $\rho = \frac12-x\gt0$ : l'intervalle $]x-\rho,x+\rho[$ reste à gauche de $\frac12$. De même de l'autre côté.
+@ o-an-41
+0 ferme ¦ En dimension finie, compact équivaut à fermé et borné ¦ C'est un théorème du cours, vrai seulement en dimension finie.
+@ o-an-45
+3 ferme ¦ $A$ est fermée ¦ C'est l'hypothèse de la question. // On l'utilise ainsi : une partie est fermée si, et seulement si, elle est égale à son adhérence, donc $\overline A = A$.
+@ o-an-56
+3 ferme ¦ $K = [0,2]^2$ est fermé ¦ Si $(x_n,y_n)\to(x,y)$ avec $0\leqslant x_n\leqslant2$ et $0\leqslant y_n\leqslant2$, alors $0\leqslant x\leqslant2$ et $0\leqslant y\leqslant2$ : les inégalités larges passent à la limite.
+3 majoree ¦ $K = [0,2]^2$ est borné ¦ Si $(x,y)\in K$, alors $|x|\leqslant2$ et $|y|\leqslant2$.
+3 compact ¦ $K = [0,2]^2$ est compact ¦ $K$ est fermé (inégalités larges) et borné ($|x|,|y|\leqslant2$) dans $\mathbb R^2$, qui est de dimension finie.
+@ kh-15-1
+2 compact ¦ $K$ est compact ¦ C'est une hypothèse de l'énoncé. // On l'utilise ainsi : de toute suite de $K$, on peut extraire une suite qui converge dans $K$.
+2 ferme ¦ $\Gamma_f$ est fermé ¦ C'est l'hypothèse de ce sens de l'équivalence. // On l'utilise ainsi : la limite $(x,y)$ d'une suite de points du graphe est dans le graphe, donc $y = f(x)$.
+@ kh-15-2
+0 compact ¦ $O_n(\mathbb R)$ est compact ¦ Fermé : c'est $\varphi^{-1}(\{I_n\})$ avec $\varphi:M\mapsto M^\top M$ continue. // Borné : les colonnes sont unitaires, donc les coefficients sont entre $-1$ et $1$. // $\mathcal M_n(\mathbb R)$ est de dimension finie.
+0 majoree ¦ $O_n(\mathbb R)$ est borné ¦ Les colonnes d'une matrice orthogonale sont de norme $1$, donc chaque coefficient est entre $-1$ et $1$.
+1 ouvert ¦ $\mathbb C^* = \mathbb C\setminus\{0\}$ est ouvert ¦ $\{0\}$ est fermé (un point est fermé), et le complémentaire d'un fermé est ouvert.
+1 ferme ¦ $\{0\}$ est fermé dans $\mathbb C$ ¦ Une suite de points de $\{0\}$ est constante égale à $0$ : sa limite est $0$.
+3 dense ¦ $GL_n$ est dense dans $\mathcal M_n$ ¦ Soit $A$ une matrice. $\det\big(A-\frac1kI_n\big) = 0$ seulement si $\frac1k$ est une valeur propre de $A$. Il y en a un nombre fini. // Donc $A_k = A-\frac1kI_n$ est inversible pour $k$ grand, et $A_k\to A$.
+@ kh-15-9
+3 ferme ¦ $[1,+\infty[$ est fermé ¦ Si $x_n\geqslant1$ et $x_n\to\ell$, alors $\ell\geqslant1$ : l'inégalité large passe à la limite.
+3 majoree ¦ $[1,+\infty[$ n'est pas borné ¦ Il contient tous les entiers $n\geqslant1$, qui sont aussi grands qu'on veut.
+@ kh-19-1
+0 dense ¦ $GL_n(\mathbb R)$ est dense dans $\mathcal M_n(\mathbb R)$ ¦ Soit $A$ une matrice. $A-\frac1kI_n$ est inversible dès que $\frac1k$ n'est pas une valeur propre de $A$, donc pour tout $k$ assez grand. // Et $A-\frac1kI_n\to A$.
+@ va-weierstrass-bernstein
+1 ferme ¦ $[0,1]$ est fermé ¦ Si $0\leqslant x_n\leqslant1$ et $x_n\to\ell$, alors $0\leqslant\ell\leqslant1$ : les inégalités larges passent à la limite.
+
+# ---------------------------------------------------------------- Topologie
+@ topo-10
+1 ferme ¦ $A = \{k\pi\mid k\in\mathbb Z^*\}$ est fermée ¦ Deux points distincts de $A$ sont à distance au moins $\pi$. // Une suite de $A$ qui converge est donc constante à partir d'un certain rang : sa limite est dans $A$.
+1 compact ¦ $A$ n'est pas compacte ¦ Un compact est toujours borné. // Or $k\pi\to+\infty$ : $A$ n'est pas bornée.
+2 compact ¦ $B$ est compacte ¦ On vient de montrer que $B$ est fermée et contenue dans $[-2,2]$, donc bornée. // Dans $\mathbb R$ (dimension $1$), fermé et borné donne compact.
+@ topo-15
+0 ferme ¦ La boule $B'(a,r)$ est fermée ¦ $B'(a,r) = \{x\mid\|x-a\|\leqslant r\}$ est l'image réciproque du fermé $[0,r]$ par $x\mapsto\|x-a\|$, qui est continue.
+2 ouvert ¦ La boule $B(a,r)$ est ouverte ¦ Soit $x\in B(a,r)$ et $\rho = r-\|x-a\|\gt0$. // Si $\|y-x\|\lt\rho$, alors $\|y-a\|\leqslant\|y-x\|+\|x-a\|\lt r$. Donc $B(x,\rho)\subset B(a,r)$.
+@ topo-21
+1 compact ¦ $E$ est compacte ¦ $E$ est fermée : c'est $f^{-1}(\{0\})$ avec $f$ polynomiale, donc continue (étape précédente). // $E$ est bornée : on l'a montré dans cette étape. // $\mathbb R^2$ est de dimension finie.
+@ topo-30
+1 ferme ¦ $A$ et $B$ sont fermées ¦ $A = \{x\gt0,\ xy = 1\} = \{x\geqslant0,\ xy = 1\}$, car $xy = 1$ interdit $x = 0$. C'est l'intersection de deux images réciproques de fermés par des fonctions continues : $[0,+\infty[$ par $(x,y)\mapsto x$ et $\{1\}$ par $(x,y)\mapsto xy$. // $B = \{(x,y)\mid y = 0\}$ est l'image réciproque de $\{0\}$ par $(x,y)\mapsto y$.
+@ topo-41
+0 ferme ¦ La boule $B'(0,M)$ est fermée ¦ C'est l'image réciproque du fermé $[0,M]$ par la norme, qui est continue.
+0 majoree ¦ La boule $B'(0,M)$ est bornée ¦ Tous ses points vérifient $\|x\|\leqslant M$.
+0 compact ¦ La boule $B'(0,M)$ est compacte ¦ Elle est fermée (image réciproque de $[0,M]$ par la norme) et bornée ($\|x\|\leqslant M$). // $E$ est de dimension finie : fermé et borné donne compact.
+@ topo-48
+1 ferme ¦ $F$ est fermé ¦ $F$ est le fermé de départ de l'énoncé. // On l'utilise ainsi : $u$ est la limite d'une suite de points de $F$, donc $u\in F$.
+@ topo-77
+0 ferme ¦ $O_n(\mathbb R)$ est fermé ¦ $O_n(\mathbb R)$ est l'image réciproque du fermé $\{I_n\}$ par $M\mapsto M^\top M$, qui est continue (polynomiale en les coefficients).
+0 majoree ¦ $O_n(\mathbb R)$ est borné ¦ Les colonnes d'une matrice orthogonale sont de norme $1$, donc tous ses coefficients sont entre $-1$ et $1$.
+0 compact ¦ $O_n(\mathbb R)$ est compact ¦ Fermé : image réciproque de $\{I_n\}$ par $M\mapsto M^\top M$, continue. // Borné : les coefficients sont entre $-1$ et $1$. // $\mathcal M_n(\mathbb R)$ est de dimension finie : fermé et borné donne compact.
+@ topo-26
+0 connexe-arcs ¦ Une partie étoilée est connexe par arcs ¦ Pour deux points $x,y$ de $A$, on va de $x$ au centre $a$ en ligne droite, puis de $a$ à $y$. // Les segments $[a,x]$ et $[a,y]$ sont dans $A$ car $A$ est étoilée, et le chemin est continu.
+
+# ---------------------------------------------------------------- Autres sujets
+@ vadh-1
+3 ferme ¦ $K$ est fermé ¦ C'est une hypothèse de la question. // On l'utilise ainsi : un fermé contenu dans un compact est compact.
+4 ferme ¦ $A$ et $B$ sont fermés dans $\Gamma$ ¦ C'est l'hypothèse de l'énoncé : on raisonne par l'absurde, et si $\Gamma$ n'est pas connexe, il est la réunion de deux fermés de $\Gamma$, disjoints et non vides.
+4 compact ¦ $\Gamma$ est compact ¦ On l'a montré en Q1 : $\Gamma$ est un fermé contenu dans le compact $X$. // De même, $A$ et $B$ sont des fermés du compact $\Gamma$, donc des compacts.
+4 ouvert ¦ $A'$ et $B'$ sont ouverts ¦ $A' = \varphi_A^{-1}\big(]{-\infty},\frac\alpha3[\big)$, avec $\varphi_A = d(\cdot,A)$ continue. // L'image réciproque d'un ouvert par une application continue est un ouvert.
+8 compact ¦ $[0,1]$ est compact ¦ C'est un segment : il est fermé et borné dans $\mathbb R$.
+12 compact ¦ $X = [0,1]\setminus\{\frac12\}$ n'est pas compact ¦ Un compact est fermé. Or $\frac12-\frac1n\in X$ tend vers $\frac12\notin X$ : $X$ n'est pas fermé dans $\mathbb R$.
+@ pol-1
+7 compact ¦ $O_n(\mathbb R)$ est compact ¦ Il est fermé (image réciproque de $\{I_n\}$ par $M\mapsto M^\top M$, continue) et borné (coefficients entre $-1$ et $1$), en dimension finie.
+10 ferme ¦ $SO_n(\mathbb R)$ est fermé dans $O_n(\mathbb R)$ ¦ $SO_n(\mathbb R) = O_n(\mathbb R)\cap\det^{-1}(\{1\})$ et $\det$ est continu.
+10 compact ¦ $SO_n(\mathbb R)$ est compact ¦ $O_n(\mathbb R)$ est compact, et $SO_n(\mathbb R)$ en est une partie fermée : $SO_n(\mathbb R) = O_n(\mathbb R)\cap\det^{-1}(\{1\})$, avec $\det$ continu. // Un fermé contenu dans un compact est compact.
+@ conv-1
+2 ferme ¦ $\Lambda$ est fermé ¦ $\Lambda$ est défini par des inégalités larges $0\leqslant\lambda_i\leqslant1$ et une égalité $\sum\lambda_i = 1$, qui portent sur des fonctions continues de $\lambda$. // Elles passent à la limite.
+2 majoree ¦ $\Lambda$ est borné ¦ Toutes les coordonnées $\lambda_i$ sont entre $0$ et $1$.
+2 compact ¦ $\Lambda$ est compact ¦ $\Lambda$ est fermé (inégalités larges et égalité, fonctions continues) et borné ($0\leqslant\lambda_i\leqslant1$) dans $\mathbb R^{N+1}$, de dimension finie.
+4 convexe ¦ $C$ est convexe ¦ $C = \operatorname{Conv}(O_n(\mathbb R))$ est une enveloppe convexe : c'est le plus petit convexe qui contient $O_n(\mathbb R)$.
+4 compact ¦ $C$ est compact ¦ C'est la question 3 : $C$ est l'image d'un compact par une application continue.
+@ exph-1
+6 ferme ¦ $\mathcal S_n(\mathbb R)$ est fermé ¦ $\mathcal S_n(\mathbb R)$ est un sous-espace vectoriel de $\mathcal M_n(\mathbb R)$, de dimension finie, donc il est fermé. // On le voit aussi directement : si $M_k^\top = M_k$ et $M_k\to M$, alors $M^\top = M$.
+@ lac-1
+2 ouvert ¦ $\Omega$ est ouvert ¦ C'est une hypothèse de l'énoncé. // Son complémentaire $\mathbb C\setminus\Omega$ est donc fermé.
+2 ferme ¦ $F = Q^{-1}(\mathbb C\setminus\Omega)$ est fermé ¦ $\Omega$ est ouvert, donc $\mathbb C\setminus\Omega$ est fermé. // $Q$ est un polynôme, donc continu : l'image réciproque de ce fermé est un fermé.
+@ nriesz-1
+1 ferme ¦ La sphère $S^n_\infty$ est fermée ¦ $S^n_\infty = \{x\mid\|x\|_\infty = 1\}$ est l'image réciproque du fermé $\{1\}$ par la norme $\|\cdot\|_\infty$, qui est continue.
+1 majoree ¦ La sphère $S^n_\infty$ est bornée ¦ Si $\|x\|_\infty = 1$, toutes les coordonnées de $x$ sont entre $-1$ et $1$.
+1 compact ¦ La sphère $S^n_\infty$ est compacte ¦ Elle est fermée (image réciproque de $\{1\}$ par la norme) et bornée (coordonnées entre $-1$ et $1$) dans $\mathbb R^n$, de dimension finie.
+@ opth-1
+0 ferme ¦ $F$ est fermé ¦ C'est une hypothèse de l'énoncé. // On l'utilise ainsi : $x$ est la limite d'une suite de points de $F$, donc $x\in F$.
+@ newt-1
+0 compact ¦ $[a,b]$ est compact ¦ C'est un segment : il est fermé et borné dans $\mathbb R$.
+@ pre-25
+4 ferme ¦ $H$ est fermé ¦ $H$ est le noyau d'une forme linéaire continue $\varphi$ : $H = \varphi^{-1}(\{0\})$. C'est l'image réciproque d'un fermé par une application continue.
+@ pre-36
+0 ferme ¦ $S$ est fermée ¦ $S = \{x\mid\|x\| = 1\}$ est l'image réciproque du fermé $\{1\}$ par la norme, qui est continue.
+0 majoree ¦ $S$ est bornée ¦ Tous les points de $S$ vérifient $\|x\| = 1$.
+0 compact ¦ $S$ est compacte ¦ $S$ est fermée (image réciproque de $\{1\}$ par la norme, continue) et bornée ($\|x\| = 1$). // L'espace est de dimension finie : fermé et borné donne compact.
+
+# ---------------------------------------------------------------- Topologie, suite
+@ x-isoles-denombrable
+2 ouvert ¦ $\big]a-\frac{r_a}2,a+\frac{r_a}2\big[$ est ouvert ¦ C'est un intervalle dont les bornes sont exclues. Autour de chacun de ses points, il reste de la place jusqu'à la borne la plus proche.
+@ x-loc-ferme-cn
+5 ouvert ¦ $W$ est ouvert ¦ $W = W_y$ a été choisi ouvert, à l'étape 5 (notation $W = W_y$).
+6 ferme ¦ $G$ est fermé ¦ $G = G_y$ a été choisi fermé, à l'étape 5. // On l'utilise ainsi : un fermé qui contient $W\cap G$ contient aussi son adhérence.
+@ kh-15-8
+2 compact ¦ $B$ n'est pas compacte ¦ Dans un compact, toute suite a une sous-suite convergente. // Or les termes de $(X^n)$ sont deux à deux à distance $1$ : aucune sous-suite ne peut converger.
+@ cnc26-1-ex
+18 convexe ¦ $F$ est convexe sur $\mathbb R$ ¦ $F$ est deux fois dérivable et $F''\gt0$ : une fonction dont la dérivée seconde est positive est convexe.
+@ centrale26-1-pa1
+36 compact ¦ $\mathcal C$ est compact ¦ On l'a montré à la question précédente (Q27) : $\mathcal C$ est l'image du compact $G\times\mathcal B$ par l'application continue $(M,X)\mapsto MX$. // Un compact est borné.
+@ mines26-m1-1
+5 ouvert ¦ $U$ est ouvert ¦ C'est une hypothèse de l'énoncé. // Son complémentaire $\mathbb R\setminus U$ est donc fermé, et la limite d'une suite d'un fermé reste dans ce fermé.
+10 continuite ¦ $y_0'$ est continue ¦ $y_0$ est de classe $\mathcal C^1$ au moins, par hypothèse sur les fonctions étudiées : sa dérivée est continue.
+@ mines26-m2-1
+3 continuite ¦ $\gamma:t\mapsto R_{t\theta}$ est continu ¦ Les coefficients de $R_{t\theta}$ sont $\cos(t\theta)$ et $\pm\sin(t\theta)$, des fonctions continues de $t$. // Une fonction à valeurs matricielles est continue quand tous ses coefficients le sont.
+13 compact ¦ $SL_n(\mathbb R)$ n'est pas compact ¦ Un compact est borné. // Or $SL_n(\mathbb R)$ contient $\operatorname{diag}(k,\frac1k,1,\dots,1)$ pour tout $k\geqslant1$, avec un coefficient $k$ aussi grand qu'on veut (pour $n\geqslant2$).
+15 ouvert ¦ $\mathcal M_n(\mathbb R)$ est un ouvert ¦ C'est l'espace tout entier : toute boule est contenue dans l'espace.
+@ topo-03
+0 ferme ¦ $F$ est fermé dans $E$ ¦ On a pris une suite de $F$ qui converge vers $f$, et on a montré que $f\in F$. // C'est la caractérisation séquentielle des fermés.
+1 ouvert ¦ $U$ n'est pas ouvert dans $E$ ¦ Un ouvert contient une boule autour de chacun de ses points. // Ici, pour un point $f$ de $U$, on trouve dans toute boule centrée en $f$ une fonction qui n'est pas dans $U$.
+@ topo-13
+1 ouvert ¦ La boule unité $\{x\mid N(x)\lt1\}$ est ouverte ¦ C'est l'image réciproque de l'ouvert $]{-\infty},1[$ par la norme $N$, qui est continue.
+@ topo-33
+1 ouvert ¦ $U$ et $V$ sont ouverts ¦ $\varphi : x\mapsto d(x,G)-d(x,F)$ est continue (étape 1). // $U = \varphi^{-1}(]0,+\infty[)$ et $V = \varphi^{-1}(]{-\infty},0[)$ : l'image réciproque d'un ouvert par une application continue est un ouvert.
+@ topo-41
+1 majoree ¦ $V$ est borné ¦ On l'a montré à l'étape précédente : tous les $u_n$ vérifient $\|u_n\|\leqslant M$, et cette inégalité large passe à la limite.
+1 compact ¦ $V$ est compact ¦ $V$ est fermé (son complémentaire est ouvert) et borné ($\|v\|\leqslant M$). // $E$ est de dimension finie : fermé et borné donne compact.
+1 ferme ¦ $V$ est fermé ¦ Si $x\notin V$, une boule $B(x,\varepsilon)$ ne contient qu'un nombre fini de termes de la suite. // Aucun point de cette boule n'est valeur d'adhérence : $B(x,\varepsilon)$ est contenue dans le complémentaire de $V$. // Le complémentaire de $V$ est donc ouvert.
+@ vadh-1
+10 connexe-arcs ¦ $\Gamma = \{0,1\}$ n'est pas connexe ¦ Les connexes de $\mathbb R$ sont les intervalles. // $\{0,1\}$ n'en est pas un : il contient $0$ et $1$, mais pas $\frac12$.
+@ exph-1
+8 compact ¦ $O_n(\mathbb R)$ est compact ¦ Il est fermé (image réciproque de $\{I_n\}$ par $M\mapsto M^\top M$, continue) et borné (coefficients entre $-1$ et $1$), en dimension finie.
+@ kak-1
+8 ferme ¦ $K_f = \{x\in K\mid f(x) = x\}$ est fermé dans $K$ ¦ $x\mapsto f(x)-x$ est continue, et $K_f$ est l'image réciproque de $\{0\}$. // $K_f$ est donc un fermé contenu dans le compact $K$ : il est compact.
+@ morse-1
+0 convexe ¦ $B$ est convexe ¦ $B$ est une boule : si $x,y\in B$, alors $\|sx+(1-s)y-a\|\leqslant s\|x-a\|+(1-s)\|y-a\|$, où $a$ est le centre. Le segment reste dans la boule.
+@ nriesz-1
+8 compact ¦ La boule unité de $\mathcal C([0,1])$ n'est pas compacte ¦ Théorème de Riesz : la boule unité d'un espace normé est compacte si, et seulement si, l'espace est de dimension finie. // Ici, on exhibe une suite de la boule sans sous-suite convergente.
+
+# ---------------------------------------------------------------- Continuité
+@ ex-lim-x-puiss-racine
+3 continuite ¦ L'exponentielle est continue en $0$ ¦ C'est une fonction usuelle, continue sur $\mathbb R$. // Donc si l'exposant tend vers $0$, l'exponentielle tend vers $e^0 = 1$.
+@ tvi-point-fixe-a
+3 continuite ¦ $\varphi$ est continue sur $[a,b]$ ¦ $\varphi$ est la différence de deux fonctions continues (étape 1).
+@ ct-egalite-fg
+2 continuite ¦ $\varphi$ est continue sur $[a,b]$ ¦ $\varphi$ est la différence $f-g$ de deux fonctions continues (à un signe près).
+@ tvi-extremum-translation
+3 continuite ¦ $g:x\mapsto f(x+t)-f(x)$ est continue ¦ $x\mapsto x+t$ est continue et $f$ est continue, donc $x\mapsto f(x+t)$ l'est aussi. $g$ est la différence de deux fonctions continues.
+@ ef-involution
+4 continuite ¦ L'identité est continue ¦ $|\mathrm{Id}(x)-\mathrm{Id}(y)| = |x-y|$ : si $y\to x$, alors $\mathrm{Id}(y)\to\mathrm{Id}(x)$.
+@ kh-3-1
+1 continuite ¦ $P$ est continu et dérivable sur $\mathbb R$ ¦ $P$ est un polynôme.
+@ kh-4-3
+3 continuite ¦ $L_nQ$ est continu ¦ C'est un produit de deux polynômes, donc un polynôme.
+@ kh-14-16
+0 continuite ¦ $T(f)$ est continue ¦ On vient de montrer que $T(f)$ est de classe $\mathcal C^2$ : elle est dérivable, donc continue.
+@ kh-15-4
+0 continuite ¦ $\det$ est continu ¦ $\det M$ est une somme de produits de coefficients de $M$ : c'est un polynôme en les coefficients.
+3 continuite ¦ Le chemin $t\mapsto\operatorname{diag}(R_t,I_{n-2})$ est continu ¦ Ses coefficients sont $\cos t$, $\pm\sin t$, $0$ ou $1$ : des fonctions continues de $t$.
+@ su-02
+2 continuite ¦ L'exponentielle et le logarithme sont continus ¦ Ce sont des fonctions usuelles, dérivables sur leur ensemble de définition, donc continues.
+@ su-13
+2 continuite ¦ $f$ est continue sur $]{-\frac\pi2},\frac\pi2[$ ¦ $f(x) = x+\tan x$ : $\tan$ est continue sur $]{-\frac\pi2},\frac\pi2[$, car $\cos$ ne s'y annule pas. $f$ est une somme de fonctions continues.
+@ xens24-mb-1
+32 continuite ¦ Les $R_{i,k}$ sont continues ¦ Ce sont des colonnes de $\frac1{i!}Q(t)N^iP$ : des combinaisons des coefficients de $Q$, qui est continue. // Continue et périodique, une fonction est bornée : il suffit de la regarder sur une période, qui est un segment.
+@ cnc26-1-ex
+39 continuite ¦ $x\mapsto f(t)e^{-xt}$ est continue ¦ À $t$ fixé, $f(t)$ est une constante et $x\mapsto e^{-xt}$ est continue.
+@ cnc23-1-ex
+41 classe-c ¦ $u_n$ est de classe $\mathcal C^\infty$ ¦ $u_n(x) = \frac{e^{-nx}}{1+n^2}$ : c'est une exponentielle multipliée par une constante.
+@ cnc22-1-ex
+35 classe-c ¦ $t\mapsto s = t\ln n$ est de classe $\mathcal C^1$ ¦ C'est une fonction linéaire de $t$ ; sa dérivée est la constante $\ln n\gt0$.
+@ ccinp26-1-ex1
+9 classe-c ¦ $u\mapsto xu$ est de classe $\mathcal C^1$ ¦ C'est une fonction linéaire de $u$, de dérivée constante $x\gt0$ : elle est aussi strictement croissante et bijective de $\mathbb R$ sur $\mathbb R$.
+@ mines22-m1-1
+14 classe-c ¦ $u_n:\theta\mapsto pq^{n-1}e^{in\theta}$ est de classe $\mathcal C^\infty$ ¦ C'est une exponentielle multipliée par une constante. Sa dérivée d'ordre $k$ est $(in)^ku_n$.
+@ mines21-m1-1
+20 continuite ¦ $\varphi'$ est continue ¦ $\varphi$ est de classe $\mathcal C^1$ : c'est ce que dit l'énoncé.
+@ mines21-m2-1
+17 continuite ¦ $g:M\mapsto M^\top M$ est continue ¦ Chaque coefficient de $M^\top M$ est une somme de produits de coefficients de $M$ : c'est un polynôme en les coefficients.
+@ cnc18-1-p1
+15 continuite ¦ $h'$ est continue ¦ $h$ est de classe $\mathcal C^1$ (énoncé), donc sa dérivée est continue. // $\frac{h'}h$ est un quotient de fonctions continues, et $h$ ne s'annule pas car $|h| = 1$.
+16 classe-c ¦ $|f| = \sqrt{x^2+y^2}$ est de classe $\mathcal C^1$ ¦ $x$ et $y$, parties réelle et imaginaire de $f$, sont de classe $\mathcal C^1$. // $x^2+y^2\gt0$, car $f$ ne s'annule pas, et la racine carrée est de classe $\mathcal C^1$ sur $]0,+\infty[$. On compose.
+21 continuite ¦ $u$ est continue ¦ $u$ est solution d'une équation différentielle d'ordre $2$ : elle est deux fois dérivable, donc continue.
+23 continuite ¦ $u'' = -\psi u$ est continue ¦ $\psi$ est continue (énoncé) et $u$ est continue car dérivable. C'est un produit de fonctions continues.
+@ topo-62
+0 continuite ¦ $u$ est continue ¦ Toute application linéaire définie sur un espace de dimension finie est continue.
+@ topo-109
+0 continuite ¦ $|f\varphi|$ est continue ¦ $f$ et $\varphi$ sont continues, donc leur produit aussi, et la valeur absolue est continue.
+@ topo-110
+1 continuite ¦ $\varphi_2/\varphi_1$ est continue ¦ C'est un quotient de fonctions continues, et $\varphi_1\gt0$ : le dénominateur ne s'annule pas.
+@ topo-123
+2 continuite ¦ Le déterminant est continu ¦ $\det M$ est un polynôme en les coefficients de $M$.
+@ topo-131
+1 continuite ¦ $\delta$ est continue ¦ $\delta$ est un déterminant extrait : un polynôme en les coefficients de la matrice.
+@ jord-1
+0 continuite ¦ $\gamma'$ est continue ¦ $\gamma$ est de classe $\mathcal C^1$ (énoncé). // Continue et $L$-périodique, $\gamma'$ est uniformément continue : on applique Heine sur un segment de longueur $2L$.
+@ topo-09
+0 continuite ¦ $(x,y)\mapsto x+y$ est continue ¦ $\|(x+y)-(x'+y')\|\leqslant\|x-x'\|+\|y-y'\|$ : si $x'\to x$ et $y'\to y$, alors $x'+y'\to x+y$.
+
+# ---------------------------------------------------------------- Bornes
+@ ex-lim-x-sin-ln
+0 majoree ¦ $\sin(\ln x)$ est borné par $1$ ¦ Un sinus est toujours entre $-1$ et $1$, quel que soit le nombre dont on prend le sinus.
+@ o-an-13
+3 majoree ¦ $S$ est bornée ¦ Tous les éléments de $S$ sont de norme $1$ : $S$ est contenue dans la boule de centre $0$ et de rayon $1$.
+@ ct-reciproque-bornee
+4 majoree ¦ $f^{-1}([a,b])$ est bornée ¦ Si $x^2\leqslant b$, alors $|x|\leqslant\sqrt{|b|}$. Tous les éléments sont donc entre $-\sqrt{|b|}$ et $\sqrt{|b|}$.
+@ mines21-m2-1
+19 convexe ¦ $[U]_{k,k}$ est une combinaison convexe des $\lambda_i$ ¦ Les coefficients devant les $\lambda_i$ sont positifs (ce sont des carrés) et leur somme vaut $1$, car la colonne $k$ de la matrice orthogonale $W$ est unitaire.
+@ kh-1-6
+4 majoree ¦ $\{2^k\}$ n'est pas majorée ¦ $2^k\to+\infty$ quand $k\to+\infty$.
+
+# ---------------------------------------------------------------- Corrections de citations de l'énoncé
+@ ssim-1
+5 supplementaires ¦ $G$ est un supplémentaire de $F$ ¦ $E = F\oplus E_{x_1}\oplus\dots\oplus E_{x_s}$ et $G = E_{x_1}\oplus\dots\oplus E_{x_s}$. // Donc $E = F\oplus G$ : c'est la définition d'un supplémentaire.
+@ invf-1
+8 continuite ¦ $f:x\mapsto e^{-|x|}$ est continue ¦ La valeur absolue et l'exponentielle sont continues : $f$ est leur composée.
+@ mines26-m2-1
+27 nilpotent ¦ $N$ est nilpotente ¦ $N$ vient de la décomposition de Dunford $M = D+N$ mise sous forme $P^{-1}MP = D+N$ à la question 27 : $D$ est diagonale, $N$ est nilpotente et $DN = ND$.
+@ mines26-m1-1
+4 continuite ¦ $f$ se prolonge par continuité au bord ¦ C'est une hypothèse que l'on admet ici : l'énoncé la suppose sans le dire. // Sans elle, les intégrales sur $[x_A,x_B]$ pourraient poser problème aux bornes.
+@ x-loc-ferme-cn
+0 ferme ¦ $A$ est localement fermé ¦ C'est l'hypothèse de l'exercice. // On ne fait que l'écrire avec des voisinages : autour de chaque $x\in A$, il y a un $V_x$ où $A$ est fermé.
+8 ferme ¦ $A$ localement fermé équivaut à $A$ intersection d'un ouvert et d'un fermé ¦ Un sens est l'exercice précédent. // L'autre sens est celui-ci : $A = \Omega\cap\overline A$, avec $\Omega$ ouvert et $\overline A$ fermé.
+
+# ---------------------------------------------------------------- Annales récentes, suite
+@ cnc26-1-ex
+13 integrable ¦ $t\mapsto\frac{e^{-at}}{\sqrt t}$ est intégrable sur $]0,+\infty[$ ¦ En $0$ : $\frac{e^{-at}}{\sqrt t}\sim\frac1{t^{1/2}}$, une fonction de Riemann avec $\frac12\lt1$. // En $+\infty$ : $t^2\cdot\frac{e^{-at}}{\sqrt t}\to0$, car $a\gt0$ : la fonction est négligeable devant $\frac1{t^2}$.
+25 monotone ¦ $\theta$ est strictement croissante sur $]0,\frac\pi2]$ ¦ $\theta'(t) = 2x\sin t\gt0$ sur $]0,\frac\pi2]$, car $x\gt0$.
+25 bijective ¦ $\theta$ est une bijection de $]0,\frac\pi2]$ sur $]0,2x]$ ¦ $\theta$ est continue et strictement croissante : elle est bijective de l'intervalle sur son image. // $\theta(t)\to0$ quand $t\to0$, et $\theta(\frac\pi2) = 2x$.
+29 integrable ¦ $\frac1{2\sqrt{\pi t}}$ est intégrable en $0$ ¦ C'est une fonction de Riemann $\frac1{t^\alpha}$, avec $\alpha = \frac12\lt1$, multipliée par une constante.
+34 integrable ¦ $u_n$ est intégrable sur $]0,+\infty[$ ¦ $u_n$ est continue sur $[0,+\infty[$ : pas de problème en $0$. // En $+\infty$ : $t^2u_n(t)\to0$, car l'exponentielle $e^{-xt}$, avec $x\gt0$, l'emporte sur les puissances de $t$.
+42 majoree ¦ $t\mapsto e^{-xt}$ est bornée sur $]0,A]$ ¦ Elle est continue sur le segment $[0,A]$ : elle y est bornée.
+@ cnc23-1-ex
+9 derivable ¦ $\varphi_{f,x_0}$ est dérivable ¦ $\varphi_1$ et $\varphi_2$ sont des primitives de fonctions continues, donc dérivables. $\sin$ et $\cos$ le sont aussi. // Une somme de produits de fonctions dérivables est dérivable.
+30 integrable ¦ $t\mapsto\frac1{1+t^2}$ est intégrable sur $[0,+\infty[$ ¦ Une primitive est $\arctan t$, qui a une limite finie, $\frac\pi2$, en $+\infty$.
+37 monotone ¦ $x\mapsto e^{-nx}$ est décroissante sur $[0,+\infty[$ ¦ Sa dérivée est $-ne^{-nx}\leqslant0$.
+44 integrable ¦ $t\mapsto e^{-t}$ est intégrable sur $[a,+\infty[$ ¦ Une primitive est $-e^{-t}$, qui tend vers $0$ en $+\infty$ : l'intégrale vaut $e^{-a}$.
+@ cnc23-2-ex
+7 symetrique-pos ¦ $M^\top M$ est symétrique positive ¦ Symétrique : $(M^\top M)^\top = M^\top M$. // Positive : pour toute colonne $X$, $X^\top M^\top MX = \|MX\|^2\geqslant0$.
+14 produit-scalaire ¦ $\varphi:(A,B)\mapsto\operatorname{Tr}(A^\top B)$ est un produit scalaire ¦ $\operatorname{Tr}(A^\top B) = \sum_{i,j}a_{ij}b_{ij}$ : c'est bilinéaire et symétrique. // $\operatorname{Tr}(A^\top A) = \sum_{i,j}a_{ij}^2\geqslant0$, et cette somme est nulle seulement si tous les $a_{ij}$ sont nuls.
+28 semblables ¦ $D$ est semblable à $S$ ¦ $D = P^{-1}SP$ avec $P$ inversible : c'est la définition. // Deux matrices semblables ont les mêmes valeurs propres.
+@ cnc22-1-ex
+8 parite ¦ $t\mapsto\frac{\cos(pt)}{\lambda+\cos t}$ est paire ¦ $\cos(-pt) = \cos(pt)$ et $\cos(-t) = \cos t$ : remplacer $t$ par $-t$ ne change rien.
+35 monotone ¦ $t\mapsto t\ln n$ est strictement croissante ¦ Sa dérivée est $\ln n\gt0$ (ici $n\geqslant2$).
+@ cnc21-1-ex
+1 integrable ¦ $f_n$ est intégrable sur $[1,+\infty[$ ¦ $x\mapsto\frac1{x^2}$ est intégrable sur $[1,+\infty[$ (Riemann, $2\gt1$). // $f_n(x) = o\big(\frac1{x^2}\big)$ : par comparaison, $f_n$ l'est aussi.
+17 monotone ¦ $(H_k)$ est strictement croissante ¦ $H_{k+1}-H_k = \frac1{k+1}\gt0$.
+21 monotone ¦ $t\mapsto t^{-x}$ est décroissante ¦ $t^{-x} = e^{-x\ln t}$ avec $x\gt0$ : quand $t$ augmente, $-x\ln t$ diminue, et l'exponentielle est croissante.
+46 monotone ¦ $F_X$ est croissante ¦ Si $x\leqslant y$, alors $(X\leqslant x)\subset(X\leqslant y)$, donc $P(X\leqslant x)\leqslant P(X\leqslant y)$.
+@ cnc21-2-ex
+18 bijective ¦ $M\mapsto PMP^{-1}$ est une bijection ¦ Elle a une réciproque : $N\mapsto P^{-1}NP$. En composant les deux, on retrouve la matrice de départ.
+@ ccinp26-1-ex1
+9 bijective ¦ $u\mapsto xu$ est une bijection de $\mathbb R$ sur $\mathbb R$ ¦ $x\gt0$, donc $t = xu$ équivaut à $u = \frac tx$ : chaque $t$ a un unique antécédent.
+9 monotone ¦ $u\mapsto xu$ est strictement croissante ¦ Sa dérivée est $x\gt0$.
+@ ccinp26-2-ex1
+14 integrable ¦ $t\mapsto\frac1{t^2}$ est intégrable sur $[1,+\infty[$ ¦ C'est une fonction de Riemann avec l'exposant $2\gt1$. // Une primitive est $-\frac1t$, qui tend vers $0$ en $+\infty$.
+@ ccinp24-1-ex1
+14 integrable ¦ $\varphi:t\mapsto\frac{\pi/2}{1+t^2}$ est intégrable sur $[0,+\infty[$ ¦ Une primitive de $\frac1{1+t^2}$ est $\arctan t$, qui a une limite finie, $\frac\pi2$, en $+\infty$. // $\varphi$ est cette fonction multipliée par la constante $\frac\pi2$.
+@ centrale26-1-pa1
+17 generatrice ¦ $\mathcal B$ est génératrice de $F$ ¦ $\mathcal B$ est une famille libre d'éléments de $G$, la plus grande possible. // Si un élément de $G$ n'était pas combinaison de $\mathcal B$, on pourrait l'ajouter et garder une famille libre : c'est impossible.
+36 sous-espace ¦ $\mathcal S_n(\mathbb R)$ est un sous-espace ¦ Si $A^\top = A$ et $B^\top = B$, alors $(\lambda A+B)^\top = \lambda A+B$. La matrice nulle est symétrique.
+36 dimension ¦ $\mathcal S_n(\mathbb R)$ est de dimension finie ¦ C'est un sous-espace de $\mathcal M_n(\mathbb R)$, qui est de dimension $n^2$. // Dans un espace normé, un sous-espace de dimension finie est toujours fermé.
+37 compact ¦ $E$ est compact ¦ On l'a montré à la question précédente : $E$ est fermé et borné. // $\mathcal S_n(\mathbb R)$ est de dimension finie : fermé et borné donne compact.
+@ mines26-m1-1
+17 monotone ¦ $y_0$ serait strictement croissante ¦ Une fonction dont la dérivée est strictement positive sur un intervalle y est strictement croissante.
+@ mines26-m2-1
+10 differentiable ¦ $f$ est différentiable en $I_n$ ¦ On l'a montré juste avant : les coefficients de $f(M)$ sont des polynômes en ceux de $M$, donc $f$ est de classe $\mathcal C^1$, donc différentiable.
+18 homomorphe ¦ $\varphi$ est un morphisme de groupes ¦ C'est l'hypothèse de l'énoncé : $\varphi(zz') = \varphi(z)\varphi(z')$. // On en tire $\varphi(z^k) = \varphi(z)^k$.
+@ mines22-m1-1
+3 injective ¦ $\iota:(a_1,\dots,a_N)\mapsto(a_1,\dots,a_N,0)$ est injective ¦ Si $\iota(a) = \iota(b)$, alors les $N$ premières coordonnées sont égales, donc $a = b$.
+24 parite ¦ $\theta\mapsto1-\cos\theta$ est paire ¦ $\cos(-\theta) = \cos\theta$.
+@ mines25-1-a
+6 monotone ¦ $u\mapsto e^{xu}$ est strictement croissante ¦ Sa dérivée est $xe^{xu}\gt0$, car $x\gt0$.
+14 monotone ¦ $u\mapsto u^{1/(2\theta)}$ est croissante sur $\mathbb R_+$ ¦ C'est une puissance d'exposant $\frac1{2\theta}\gt0$.
+18 injective ¦ $\psi$ est injective ¦ $\psi$ est linéaire et conserve la norme. // Si $\psi(u) = 0$, alors $\|u\| = \|\psi(u)\| = 0$, donc $u = 0$.
+@ mines25-2-a
+5 liee ¦ La famille est liée ¦ Elle a $n$ vecteurs dans un espace de dimension $n-1$ : une famille libre y a au plus $n-1$ vecteurs.
+@ mines23-1-a
+17 dimension ¦ L'espace est de dimension finie ¦ On travaille sur $\mathbb R^n$ ou $\mathbb C^n$, qui a une base de $n$ vecteurs. // Dans un espace de dimension finie, toutes les normes sont équivalentes.
+@ xens24-mb-1
+15 inversible ¦ $\exp(M)$ est inversible ¦ $M$ et $-M$ commutent, donc $\exp(M)\exp(-M) = \exp(M-M) = \exp(0) = I_n$.
+32 periodique ¦ Les $R_{i,k}$ sont $T$-périodiques ¦ $R_{i,k}(t)$ est une colonne de $\frac1{i!}Q(t)N^iP$. $Q$ est $T$-périodique, et $N^iP$ ne dépend pas de $t$.
+32 majoree ¦ Les $R_{i,k}$ sont bornées ¦ Sur le segment $[0,T]$, $R_{i,k}$ est continue, donc bornée. // Elle est $T$-périodique : elle prend sur $\mathbb R$ les mêmes valeurs que sur $[0,T]$.
+@ xens24-ma-1
+0 symetrique ¦ $J$ est symétrique ¦ Tous ses coefficients valent $1$ : $J_{i,j} = J_{j,i}$.

@@ -1131,6 +1131,139 @@ function ici(ex, k, { r, n, N }, src) {
     ${aut.length ? L("Sert aussi", aut.map(i => `<button type="button" class="here-go" data-go-step="${i}">${nomEtape(ex, i)} : ${stt(ex.steps[i].t)}</button>`).join("")) : ""}</section>`;
   return { html, u: b, ctx: pass };
 }
+/* Les notions qui sont des propriétés d'un objet : au clic, une seule question, « pourquoi est-ce vrai ici ? ». */
+const PROPRIETE = new Set("ferme ouvert compact majoree continuite continue derivable classe-c convexe dense connexe-arcs sous-espace sous-groupe sous-algebre application-lineaire forme-lineaire norme norme-subordonnee produit-scalaire inversible diagonalisable trigonalisable injective surjective bijective integrable convergente cv-absolue cv-normale cv-uniforme cv-simple symetrique antisymetrique symetrique-pos orthogonal independantes incompatibles monotone libre liee generatrice base dimension stable differentiable lipschitzienne isomorphisme automorphisme homomorphe endomorphisme nilpotent semblables scinde irreductible premiers-entre-eux groupe corps anneau ideal periodique supplementaires interieur isometrie projecteur cyclique denombrable adjacentes equivalent negligeable parite serie-entiere dse".split(" "));
+const sansTeX = t => t.replace(/\$[^$]*\$/g, " x ").replace(/\s+/g, " ");
+const R_AV = /\bcomme\b|puisque|\bdonc\b|d'où|ainsi|alors|en effet|d'après|par (?:hypothèse|définition|construction|composition|récurrence|linéarité|continuité|somme|produit|théorème)|composée|image réciproque|en tant que|polynomiale|somme (?:finie )?de|produit (?:fini )?de|limite de|intersection|réunion|majorant|on a montré|domination|\bpar (?!rapport|exemple|suite|contre)[a-zéèà]+/i;
+/* après le mot, « donc » annonce une conséquence, pas une raison */
+const R_AP = /^[^.]*?(?:\bcar\b|puisque|parce que|en effet|d'après|comme (?:\p{L}+)|en tant que|par (?:définition|construction|composition|hypothèse|récurrence|linéarité|continuité|théorème))|^[^.;:]*\((?!\s*x\s*\))[^()]*[a-zà-ÿ]{4,}[^()]*\)|^\s*(?:x\s*)?:\s*(?:c'est|il|elle|on|en|si|sa|son|x|la|le)\b(?!.{0,40}\bdonc\b)/iu;
+/* « $f' > 0$ : $f$ est croissante », « inversible ($\\det A \\neq 0$) » : la raison est une formule */
+const C_REL = /=|[<>]|\\(?:lt|gt|leqslant|geqslant|leq|geq|neq|to|subset|in|sim)(?![a-z])/;
+function brut(t, re) { let av = "", ap = null; for (const x of t.split(/(\$[^$]*\$)/)) { if (ap !== null) { ap += x; continue; } const m = x[0] !== "$" && x.match(re); if (m) { av += x.slice(0, m.index); ap = x.slice(m.index + m[0].length); } else av += x; } return [av, ap || ""]; }
+const preuveTeX = (av, ap) => {
+  const m = av.match(/(\$[^$]+\$)[^.;:$]{0,60} :[^:]*$/), n = ap.match(/^[^.;:(]{0,60}\((\$[^$]+\$)[^()]*\)/);
+  return (!!m && C_REL.test(m[1]) && !/^\s*(?:rappel|méthode|théorème|pour|soit|on pose|notons)/i.test(av)) || (!!n && C_REL.test(n[1]) && !/^\$\w\s*(?:=|\\in)/.test(n[1]));
+};
+const LIE = /^\s*(?:donc|d'où|ainsi|alors|par conséquent|elles?|ils?|ce(?:tte|t|s)?|c'est|on en déduit|de même|de plus|or|aussi|enfin)\b/i;
+const TITRE = x => /^\s*<(?:b|strong)>/i.test(x.html) && sansTeX(x.txt).trim().split(" ").length <= 9;
+/* Le passage qui justifie la propriété, et lui seul. raison : false si le corrigé l'affirme sans dire pourquoi. */
+function justifie(L, re) {
+  const i = L.findIndex(x => re.test(sansTeX(x.txt))); if (i < 0) return null;
+  const S = L[i], t = sansTeX(S.txt), m = t.match(re), av = t.slice(0, m.index), cl = av.split(/[;:]|,\s*(?:donc|et)\b/).pop();
+  const seul = TITRE(S) || t.trim().split(" ").length <= 5;
+  /* une hypothèse (« si f est continue »), ou un simple nom (« la base », « une fonction continue ») : rien à justifier */
+  const pris = /\b(?:si|soit|soient|supposons|on suppose|lorsque|quand|pour que|existe|cherche|choisit|prend)\b/i.test(cl) || (!seul && !/\b(?:est|sont|reste|restent|devient|forme|forment|converge|convergent)\b/i.test(cl) && !/(?:[,;:]|\bet)\s*(?:strictement |uniformément |absolument |donc |bien )*$/i.test(av) && av.trim() !== "");
+  let a = i, b = i;
+  if (seul) { while (b < L.length - 1 && b - i < 4 && !TITRE(L[b + 1])) { b++; if (L[b].res) break; } }
+  while (a > 0 && i - a < 2 && !L[a - 1].res && LIE.test(sansTeX(L[a].txt))) a--;
+  if (b === i && i < L.length - 1 && /^\s*(?:en effet|car|puisque)\b/i.test(L[i + 1].txt)) b++;
+  const P = L.slice(a, b + 1);
+  return { P, i, pris, raison: b > i || a < i || R_AV.test(av.replace(/^\s*(?:donc|ainsi|alors)\b/i, "")) || /(?:\S+\s+){4,}:/.test(av) || R_AP.test(t.slice(m.index + m[0].length)) || preuveTeX(...brut(S.txt, re)) };
+}
+/* L'objet dont on parle : la dernière formule avant le mot, « $f$ est continue » → f. */
+const netTeX = t => t.replace(/\\[,;!: ]|\\(?:left|right|big|Big|bigg|Bigg)[lr]?(?![a-zA-Z])|\s+|\\displaystyle/g, "").replace(/^\$+|\$+$/g, "");
+const symbole = t => { const m = netTeX(t).split(/:|=|\\mapsto|\\in(?![a-z])|\\subset/)[0].replace(/\((?:x|t|u|s|z|X|M|n|x,t|x,y)\)$/, ""); return m && m.length <= 22 ? m : ""; };
+function objet(L, i, re) {
+  let av = ""; for (const x of L[i].txt.split(/(\$[^$]*\$)/)) { if (x[0] !== "$") { const m = x.match(re); if (m) { av += x.slice(0, m.index); break; } } av += x; }
+  let f = av.match(/\$[^$]+\$/g); if (!f && i > 0 && LIE.test(L[i].txt)) f = L[i - 1].txt.match(/\$[^$]+\$/g);
+  /* « $f$ est continue sur $[a,b]$ et dérivable » : le sujet est avant le verbe */
+  const v = av.match(/^(.*?)\s(?:est|sont|reste|forme|forment)\b/), g = v && v[1].match(/\$[^$]+\$/g);
+  return { sujet: g ? g[g.length - 1] : f ? f[f.length - 1] : "", phrase: L[i].txt };
+}
+/* Des raisons de cours, sûres pour un objet donné. */
+const FONCTIONS = [[/\\exp|e\^|\\mathrm ?e\^/, "l'exponentielle"], [/\\ln/, "le logarithme"], [/\\sin|\\cos/, "sinus et cosinus"], [/\\arctan|\\arcsin|\\arccos/, "les fonctions circulaires réciproques"], [/\\sqrt/, "la racine carrée"], [/\\operatorname\{?(?:sh|ch|th)|\\(?:sinh|cosh|tanh)/, "les fonctions hyperboliques"], [/\||\\lvert/, "la valeur absolue"]];
+function regle(id, sujet, phrase, av) {
+  const t = netTeX(sujet), dit = r => r.test(phrase);
+  if (id === "majoree" && /suite convergente est bornée/i.test(phrase)) return "À partir d'un certain rang, $|u_n-\\ell|\\leqslant1$, donc $|u_n|\\leqslant|\\ell|+1$. // Avant ce rang, il n'y a qu'un nombre fini de termes, qui ont un maximum.";
+  if (id === "continuite" || id === "continue") {
+    if (/^(?:[^$]{0,40})(?:l'intégrande|la fonction intégrée)[^$]*$/i.test(phrase.split(/continue?/)[0]) && !/par rapport/.test(phrase)) return "L'intégrande est une somme, un produit, un quotient (dénominateur non nul) ou une composée de fonctions usuelles continues.";
+    if (/par morceaux|par rapport/.test(phrase)) return "";
+    if (/^\\det$/.test(t)) return "$\\det M$ est une somme de produits de coefficients de $M$ : c'est un polynôme en les coefficients, donc une fonction continue.";
+    if (/^(?:x|z|Z|y|M|A)\\mapsto\\\|\w\\\|$/.test(t)) return "Une norme est toujours continue : $\\big|\\|x\\|-\\|y\\|\\big|\\leqslant\\|x-y\\|$, donc si $y\\to x$, alors $\\|y\\|\\to\\|x\\|$.";
+    if (/^\w\\mapsto\\\|/.test(t)) return "C'est la composée d'une application linéaire (ou affine) en dimension finie, donc continue, et de la norme, qui est continue.";
+    if (/^\|[A-Z](?:'|\(\w\))?\|$|^\w\\mapsto\|[A-Z]\(\w\)\|$/.test(t)) return "C'est la composée d'une fonction polynomiale, donc continue, et du module.";
+    if (/^\\(?:exp|ln|sin|cos|tan|arctan|arcsin|arccos|operatorname\{?(?:sh|ch|th)\}?)$/.test(t)) return "C'est une fonction usuelle : elle est continue sur son ensemble de définition.";
+    if (/^\\(?:operatorname|mathrm)\{?(?:Tr|tr)\}?$/.test(t)) return "La trace est une forme linéaire sur un espace de dimension finie : elle est continue.";
+    const c = t.match(/^\|?([fghuPQL])(?:_\w)?(?:\(\w\))?\|?(?:\^2)?$/); if (c && /[|^]/.test(t)) return `$${c[1]}$ est continue, et le carré ou la valeur absolue d'une fonction continue est une fonction continue.`;
+    const f = t.match(/(?:\\mapsto|=)(.+)$/);
+    if (f && !/\\(?:sum|int|lim|sup|inf|max|min|begin)|\\lfloor/.test(f[1]) && !/[fghFGHu]_?\w?\(|\\varphi|\\psi/.test(f[1])) {
+      const L = FONCTIONS.filter(x => x[0].test(f[1])).map(x => x[1]); if (!L.length || /[a-zA-Z]/.test(f[1])) L.unshift("les polynômes et les puissances");
+      return `La formule n'utilise que des fonctions continues : ${L.join(", ")}. Une somme, un produit ou une composée de fonctions continues est continue${/\\d?frac/.test(f[1]) ? ", et un quotient aussi là où le dénominateur ne s'annule pas" : ""}.`;
+    }
+  }
+  if (id === "dimension") {
+    const D = phrase.match(/\\mathbb ?\{?([RC])\}?\^\{?(\w)\}?/), M = phrase.match(/\\mathcal ?\{?M\}?_\{?(\w)\}?\(\\mathbb ?\{?([KRC])\}?\)/), X = phrase.match(/\\mathbb ?\{?([KRC])\}?_\{?(\w)\}?\[X\]/);
+    if (!/dimension finie/.test(phrase)) return "";
+    if (M) return `$\\mathcal M_{${M[1]}}(\\mathbb ${M[2]})$ est de dimension finie : ses matrices élémentaires $E_{i,j}$ forment une base de $${M[1]}^2$ éléments.`;
+    if (X) return `$\\mathbb ${X[1]}_{${X[2]}}[X]$ est de dimension $${X[2]}+1$ : $(1,X,\\dots,X^{${X[2]}})$ en est une base.`;
+    if (D) return `$\\mathbb ${D[1]}^{${D[2]}}$ est de dimension finie : sa base canonique a $${D[2]}$ vecteurs.`;
+  }
+  if ((id === "compact" || id === "ferme" || id === "majoree") && /^\[[^\[\]]*\]$/.test(t)) return id === "compact" ? `$${t}$ est un segment : il est fermé et borné dans $\\mathbb R$, donc compact.` : id === "ferme" ? `Si $a\\leqslant x_n\\leqslant b$ et $x_n\\to\\ell$, alors $a\\leqslant\\ell\\leqslant b$ : les inégalités larges passent à la limite. Un segment est donc fermé.` : "";
+  const ON = /^S?O_n\(\\mathbbR\)$|^\\operatorname\{?S?O\}?_n/.test(t) || /^S?O_\{?n\}?\(/.test(t);
+  if (ON && id === "ferme") return "$O_n(\\mathbb R)$ est l'image réciproque du fermé $\\{I_n\\}$ par $M\\mapsto M^\\top M$, qui est continue.";
+  if (ON && id === "majoree") return "Les colonnes d'une matrice orthogonale sont de norme $1$, donc tous ses coefficients sont entre $-1$ et $1$.";
+  if (ON && id === "compact") return "Fermé : c'est l'image réciproque de $\\{I_n\\}$ par $M\\mapsto M^\\top M$, continue. // Borné : les colonnes sont de norme $1$, donc les coefficients sont entre $-1$ et $1$. // $\\mathcal M_n(\\mathbb R)$ est de dimension finie : fermé et borné donne compact.";
+  if (id === "base" && /base canonique/.test(phrase)) return "Tout vecteur s'écrit d'une seule façon $x = x_1e_1+\\dots+x_ne_n$ : les coefficients sont ses coordonnées. La base canonique est donc bien une base.";
+  if (id === "convergente" || id === "cv-absolue") { const z = phrase.match(/\\sum[^$]*?\\d?frac ?\{?1\}? ?\{?n\^\{?(\d)\}?\}?\$/); if (z && +z[1] > 1) return `C'est une série de Riemann $\\sum\\frac1{n^\\alpha}$ avec $\\alpha = ${z[1]}\\gt1$.`; }
+  if (id === "monotone" && /^\\(cos|exp|ln|arctan|sin|tan)$/.test(t)) return { "\\cos": "Sur $]0,\\pi[$, sa dérivée $-\\sin$ est strictement négative.", "\\exp": "Sa dérivée est elle-même, et elle est strictement positive.", "\\ln": "Sa dérivée $\\frac1x$ est strictement positive sur $]0,+\\infty[$.", "\\arctan": "Sa dérivée $\\frac1{1+x^2}$ est strictement positive." }[t] || "";
+  return "";
+}
+const NIE = (t, re) => { const m = t.match(re); return !!m && /(?:n'est|ne sont|n'a) (?:pas|jamais|plus)[^.;:]*$|\bnon\s*$|\bsans\s*$/i.test(t.slice(0, m.index)); };
+const DEMANDE = /^\s*(?:\(?\w{1,3}\)|\d+[.)a-z]*)?\s*[A-ZÉ][a-zéèê]+(?:er|ir|re)\b|conclure|calculer|définir|dans toute la suite, x est une variable|existe-t-il|l'ensemble des|montrer|démontrer|prouver|justifier|vérifier|déduire|établir|étudier|déterminer|à quelle condition|condition nécessaire|est-(?:il|elle|ce)|\bsi\b|\bquand\b|lorsque/i;
+/* L'énoncé le donne : on cite sa phrase. */
+function donne(ex, st, re, sym, nie) {
+  if (!sym || !ex.enonce) return null;
+  const d = document.createElement("div"); d.innerHTML = ex.enonce;
+  if (d.querySelector("[data-q]")) d.querySelectorAll("[data-q],[data-c]").forEach(x => { const q = String(st.q), ok = x.dataset.c ? x.dataset.c.split(" ").some(k => q === k || q.startsWith(k + ".")) : x.dataset.q === q; if (!ok) x.remove(); });
+  /* l'objet doit être le sujet : la formule juste avant le mot (« $f$ continue ») ou juste après (« un endomorphisme $f$ ») */
+  const meme = f => symbole(f) === sym || (/^\$\w(?:,\w)+(?![^:]*\\circ)/.test(f) && netTeX(f).split(/[:]|\\in/)[0].split(",").includes(sym)), libre = !d.querySelector("[data-q]") && ex.steps.some(x => x.q);
+  return lignes(d.innerHTML).find(x => {
+    const t = sansTeX(x.txt), m = t.match(re); if (!m || DEMANDE.test(t) || /\\(?:Rightarrow|Longrightarrow|iff|Longleftrightarrow)/.test(x.txt) || (libre && /^\s*(?:on suppose|supposons|dans cette)/i.test(t)) || NIE(t, re) !== nie) return false;
+    const [av, ap] = brut(x.txt, re), F = av.match(/\$[^$]+\$/g) || [], G = ap.match(/^\s?(\$[^$]+\$)/);
+    return (F.length && meme(F[F.length - 1])) || (!!G && meme(G[1]));
+  }) || null;
+}
+function pourquoi(ex, k, id, src) {
+  const vide = { html: "", u: null, ctx: "" }, n = NOTION_LIST.find(x => x.id === id), PQ = (window.LEMME.POURQUOI || {})[ex.id] || {};
+  if (!n || !ex.steps || ex.lite) return vide;
+  const LG = ex.steps.map(st => lignes(st.b)), J = LG.map(l => justifie(l, n.re));
+  if (!(k >= 0 && ex.steps[k])) { k = ex.steps.findIndex((st, i) => PQ[i + "|" + id]); if (k < 0) k = J.findIndex(j => j && !j.pris && j.raison); if (k < 0) k = J.findIndex(Boolean); }
+  if (!(k >= 0)) return vide;
+  const st = ex.steps[k], q = PQ[k + "|" + id], j = J[k]; if (!q && !j) return vide;
+  const L = (note, corps) => `<div class="ic"><p class="ic-n">${note}</p><div class="ic-c">${corps}</div></div>`;
+  const colle = h => h.replace(/(\$[^$]+\$)([.,])/g, "$1\u2060$2"), P = t => t.split(" // ").map(x => `<p>${colle(x)}</p>`).join(""), corpsDe = P0 => P0.map(x => x.res ? x.html : `<p>${colle(x.html)}</p>`).join("");
+  const o = j ? objet(LG[k], j.i, n.re) : { sujet: "", phrase: "" }, sym = symbole(o.sujet), dit = j ? L("Ici", corpsDe(j.P)) : "";
+  let cas, corps, txt;
+  if (q) { cas = "main"; corps = L("Pourquoi", P(q[1])) + L("Donc", `<div class="sbox"><p>${colle(q[0])}.</p></div>`); txt = q[1]; }
+  else {
+    txt = j.P.map(x => x.txt).join(" ");
+    let r = "", e = null, a = -1; const nie = NIE(sansTeX(LG[k][j.i].txt), n.re);
+    if (!j.pris && !j.raison) {
+      if (!nie && (r = regle(id, o.sujet, o.phrase))) cas = "cours";
+      else if ((e = donne(ex, st, n.re, sym, nie))) cas = "enonce";
+      else if (sym) for (let i = k - 1; i >= 0; i--) if (J[i] && !J[i].pris && J[i].raison && NIE(sansTeX(LG[i][J[i].i].txt), n.re) === nie && symbole(objet(LG[i], J[i].i, n.re).sujet) === sym) { a = i; cas = "avant"; break; }
+    }
+    /* « continue (Q2) », « injective (1.2.2) » : on va chercher ce que cette question a montré */
+    if (!cas && !j.pris && !j.raison) {
+      const z = brut(LG[k][j.i].txt, n.re)[1].match(/^(?!.*\bqui\b)[^.;:()]{0,60}\((?:par |d'après )?(?:Q|question |étape )?\s?(\d+(?:\.\d+)*(?:\.?[a-z])?)\)/), net = x => String(x || "").replace(/\.(?=[a-z])/, ""), nq = z && net(z[1]);
+      const num = x => { const m = x.t.match(/^(?:Q(\d+)|(\d+(?:\.\d+)+(?:\.?[a-z])?))/); return m ? net(m[1] || m[2]) : net(x.q); };
+      const i = nq ? ex.steps.map((x, y) => y).filter(y => y < k && num(ex.steps[y]) === nq).pop() : -1, R = i >= 0 ? LG[i].filter(x => x.res) : [];
+      if (R.length) { a = i; cas = "renvoi"; corps = dit + L("Pourquoi", `<p>C'est la question ${nq} :</p>${corpsDe(R.slice(-1))}<button type="button" class="here-go" data-go-step="${i}">${nomEtape(ex, i)} : ${stt(ex.steps[i].t)}</button>`); txt = R[R.length - 1].txt; }
+    }
+    if (cas === "renvoi") { /* déjà fait */ }
+    else if (cas === "cours") { corps = dit + L("Pourquoi", P(r)); txt = r; }
+    else if (cas === "enonce") corps = dit + L("Pourquoi", `<p>L'énoncé le donne :</p><p>${colle(e.html)}</p>`);
+    else if (cas === "avant") { corps = dit + L("Pourquoi", `<p>On l'a montré avant :</p>${corpsDe(J[a].P)}<button type="button" class="here-go" data-go-step="${a}">${nomEtape(ex, a)} : ${stt(ex.steps[a].t)}</button>`); txt = J[a].P.map(x => x.txt).join(" "); }
+    else { cas = j.pris ? "pris" : j.raison ? "phrase" : "rien"; corps = L(cas === "phrase" ? "Pourquoi" : "Ici", corpsDe(j.P)); }
+  }
+  /* une propriété à établir appelle une méthode, pas une conséquence */
+  const b0 = cas === "enonce" || cas === "pris" ? null : choisir([id], q ? q[0] : "", txt, txt, true), b = b0 && /^(?:Se servir|Conséquence)/i.test(b0.u[0]) ? null : b0;
+  const aut = ex.steps.map((x, i) => i).filter(i => i !== k && i !== +(corps.match(/data-go-step="(\d+)"/) || [0, -1])[1] && (PQ[i + "|" + id] || (J[i] && !J[i].pris))).slice(0, 4);
+  const html = `<section class="here"><h4>${cas === "pris" || cas === "rien" ? "Dans cet exercice" : "Pourquoi ici ?"}</h4><p class="ic-t">${nomEtape(ex, k)} : ${stt(st.t)}</p>
+    ${b ? L("Le cours", `<p><b>${b.u[0]}</b></p>$$${b.u[1]}$$`) : ""}${corps}
+    ${aut.length ? L("Voir aussi", aut.map(i => `<button type="button" class="here-go" data-go-step="${i}">${nomEtape(ex, i)} : ${stt(ex.steps[i].t)}</button>`).join("")) : ""}</section>`;
+  return { html, u: b, ctx: txt, cas };
+}
 /* Toutes les façons de se servir de la notion, rangées par sens. */
 function usages(N, u) {
   const U = window.LEMME.USAGES || {}, L = N.filter(id => (U[id] || []).length); if (!L.length) return "";
@@ -1408,11 +1541,11 @@ function wireHere(dr) {
 const openNotion = avecUsages(function (id, src) {
   const n = NOTIONS[id]; if (!n) return;
   closeTip();
-  const ex = curEx(), N = [id], H = src && src.closest(".drawer .us, .drawer .body") ? { html: "", u: null, ctx: "" } : ici(ex, etapeDe(src), { n: id, N }, src);
+  const ex = curEx(), N = [id], prop = PROPRIETE.has(id), H = src && src.closest(".drawer .us, .drawer .body") ? { html: "", u: null, ctx: "" } : prop && ex ? pourquoi(ex, etapeDe(src), id, src) : ici(ex, etapeDe(src), { n: id, N }, src);
   const dr = document.createElement("aside"); dr.className = "drawer"; dr.setAttribute("role", "dialog"); dr.setAttribute("aria-modal", "true"); dr.setAttribute("aria-labelledby", "dr-t");
   dr.innerHTML = `<button class="iconbtn close" type="button" aria-label="Fermer la notion">${I.close}</button><span class="kicker nt-kicker">Notion de cours</span><h3 id="dr-t">${esc(n.t)}</h3><div class="body notion-body course">${annotate(n.b, ex, new Set([id]), true)}</div>${H.html}${usages(N, H.u)}`;
-  if (!H.u && src && src.closest) { const blk = src.closest("li, p, td, .sbox, .fm") || src.parentElement; markUsed(dr, texOf(blk) + " " + H.ctx, n.t + " " + src.textContent, !!H.html); }
-  posUsed(dr); wireHere(dr);
+  if (!H.u && !(prop && H.html) && src && src.closest) { const blk = src.closest("li, p, td, .sbox, .fm") || src.parentElement; markUsed(dr, texOf(blk) + " " + H.ctx, n.t + " " + src.textContent, !!H.html); }
+  if (!prop) posUsed(dr); wireHere(dr);
   mountDrawer(dr);
   const p = typeset(dr); (p || Promise.resolve()).then(() => { fitMath(dr); revealUsed(dr); });
 });
