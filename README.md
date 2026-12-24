@@ -98,6 +98,8 @@ Les figures sont des SVG insérés dans le texte : `<figure class="fig"><svg vie
 
 Les 58 exercices d'analyse CCINP sont dans `content/oraux-analyse.js` (identifiants `o-an-<numéro>`), avec des fonctions d'aide pour les graphes SVG (`window.__LA`). Ailleurs, dans `content/oraux.js`, avec `subj: "oraux", year: "mp"`, `chap` = numéro du chapitre (0 à 16) et `concours` = `"ccinp"`, `"mt"` (Mines-Télécom), `"c1"` (Centrale Maths 1) ou `"mp"` (Mines-Ponts).
 
+Les oraux récents sont dans `content/oraux-25-*.js` et `content/oraux-24-*.js` (identifiants `o-25-<n>`, `o-24-<n>`). Autres valeurs de `concours` : `"c2"` (Centrale Maths 2), `"x"` (X-ENS), `"au"` (autres). `annee` s'affiche à côté du concours. Les onglets de concours d'un chapitre se remplissent seuls.
+
 ### Indices, rappels appliqués, encadrés
 
 - Dans une étape, `h: R\`…\`` ajoute un indice repliable « le coup d'œil » : pourquoi on utilise cette idée.
