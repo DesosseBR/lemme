@@ -127,4 +127,58 @@ LEMME.jury("centrale26-pcp2-p1", { src: SRC, gen: [
   41: R`Question proche du cours, rarement bien traitée en entier.`,
   43: R`L'efficacité de Carnot est rarement calculée correctement.`
 }});
+
+/* ---------- Chimie : sucre de betterave ---------- */
+LEMME.jury("centrale26-pcch-p1", { src: SRC, gen: [
+  ["L'impression du jury", [R`Le sujet couvre tout le programme des deux années. La plupart des candidats en ont parcouru l'ensemble, et chaque question a eu au moins une bonne réponse.`, R`La chimie organique est plutôt bien traitée, avec des mécanismes en général corrects.`]],
+  ["Le cours", [R`Beaucoup de questions sont des applications directes du cours, et elles ne sont pas toujours réussies. L'osmose (questions 18 et 19) a posé des problèmes.`]],
+  ["Les questions ouvertes", [R`Questions 15, 16 et 32 : peu de réponses complètes. Le jury donne des points pour chaque étape de la démarche, même sans le résultat final.`]],
+  ["La rédaction", [R`Écris les hypothèses d'un modèle et justifie-les.`, R`Dans un script Python, chaque variable utilisée doit avoir une valeur.`, R`Soigne la présentation.`]]
+], q: {
+  1: R`Les groupes sont bien reconnus, mais le vocabulaire manque de précision.`,
+  2: R`Beaucoup confondent les préfixes et les suffixes dans le nom.`,
+  3: [R`En milieu acide, la première étape est la protonation du C=O. Certains protonent un autre groupe.`, R`Vérifie quel OH attaque : il doit donner un cycle à 6 chaînons.`],
+  4: R`L'argument attendu est l'absence de la bande C=O. Il est bien donné.`,
+  5: R`Le lien entre les barrières et l'enthalpie libre de réaction est souvent flou. Un schéma aide beaucoup.`,
+  6: R`Bien traitée dans l'ensemble.`,
+  7: R`Pour avoir tous les points, il faut écrire que la forme ouverte est négligeable, et faire le lien entre constantes de vitesse et constante d'équilibre.`,
+  8: [R`Le jury attend une régression linéaire avec toutes les mesures, pas seulement deux points.`, R`Peu de candidats vérifient que la droite convient : les points doivent être répartis au hasard autour d'elle.`, R`Beaucoup de valeurs fausses à cause d'une mauvaise utilisation de la calculatrice.`],
+  9: R`Bien traitée.`, 10: R`Bien traitée.`, 11: R`Bien traitée.`,
+  12: [R`Donne une vraie définition : la loi de Biot n'est pas la définition du pouvoir rotatoire.`, R`Erreurs fréquentes : le bilan de matière, et la confusion entre concentration en masse et concentration en quantité de matière.`],
+  13: R`Attention : H⁺ n'est pas en grand excès. Sa concentration est constante parce que c'est un catalyseur.`,
+  14: R`Lis bien l'énoncé : $n_s$ est la quantité <b>hydrolysée</b>, pas celle qui reste.`,
+  15: R`Écris la loi de vitesse et la constante apparente. Puis fais le tracé et commente la position des points autour de la droite. Peu de copies vont jusque-là.`,
+  16: R`Peu traitée, car il faut avoir réussi la question 15.`,
+  17: R`Bien justifiée en général.`,
+  18: R`Dans l'osmose, c'est le <b>solvant</b> qui diffuse. Certains ne le disent pas.`,
+  19: R`Question de cours. Certains la font parfaitement, d'autres ne l'abordent pas du tout.`,
+  20: R`Erreurs d'unités : la concentration doit être en mol·m⁻³.`,
+  21: R`Beaucoup parlent d'une explosion de l'installation. Il fallait parler des cellules qui éclatent et des impuretés dans le jus.`,
+  22: R`Très bien traitée.`, 23: R`Très bien traitée.`,
+  24: R`Il faut citer la loi de Van't Hoff, avec le signe de $\Delta_rH^\circ$.`,
+  25: R`Peu de candidats ont écrit que le point anguleux est une <b>rupture d'équilibre</b>.`,
+  26: R`Si tu écris <code>n*R*T/V</code>, tu dois donner une valeur à <code>n</code>, <code>R</code> et <code>V</code> avant.`,
+  27: R`Une réponse qualitative suffisait, comme une réponse avec des valeurs.`,
+  28: [R`Peu de candidats vérifient que la solution est saturée.`, R`N'oublie pas le facteur $2$ pour HO⁻, et ne confonds pas CaO et Ca(OH)₂.`],
+  29: R`La vapeur de chauffe ne fait pas partie du bilan de matière du jus.`,
+  30: R`Il fallait un bilan thermique sur l'évaporateur.`,
+  31: R`Bien traitée par ceux qui ont compris le dispositif.`,
+  32: R`Très peu traitée. Il fallait étudier les évaporateurs un par un, avec les deux bilans.`,
+  33: R`Équation souvent juste. Quelques erreurs dans les coefficients et dans le calcul de $K^\circ$.`,
+  34: R`La courbe doit montrer la vague de réduction de I₂ et son palier de diffusion.`,
+  35: [R`Le facteur $2$ (deux électrons par I₂) est souvent oublié.`, R`Très peu de candidats écrivent la formule de l'incertitude, donc très peu calculent l'écart normalisé.`],
+  36: R`C'est le <b>plan de polarisation</b> de la lumière qui tourne. Ce n'est ni la lumière, ni la molécule.`,
+  37: R`Un mécanisme simplifié de l'hydrure suffit. Mais il faut écrire comment l'alcoolate est protoné.`,
+  38: R`Le mot « oxydation » suffisait.`,
+  39: R`D'autres valeurs que $+\mathrm{III}$ ont été acceptées si l'ordre des électronégativités était écrit.`,
+  40: [R`Il faut <b>dessiner</b> les formes mésomères, pas seulement en parler.`, R`Erreur vue dans des copies : arracher le H du groupe CHO.`],
+  41: R`On attendait seulement l'addition de Michael. Continuer le mécanisme n'enlevait pas de points.`,
+  42: R`Le rapport signale une erreur dans la formule de l'excès énantiomérique. Dans la version du sujet mise ici, la formule est juste.`,
+  43: R`Les réponses qui tenaient compte de l'excès énantiomérique ont aussi été acceptées.`,
+  44: R`Les trois motifs ne sont pas toujours dessinés avec précision.`,
+  45: R`Les interactions sont souvent trouvées, mais la justification par les symétries manque de rigueur.`,
+  46: R`Les mots « donation » et « rétrodonation » sont rarement écrits.`,
+  47: R`Vocabulaire confus : une coordination n'est pas une addition oxydante, et une β-élimination n'est pas une élimination réductrice.`,
+  48: R`Le rôle de l'insertion n'est pas toujours vu.`
+}});
 })();
