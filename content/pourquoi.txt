@@ -397,3 +397,52 @@
 32 majoree ¦ Les $R_{i,k}$ sont bornées ¦ Sur le segment $[0,T]$, $R_{i,k}$ est continue, donc bornée. // Elle est $T$-périodique : elle prend sur $\mathbb R$ les mêmes valeurs que sur $[0,T]$.
 @ xens24-ma-1
 0 symetrique ¦ $J$ est symétrique ¦ Tous ses coefficients valent $1$ : $J_{i,j} = J_{j,i}$.
+
+# ---------------------------------------------------------------- Centrale 2024
+@ centrale24-m1-p1
+0 continuite ¦ $\varphi\circ f$ n'est pas toujours continue par morceaux ¦ Une fonction continue par morceaux a des limites <b>finies</b> à gauche et à droite en chaque point. // Avec $\varphi(y) = \frac1y$ et $f$ qui tend vers $0$ d'un côté d'un point, $\varphi\circ f$ tend vers $+\infty$ : la limite n'est pas finie.
+1 convexe ¦ On peut utiliser l'inégalité de convexité ¦ $\varphi$ est convexe sur $J$ : c'est l'énoncé. // Les $f(t_k)$ sont dans $J$, et les poids $\frac1n$ sont positifs et de somme $1$.
+2 majoree ¦ $f$ est bornée sur $[0,1]$ ¦ On découpe $[0,1]$ en un nombre fini d'intervalles où $f$ se prolonge en une fonction continue sur un segment. // Sur chacun, $f$ est bornée. On prend le plus grand des majorants.
+3 continuite ¦ $u_x$ est continue par morceaux ¦ C'est le produit de $t\mapsto\frac tx$, qui est continue, et de deux fonctions continues par morceaux : $f$ (énoncé) et $\mathbb 1_{[0,x]}$.
+4 continuite ¦ $U$ est continue ¦ $U(x) = \int_0^xtf(t)\,dt$ est l'intégrale d'une fonction continue par morceaux entre $0$ et $x$ : une telle fonction de $x$ est toujours continue.
+4 classe-c ¦ $U$ est de classe $\mathcal C^1$ par morceaux ¦ Sur chaque intervalle où $f$ est continue, $U$ est une primitive de $t\mapsto tf(t)$. Sa dérivée $xf(x)$ y est continue.
+7 continuite ¦ $t\mapsto\ln(tf(t))$ est continue par morceaux sur $[y,x]$ ¦ $\ln(tf(t)) = \ln t+\ln(f(t))$. // $\ln$ est continue sur $[y,x]$, car $y\gt0$. $\ln\circ f$ est continue par morceaux : c'est l'hypothèse ajoutée à l'étape précédente.
+7 convexe ¦ L'exponentielle est convexe ¦ Sa dérivée seconde est l'exponentielle, qui est strictement positive sur $\mathbb R$.
+10 monotone ¦ L'exponentielle est croissante ¦ Sa dérivée est elle-même, et elle est strictement positive. // L'inégalité garde donc le même sens.
+11 integrable ¦ $f$ est intégrable sur $\mathbb R_+$ ¦ $f\geqslant0$ et $\int_0^Nf = a_1+\dots+a_N$. // $\sum a_n$ converge, donc ces intégrales sont majorées : l'intégrale de $f$ converge.
+12 majoree ¦ Les sommes partielles sont majorées ¦ On vient de montrer que, pour tout $N$, $\sum_{k=1}^N(a_1\cdots a_k)^{1/k}\leqslant\mathrm e\sum_{k=1}^{+\infty}a_k$. // Le majorant ne dépend pas de $N$.
+14 ferme ¦ $X_s$ est fermé ¦ $x\mapsto x_1+\dots+x_n$ est continue, et $\{x\in\mathbb R^n\mid x_1+\dots+x_n = s\}$ est l'image réciproque du fermé $\{s\}$ : c'est un fermé. // $\overline{U_n}$ est une adhérence, donc un fermé. // $X_s$ est l'intersection de ces deux fermés.
+14 compact ¦ $X_s$ est compact ¦ On a montré que $X_s$ est fermé et borné. // $\mathbb R^n$ est de dimension finie : fermé et borné donne compact.
+16 ouvert ¦ $U_n = (\mathbb R_+^*)^n$ est ouvert ¦ Soit $x\in U_n$ et $r$ la plus petite de ses coordonnées : $r\gt0$. // Si on déplace chaque coordonnée de moins de $r$, elles restent strictement positives. On reste donc dans $U_n$.
+16 classe-c ¦ $f$ et $g_s$ sont de classe $\mathcal C^1$ sur $U_n$ ¦ L'énoncé l'admet à la question 11. // On le voit aussi directement : ce sont des polynômes en $x_1,\dots,x_n$.
+17 monotone ¦ $u\mapsto u^{1/n}$ est croissante sur $\mathbb R_+$ ¦ Sur $\mathbb R_+^*$, sa dérivée est $\frac1nu^{1/n-1}\gt0$, et la fonction est continue en $0$.
+19 ferme ¦ $\overline{U_n}\cap H_n$ est fermé ¦ $x\mapsto x_1+\dots+x_n$ est continue et $H_n$ est l'image réciproque de $\{1\}$ : $H_n$ est fermé. // $\overline{U_n}$ est une adhérence, donc un fermé. // Une intersection de fermés est fermée.
+19 continuite ¦ $x\mapsto x_1+\dots+x_n-1$ est continue ¦ C'est un polynôme en les coordonnées de $x$.
+19 majoree ¦ $\overline{U_n}\cap H_n$ est borné ¦ Les coordonnées sont positives et leur somme vaut $1$. // Aucune ne peut donc dépasser $1$ : $0\leqslant x_i\leqslant1$.
+19 compact ¦ $\overline{U_n}\cap H_n$ est compact ¦ Il est fermé (image réciproque de $\{1\}$ par une fonction continue, coupée avec le fermé $\overline{U_n}$). // Il est borné (coordonnées dans $[0,1]$). // $\mathbb R^n$ est de dimension finie : fermé et borné donne compact.
+19 dimension ¦ $\mathbb R^n$ est de dimension finie ¦ Sa base canonique a $n$ vecteurs.
+20 ouvert ¦ $U_n$ est ouvert ¦ Soit $x\in U_n$ et $r\gt0$ la plus petite de ses coordonnées. // Si on déplace chaque coordonnée de moins de $r$, elles restent strictement positives.
+20 classe-c ¦ $F_n$ et $h_n$ sont de classe $\mathcal C^1$ sur $U_n$ ¦ L'énoncé l'admet. // On le voit aussi directement : sur $U_n$, $x_1\cdots x_i\gt0$, et $u\mapsto u^{1/i}$ est de classe $\mathcal C^1$ sur $\mathbb R_+^*$.
+25 monotone ¦ $u\mapsto u^{k+1}$ est strictement croissante sur $\mathbb R_+$ ¦ Sa dérivée est $(k+1)u^k$, strictement positive pour $u\gt0$.
+28 continuite ¦ On peut passer à la limite dans l'exponentielle ¦ L'exponentielle est continue en $1$. // Si l'exposant tend vers $1$, alors $\varphi(t)$ tend vers $\mathrm e^1 = \mathrm e$.
+30 derivable ¦ $\varphi$ est dérivable en $t\neq0$ ¦ $\varphi(t) = \exp\big(\big(1-\frac1t\big)\ln(1-t)\big)$. // $t\mapsto\frac1t$ est dérivable pour $t\neq0$, et $t\mapsto\ln(1-t)$ pour $t\lt1$. On compose avec l'exponentielle.
+31 serie-entiere ¦ $\psi$ est la somme d'une série entière de rayon $1$ ¦ $\psi(t) = -\sum\frac{t^n}{n+2}$. Les coefficients $\frac1{n+2}$ sont bornés, donc la série converge pour $|t|\lt1$. // En $t = 1$, $\sum\frac1{n+2}$ diverge. Le rayon est donc $1$.
+31 classe-c ¦ $\psi$ est de classe $\mathcal C^\infty$ sur $]{-1},1[$ ¦ La somme d'une série entière est de classe $\mathcal C^\infty$ sur son intervalle ouvert de convergence, ici $]{-1},1[$.
+31 derivable ¦ $\varphi$ est dérivable sur $]{-1},1[\,\setminus\{0\}$ ¦ On l'a montré à l'étape précédente. // Le seul point qui reste est $0$.
+32 continuite ¦ $\varphi$ est continue sur $]{-1},1[$ ¦ En $t\neq0$, elle est dérivable. En $0$, on l'a prolongée par sa limite (question 23).
+34 continuite ¦ $\psi$ est continue sur $]{-1},1[$ ¦ C'est la somme d'une série entière de rayon $1$.
+@ centrale24-m2-p1
+0 endomorphisme ¦ $\Delta$ est un endomorphisme de $\mathbb K[X]$ ¦ Il est linéaire : $\Delta(\lambda P+Q) = \lambda\Delta(P)+\Delta(Q)$. // Il va de $\mathbb K[X]$ dans $\mathbb K[X]$ : si $P$ est un polynôme, $P(X+1)-P(X)$ aussi.
+2 stable ¦ $\mathbb K_d[X]$ est stable par $\Delta$ ¦ Si $\deg P\leqslant d$, alors $\Delta(P)$ est nul ou de degré $\deg P-1\leqslant d-1$. // Donc $\Delta(P)$ reste dans $\mathbb K_d[X]$.
+3 dimension ¦ Le noyau est de dimension $1$ ¦ Les polynômes constants sont les $\alpha\cdot1$, avec $\alpha\in\mathbb K$ : $(1)$ est une base.
+5 surjective ¦ $\Delta$ est surjective ¦ On a montré à l'étape précédente que $\operatorname{Im}(\Delta) = \mathbb K[X]$.
+11 continuite ¦ $t\mapsto\frac{\omega(t)^{p+1}}{\mathrm e^{\omega(t)}-1}$ est continue sur $[0,1]$ ¦ $\omega$ et l'exponentielle sont continues, donc le numérateur et le dénominateur aussi. // Le dénominateur ne s'annule pas, car $\omega(t)$ n'est jamais de la forme $2\mathrm i\pi k$.
+14 continuite ¦ Les termes de la série sont continus ¦ $\omega$ est continue et ne s'annule pas. $\beta$ est continue, car c'est la somme d'une série entière de rayon infini. // Produits et puissances de fonctions continues.
+16 majoree ¦ $t\mapsto\frac1{\mathrm e^{\omega(t)}-1}$ est bornée ¦ Elle est continue sur le segment $[0,1]$ : elle y est bornée.
+24 classe-c ¦ $\theta$ est de classe $\mathcal C^\infty$ sur $\mathbb R$ ¦ $\theta$ est la somme d'une série entière de rayon infini : elle est de classe $\mathcal C^\infty$ sur tout $\mathbb R$.
+25 classe-c ¦ $u$ est de classe $\mathcal C^\infty$ ¦ C'est la question 20 : $u$ est le produit de $\psi(x)$ et de $\mathrm e^{tx}$, qui sont de classe $\mathcal C^\infty$.
+27 continuite ¦ $\frac{\partial^ku}{\partial x^k}$ est continue ¦ $u$ est de classe $\mathcal C^\infty$ sur $\mathbb R^2$ (question 20) : toutes ses dérivées partielles sont continues.
+27 majoree ¦ $\frac{\partial^ku}{\partial x^k}$ est bornée sur $[-1,1]\times[0,1]$ ¦ Elle est continue, et $[-1,1]\times[0,1]$ est fermé et borné dans $\mathbb R^2$, donc compact. // Une fonction continue sur un compact est bornée.
+31 continuite ¦ La fonction intégrée est continue sur $[0,1]$ ¦ $\gamma_n$ et l'exponentielle sont continues. // $\gamma_n(t)\neq0$ et $|\mathrm e^{\gamma_n(t)}-1|\geqslant c\gt0$ : le dénominateur ne s'annule pas.
+31 majoree ¦ Le terme d'indice $k$ est majoré ¦ $|\gamma_n(t)| = r_n$, donc $|z\gamma_n(t)|^k = (r_n|z|)^k$. // $|\mathrm e^{\gamma_n(t)}-1|\geqslant c$, donc son inverse est au plus $\frac1c$. // $|\gamma_n(t)^{n-1}| = r_n^{n-1}$.
+35 convergente ¦ $\sum\big(\frac{|z|}\rho\big)^k$ converge ¦ C'est une série géométrique de raison $\frac{|z|}\rho = \frac{|z|}{|z|+1}\lt1$.
