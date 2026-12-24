@@ -103,6 +103,8 @@ annales-mines21-m2
 annales-cnc20
 annales-cnc19-1
 annales-cnc19-2
+annales-cnc18-1
+annales-cnc18-2
 reduction
 reduction2
 prehilbert
