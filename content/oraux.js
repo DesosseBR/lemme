@@ -3,7 +3,7 @@
    Chaque exercice porte un champ concours : "ccinp", "mt" (Mines-Télécom), "c1" (Centrale Maths 1) ou "mp" (Mines-Ponts). */
 
 const CC4 = ["ccinp", "mt", "c1", "mp"];
-LEMME.CONCOURS = { ccinp: "CCINP", mt: "Mines-Télécom", c1: "Centrale Maths 1", mp: "Mines-Ponts" };
+LEMME.CONCOURS = { ccinp: "CCINP", mt: "Mines-Télécom", c1: "Centrale Maths 1", c2: "Centrale Maths 2", mp: "Mines-Ponts" };
 
 LEMME.subject({
   id: "oraux", name: "Oraux de maths", short: "Oraux", sym: "◎", hidden: true, home: "#oraux-maths",

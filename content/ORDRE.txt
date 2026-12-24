@@ -13,6 +13,8 @@ oraux
 oraux-analyse
 oraux-algebre-proba
 oraux-reduction
+oraux-25-ccinp
+oraux-25-mt
 kholles-mpsi
 kholles-mp
 kholles-mpsi-2

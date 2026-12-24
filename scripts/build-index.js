@@ -104,7 +104,7 @@ function links(e) {
 }
 
 /* ---------- 4. Écrire ---------- */
-const KEEP = ["id", "subj", "year", "chap", "classique", "level", "time", "title", "tt", "kind", "concours", "plus", "sujet", "part", "__ann"];
+const KEEP = ["id", "subj", "year", "chap", "classique", "level", "time", "title", "tt", "kind", "concours", "annee", "plus", "sujet", "part", "__ann"];
 const stubs = L.EXERCISES.map(e => {
   const o = {}; KEEP.forEach(k => { if (e[k] !== undefined && e[k] !== null) o[k] = e[k]; });
   const qs = e.steps.map(s => s.q).filter(q => q != null);
@@ -114,6 +114,9 @@ const stubs = L.EXERCISES.map(e => {
   o.f = need(e); o.lite = 1; return o;
 });
 const mf = ORDER.filter(f => /LEMME\.(METHODES|EXMETH)\b/.test(SRC.get(f)));
+/* Oraux : un chapitre affiche tous les concours qui y ont au moins un exercice. */
+const OR = L.SUBJECTS.find(s => s.id === "oraux");
+if (OR) OR.years.mp.forEach((c, i) => { const has = new Set([...(c.cc || []), ...L.EXERCISES.filter(e => e.subj === "oraux" && e.chap === i).map(e => e.concours)]); c.cc = ["ccinp", "mt", "c1", "c2", "mp", "x"].filter(k => has.has(k)); });
 const data = { SUBJECTS: L.SUBJECTS, ALIAS: L.ALIAS, NOTIONS: L.NOTIONS, PHRASES: L.PHRASES, CONCOURS: L.CONCOURS, DM: L.DM, KHOLLES: L.KHOLLES };
 const out = `/* Généré par scripts/build-index.js. Ne pas modifier à la main. */
 Object.assign(LEMME, ${JSON.stringify(data)});

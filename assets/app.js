@@ -769,7 +769,7 @@ function exercisePage(eid) {
   if (e.concours) lastConc = e.concours;
   const ann = e.subj === "annales";
   const [bt, bh] = ann ? [`${c.bank} ${c.annee}, ${c.epreuve}`, "#banque-" + bslug(c.bank)] : [c.t, `#c-${s.id}-${e.year}-${e.chap}`];
-  const kind = ann ? c.filiere : e.subj === "kholles" ? "Khôlle" : e.concours ? "Oral " + CONC[e.concours] : (pb ? "Problème" : "Exercice");
+  const kind = ann ? c.filiere : e.subj === "kholles" ? "Khôlle" : e.concours ? "Oral " + CONC[e.concours] + (e.annee ? " " + e.annee : "") : (pb ? "Problème" : "Exercice");
   const pdf = ann && c.pdf ? [c.pdf, "Sujet en PDF"] : hasPdf ? ["enonce-" + e.id, "Énoncé en PDF"] : null, cpdf = PDFS.has("corrige-" + e.id);
   /* En haut : d'où l'on vient, le titre, les questions. Tout le reste est dans un seul menu. */
   const opts = `<details class="exopt"><summary>Options</summary><div class="exopt-p">
@@ -1629,7 +1629,7 @@ function bindSrc(root) {
 
 /* Rédaction complète d'un corrigé, et sa vue en grand */
 function redaction(e) {
-  const nu = t => stt(String(t).replace(/^\s*Q\s*\d+(?:\.\d+)?\s*[.:]\s*/, ""));
+  const nu = t => stt(String(t).replace(/^\s*Q\s*\d+(?:\.\d+)?\s*[.:·]\s*/, ""));
   if (e.qnav) return e.steps.map((st, k) => { const [j, m] = qpos(e, k); return `${j === 1 ? `<h3 class="rq">Question ${st.q}</h3>` : ""}<p class="rt"><b>${m > 1 ? `Étape ${j}. ` : ""}${nu(st.t)}</b></p>${annotate(st.b, e)}${rapJury(e, k)}`; }).join("");
   return e.steps.map((st, k) => `<p class="rt"><b>${/^\d+[a-z]?\)/.test(st.t) ? "" : k + 1 + ". "}${stt(st.t)}</b></p>${annotate(st.b, e)}${rapJury(e, k)}`).join("");
 }
@@ -1686,8 +1686,10 @@ function splitEnonce(root, e) {
   }
   const add = (k, h) => { if (!M.has(k)) M.set(k, []); M.get(k).push(h); };
   const num = el => { const b = $("b", el), t = b && !el.textContent.trim().indexOf(b.textContent.trim()) ? b.textContent.trim() : ""; const m = t.match(/^(?:Q(?:uestion)?\s*)?(\d+(?:\.\d+)?)(?=$|[\s.)°:a-z▷])/i); return m ? m[1] : null; };
+  const pre = [];
   const walk = el => {
     for (const x of el.children) {
+      if (e.subj === "oraux" && cur === null && x.tagName !== "OL" && !num(x)) { pre.push(x.outerHTML); continue; }
       if (x.tagName === "OL" && !x.getAttribute("type")) {
         const s = +(x.getAttribute("start") || 1), lis = [...x.children];
         if (cur === null || s === +cur + 1) { lis.forEach((li, k) => { cur = String(s + k); add(cur, `<div>${li.innerHTML}</div>`); }); continue; }
@@ -1699,6 +1701,8 @@ function splitEnonce(root, e) {
     }
   };
   walk(root);
+  /* Oraux : le début de l'énoncé reste visible ; une question traitée avec la précédente s'affiche avec elle. */
+  if (e.subj === "oraux") { let last = null; [...M.keys()].forEach(k => { if (want.has(k)) { last = k; return; } if (last) M.get(last).push(...M.get(k)); }); if (pre.length) M.forEach((v, k) => M.set(k, [...pre, ...v])); }
   const n = [...want].filter(q => M.has(q)).length;
   return n >= want.size * .9 ? M : null;
 }
@@ -1752,7 +1756,7 @@ function mountPlayer(e, host) {
     const veil = !last && st.h && hintsOn() && !seen.has(state.i);
     const curQ = last ? null : st.q, qi = qs.indexOf(curQ);
     if (nav) {
-      nav.innerHTML = (e.qnav ? qs.map((q, k) => `<button type="button" data-q="${q}" class="${last || k < qi ? "done" : ""}"${q === curQ ? ' aria-current="step"' : ""} aria-label="Question ${q}">${q}</button>`) : e.steps.map((_, k) => `<button type="button" data-go="${k}" class="${k < state.i ? "done" : ""}"${k === state.i ? ' aria-current="step"' : ""} aria-label="Étape ${k + 1}">${k + 1}</button>`)).join("") + `<button type="button" class="qb" data-go="${n}"${last ? ' aria-current="step"' : ""}>Bilan</button>`;
+      nav.innerHTML = (e.qnav ? qs.map((q, k) => `<button type="button" data-q="${q}" class="${last || k < qi ? "done" : ""}"${q === curQ ? ' aria-current="step"' : ""} aria-label="Question ${q}">${(e.steps.find(st => st.q === q) || {}).ql || q}</button>`) : e.steps.map((_, k) => `<button type="button" data-go="${k}" class="${k < state.i ? "done" : ""}"${k === state.i ? ' aria-current="step"' : ""} aria-label="Étape ${k + 1}">${k + 1}</button>`)).join("") + `<button type="button" class="qb" data-go="${n}"${last ? ' aria-current="step"' : ""}>Bilan</button>`;
       const on = $('[aria-current]', nav); if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - nav.clientWidth / 2;
     }
     const pos = e.qnav && !last ? qpos(e, state.i) : null;
@@ -1761,7 +1765,7 @@ function mountPlayer(e, host) {
         : `${pos && pos[1] > 1 ? `<p class="count">Question ${curQ}, étape ${pos[0]} sur ${pos[1]}</p>` : ""}<div class="ln qt"><p class="mn qno" aria-hidden="true">${e.qnav ? curQ : state.i + 1}.</p><h3>${stt(st.t)}</h3></div>${stepAids(e, st, state.i, veil)}`}</div>
       <div class="extras">${last ? `<div class="donebox">${doneHtml(e)}</div><button class="lk" type="button" data-big>Lire en grand</button>` : ""}</div>
       <div class="copybar">${state.i ? `<button class="btn btn-ghost" type="button" data-step="-1">${I.left} ${label(state.i - 1)}</button>` : "<span></span>"}${last ? `<button class="btn btn-navy" type="button" data-step="restart">Recommencer</button>` : `<button class="btn btn-navy" type="button" data-step="1">${label(state.i + 1)} ${I.arrow}</button>`}</div>`;
-    const ti = $(".step .qt h3", host); if (ti && !last) ti.innerHTML = ti.innerHTML.replace(/^\s*Q\s*\d+(?:\.\d+)?\s*[.:]?\s*/, "");
+    const ti = $(".step .qt h3", host); if (ti && !last) ti.innerHTML = ti.innerHTML.replace(/^\s*Q\s*\d+(?:\.\d+)?\s*[.:·]?\s*/, "").replace(/^[a-zà-ÿ]/, m => m.toUpperCase());
     $$(".step .prose", host).filter(p => !p.closest(".hints, .hint, .trou")).forEach(x => { toMargin(x); x.classList.add("cor"); respirer(x); });
     const reveal = () => { seen.add(state.i); const rb = $("[data-reveal]", host); if (rb) rb.remove(); const v = $(".veiled", host); if (v && v.hidden) { v.hidden = false; typeset(v); } $$(".hints, .hint", host).forEach(x => x.remove()); };
     const rv = $("[data-reveal]", host); if (rv) rv.addEventListener("click", reveal);
