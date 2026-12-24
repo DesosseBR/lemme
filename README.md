@@ -111,4 +111,5 @@ Les 58 exercices d'analyse CCINP sont dans `content/oraux-analyse.js` (identifia
 
 Papier `#FBFAF5`, encre `#17233F`, filet de marge `#C8372D`, notes rouges `#B3261E`. Le surligneur `#FFE866` sert seulement aux résultats encadrés.
 Titres et corrigés en Source Serif 4, interface en Instrument Sans. Les couleurs sont en tête de `assets/site.css`.
+La page Méthode suit la même feuille : une partie à la fois, le nom des étapes dans la marge (fonction `feuille`).
 Dans un corrigé, un paragraphe qui commence par `<b>Raison.</b>` voit cette raison passer en note rouge dans la marge.

@@ -121,33 +121,42 @@ const smooth = fn => {
 const FIT_MIN = .8;
 const RELTEX = /^\\(?:leqslant|geqslant|le|ge|leq|geq|lt|gt|neq|ne|equiv|sim|simeq|approx|iff|implies|Rightarrow|Longrightarrow|Leftrightarrow|Longleftrightarrow|to|longrightarrow|rightarrow|subset|subseteq|underset|overset|xrightarrow|mathrel)(?![a-zA-Z])/;
 /* Découpe un code TeX au premier niveau (hors accolades, \left…\right et environnements). */
-function cutTex(t, plus) {
-  const P = []; let d = 0, from = 0, prevRel = false, bar = 0;
+function cutTex(t, mode) { /* 0 : virgules, 1 : relations, 2 : aussi + et − */
+  const P = []; let d = 0, from = 0, prevRel = false, bar = 0, itv = false;
   const cut = (i, k) => { const x = t.slice(from, i); if (x.trim()) { P.push([x, k0]); } from = i; k0 = k; }; let k0 = "";
   for (let i = 0; i < t.length; i++) {
     const c = t[i];
     if (c === "{" || c === "(") { d++; prevRel = false; continue; } if (c === "}" || c === ")") { d = Math.max(0, d - 1); continue; }
+    if (d === 0 && (c === "[" || c === "]")) { itv = !itv; continue; }
+    if (mode === 0 && d === 0 && !itv && c === ",") { cut(i + 1, "q"); continue; }
     if (c === "|" && d === bar) { bar = 1 - bar; d += bar ? 1 : -1; continue; }
     if (c === "\\") {
       const m = t.slice(i).match(/^\\(?:[a-zA-Z]+|[\s\S])/)[0];
       if (m === "\\left" || m === "\\begin") d++;
+      if (/^\\(?:langle|lfloor|lceil|llbracket|\{)$/.test(m)) { d++; prevRel = false; i += m.length - 1; continue; }
+      if (/^\\(?:rangle|rfloor|rceil|rrbracket|\})$/.test(m)) { d = Math.max(0, d - 1); i += m.length - 1; continue; }
+      if (m === "\\wbr") { if (d === 0) cut(i, "w"); from = d === 0 ? i + 4 : from; i += 3; continue; }
       if (d === 0 && m === "\\\\") return null;
       if (d === 0 && (m === "\\qquad" || m === "\\quad")) { cut(i, "q"); from = i + m.length; prevRel = false; }
-      else if (d === 0 && RELTEX.test(t.slice(i)) && !prevRel) { cut(i, "r"); prevRel = !/^\\(?:under|over)set|^\\x/.test(m); }
+      else if (mode && d === 0 && RELTEX.test(t.slice(i)) && !prevRel) { cut(i, "r"); prevRel = !/^\\(?:under|over)set|^\\x/.test(m); }
       else if (!/^\\[,;:! ]$/.test(m)) prevRel = false;
       if (m === "\\right" || m === "\\end") { d--; if (m === "\\right") { const n = t.slice(i + 6).match(/^\s*(?:\\[a-zA-Z]+|\\.|.)/); if (n) { i += 6 + n[0].length - 1; continue; } } }
       i += m.length - 1; continue;
     }
-    if (d === 0 && (c === "=" || c === "<" || c === ">") && !prevRel) { cut(i, "r"); prevRel = true; continue; }
-    if (plus && d === 0 && (c === "+" || c === "-") && !prevRel && t.slice(from, i).trim()) { cut(i, "p"); continue; }
+    if (mode && d === 0 && (c === "=" || c === "<" || c === ">") && !prevRel) { cut(i, "r"); prevRel = true; continue; }
+    if (mode >= 2 && d === 0 && (c === "+" || c === "-") && !prevRel && t.slice(from, i).trim()) { cut(i, "p"); continue; }
     if (!/\s/.test(c)) prevRel = false;
   }
   cut(t.length, ""); return d ? null : P;
 }
 const texLen = t => t.replace(/\\(?:left|right|displaystyle|text|mathrm|mathbf|mathbb|mathcal|operatorname|[dt]?frac|,|;|:|!)/g, "").replace(/\\[a-zA-Z]+/g, "x").replace(/[{}^_\s&]/g, "").length;
-function foldTex(t, max, plus) {
+function foldTex(t, max, mode) {
+  /* formule entièrement colorée : on coupe à l'intérieur */
+  const co = t.trim().match(/^\\(c[A-Z])\{([\s\S]*)\}\s*([.,;:]?)$/);
+  if (co) { let d = 0, ok = true; for (const ch of co[2].replace(/\\[{}]/g, "")) { if (ch === "{") d++; else if (ch === "}" && --d < 0) ok = false; } if (ok && !d) { const x = foldTex(co[2] + co[3], max, mode); return x && `\\${co[1]}{${x}}`; } }
+  if (mode === 3) t = t.replace(/\\(text(?:bf|it)?)\{([^{}$\\]{16,})\}/g, (m, c, x) => x.split(/(?<= )/).map(w => `\\${c}{${w}}`).join("\\wbr"));
   const one = r => {
-    const p = cutTex(r.replace(/&/g, ""), plus); if (!p || p.length < 2) return [r.includes("&") ? r : "&" + r];
+    const p = cutTex(r.replace(/&/g, ""), mode); if (!p || p.length < 2) return [r.includes("&") ? r : "&" + r];
     const L = []; let head = !p[0][1] && p[1][1] === "r" && texLen(p[0][0]) < max * .4 ? p.shift()[0] : "", cur = null, n = texLen(head);
     p.forEach(([x, k]) => { const l = texLen(x); if (cur !== null && n + l > max) { L.push(cur); cur = null; n = 2; } cur = cur === null ? (L.length ? "&" + (k === "p" ? "\\quad " : "") + x : head + "&" + x) : cur + (k === "q" ? "\\quad " : "") + x; n += l; });
     L.push(cur); return L;
@@ -163,8 +172,8 @@ function fitMath(root) {
   const fold = (c, w, need, display) => {
     if (w / need >= FIT_MIN || !window.MathJax || !MathJax.tex2svg || c.closest(".fig")) return need;
     const it = MathJax.startup.document.getMathItemsWithin([c])[0], t = it && it.math, n0 = need;
-    if (t) for (const [q, plus] of [[1], [.75], [1, 1], [.7, 1], [.5, 1]]) {
-      const n = foldTex(t, Math.max(8, texLen(t) * w / n0 * 1.1 * q), plus); if (!n) { if (plus) break; continue; }
+    if (t) for (const [q, mode] of [[1, 0], [.75, 0], [1, 1], [.75, 1], [1, 2], [.7, 2], [.5, 2], [1, 3], [.8, 3]]) {
+      const n = foldTex(t, Math.max(8, texLen(t) * w / n0 * 1.1 * q), mode); if (!n) { if (mode === 3) break; continue; }
       let g; try { g = MathJax.tex2svg(n, { display }).querySelector("svg"); } catch (_) { break; }
       if (!g || g.querySelector('[data-mml-node="merror"]')) break;
       const old = c.querySelector("svg"); if (!c.__svg) c.__svg = old; old.replaceWith(g);
@@ -1112,7 +1121,7 @@ function topSplit(f) {
   const out = [], P = []; let d = 0, a = 0;
   for (let i = 0; i < f.length; i++) {
     const c = f[i];
-    if (c === "\\") { if (/^\\(left|big|Big|bigg|Bigg)l?[([{|.]/.test(f.slice(i))) d++; else if (/^\\(right|big|Big|bigg|Bigg)r?[)\]}|.]/.test(f.slice(i))) d = Math.max(0, d - 1); i++; continue; }
+    if (c === "\\") { if (/^\\(?:langle|lfloor|lceil|llbracket|\{)/.test(f.slice(i))) d++; else if (/^\\(?:rangle|rfloor|rceil|rrbracket|\})/.test(f.slice(i))) d = Math.max(0, d - 1); else if (/^\\(left|big|Big|bigg|Bigg)l?[([{|.]/.test(f.slice(i))) d++; else if (/^\\(right|big|Big|bigg|Bigg)r?[)\]}|.]/.test(f.slice(i))) d = Math.max(0, d - 1); i++; continue; }
     if (c === "{") { P.push(d); d = 0; } else if (c === "}") d = P.pop() || 0;
     else if ("([".includes(c)) d++; else if (")]".includes(c)) d = Math.max(0, d - 1);
     else if (c === "," && !d && !P.length && f[i - 1] !== "\\") { out.push(f.slice(a, i)); a = i + 1; }
@@ -1917,12 +1926,76 @@ function exBlocks(app) {
     p.replaceWith(box);
     numberSteps(body);
   });
-  friseSections(app);
   mtabCards(app);
+  feuille(app);
 }
-/* Méthode : dans chaque type de question (h2), une frise « Méthode 1, 2, 3… », chacune suivie de son exercice */
-/* Blocs de référence des fiches Méthode (tableaux, listes « à retenir ») : cinq présentations,
-   choisies selon le contenu et alternées d'un bloc à l'autre pour éviter la répétition. */
+/* La page Méthode est une feuille de cours : une partie à la fois, le nom de chaque étape en note dans la marge. */
+let partOf = "", partI = 0;
+function feuille(app) {
+  const prose = $(".methode .prose", app); if (!prose || prose.dataset.feuille) return; prose.dataset.feuille = "1";
+  const mk = (t, c, h) => { const x = document.createElement(t); if (c) x.className = c; if (h !== undefined) x.innerHTML = h; return x; };
+  const bare = h => h.replace(/&nbsp;/g, " ").replace(/\s*[.:]?\s*$/, "");
+  const ligne = (note, corps) => { const l = mk("div", "ln"); if (note) l.append(mk("p", "mn", note)); const b = mk("div", "lnb"); b.append(...corps); l.append(b); if (!note) l.classList.add("nu"); return l; };
+  /* un exemple : l'énoncé, puis les étapes rédigées à la suite */
+  $$(".exb", prose).forEach(x => {
+    const out = [], exo = (() => { let h = x.previousElementSibling; while (h && h.tagName !== "H2") h = h.previousElementSibling; return h && /exos$/.test(h.id || ""); })();
+    if (x.dataset.meth) out.push(mk("h3", "mt", bare(x.dataset.meth)));
+    const mtb = $(".mtb", x); if (mtb) { const d = mk("div", "mtx"); d.append(...mtb.childNodes); out.push(d); }
+    const q = ligne(exo ? "Exercice" : "Exemple", [...$(".exqb", x).childNodes]); q.classList.add("mex"); out.push(q);
+    let cur = null;
+    [...$(".exc", x).childNodes].forEach(n => {
+      if (n.nodeType === 1 && n.classList.contains("exs")) {
+        const body = $(".exbody", n) || n, b = body.firstElementChild, lead = b && b.tagName === "B" && !(b.previousSibling && b.previousSibling.textContent.trim()) ? b : null;
+        let note = ""; if (lead && lead.textContent.replace(/\\[a-zA-Z]+|[{}$]/g, "").length <= 64) { note = bare(lead.innerHTML); lead.remove(); }
+        const p = mk(n.classList.contains("exsm") ? "div" : "p"); p.append(...body.childNodes);
+        const w = ligne(note, p.textContent.trim() || p.children.length ? [p] : []); cur = $(".lnb", w); if (/^\s*Conclusion/.test(note)) w.dataset.fin = "1"; out.push(w);
+      } else if (n.nodeType === 1 && n.tagName === "P" && n.firstElementChild && n.firstElementChild.tagName === "B" && !(n.firstElementChild.previousSibling && n.firstElementChild.previousSibling.textContent.trim()) && /[.:]\s*$/.test(n.firstElementChild.textContent) && n.firstElementChild.textContent.length <= 40) {
+        const b = n.firstElementChild, note = bare(b.innerHTML); b.remove(); const w = ligne(note, [n]); cur = $(".lnb", w); if (/^\s*Conclusion/.test(note)) w.dataset.fin = "1"; out.push(w);
+      } else if (n.nodeType === 1 || n.textContent.trim()) { if (!cur) { const w = ligne("", []); cur = $(".lnb", w); out.push(w); } cur.append(n); }
+    });
+    /* le résultat final est surligné, comme dans un corrigé */
+    const fin = out.filter(o => o.dataset && o.dataset.fin).pop(), c = fin && $(".lnb", fin);
+    if (c && !$(".sbox, table, ul, svg", c) && c.textContent.trim().length < 170 && c.children.length <= 1) { const s = mk("div", "sbox"); s.append(...c.childNodes); c.append(s); }
+    x.replaceWith(...out);
+  });
+  /* listes à retenir et petits titres : aussi dans la marge */
+  let vu = null;
+  [...prose.children].forEach(el => {
+    if (el.tagName === "H2") { vu = null; return; }
+    if (el.matches("p.ml") && el.nextElementSibling && !el.nextElementSibling.matches("h2, h3, p.ml, .ln, [data-mlab], .tree, .htree, .fm") && el.textContent.replace(/\\[a-zA-Z]+|[{}$]/g, "").length <= 64) {
+      const L = []; let n = el.nextSibling; while (n && !(n.nodeType === 1 && (L.some(y => y.nodeType === 1) || n.matches("h2, h3, p.ml, .ln")))) { const m = n.nextSibling; L.push(n); n = m; }
+      el.replaceWith(ligne(bare(el.innerHTML), L)); return;
+    }
+    if (el.matches(".sbox") && el.parentElement === prose) { const l = ligne(vu ? "" : "À retenir", []); el.replaceWith(l); $(".lnb", l).append(el); el.classList.add("cle"); vu = el; }
+  });
+  /* une partie par titre */
+  const P = []; let cur = null;
+  [...prose.childNodes].forEach(n => {
+    if (n.nodeType === 1 && n.matches("nav.msum")) { n.remove(); return; }
+    if (n.nodeType === 1 && n.tagName === "H2") { cur = mk("section", "ms"); P.push(cur); n.before(cur); const m = n.innerHTML.match(/^\s*(\d+)\.\s*([\s\S]*)$/), l = mk("div", "ln qt"); if (m) { n.innerHTML = m[2]; l.append(mk("p", "mn qno", m[1] + ".")); } else l.classList.add("nu"); cur.titre = n.innerHTML; l.append(n); cur.append(l); return; }
+    if (!cur) { if (n.nodeType !== 1 && !n.textContent.trim()) return; cur = mk("section", "ms"); cur.titre = "Présentation"; P.push(cur); n.before(cur); }
+    cur.append(n);
+  });
+  if (!P.length) return;
+  const art = prose.closest(".methode"), plain = h => { const d = mk("div", "", h); $$(".nt, .rterm", d).forEach(x => x.replaceWith(...x.childNodes)); $$("sup", d).forEach(x => /^\d$/.test(x.textContent) && x.closest("button") && x.remove()); return d.innerHTML; };
+  const nav = mk("nav", "mnav"); nav.setAttribute("aria-label", "Parties de la méthode");
+  nav.innerHTML = `<button type="button" class="mnav-b" aria-expanded="false"></button><ol>${P.map((s, i) => `<li><button type="button" data-ms="${i}">${plain(s.titre)}</button></li>`).join("")}</ol>`;
+  art.className = "methode mfeuille"; prose.classList.add("sheet"); prose.before(nav);
+  const bar = mk("div", "copybar"); prose.append(bar);
+  if (partOf !== EXT) { partOf = EXT; partI = 0; }
+  const show = (i, top) => {
+    partI = Math.max(0, Math.min(P.length - 1, i));
+    P.forEach((s, k) => { s.classList.toggle("off", k !== partI); s.setAttribute("aria-hidden", String(k !== partI)); });
+    $$("[data-ms]", nav).forEach((b, k) => { if (k === partI) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+    const mb = $(".mnav-b", nav); mb.textContent = `Partie ${partI + 1} sur ${P.length}`; mb.setAttribute("aria-expanded", "false"); nav.classList.remove("open");
+    bar.innerHTML = `${partI ? `<button class="btn btn-ghost" type="button" data-ms="${partI - 1}">${I.left} Précédent</button>` : "<span></span>"}${partI < P.length - 1 ? `<button class="btn btn-navy" type="button" data-ms="${partI + 1}">Suivant ${I.arrow}</button>` : "<span></span>"}`;
+    if (top) { const y = art.getBoundingClientRect().top + scrollY - 84; if (scrollY > y) scrollTo(0, y); }
+  };
+  art.montrer = t => { const i = P.findIndex(s => s.contains(t)); if (i >= 0 && i !== partI) show(i); return i; };
+  art.addEventListener("click", e => { const b = e.target.closest("[data-ms]"); if (b) show(+b.dataset.ms, true); else if (e.target.closest(".mnav-b")) { const o = nav.classList.toggle("open"); $(".mnav-b", nav).setAttribute("aria-expanded", String(o)); } });
+  show(partI);
+}
+/* Tableaux et listes de référence des fiches Méthode : une seule présentation, en lignes. */
 function mtabCards(app) {
   const blocks = [];
   $$(".methode .prose table.mtab, .methode .prose .mrefl", app).forEach(el => {
@@ -1940,53 +2013,18 @@ function mtabCards(app) {
     }
     if (items.length) blocks.push({ el, items, nota: el.tagName === "TABLE" && /^(Notation|Symbole)/.test(el.querySelector("tr").children[1] ? el.querySelector("tr").children[1].textContent.trim() : "") || el.tagName === "TABLE" && /^(Notation|Symbole)/.test(el.querySelector("tr").children[0].textContent.trim()) });
   });
-  const tlen = h => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent.replace(/\\[a-zA-Z]+|[{}$^_]/g, "").length; };
-  const ORDER = [9, 7, 5, 3, 1];
-  const fits = (m, it) => m === 5 ? it.every(x => x.v.length === 1 && tlen(x.v[0].h) < 70 && tlen(x.k) < 40)
-    : m === 7 ? it.length >= 4 : true;
-  let prev = 0, off = 0;
-  for (const ch of (EXT || "")) off = (off * 31 + ch.charCodeAt(0)) % 997;
-  blocks.forEach((b, i) => {
-    let m = 1;
-    if (b.nota) { m = 9; } else for (let j = 0; j < 5; j++) { const c = ORDER[(off + i + j) % 5]; if (c !== prev && fits(c, b.items)) { m = c; break; } }
-    prev = m;
+  blocks.forEach(b => {
+    const m = b.nota ? 9 : 1;
     const vals = x => x.v.map(f => `<div class="fm-v">${f.l ? `<span class="fm-l">${f.l}</span>` : ""}<div>${f.h}</div></div>`).join("");
     const box = document.createElement("div"); box.className = "fm fm" + m;
     if (b.nota) box.classList.add("fmc");
     if (m === 1) box.innerHTML = b.items.map(x => `<div class="fm-r"><div class="fm-k">${x.k}</div><div class="fm-c">${vals(x)}</div></div>`).join("");
-    else if (m === 3) box.innerHTML = b.items.map(x => `<div class="fm-r"><div class="fm-k">${x.k}</div>${vals(x)}</div>`).join("");
-    else if (m === 5) box.innerHTML = b.items.map(x => `<div class="fm-r"><span class="fm-k">${x.k}</span><span class="fm-d"></span><span class="fm-c">${x.v.length ? x.v[0].h : ""}</span></div>`).join("");
-    else if (m === 7) {
-      box.innerHTML = `<div class="fm-tabs" role="tablist">${b.items.map((x, j) => `<button type="button" role="tab" aria-selected="${j === 0}" data-j="${j}">${x.k}</button>`).join("")}</div><div class="fm-pane">${b.items.map((x, j) => `<div class="fm-p" data-j="${j}"${j ? " hidden" : ""}><div class="fm-k">${x.k}</div>${vals(x)}</div>`).join("")}</div>`;
-      box.addEventListener("click", e => { const t = e.target.closest("button[data-j]"); if (!t) return;
-        box.querySelectorAll("button[data-j]").forEach(x => x.setAttribute("aria-selected", x === t));
-        box.querySelectorAll(".fm-p").forEach(p => p.hidden = p.dataset.j !== t.dataset.j); });
-    } else {
-      let ttl = "", pm = b.el.previousElementSibling;
-      if (pm && pm.matches("p.ml")) { ttl = pm.innerHTML; pm.remove(); }
-      else { let h = b.el.previousElementSibling; while (h && h.tagName !== "H2") h = h.previousElementSibling; ttl = h ? h.innerHTML.replace(/^\s*\d+\.\s*/, "") : "À retenir"; }
-      box.innerHTML = b.nota ? `<div class="fm-t">${ttl}</div><div class="fm-g">${b.items.map(x => `<div class="fm-r"><div class="fm-k">${x.k}</div>${x.v.map((f, q) => `<div class="${q ? "fm-x" : "fm-s"}">${f.h}</div>`).join("")}</div>`).join("")}</div>` : `<div class="fm-t">${ttl}</div><div class="fm-g">${b.items.map(x => `<div class="fm-r${x.v.reduce((a, f) => a + tlen(f.h), 0) > 80 ? " wide" : ""}"><div class="fm-k">${x.k}</div>${vals(x)}</div>`).join("")}</div>`;
-    }
+    else { const pm = b.el.previousElementSibling; if (pm && pm.matches("p.ml")) pm.remove();
+      box.innerHTML = b.items.map(x => `<div class="fm-r"><div class="fm-k">${x.k}</div>${x.v.map((f, q) => `<div class="${q ? "fm-x" : "fm-s"}">${f.h}</div>`).join("")}</div>`).join(""); }
     b.el.replaceWith(box);
   });
 }
 
-function friseSections(app) {
-  const prose = $(".methode .prose", app); if (!prose || prose.dataset.frise) return; prose.dataset.frise = "1";
-  const COLS = ["fB", "fO", "fV", "fG"];
-  let sec = null, k = 0;
-  [...prose.children].forEach(el => {
-    if (el.tagName === "H2") { sec = el; k = 0; return; }
-    if (!el.classList.contains("exb")) return;
-    const exo = sec && /exos$/.test(sec.id || "");
-    let fr = el.previousElementSibling;
-    if (!fr || !fr.classList.contains("frise")) { fr = document.createElement("div"); fr.className = "frise"; el.before(fr); }
-    const i = k++, it = document.createElement("div"); it.className = "fri " + COLS[i % 4];
-    const lab = el.dataset.meth || "";
-    it.innerHTML = `<span class="frd">${i + 1}</span><div class="frh"><span class="frk">${exo ? "Exercice corrigé" : "Méthode"} ${i + 1}</span>${lab ? `<span class="frt">${lab}</span>` : ""}</div>`;
-    fr.appendChild(it); it.appendChild(el);
-  });
-}
 function braceTree(el) {
   /* L'arbre de décision, dessiné comme les autres arbres (htree) : racine, branches, questions, conclusions. */
   const root = el.querySelector(".troot"), brs = [...el.querySelectorAll(".tb")];
@@ -4726,7 +4764,7 @@ function wire(ex) {
   $$(".htree", app).forEach(t => { const inner = t.firstElementChild; if (!inner || !window.ResizeObserver) return;
     const fit = () => { t.style.zoom = ""; const w = inner.scrollWidth, c = t.clientWidth; if (w > c + 2) t.style.zoom = String(Math.max(.55, c / w)); };
     new ResizeObserver(fit).observe(inner); fit(); });
-  $$(".msum a, .btree a, .lg a, .htree a", app).forEach(a => a.addEventListener("click", ev => { const t = document.getElementById(a.getAttribute("href").slice(1)); if (t) { ev.preventDefault(); t.scrollIntoView({ behavior: "smooth", block: "start" }); if (a.closest(".btree, .lg, .htree")) backTo(a); } }));
+  $$(".msum a, .btree a, .lg a, .htree a", app).forEach(a => a.addEventListener("click", ev => { const t = document.getElementById(a.getAttribute("href").slice(1)); if (t) { ev.preventDefault(); const mf = t.closest(".mfeuille"); if (mf && mf.montrer) mf.montrer(t); t.scrollIntoView({ behavior: "smooth", block: "start" }); if (a.closest(".btree, .lg, .htree")) backTo(a); } }));
   $$("[data-print]", app).forEach(b => b.addEventListener("click", () => print()));
   $$(".flash", app).forEach(fl => { $$(".fcard", fl).forEach(c => c.addEventListener("click", () => c.classList.toggle("flip"))); $$("[data-fl]", fl).forEach(b => b.addEventListener("click", () => flashGo(fl, +b.dataset.fl))); });
   $$(".filters [data-dm]", app).forEach(b => b.addEventListener("click", () => { dmSel = +b.dataset.dm; route(true); }));
