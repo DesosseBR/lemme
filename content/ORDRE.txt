@@ -105,6 +105,8 @@ annales-cnc19-1
 annales-cnc19-2
 annales-cnc18-1
 annales-cnc18-2
+annales-xens26-ma
+annales-xens26-mb
 reduction
 reduction2
 prehilbert
