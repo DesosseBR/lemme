@@ -1388,3 +1388,26 @@ body mjx-container mjx-assistive-mml{width:1px!important;height:1px!important;ov
 .drawer .nt-kicker{color:var(--muted)}
 .drawer .ic .sbox p + p{margin-top:6px}
 .drawer .fm{display:inline;border:0;padding:0;margin:0;background:none}
+/* Le corrigé respire : interligne large, calculs isolés, idées séparées */
+.cor{line-height:1.85}
+.cor p{margin:0 0 22px}
+.cor p.ph{margin-bottom:12px}
+.cor li{margin-bottom:14px}
+.cor li > p:last-child{margin-bottom:0}
+.cor ul,.cor ol{margin:0 0 24px;padding-left:1.4em}
+.cor mjx-container[display="true"]{margin:26px 0!important}
+.cor p mjx-container[display="true"],.cor li mjx-container[display="true"]{margin:18px 0!important}
+.cor .sbox{margin:30px 0 34px;padding:14px 22px}
+.cor .sbox mjx-container[display="true"]{margin:6px 0!important}
+.cor .sbox p{margin:0 0 10px}.cor .sbox > :last-child{margin-bottom:0}
+.cor .ln{margin-top:36px}.cor .ln:first-child{margin-top:0}
+.cor .ln > .mn{margin-top:.45em}
+.cor .rt{margin:44px 0 14px!important}.cor .rt:first-child{margin-top:0!important}
+.step .cor h3.rq{margin:48px 0 0}
+.step .cor h3.rq + .rt{margin-top:12px!important}
+.step > h3,.step .qt{margin-bottom:12px}
+@media (max-width:760px){.cor{line-height:1.75}.cor p{margin-bottom:18px}.cor .sbox{margin:24px 0 28px;padding:12px 16px}.cor .ln{margin-top:28px}}
+.prose mjx-container.pli{display:block;margin:14px 0!important}
+.cor .lnb > :last-child{margin-bottom:0}
+.cor .ln{margin-bottom:22px}
+.cor .lnb > p:first-child > mjx-container[display="true"]:first-child{margin-top:4px!important}

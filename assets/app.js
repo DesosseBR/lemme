@@ -184,7 +184,7 @@ function fitMath(root) {
     return need;
   };
   const L = [...root.querySelectorAll('mjx-container[display="true"], .formulaire mjx-container, .ttl mjx-container, .sj-t mjx-container, .prose mjx-container, .sheet mjx-container, .sbox mjx-container')];
-  L.forEach(c => { c.style.removeProperty("font-size"); c.classList.remove("defile"); if (c.__svg) { c.querySelector("svg").replaceWith(c.__svg); c.__svg = null; } });
+  L.forEach(c => { c.style.removeProperty("font-size"); c.classList.remove("defile", "pli"); if (c.__svg) { c.querySelector("svg").replaceWith(c.__svg); c.__svg = null; } });
   /* on mesure tout, puis on corrige : évite des recalculs en chaîne */
   L.map(c => {
     const dis = c.getAttribute("display") === "true", g = c.querySelector("svg"); if (!g) return null;
@@ -192,7 +192,7 @@ function fitMath(root) {
     if (!dis) { const b = c.closest("p, li, td, .sbox, .sj-t, .ttl, div"); if (!b) return null; const cs = getComputedStyle(b); w = b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); }
     const need = g.getBoundingClientRect().width; return w > 0 && need > w + 1 ? [c, w, need, dis] : null;
   }).filter(Boolean).forEach(([c, w, need, dis]) => {
-    need = fold(c, w, need, dis); if (need <= w + 1) return;
+    need = fold(c, w, need, dis); if (!dis && c.__svg && !c.closest(".nw")) c.classList.add("pli"); if (need <= w + 1) return;
     const k = Math.max(FIT_MIN * .9, w / need * .985); c.style.setProperty("font-size", (105 * k).toFixed(1) + "%", "important");
     if (need * k > w + 1) c.classList.add("defile");
   });
@@ -1490,7 +1490,8 @@ function openBig(e) {
   bigReturn = document.activeElement;
   const ov = document.createElement("div"); ov.className = "bigread"; ov.id = "bigread"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-labelledby", "big-t");
   ov.innerHTML = `<div class="big-bar"><span id="big-t">${esc(e.title)}</span>${PDFS.has("corrige-" + e.id) ? `<a class="btn btn-ghost btn-sm" href="pdf/corrige-${e.id}.pdf" download>${I.dl} PDF</a>` : ""}<button class="iconbtn" type="button" data-close aria-label="Fermer">${I.close}</button></div>
-    <div class="big-body"><div class="big-col prose enonce"><h2>Énoncé</h2>${annotate(e.enonce, e)}<h2>Corrigé</h2>${redaction(e)}<div class="bilan" style="margin-top:28px"><div class="trap"><h4>Le piège</h4>${annotate(e.piege, e)}</div><div class="meth"><h4>La méthode</h4>${annotate(e.methode, e)}</div></div></div></div>`;
+    <div class="big-body"><div class="big-col prose enonce"><h2>Énoncé</h2>${annotate(e.enonce, e)}<h2>Corrigé</h2><div class="cor">${redaction(e)}</div><div class="bilan" style="margin-top:28px"><div class="trap"><h4>Le piège</h4>${annotate(e.piege, e)}</div><div class="meth"><h4>La méthode</h4>${annotate(e.methode, e)}</div></div></div></div>`;
+  respirer($(".cor", ov));
   document.body.appendChild(ov); document.body.style.overflow = "hidden";
   $("[data-close]", ov).addEventListener("click", () => closeBig());
   $("[data-close]", ov).focus();
@@ -1605,7 +1606,7 @@ function mountPlayer(e, host) {
       <div class="extras">${last ? `<div class="donebox">${doneHtml(e)}</div><button class="lk" type="button" data-big>Lire en grand</button>` : ""}</div>
       <div class="copybar">${state.i ? `<button class="btn btn-ghost" type="button" data-step="-1">${I.left} ${label(state.i - 1)}</button>` : "<span></span>"}${last ? `<button class="btn btn-navy" type="button" data-step="restart">Recommencer</button>` : `<button class="btn btn-navy" type="button" data-step="1">${label(state.i + 1)} ${I.arrow}</button>`}</div>`;
     const ti = $(".step .qt h3", host); if (ti && !last) ti.innerHTML = ti.innerHTML.replace(/^\s*Q\s*\d+(?:\.\d+)?\s*[.:]?\s*/, "");
-    $$(".step .prose", host).filter(p => !p.closest(".hints, .hint, .trou")).forEach(toMargin);
+    $$(".step .prose", host).filter(p => !p.closest(".hints, .hint, .trou")).forEach(x => { toMargin(x); x.classList.add("cor"); respirer(x); });
     const reveal = () => { seen.add(state.i); const rb = $("[data-reveal]", host); if (rb) rb.remove(); const v = $(".veiled", host); if (v && v.hidden) { v.hidden = false; typeset(v); } $$(".hints, .hint", host).forEach(x => x.remove()); };
     const rv = $("[data-reveal]", host); if (rv) rv.addEventListener("click", reveal);
     $$("[data-q]", nav || host).forEach(b => b.addEventListener("click", () => { const k = e.steps.findIndex(x => String(x.q) === b.dataset.q); show(k, 1); }));
@@ -2060,7 +2061,7 @@ function phrases(p) {
   return S;
 }
 let VIS = null;
-function aerer(p) {
+function aerer(p, seuil = 170, ligne = 130) {
   const S = phrases(p), txt = txtDe, vis = VIS;
   if (S.length < 2) return;
   const first = a => a.find(n => n.nodeType === 1 || n.textContent.trim()), gras = a => { const f = first(a); return f && f.nodeType === 1 && f.tagName === "B" ? f : null; };
@@ -2077,13 +2078,21 @@ function aerer(p) {
     if (tag === "ol") I.forEach(a => { const b = gras(a[0]); b.innerHTML = b.innerHTML.replace(/^\s*\d+\s*[.)]\s*/, ""); if (!b.textContent.trim()) { a[0].splice(a[0].indexOf(b), 1); b.remove(); } });
     const L = I[I.length - 1], suite = L.length > 1 && I.slice(0, -1).every(a => a.length === 1) ? L.splice(1) : [];
     out = [...(pre.length ? [par(pre)] : []), liste(tag, I), ...(suite.length ? [par(suite)] : [])];
-  } else if (vis(p.textContent) > 170) {
+  } else if (vis(p.textContent) > seuil) {
     const G = [[]]; let n = 0;
-    S.forEach(a => { const l = vis(txt(a)); if (n && n + l > 130) { G.push([]); n = 0; } G[G.length - 1].push(a); n += l; });
+    S.forEach(a => { const l = vis(txt(a)); if (n && n + l > ligne) { G.push([]); n = 0; } G[G.length - 1].push(a); n += l; });
     if (G.length > 1 && vis(txt(G[G.length - 1].flat())) < 22) G[G.length - 2].push(...G.pop());
-    if (G.length > 1) out = G.map(par);
+    if (G.length > 1) { out = G.map(par); out.slice(0, -1).forEach(x => x.classList.add("ph")); }
   }
   if (out) p.replaceWith(...out);
+}
+/* Corrigé : une idée par ligne. Les phrases d'un même paragraphe se suivent de près, les paragraphes sont bien séparés. */
+function respirer(root) {
+  const non = ".sbox, table, figure, svg, .fig, .viz, .mn, .hints, .hint, .trou, .folds, .donebox";
+  $$("li", root).forEach(li => { if (li.closest(non) || $("p, ul, ol, div, table, figure", li) || li.textContent.length < 90) return; const p = document.createElement("p"); p.append(...li.childNodes); li.append(p); });
+  /* à côté d'une note de marge, tout le texte reste dans la même colonne */
+  $$(".ln > p:not(.mn)", root).forEach(p => { const b = document.createElement("div"); b.className = "lnb"; p.replaceWith(b); b.append(p); });
+  $$("p", root).forEach(p => { if (!p.closest(non) && !p.matches(".rt, .count")) aerer(p, 60, 62); });
 }
 /* La page Méthode est une feuille de cours : une partie à la fois, le nom de chaque étape en note dans la marge. */
 let partOf = "", partI = 0;
