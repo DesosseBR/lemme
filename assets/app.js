@@ -231,6 +231,10 @@ burger.addEventListener("click", () => { const o = nav.classList.toggle("open");
 const head = $(".site-head");
 window.addEventListener("scroll", () => head.classList.toggle("scrolled", scrollY > 8), { passive: true });
 
+/* Le menu « Options » se ferme au clic ailleurs et avec Échap. */
+document.addEventListener("click", e => { const o = $(".exopt[open]"); if (o && document.contains(e.target) && !e.target.closest(".exopt")) o.open = false; });
+document.addEventListener("keydown", e => { const o = $(".exopt[open]"); if (o && e.key === "Escape") { o.open = false; $("summary", o).focus(); } });
+
 /* ---------- Chronomètre d'épreuve ---------- */
 const chronoEl = document.createElement("button"); chronoEl.type = "button"; chronoEl.className = "chrono"; chronoEl.hidden = true; chronoEl.title = "Arrêter le chrono"; document.body.appendChild(chronoEl);
 chronoEl.addEventListener("click", () => { DS.set("lemme-chrono", null); chronoTick(); });
@@ -488,11 +492,12 @@ function chapterPage(id, y, i) {
     + `<div class="wrap layout"><div>${body}${pager}</div></div>`;
 }
 
+const favTxt = e => FAV.has(e.id) ? "Retirer de « À revoir »" : "Garder pour plus tard";
 function doneHtml(e) {
   const n = doneN(e.id);
   const cf = typeof confOf === "function" ? confOf(e.id) : 0;
-  return n ? `<span class="feelpick" role="group" aria-label="Ton ressenti"><span class="fpl">Ressenti</span>${[[1, "Facile"], [2, "Moyen"], [3, "Difficile"]].map(([v, l]) => `<button type="button" class="chip" data-conf="${v}" aria-pressed="${cf === v}">${l}</button>`).join("")}</span><button type="button" class="linkbtn" data-done="-1">Annuler</button><button type="button" class="ib on" data-done="1" aria-pressed="true" title="Fait ${n} fois · clique si tu l'as refait" aria-label="Fait ${n} fois. Je l'ai refait">${IC.check}${n > 1 ? `<b class="ibn">${n}</b>` : ""}</button>`
-    : `<button type="button" class="ib" data-done="1" aria-pressed="false" title="Marquer comme fait" aria-label="Marquer comme fait">${IC.check}</button>`;
+  return n ? `<button type="button" class="op on" data-done="1" aria-pressed="true">${IC.check}${n > 1 ? `Fait ${n} fois` : "Fait"}</button><span class="feelpick" role="group" aria-label="Ton ressenti">${[[1, "Facile"], [2, "Moyen"], [3, "Difficile"]].map(([v, l]) => `<button type="button" data-conf="${v}" aria-pressed="${cf === v}">${l}</button>`).join("")}</span><button type="button" class="linkbtn" data-done="-1">Annuler</button>`
+    : `<button type="button" class="op" data-done="1" aria-pressed="false">${IC.check}Marquer comme fait</button>`;
 }
 function bindDone(e, root) {
   $$("[data-done]", root || app).forEach(b => b.addEventListener("click", () => {
@@ -731,14 +736,21 @@ function exercisePage(eid) {
   const others = EXERCISES.filter(x => x.subj === e.subj && x.id !== e.id && x.year === e.year && x.chap === e.chap).slice(0, 3);
   if (e.concours) lastConc = e.concours;
   const ann = e.subj === "annales";
-  const cr = ann ? [...bqCrumbs(c), [c.epreuve]] : e.subj === "kholles" ? [["Khôlles", "#kholles"], [c.t, `#c-${s.id}-${e.year}-${e.chap}`]] : s.hidden ? [[s.name, homeOf(s)], [c.t, `#c-${s.id}-${e.year}-${e.chap}`]].concat(e.plus ? [["Aller plus loin"], ...(e.part ? [[e.part]] : [])] : []) : [[s.name, `#s-${s.id}`], [c.t, `#c-${s.id}-${e.year}-${e.chap}`]];
-  const kind = ann ? "" : e.subj === "kholles" ? "Khôlle" : e.concours ? "Oral " + CONC[e.concours] : (pb ? "Problème" : "");
-  const meta = [ann ? `${esc(c.bank)} ${c.annee}, ${esc(c.epreuve)}` : kind, ann ? esc(c.filiere) : (s.hidden ? "" : s.name + ", " + YEARS[e.year]), e.time || "", ann ? "" : lvl(e.level)].filter(Boolean).map(x => `<span>${x}</span>`).join("");
+  const [bt, bh] = ann ? [`${c.bank} ${c.annee}, ${c.epreuve}`, "#banque-" + bslug(c.bank)] : [c.t, `#c-${s.id}-${e.year}-${e.chap}`];
+  const kind = ann ? c.filiere : e.subj === "kholles" ? "Khôlle" : e.concours ? "Oral " + CONC[e.concours] : (pb ? "Problème" : "Exercice");
   const pdf = ann && c.pdf ? [c.pdf, "Sujet en PDF"] : hasPdf ? ["enonce-" + e.id, "Énoncé en PDF"] : null, cpdf = PDFS.has("corrige-" + e.id);
-  const head = `<section class="exhead"><div class="wrap">${crumbs(cr)}<div class="ph-row"><h1 class="ttl">${ttl(e)}</h1><div class="exright"><div class="donebox">${doneHtml(e)}</div><button type="button" class="ib" data-fav aria-pressed="${FAV.has(e.id)}" title="${FAV.has(e.id) ? "À revoir · clique pour retirer" : "Garder pour plus tard"}" aria-label="Garder pour plus tard">${IC.mark}</button>${ann ? `<button type="button" class="ib" data-chrono title="Chrono ${esc(c.duree || "4 h")}" aria-label="Lancer le chrono">${IC.clock}</button>` : ""}<button type="button" class="ib" data-printex title="Imprimer" aria-label="Imprimer">${IC.print}</button></div></div>
-    <div class="exmeta">${meta}${pdf ? `<a class="txl" href="pdf/${pdf[0]}.pdf" target="_blank" rel="noopener">${pdf[1]}</a>` : ""}${cpdf ? `<a class="txl" href="pdf/corrige-${e.id}.pdf" download>Corrigé en PDF</a>` : ""}</div>
-    ${ann && c.intro ? `<details class="about"><summary>À propos de ce sujet</summary><p>${c.intro}</p></details>` : ""}
+  /* En haut : d'où l'on vient, le titre, les questions. Tout le reste est dans un seul menu. */
+  const opts = `<details class="exopt"><summary>Options</summary><div class="exopt-p">
+      <p class="exopt-i">${[kind, e.time].filter(Boolean).map(esc).join(", ")}${ann ? "" : lvl(e.level)}</p>
+      <div class="donebox">${doneHtml(e)}</div>
+      <button type="button" class="op" data-fav aria-pressed="${FAV.has(e.id)}">${IC.mark}<span>${favTxt(e)}</span></button>
+      ${ann ? `<button type="button" class="op" data-chrono>${IC.clock}Lancer le chrono</button>` : ""}
+      ${pdf ? `<a class="op" href="pdf/${pdf[0]}.pdf" target="_blank" rel="noopener">${IC.doc}${pdf[1]}</a>` : ""}
+      ${cpdf ? `<a class="op" href="pdf/corrige-${e.id}.pdf" download>${IC.doc}Corrigé en PDF</a>` : ""}
+      <button type="button" class="op" data-printex>${IC.print}Imprimer</button></div></details>`;
+  const head = `<section class="exhead"><div class="wrap"><div class="extop"><a class="exback" href="${bh}">${I.left}${esc(bt)}</a>${opts}</div><h1 class="ttl">${ttl(e)}</h1>
     <nav class="qn" id="qn" aria-label="${e.qnav ? "Questions" : "Étapes"}"></nav></div></section>`;
+  const about = ann && c.intro ? `<section class="more about"><h2>À propos de ce sujet</h2><p>${c.intro.includes("$") ? c.intro : c.intro.replace(/(?<=[A-Za-zΑ-ω])_(?:\{([^}]+)\}|([a-z]+))/g, (m, a, b) => `<sub>${a || b}</sub>`)}</p></section>` : "";
   const nDon = (d.donnees || []).length, guide = nDon || d.but;
   const en = `<section class="side-en" aria-labelledby="h-en" tabindex="-1"><h2 id="h-en" class="sr-only">Énoncé</h2>
     <div class="entabs" role="tablist" aria-label="Énoncé"><button type="button" role="tab" data-entab="q" aria-selected="false" hidden></button><button type="button" role="tab" data-entab="e" aria-selected="true">${e.qnav ? "Tout l'énoncé" : "Énoncé"}</button>${guide ? `<button type="button" role="tab" data-entab="d" aria-selected="false">Données et but</button>` : ""}</div>
@@ -756,7 +768,7 @@ function exercisePage(eid) {
     const card = (x, dir) => x ? `<a class="pnav ${dir}" href="#e-${x.id}"><span class="pdir">${dir === "prev" ? "← Partie précédente" : "Partie suivante →"}</span><span class="plab">${esc(plab(x.part))}</span><span class="ptt">${ttl(x)}</span></a>` : `<span class="pnav ${dir} off"><span class="pdir">${dir === "prev" ? "Début du sujet" : "Fin du sujet"}</span><a class="plab" href="${home}">Retour au sujet</a></span>`;
     more = sib.length > 1 ? `<section class="more"><h2>${esc(plab(e.part))} sur ${sib.length}</h2><div class="pnavs">${card(pv, "prev")}${card(nx, "next")}</div></section>` : "";
   } else more = others.length ? `<section class="more"><h2>Dans le même chapitre</h2><div class="exgrid">${others.map(exCard).join("")}</div></section>` : "";
-  return head + `<div class="wrap ex-layout"><div class="split">${en}${cor}</div>${viz}${annSection(e)}${more}</div>`;
+  return head + `<div class="wrap ex-layout"><div class="split">${en}${cor}</div>${viz}${annSection(e)}${about}${more}</div>`;
 }
 
 let exFilter = lsGet("lemme-exmat", "maths");
@@ -1452,7 +1464,7 @@ function mountPlayer(e, host) {
     host.innerHTML = `<div class="step" aria-live="polite">${last
         ? `<h3>La rédaction complète</h3><div class="prose">${redaction(e)}</div><div class="folds">${e.piege ? `<details class="fold"><summary>Le piège</summary><div>${annotate(e.piege, e)}</div></details>` : ""}${e.methode ? `<details class="fold"><summary>La méthode</summary><div>${annotate(e.methode, e)}</div></details>` : ""}</div>`
         : `${pos && pos[1] > 1 ? `<p class="count">Question ${curQ}, étape ${pos[0]} sur ${pos[1]}</p>` : ""}<div class="ln qt"><p class="mn qno" aria-hidden="true">${e.qnav ? curQ : state.i + 1}.</p><h3>${stt(st.t)}</h3></div>${stepAids(e, st, state.i, veil)}`}</div>
-      <div class="extras">${last ? `<button class="lk" type="button" data-big>Lire en grand</button>` : ""}</div>
+      <div class="extras">${last ? `<div class="donebox">${doneHtml(e)}</div><button class="lk" type="button" data-big>Lire en grand</button>` : ""}</div>
       <div class="copybar">${state.i ? `<button class="btn btn-ghost" type="button" data-step="-1">${I.left} ${label(state.i - 1)}</button>` : "<span></span>"}${last ? `<button class="btn btn-navy" type="button" data-step="restart">Recommencer</button>` : `<button class="btn btn-navy" type="button" data-step="1">${label(state.i + 1)} ${I.arrow}</button>`}</div>`;
     const ti = $(".step .qt h3", host); if (ti && !last) ti.innerHTML = ti.innerHTML.replace(/^\s*Q\s*\d+(?:\.\d+)?\s*[.:]?\s*/, "");
     $$(".step .prose", host).filter(p => !p.closest(".hints, .hint, .trou")).forEach(toMargin);
@@ -1460,6 +1472,7 @@ function mountPlayer(e, host) {
     const rv = $("[data-reveal]", host); if (rv) rv.addEventListener("click", reveal);
     $$("[data-q]", nav || host).forEach(b => b.addEventListener("click", () => { const k = e.steps.findIndex(x => String(x.q) === b.dataset.q); show(k, 1); }));
     [nav, host].forEach(z => z && $$("[data-go]", z).forEach(b => b.addEventListener("click", () => show(+b.dataset.go, 1))));
+    const db = $(".extras .donebox", host); if (db) bindDone(e, db);
     const big = $("[data-big]", host); if (big) big.addEventListener("click", () => openBig(e));
     $$("[data-step]", host).forEach(b => b.addEventListener("click", () => { const v = b.dataset.step; if (v === "restart") show(0, -1); else show(state.i + (+v), +v); }));
     closeTip(); bindKeys(host, e); bindSrc(host); if (!last) bindAids(e, st, state.i, host, reveal); if (!last) rapWire(e, st, host, last);
@@ -4705,7 +4718,7 @@ function wire(ex) {
     [].concat(ex.viz || []).forEach((v, k) => mountViz($("#viz" + (k ? k : "")), v));
     mountPlayer(ex, $("#player"));
     bindDone(ex, $(".exhead .donebox", app));
-    const fb = $("[data-fav]", app); if (fb) fb.addEventListener("click", () => { if (FAV.has(ex.id)) FAV.delete(ex.id); else FAV.add(ex.id); favSave(); fb.setAttribute("aria-pressed", FAV.has(ex.id)); fb.title = FAV.has(ex.id) ? "À revoir · clique pour retirer" : "Garder pour plus tard"; });
+    const fb = $("[data-fav]", app); if (fb) fb.addEventListener("click", () => { if (FAV.has(ex.id)) FAV.delete(ex.id); else FAV.add(ex.id); favSave(); fb.setAttribute("aria-pressed", FAV.has(ex.id)); $("span", fb).textContent = favTxt(ex); });
     const pb = $("[data-printex]", app); if (pb) pb.addEventListener("click", () => { openBig(ex); setTimeout(() => (lastTs || Promise.resolve()).then(() => setTimeout(print, 300)), 400); });
     const cb = $("[data-chrono]", app); if (cb) cb.addEventListener("click", () => { const c = ANN()[ex.chap] || {}, d = String(c.duree || "4 h"), h = +(d.match(/(\d+)\s*h/) || [0, 0])[1], m = +(d.match(/(\d+)\s*min/) || [0, 0])[1]; DS.set("lemme-chrono", { id: ex.id, t: ex.title, end: Date.now() + ((h * 60 + m) || 240) * 6e4 }); chronoTick(); });
   }
