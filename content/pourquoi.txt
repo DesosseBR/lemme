@@ -446,3 +446,37 @@
 31 continuite ¦ La fonction intégrée est continue sur $[0,1]$ ¦ $\gamma_n$ et l'exponentielle sont continues. // $\gamma_n(t)\neq0$ et $|\mathrm e^{\gamma_n(t)}-1|\geqslant c\gt0$ : le dénominateur ne s'annule pas.
 31 majoree ¦ Le terme d'indice $k$ est majoré ¦ $|\gamma_n(t)| = r_n$, donc $|z\gamma_n(t)|^k = (r_n|z|)^k$. // $|\mathrm e^{\gamma_n(t)}-1|\geqslant c$, donc son inverse est au plus $\frac1c$. // $|\gamma_n(t)^{n-1}| = r_n^{n-1}$.
 35 convergente ¦ $\sum\big(\frac{|z|}\rho\big)^k$ converge ¦ C'est une série géométrique de raison $\frac{|z|}\rho = \frac{|z|}{|z|+1}\lt1$.
+
+# ---------------------------------------------------------------- Centrale 2023
+@ centrale23-m1-p1
+0 automorphisme ¦ $E_a$ est un automorphisme ¦ $E_a$ est linéaire et va de $\mathbb K[X]$ dans $\mathbb K[X]$ : c'est un endomorphisme. // Il est bijectif, car $E_{-a}$ est sa réciproque.
+1 endomorphisme ¦ $J$ est un endomorphisme de $\mathbb R[X]$ ¦ $J$ est linéaire, car l'intégrale est linéaire. // $J(X^k)$ est un polynôme pour tout $k$, donc $Jp$ est un polynôme pour tout $p$.
+3 dimension ¦ $\mathbb R_d[X]$ est de dimension finie ¦ $(1,X,\dots,X^d)$ est une base de $d+1$ éléments.
+3 bijective ¦ L'endomorphisme induit sur $\mathbb R_d[X]$ est bijectif ¦ Il est injectif, car $J$ l'est. // $\mathbb R_d[X]$ est de dimension finie : un endomorphisme injectif y est bijectif, d'après le théorème du rang.
+5 endomorphisme ¦ $L$ est un endomorphisme de $\mathbb K[X]$ ¦ $L$ est linéaire, car la dérivation et l'intégrale le sont. // $L(X^k)$ est un polynôme pour tout $k$, donc $Lp$ aussi pour tout $p$.
+7 endomorphisme ¦ $L$ est un endomorphisme delta ¦ Il commute avec toutes les translations $E_b$. // Et $L(X) = -1$, qui est une constante non nulle.
+8 sous-algebre ¦ L'ensemble est une sous-algèbre ¦ Il contient l'identité $I$. // Il est stable par combinaison linéaire. // Il est stable par composition.
+8 stable ¦ L'ensemble des delta n'est stable ni par addition ni par composition ¦ $D$ et $-D$ sont delta, mais $D+(-D) = 0$ ne l'est pas. // $D\circ D$ envoie $X$ sur $0$ : il n'est pas delta.
+10 endomorphisme ¦ $\sum a_kD^k$ est un endomorphisme ¦ Sur des polynômes de degré au plus $N$, c'est la somme finie $\sum_{k=0}^Na_kD^k$, qui est linéaire.
+12 base ¦ $(q_n)$ est une base de $\mathbb K[X]$ ¦ $q_n = \frac{X^n}{n!}$ est un multiple non nul de $X^n$, et $(X^n)$ est la base canonique.
+16 inversible ¦ $D-I$ est inversible ¦ On a trouvé $V$ tel que $(D-I)\circ V = I$ et $V\circ(D-I) = I$.
+20 bijective ¦ L'endomorphisme induit sur $\mathbb K_d[X]$ est bijectif ¦ Il est injectif, car $T$ l'est. // $\mathbb K_d[X]$ est de dimension finie : injectif donne bijectif.
+24 inversible ¦ $(D-I)^{-1}$ est inversible ¦ Son inverse est $D-I$.
+32 base ¦ $(q_0,\dots,q_n)$ est une base de $\mathbb K_n[X]$ ¦ Elle est libre, car les degrés sont deux à deux distincts. // Elle a $n+1$ éléments, et $\dim\mathbb K_n[X] = n+1$.
+32 dimension ¦ $\mathbb K_n[X]$ est de dimension $n+1$ ¦ $(1,X,\dots,X^n)$ est une base de $n+1$ éléments.
+42 inversible ¦ $T'$ est inversible ¦ $T'$ est shift-invariant et $T'1 = \alpha_1\neq0$. // D'après la question 18, cela suffit.
+53 automorphisme ¦ $W$ est un automorphisme ¦ $W$ est linéaire et va de $\mathbb K[X]$ dans $\mathbb K[X]$. // Il est bijectif : sa réciproque est $p\mapsto p\big(\frac X\alpha\big)$, car $\alpha\neq0$.
+54 inversible ¦ $\frac1\alpha D-I$ est inversible ¦ $\frac1\alpha D-I = W\circ(D-I)\circ W^{-1}$. // $W$, $D-I$ et $W^{-1}$ sont inversibles, donc leur composée aussi.
+@ centrale23-m2-p1
+1 integrable ¦ $t\mapsto\frac1{t^2}$ est intégrable sur $[1,+\infty[$ ¦ C'est une fonction de Riemann, avec l'exposant $2\gt1$.
+8 continuite ¦ $f_n$ est continue par morceaux ¦ Sur $[0,\sqrt n]$, c'est $u\mapsto\frac1{(1+u^2/n)^n}$, qui est continue. // Sur $]\sqrt n,+\infty[$, elle est nulle. Il y a un seul point de saut, $\sqrt n$, et la limite à gauche y est finie.
+11 monotone ¦ $g$ est décroissante sur $[0,+\infty[$ ¦ On vient de montrer que $g'(x) = \frac{-2\varphi(x)}{(x^2+1)^2}\lt0$.
+16 incompatibles ¦ Les $A_p$ sont deux à deux incompatibles ¦ $A_p$ veut dire : $p$ est le premier indice où $|R_p|\geqslant3x$. // Ce premier indice est unique.
+16 independantes ¦ $A_p$ et $\{|R_n-R_p|\gt2x\}$ sont indépendants ¦ $A_p$ ne dépend que de $Z_1,\dots,Z_p$. // $R_n-R_p = Z_{p+1}+\dots+Z_n$ ne dépend que des autres variables. // Les $Z_i$ sont indépendantes : c'est le lemme des coalitions.
+20 continuite ¦ $\varphi$ est continue ¦ $\varphi(x) = \frac1{\sqrt{2\pi}}\mathrm e^{-x^2/2}$ : c'est la composée d'un polynôme et de l'exponentielle.
+21 monotone ¦ $B_n$ est décroissante sur $\mathbb R^+$ ¦ $B_n$ est constante sur chaque intervalle. // Quand on passe d'un intervalle au suivant, $\binom nk$ est remplacé par $\binom n{k+1}\leqslant\binom nk$, car $2k\geqslant n$. // À la fin, $B_n$ vaut $0$.
+26 majoree ¦ $x_{n,k}$ est borné ¦ $k\in I_n$ veut dire $x_{n,k}\in[0,\ell+1]$, et $\ell$ est fixé.
+29 monotone ¦ $\varphi$ est décroissante sur $\mathbb R^+$ ¦ $\varphi'(x) = -x\varphi(x)\leqslant0$ pour $x\geqslant0$. // Pour $B_n$, c'est la question 21.
+30 continuite ¦ $F:x\mapsto\int_u^xf(t)\,dt$ est continue ¦ $f$ est bornée sur tout segment, disons par $M$. // Alors $|F(x)-F(y)|\leqslant M|x-y|$, donc $F(y)\to F(x)$ quand $y\to x$.
+36 independantes ¦ Les $-X_i$ sont indépendantes ¦ Chaque $-X_i$ ne dépend que de $X_i$, et les $X_i$ sont indépendantes. // $-X_i$ vaut aussi $-1$ ou $1$ avec probabilité $\frac12$ : même loi.
+38 independantes ¦ Les $X_i$ sont indépendantes ¦ C'est l'énoncé : la suite $(X_i)$ est formée de variables mutuellement indépendantes.
