@@ -520,7 +520,6 @@
 5 bijective ¦ $\Psi$ est bijective ¦ Elle est linéaire et injective. // $\mathbb R_{K-1}[X]$ et $\mathbb R^K$ ont la même dimension $K$.
 5 isomorphisme ¦ $\Psi$ est un isomorphisme ¦ Elle est linéaire. // Elle est injective : un polynôme non nul de degré au plus $K-1$ n'a pas $K$ racines. // Les deux espaces ont la même dimension $K$.
 7 classe-c ¦ $g = f-P$ est de classe $\mathcal C^K$ ¦ $f$ est de classe $\mathcal C^K$ (énoncé), et un polynôme est de classe $\mathcal C^\infty$.
-7 incompatibles ¦ Les intervalles $]y_i,y_{i+1}[$ sont disjoints ¦ $y_1\lt y_2\lt\dots\lt y_{K-k}$ : chaque intervalle finit là où le suivant commence.
 10 cv-normale ¦ $\sum f_n^{(k)}$ converge normalement sur $[0,1]$ ¦ $\|f_n^{(k)}\|_\infty$ est majorée par le terme général d'une série convergente. // Donc $\sum\|f_n^{(k)}\|_\infty$ converge.
 11 bijective ¦ $\sigma$ est une bijection de $[0,1]$ sur $[a,b]$ ¦ $\sigma$ est affine, de pente $b-a\gt0$. // $\sigma(0) = a$ et $\sigma(1) = b$.
 11 cv-normale ¦ $\sum f_n^{(k)}$ converge normalement sur $[a,b]$ ¦ $\sup_{[a,b]}|f_n^{(k)}| = \frac{\|g_n^{(k)}\|_\infty}{(b-a)^k}$. // Et $\sum\|g_n^{(k)}\|_\infty$ converge, d'après la question 11.
@@ -548,3 +547,68 @@
 35 classe-c ¦ $f_n$ est de classe $\mathcal C^2$ sur $[0,1]$ ¦ $x\mapsto1+\sin\frac xn$ est de classe $\mathcal C^2$ et strictement positive sur $[0,1]$. // $\ln$ est de classe $\mathcal C^2$ sur $]0,+\infty[$.
 35 cv-normale ¦ $\sum f_n''$ converge normalement ¦ $\|f_n''\|_\infty\leqslant\frac1{n^2}$, et $\sum\frac1{n^2}$ converge.
 35 convergente ¦ $\sum f_n(1)^2$ converge ¦ $f_n(1)^2\sim\frac1{n^2}$. // $\sum\frac1{n^2}$ converge : série de Riemann d'exposant $2\gt1$.
+@ centrale21-m1-p1
+1 symetrique ¦ $A$ et $B$ sont symétriques réelles ¦ C'est l'énoncé : $A$ et $B$ sont dans $\mathcal S_n(\mathbb R)$.
+1 orthogonal ¦ $P = U^\top V$ est orthogonale ¦ $U$ et $V$ sont orthogonales. // $P^\top P = V^\top UU^\top V = V^\top V = I_n$.
+3 dimension ¦ $\mathcal M_n(\mathbb R)$ est de dimension finie ¦ Sa dimension est $n^2$.
+3 ferme ¦ $\mathcal B_n(\mathbb R)$ est fermée ¦ C'est l'intersection d'images réciproques des fermés $[0,+\infty[$ et $\{1\}$ par des applications continues. // Une intersection de fermés est un fermé.
+3 compact ¦ $\mathcal B_n(\mathbb R)$ est compacte ¦ Elle est fermée : c'est une intersection d'images réciproques de fermés par des applications continues. // Elle est bornée : ses coefficients sont dans $[0,1]$. // On est en dimension finie.
+4 monotone ¦ Les valeurs propres sont rangées dans l'ordre décroissant ¦ C'est l'énoncé : $\lambda_1(A)\geqslant\lambda_2(A)\geqslant\dots\geqslant\lambda_n(A)$, et pareil pour $B$.
+8 orthogonal ¦ $P$ est orthogonale ¦ On l'a montré à la question 2 : $P = U^\top V$ est un produit de matrices orthogonales.
+8 norme ¦ Les lignes et les colonnes de $P$ sont de norme $1$ ¦ $P^\top P = I_n$ : les colonnes forment une base orthonormée. // $PP^\top = I_n$ : les lignes aussi.
+10 convergente ¦ $\sum|4x|^k$ converge ¦ C'est une série géométrique, de raison $|4x|\lt1$.
+10 cv-absolue ¦ $\sum C_kx^k$ converge absolument ¦ $|C_kx^k|\leqslant|4x|^k$, et $\sum|4x|^k$ converge.
+12 cv-absolue ¦ $\sum C_kx^k$ converge absolument ¦ $|x|\lt\frac14$, et le rayon de convergence est au moins $\frac14$ (question 10).
+14 serie-entiere ¦ $F$ est la somme d'une série entière ¦ Par définition, $F(x) = \sum C_kx^k$. // Son rayon de convergence est au moins $\frac14$ (question 10).
+14 continuite ¦ $F$ et $f$ sont continues sur $\left]-\frac14,\frac14\right[$ ¦ La somme d'une série entière est continue sur l'intervalle ouvert de convergence. // $f(x) = 2xF(x)-1$.
+17 parite ¦ La fonction est impaire ¦ $(-x)^{2k+1} = -x^{2k+1}$. // $\sqrt{4-(-x)^2} = \sqrt{4-x^2}$.
+21 symetrique ¦ $\frac1{\sqrt n}M_n$ est symétrique réelle ¦ $X_{ij} = X_{ji}$ : c'est l'énoncé.
+21 diagonalisable ¦ $\frac1{\sqrt n}M_n$ est diagonalisable ¦ Elle est symétrique réelle : c'est le théorème spectral.
+21 majoree ¦ Chaque produit est borné par $K^k$ ¦ Il a $k$ facteurs, et $|X_{ij}|\leqslant K$ pour chacun (énoncé de la partie III).
+23 majoree ¦ Chaque produit est borné par $K^k$ ¦ Il a $k$ facteurs, et $|X_{ij}|\leqslant K$ pour chacun (énoncé de la partie III).
+24 independantes ¦ $X_{ab}$ et $Y$ sont indépendantes ¦ $Y$ ne contient que des variables d'autres arêtes. // Les $X_{ij}$, pour $i\leqslant j$, sont mutuellement indépendantes (énoncé). // C'est le lemme des coalitions.
+30 independantes ¦ Les variables des arêtes distinctes sont indépendantes ¦ C'est l'énoncé : les $X_{ij}$, pour $i\leqslant j$, sont mutuellement indépendantes. // Deux arêtes distinctes donnent deux couples différents avec $i\leqslant j$.
+32 monotone ¦ L'espérance est croissante ¦ Si $Y\leqslant Z$, alors $\mathbb E(Y)\leqslant\mathbb E(Z)$.
+36 continuite ¦ $f$ est continue sur $[-3,3]$ ¦ C'est l'énoncé : $f$ est continue sur $\mathbb R$.
+37 convergente ¦ $\sum|x_k|\,\mathbb P(X = x_k)$ converge ¦ C'est la définition de « $X$ a une espérance finie ».
+43 symetrique ¦ Les deux matrices sont symétriques ¦ $X_{ij} = X_{ji}$ (énoncé). // $\widehat X_{ij}(C)$ se calcule à partir de $X_{ij}$, donc $\widehat X_{ij}(C) = \widehat X_{ji}(C)$.
+45 independantes ¦ Les $\widehat X_{ij}(C)$ sont indépendantes pour $i\leqslant j$ ¦ C'est la question 38 : chacune est une fonction de $X_{ij}$ seulement.
+45 majoree ¦ Les $\widehat X_{ij}(C)$ sont bornées par $4C$ ¦ C'est la question 38, car $C\geqslant C_0$.
+45 lipschitzienne ¦ $f$ est lipschitzienne ¦ C'est l'énoncé de IV.B : $f$ est $K$-lipschitzienne.
+45 continuite ¦ $f$ est continue ¦ $|f(x)-f(y)|\leqslant K|x-y|$, donc $f(x)\to f(y)$ quand $x\to y$.
+46 continuite ¦ $f$ est continue ¦ C'est l'énoncé : on veut la loi pour toute fonction continue et bornée.
+46 majoree ¦ $f$ est bornée ¦ C'est l'énoncé : on veut la loi pour toute fonction continue et bornée.
+46 lipschitzienne ¦ $g$ est lipschitzienne ¦ Sur $[-3,3]$, $g = P$ et $P'$ est bornée : c'est l'inégalité des accroissements finis. // En dehors, $g$ est constante, et les valeurs se raccordent en $\pm3$.
+47 lipschitzienne ¦ $g$ et $h$ sont lipschitziennes ¦ On l'a montré à l'étape précédente.
+47 majoree ¦ $g$ et $h$ sont bornées ¦ $|g|\leqslant N+1$ et $0\leqslant h\leqslant1$ (étape précédente).
+@ centrale21-m2-p1
+5 continuite ¦ $T_n'$ est continue ¦ C'est un polynôme.
+10 scinde ¦ $R$ est scindé à racines simples ¦ $R = \prod_{k=1}^{2n}(X-\omega_k)$, et les $\omega_k$ sont deux à deux distincts (question 9).
+22 integrable ¦ $|f|$ est intégrable sur $\mathbb R$ ¦ C'est l'énoncé : $f\in L^1(\mathbb R)$.
+22 continuite ¦ $h$ est continue par rapport à chaque variable ¦ $f$ est continue, car $f\in L^1(\mathbb R)$. // $x\mapsto\mathrm e^{-\mathrm ix\xi}$ et $\xi\mapsto\mathrm e^{-\mathrm ix\xi}$ sont continues.
+23 continuite ¦ $f\mapsto\hat f$ est continue ¦ Elle est linéaire, et $\|\hat f\|_\infty\leqslant\|f\|_1$ pour tout $f\in L^1(\mathbb R)$.
+23 application-lineaire ¦ $f\mapsto\hat f$ est linéaire ¦ L'intégrale est linéaire : $\widehat{f+\lambda g} = \hat f+\lambda\hat g$.
+24 continuite ¦ $g$ est continue ¦ $g$ est la composée de $x\mapsto\lambda x$ et de $f$, qui sont continues.
+24 integrable ¦ $f$ est intégrable ¦ C'est l'énoncé : $f\in L^1(\mathbb R)$. // Le changement de variable $u = \lambda x$ montre que $g$ l'est aussi.
+25 continuite ¦ $t\mapsto f(t)g(x-t)$ est continue ¦ $f\in L^1(\mathbb R)$ et $g\in L^\infty(\mathbb R)$ : par définition, elles sont continues.
+25 integrable ¦ $t\mapsto f(t)g(x-t)$ est intégrable ¦ Elle est majorée en module par $\|g\|_\infty|f(t)|$. // $f$ est intégrable, car $f\in L^1(\mathbb R)$.
+26 majoree ¦ $f*g$ est bornée ¦ $|(f*g)(x)|\leqslant\|f\|_1\|g\|_\infty$ pour tout $x$, et ce majorant ne dépend pas de $x$.
+27 classe-c ¦ $x\mapsto f(t)g(x-t)$ est de classe $\mathcal C^k$ ¦ $g$ est de classe $\mathcal C^k$ (énoncé), et $f(t)$ est une constante quand $t$ est fixé.
+27 continuite ¦ $t\mapsto f(t)g^{(j)}(x-t)$ est continue ¦ $f$ est continue. // $g^{(j)}$ aussi, car $g$ est de classe $\mathcal C^k$ et $j\leqslant k$.
+27 integrable ¦ $t\mapsto\|g^{(j)}\|_\infty|f(t)|$ est intégrable ¦ $f$ est intégrable, car $f\in L^1(\mathbb R)$. // $\|g^{(j)}\|_\infty$ est une constante, finie car $g^{(j)}$ est bornée.
+30 classe-c ¦ $\varphi$ est de classe $\mathcal C^\infty$ sur $]-\infty,0[$ et sur $]0,+\infty[$ ¦ Sur $]-\infty,0[$, elle est nulle. // Sur $]0,+\infty[$, c'est la composée de $t\mapsto-\frac1t$ et de l'exponentielle.
+30 continuite ¦ $\varphi$ est continue en $0$ ¦ $\varphi(0) = 0$. // $\varphi(t)\to0$ quand $t\to0$, à gauche et à droite.
+30 derivable ¦ $\varphi^{(k)}$ est dérivable en $0$ ¦ Elle est continue sur $\mathbb R$ et dérivable sur $\mathbb R^*$. // Sa dérivée tend vers $0$ en $0$. // C'est le théorème de la limite de la dérivée.
+31 classe-c ¦ $\psi$ est de classe $\mathcal C^\infty$ ¦ $\psi(t) = \varphi(1-t^2)$. // $\varphi$ est de classe $\mathcal C^\infty$ (question 27), et $t\mapsto1-t^2$ est un polynôme.
+32 continuite ¦ $\psi$ est continue ¦ Elle est de classe $\mathcal C^\infty$ (question 28).
+33 classe-c ¦ $h$ est de classe $\mathcal C^\infty$ ¦ $\theta$ est de classe $\mathcal C^\infty$ (question 29), et $A$ et $B$ sont des constantes avec $A\neq B$.
+34 integrable ¦ Les constantes sont intégrables sur $[-2,2]$ ¦ $[-2,2]$ est un segment : toute fonction continue y est intégrable.
+34 continuite ¦ Les fonctions sont continues par rapport à $\xi$ ¦ $\rho$ est de classe $\mathcal C^\infty$ (question 30), et $\xi\mapsto\mathrm e^{\mathrm ix\xi}$ est continue.
+35 continuite ¦ $\rho$ et $\rho'$ sont continues ¦ $\rho$ est de classe $\mathcal C^\infty$ (question 30).
+35 majoree ¦ $x\mapsto x^2r(x)$ est bornée ¦ $|x^2r(x)|\leqslant\frac1{2\pi}\int_{-2}^2|\rho''(\xi)|\,\mathrm d\xi$. // Ce nombre ne dépend pas de $x$.
+36 continuite ¦ $r$ est continue ¦ Elle est de classe $\mathcal C^1$ (question 31).
+37 majoree ¦ $r_\lambda$ est bornée ¦ $r_\lambda(x) = r(\lambda x)$, et $r$ est bornée (question 32).
+37 integrable ¦ $r_\lambda$ est intégrable ¦ $r$ est intégrable (question 32), donc $r_\lambda$ aussi, d'après la question 22.
+38 majoree ¦ $r_\lambda$ et $r_\lambda'$ sont bornées ¦ $r$ est bornée (question 32), et $r'$ aussi (admis dans l'énoncé). // $r_\lambda(x) = r(\lambda x)$ et $r_\lambda'(x) = \lambda r'(\lambda x)$.
+38 classe-c ¦ $r_\lambda$ est de classe $\mathcal C^1$ ¦ $r$ est de classe $\mathcal C^1$ (question 31), et $x\mapsto\lambda x$ aussi.
+38 integrable ¦ $r$ est intégrable ¦ C'est la question 32. // Une constante intégrable sur $\mathbb R$ est nulle.

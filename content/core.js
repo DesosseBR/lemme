@@ -58,9 +58,12 @@ const LEMME = window.LEMME = {
         for (let i = 1; i < ps.length; i++) { const a = Math.max(...ps[i - 1].steps.map(s => parseFloat(s.q) || 0)), b = Math.min(...ps[i].steps.map(s => parseFloat(s.q) || 0)); if (b <= a) restart = true; }
         if (restart && !f.num) { ps = ps.map((e, k) => Object.assign({}, e, { steps: e.steps.map(s => s.q == null ? s : Object.assign({}, s, { q: `${k + 1}.${s.q}` })) })); f = ps[0]; }
       }
-      const pre = (f.enonce.match(/^\s*<p class="pl-pre">[\s\S]*?<\/p>/) || [""])[0];
-      const body = ps.map(e => {
-        let h = e.enonce.replace(/^\s*<p class="pl-pre">[\s\S]*?<\/p>/, "");
+      /* Préambule : le premier bloc, puis les blocs identiques au début de toutes les parties. Il n'est écrit qu'une fois. */
+      let pre = (f.enonce.match(/^\s*<p class="pl-pre">[\s\S]*?<\/p>/) || [""])[0];
+      const reste = ps.map(e => e.enonce.replace(/^\s*<p class="pl-pre">[\s\S]*?<\/p>/, ""));
+      if (pre) for (let m; (m = reste[0].match(/^\s*(?:<p class="pl-pre">[\s\S]*?<\/p>|<div class="pl-pre">[\s\S]*?<\/div>|<figure\b[\s\S]*?<\/figure>)/)) && reste.every(h => h.startsWith(m[0]));) { pre += m[0]; reste.forEach((h, i) => { reste[i] = h.slice(m[0].length); }); }
+      const body = ps.map((e, i) => {
+        let h = reste[i];
         const lab = String(e.part).replace(/\.$/, "");
         const head = `<p class="pl-part"><b>${lab}. ${String(e.title).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</b></p>`;
         if (h.includes(`<p><b>${lab}.</b></p>`)) h = h.replace(`<p><b>${lab}.</b></p>`, head);
