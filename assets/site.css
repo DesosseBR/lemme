@@ -1353,3 +1353,38 @@ body mjx-container mjx-assistive-mml{width:1px!important;height:1px!important;ov
 .ms .fm-r{padding:16px 0}
 .ms table.mtab td,.ms table.mtab th{padding:12px 14px}
 .ms table.mtab{display:block;width:fit-content;max-width:100%;overflow-x:auto}
+
+/* ---------- Volet d'une notion : l'application à l'exercice, puis toutes les utilisations ---------- */
+.drawer h3{font-family:var(--f-read)}
+.drawer .here{margin:34px 0 0;padding:22px 0 0;background:none;border:0;border-top:1px solid var(--ink);border-radius:0}
+.drawer .here > h4,.drawer .us > h4{margin:0 0 4px;font:600 20px/1.3 var(--f-read);color:var(--ink)}
+.ic-t{margin:0 0 18px;color:var(--muted);font:400 15px/1.5 var(--f-display)}
+.ic{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:18px}
+.ic-n{margin:0;padding:5px 0;font:italic 400 15px/1.4 var(--f-read);color:var(--note)}
+.ic-c{min-width:0;padding:0 0 16px 18px;border-left:1.5px solid var(--rule);font:400 17px/1.75 var(--f-read)}
+.ic-c > p{margin:0 0 10px}
+.ic-c > :last-child,.ic-m > :last-child{margin-bottom:0}
+.ic-m{margin-bottom:10px}
+.ic-c mjx-container[display="true"]{margin:10px 0!important}
+.drawer .ic .sbox{margin:2px 0;background:var(--mark);color:var(--on-mark);border:0;padding:10px 16px}
+.drawer .ic .sbox p{margin:0}
+.drawer .ic .here-go{color:var(--ink);font:400 16px/1.5 var(--f-read);padding:4px 0}
+.drawer .ic .here-go::after{content:""}
+.drawer .ic .here-go:hover{color:var(--note);text-decoration:none}
+.drawer .us{margin-top:34px;padding-top:22px;border-top:1px solid var(--ink)}
+.us > h4{margin-bottom:12px!important}
+.us h5{margin:22px 0 4px;font:600 17px var(--f-read);color:var(--ink)}
+.us-s{margin:18px 0 2px;font:italic 400 15px var(--f-read);color:var(--note)}
+.us details{border-bottom:1px solid var(--line)}
+.us summary{position:relative;padding:11px 26px 11px 0;font:400 17px/1.45 var(--f-read);cursor:pointer;list-style:none}
+.us summary::-webkit-details-marker{display:none}
+.us summary::after{content:"";position:absolute;right:6px;top:18px;width:7px;height:7px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.us details[open] summary::after{transform:rotate(225deg);top:21px}
+.us summary:hover{color:var(--note)}
+.us details.on summary{font-weight:600}
+.us details > div{padding:0 0 14px;font:400 16px/1.7 var(--f-read)}
+.us details p{margin:6px 0 0}
+@media (max-width:520px){.ic{display:block}.ic-n{padding:0 0 4px}.ic-c{padding-left:14px;margin-bottom:12px}}
+.drawer .nt-kicker{color:var(--muted)}
+.drawer .ic .sbox p + p{margin-top:6px}
+.drawer .fm{display:inline;border:0;padding:0;margin:0;background:none}

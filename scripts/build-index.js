@@ -29,6 +29,27 @@ for (const f of ORDER) {
   if (patches) L.EXERCISES.forEach(e => { if (f !== "titles" && before.has(e.id) && before.get(e.id) !== JSON.stringify(e)) add(patch, e.id, f); });
 }
 const L = ctx.LEMME;
+/* Notions complétées par content/usages.txt : les nouvelles vont dans NOTIONS, les utilisations dans content/usages.js (chargé au premier clic). */
+const US = {}, gras = s => s.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\(HP\)/g, '<span class="hp">hors programme</span>');
+{
+  let id = null, sens = "";
+  fs.readFileSync(path.join(ROOT, "content/usages.txt"), "utf8").split("\n").forEach((l, i) => {
+    const err = m => { throw new Error(`usages.txt ligne ${i + 1} : ${m}`); };
+    if (!l.trim() || /^# /.test(l)) return;
+    if (l.startsWith("## ")) {
+      const [k, p, t] = l.slice(3).split(" ¦ ").map(x => x.trim()); id = k; sens = ""; US[id] = US[id] || [];
+      if (p) { new RegExp("(?:" + p + ")", "iu"); L.NOTIONS[id] = { p, t: t.replace(" (HP)", ""), b: /\(HP\)/.test(t) ? '<p><span class="hp">hors programme</span></p>' : "" }; } else if (!L.NOTIONS[id]) err("notion inconnue " + id);
+      return;
+    }
+    if (l.startsWith("= ")) { sens = l.slice(2).trim(); return; }
+    if (l.startsWith("T: ")) { new RegExp(l.slice(3)); L.NOTIONS[id].r = l.slice(3).trim(); return; }
+    if (l.startsWith("D: ")) { L.NOTIONS[id].b += `<div class="sbox">$$${l.slice(3).trim()}$$</div>`; return; }
+    const c = l.split(" ¦ "); if (c.length !== 4) err(c.length + " champs");
+    new RegExp(c[3], "i"); if (/[<]/.test(c[1])) err("écrire \\lt");
+    US[id].push([gras(c[0]), c[1].trim(), gras(c[2]), c[3].trim(), sens]);
+  });
+}
+fs.writeFileSync(path.join(ROOT, "content/usages.js"), `/* Généré par scripts/build-index.js à partir de content/usages.txt. */\nLEMME.USAGES = ${JSON.stringify(US)};\n`);
 const A = L.SUBJECTS.find(s => s.id === "annales").years.mp;
 L.EXERCISES.forEach(e => { if (e.__ann && A[e.chap]) { const c = A[e.chap]; e.title = c.titre; e.tt = undefined; if (c.duree) e.time = c.duree; } });
 
@@ -94,6 +115,7 @@ fs.writeFileSync(path.join(ROOT, "content/search.js"), `/* Généré par scripts
 let html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 html = html.replace(/(src|href)="((?:assets|content)\/[a-z0-9-]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"/g, (m, a, f) => `${a}="${f}?v=${hash(path.join(ROOT, f))}"`);
 html = html.replace(/data-search="[^"]*"/, `data-search="content/search.js?v=${hash(path.join(ROOT, "content/search.js"))}"`);
+html = html.replace(/data-usages="[^"]*"/, `data-usages="content/usages.js?v=${hash(path.join(ROOT, "content/usages.js"))}"`);
 fs.writeFileSync(path.join(ROOT, "index.html"), html);
 const dup = [...raps].filter(([, s]) => s.size > 1).length;
-console.log(`${stubs.length} exercices, index ${Math.round(out.length / 1024)} Ko, rappels définis deux fois : ${dup}`);
+console.log(`${Object.keys(L.NOTIONS).length} notions, ${Object.values(US).reduce((a, x) => a + x.length, 0)} utilisations ; ${stubs.length} exercices, index ${Math.round(out.length / 1024)} Ko, rappels définis deux fois : ${dup}`);

@@ -56,7 +56,7 @@ const MT = (() => {
     if (/^[A-Za-z]{1,2}\d+$/.test(core) && !/^Q\d/.test(core)) return true;
     return false;
   };
-  const conv = s => s.replace(SYMRE, m => SYM[m].replace(/^([_^])(-?\w)$/, "$1{$2}")).replace(/\b([A-Za-z]+)\b/g, (m, w) => FN[w] || m).replace(/\^\(([^()]*)\)/g, "^{$1}").replace(/_([A-Za-z0-9])/g, "_{$1}").replace(/\^(-?[A-Za-z0-9]+)/g, "^{$1}").replace(/([_^])\{[^{}]*\}(?:\s*\1\{[^{}]*\})+/g, (m, k) => k + "{" + m.replace(/[_^{}\s]/g, "") + "}");
+  const conv = s => s.replace(SYMRE, m => SYM[m].replace(/^([_^])(-?\w)$/, "$1{$2}")).replace(/\b([A-Za-z]+)\b/g, (m, w) => FN[w] || m).replace(/\\sqrt \(([^()]*)\)/g, "\\sqrt{$1}").replace(/\^\(([^()]*)\)/g, "^{$1}").replace(/_([A-Za-z0-9])/g, "_{$1}").replace(/\^(-?[A-Za-z0-9]+)/g, "^{$1}").replace(/([_^])\{[^{}]*\}(?:\s*\1\{[^{}]*\})+/g, (m, k) => k + "{" + m.replace(/[_^{}\s]/g, "") + "}");
   return function (t) {
     if (!t || t.includes("$")) return null;
     const ws = t.split(/\s+/).filter(Boolean);
@@ -220,6 +220,9 @@ document.addEventListener("click", ev => {
    content/index.js donne la fiche de chaque exercice ; le texte complet arrive quand on ouvre la page. */
 const FILES = window.LEMME.FILES || [], GOT = new Map();
 const loadJs = src => new Promise((ok, ko) => { const x = document.createElement("script"); x.src = src; x.async = false; x.onload = ok; x.onerror = () => { x.remove(); ko(new Error(src)); }; document.head.append(x); });
+/* content/usages.js se charge au premier clic sur une notion. */
+let usP = null;
+const avecUsages = f => (...a) => window.LEMME.USAGES ? f(...a) : (usP = usP || loadJs(document.body.dataset.usages).catch(() => { usP = null; window.LEMME.USAGES = window.LEMME.USAGES || {}; })).then(() => f(...a));
 const missing = ids => [...new Set(ids)].filter(i => GOT.get(i) !== true).sort((a, b) => a - b);
 const loadFiles = ids => Promise.all(missing(ids).map(i => {
   if (!GOT.has(i)) GOT.set(i, loadJs("content/" + FILES[i]).then(() => { GOT.set(i, true); }, er => { GOT.delete(i); throw er; }));
@@ -727,16 +730,19 @@ function openEdge(k) {
   dr.innerHTML = `<button class="iconbtn close" type="button" aria-label="Fermer">${I.close}</button><span class="kicker">${kick} <kbd>${key}</kbd></span><h3 id="dr-t">${h}</h3>${body}`;
   mountDrawer(dr); typeset(dr);
 }
-function openRapList() {
+const openRapList = avecUsages(function () {
   if (!EDGE || $("#drawer")) return;
   const e = EDGE.e, ids = EDGE.ids || [];
+  if (ids.length === 1) return openRappel(ids[0], e.id, null, player ? player.i : -1);
   const rest = [...new Set(e.steps.flatMap(x => x.rappels || []))].filter(r => RAPPELS[r] && !ids.includes(r));
+  const HS = ids.map(id => ici(e, player ? player.i : -1, { r: id, N: notionsDe(RAPPELS[id].t, e) }, null));
   const dr = document.createElement("aside"); dr.className = "drawer raplist"; dr.dataset.kind = "rap"; dr.setAttribute("role", "dialog"); dr.setAttribute("aria-modal", "true"); dr.setAttribute("aria-labelledby", "dr-t");
   dr.innerHTML = `<button class="iconbtn close" type="button" aria-label="Fermer les rappels">${I.close}</button><span class="kicker">Rappels de cours</span><h3 id="dr-t">${ids.length ? "Pour cette étape" : "Dans cet exercice"}</h3>`
-    + ids.map((id, k) => `<section class="rl-item"><h4><span class="rl-n">${k + 1}</span>${esc(RAPPELS[id].t)}</h4><div class="body course">${annotate(RAPPELS[id].b, e, null, true)}</div></section>`).join("")
+    + ids.map((id, k) => `<section class="rl-item"><h4><span class="rl-n">${k + 1}</span>${esc(RAPPELS[id].t)}</h4><div class="body course">${annotate(RAPPELS[id].b, e, null, true)}</div>${HS[k].html}</section>`).join("")
     + (rest.length ? `<div class="rl-more">${ids.length ? `<h4>Ailleurs dans l'exercice</h4>` : ""}<div class="rappels">${rest.map(r => rchip(r, e)).join("")}</div></div>` : "");
-  mountDrawer(dr); typeset(dr);
-}
+  $$(".rl-item", dr).forEach((sec, k) => { if (!HS[k].u) { markUsed(sec, HS[k].ctx, RAPPELS[ids[k]].t, true); posUsed(sec); } });
+  wireHere(dr); mountDrawer(dr); const p = typeset(dr); (p || Promise.resolve()).then(() => fitMath(dr));
+});
 function exercisePage(eid) {
   const e = EXERCISES.find(x => x.id === eid); if (!e) return notFound();
   enrich(e);
@@ -959,7 +965,7 @@ function topQquad(f) {
   }
   out.push(f.slice(a)); return out.map(x => x.trim()).filter(Boolean);
 }
-function markUsed(dr, ctx, own) {
+function markUsed(dr, ctx, own, large) {
   const body = dr && $(".body", dr); if (!body || !ctx) return;
   const C = toks(ctx); if (!C.size) return;
   const O = toks(own || "");
@@ -985,16 +991,25 @@ function markUsed(dr, ctx, own) {
   $$("li", body).forEach(el => { if (!$("li", el) && !el.closest(".sbox")) cands.push({ el, t: el.textContent }); });
   $$("p", body).forEach(el => { if (!$(".fm", el) && !el.closest(".sbox, li") && el.textContent.trim().length > 12) cands.push({ el, t: el.textContent }); });
   for (let i = cands.length - 1; i >= 0; i--) if (cands[i].el.closest("[data-nouse]") || /:\s*$/.test(cands[i].el.tagName === "P" ? cands[i].t : "")) cands.splice(i, 1);
+  if (large && !cands.length && body.textContent.length < 420) { body.classList.add("used"); return; }
+  if (large && cands.length === 1) { cands[0].el.classList.add("used"); return; }
   if (cands.length < 2) return;
   cands.forEach(c => c.T = toks(c.t));
   const df = new Map(); cands.forEach(c => c.T.forEach(t => df.set(t, (df.get(t) || 0) + 1)));
   const n = cands.length;
   cands.forEach(c => { c.s = 0; c.sp = 0; c.T.forEach(t => { if (!C.has(t)) return; const own = O.has(t); c.s += Math.log((n + 1) / df.get(t)) * (own ? .4 : t.startsWith("w:") ? 1 : 1.4); if (!own && df.get(t) === 1) c.sp++; }); });
+  const fml = [...new Set(cands.map(c => c.el).filter(x => x.matches(".sbox, .fm")))];
+  if (large && fml.length) cands.forEach(c => { if (c.el.tagName === "P") c.s *= .5; });
   const order = [...cands].sort((x, y) => y.s - x.s);
   const best = order[0], second = order.find(c => c.el !== best.el || c.k !== best.k);
-  if (best.s < 2 || !best.sp) return;
-  const tie = second && second.s * 1.3 > best.s;
-  if (tie && !(best.ps && second.el === best.el)) return;
+  const tie = second && second.s * 1.3 > best.s, net = best.s >= 2 && best.sp && (!tie || (best.ps && second.el === best.el));
+  if (!net) {
+    if (!large) return;
+    /* le rappel sert ici à coup sûr : à défaut d'une propriété nette, on prend la formule entière la plus proche du calcul */
+    const S = new Map(); cands.forEach(c => { const o = S.get(c.el) || 0; S.set(c.el, o + c.s + (c.el.matches(".sbox, .fm") && !o ? 1 : 0)); });
+    const t = [...S].sort((x, y) => y[1] - x[1])[0]; if (t[1] >= 1.2 || fml.length === 1) (t[1] >= 1.2 ? t[0] : fml[0]).classList.add("used");
+    return;
+  }
   let target = best.el;
   if (best.ps && !tie) {
     const fr = document.createDocumentFragment(); let hit = null;
@@ -1003,35 +1018,127 @@ function markUsed(dr, ctx, own) {
   }
   target.classList.add("used");
 }
+/* Aucune utilisation du cours ne se dégage : la propriété repérée dans le rappel passe dans « On utilise ». */
+function posUsed(dr) {
+  const el = $(".body .used, .body.used", dr), h = $(".here", dr); if (!el || !h) return;
+  const c = el.cloneNode(true); c.classList.remove("used"); $$(".used", c).forEach(x => x.classList.remove("used"));
+  const b = document.createElement("div"); b.className = "ic"; b.innerHTML = `<p class="ic-n">On utilise</p><div class="ic-c"><p></p></div>`;
+  $("p + div > p", b).innerHTML = c.innerHTML; const f = $(".ic", h); if (f) h.insertBefore(b, f); else h.appendChild(b);
+  el.classList.remove("used");
+}
 function revealUsed(dr) {
   const u = dr && $(".used", dr); if (!u) return;
   const r = u.getBoundingClientRect(), d = dr.getBoundingClientRect();
   if (r.bottom > d.bottom - 24 || r.top < d.top) dr.scrollTo({ top: dr.scrollTop + r.top - d.top - 120, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
-function openRappel(id, exId, src) {
+/* ---------- Utilisations d'une notion et application à l'exercice ---------- */
+const etapeDe = src => player && src && src.closest && src.closest(".step") ? player.i : -1;
+/* Les notions citées par le titre d'un rappel : « Ouvert, intérieur » renvoie à ouvert et à intérieur. */
+function notionsDe(titre, ex) {
+  const dom = domaine(ex), L = [], t = String(titre || "");
+  for (const n of NOTION_LIST) { if (!notionOk(n.id, dom)) continue; const m = t.match(n.re) || (NOTIONS[n.id].r && t.match(new RegExp(NOTIONS[n.id].r))); if (m) L.push([m.index, -m[0].length, n.id]); }
+  L.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const out = [];
+  L.forEach(([i, l, id]) => { if (!out.some(o => i < o.b && o.a < i - l)) out.push({ a: i, b: i - l, id }); });
+  return out.slice(0, 3).map(o => o.id);
+}
+/* Le corrigé d'une étape, phrase par phrase : [{ html, txt, res }] */
+function lignes(html) {
+  const d = document.createElement("div"); d.innerHTML = html || ""; d.querySelectorAll("figure, svg, button, .fig, .viz, details").forEach(x => x.remove());
+  const L = [], put = (h, t, res) => { if (t.replace(/\s+/g, " ").trim().length > 1) L.push({ html: h, txt: t, res: !!res }); };
+  const phr = el => phrases(el).forEach(a => { const s = document.createElement("div"); s.append(...a.map(n => n.cloneNode(true))); const t = s.textContent, h = s.innerHTML.trim();
+    const pv = L[L.length - 1]; if (pv && !pv.res && (/:\s*$/.test(pv.txt) || /^\s*(\$\$|[a-zàâéèêîô])/.test(t))) { pv.html += " " + h; pv.txt += " " + t; } else put(h, t); });
+  const rec = el => { let run = [];
+    const flush = () => { if (run.length) { const p = document.createElement("p"); p.append(...run); if (p.textContent.trim()) phr(p); run = []; } };
+    [...el.childNodes].forEach(n => {
+      if (n.nodeType === 3 || (n.nodeType === 1 && /^(B|I|EM|SPAN|SUP|SUB|A|BR|STRONG|CODE)$/.test(n.tagName))) { run.push(n); return; }
+      if (n.nodeType !== 1) return; flush();
+      if (n.classList.contains("sbox")) put(n.innerHTML, n.textContent, true); else if (n.tagName === "P" || n.tagName === "LI") phr(n);
+      else if (/^(TABLE|PRE)$/.test(n.tagName)) put(n.outerHTML, n.textContent); else rec(n);
+    }); flush(); };
+  rec(d); return L;
+}
+const DONC = /(?:^|[\s,;:(])(?:donc|d'où|ainsi|alors|par conséquent|on obtient|on en déduit|finalement|c'est-à-dire|soit)(?=[\s,:$])/i;
+/* Le passage du corrigé où la notion sert : les hypothèses, le calcul, le résultat. */
+function passage(L, score) {
+  if (!L.length) return null;
+  const fin = L.map(x => x.res).lastIndexOf(true);
+  /* une remarque, ou ce qui suit le dernier résultat, n'est pas le calcul */
+  const R0 = L.map((x, i) => score(x) - (fin >= 0 && i > fin ? 4 : 0) - (/^\s*(?:remarque|commentaire|vérification|attention)\b/i.test(x.txt) ? 4 : 0)); let a0 = 0; R0.forEach((v, i) => { if (v > R0[a0]) a0 = i; });
+  /* on reste entre deux résultats encadrés : ce qui suit un résultat est une autre idée */
+  /* de même entre deux intertitres « Étape 3 : … » du corrigé */
+  const tit = x => /^\s*(?:Étape|Cas|Partie|Sens)\s*(?:\d|[a-z]\b|direct|réciproque)/i.test(x.txt) || /^\s*<(?:b|strong)>(?:Étape|Conclusion|Existence|Unicité|Réciproque)/i.test(x.html);
+  let d = a0, f = a0; while (d > 0 && !L[d - 1].res && !tit(L[d])) d--; while (f < L.length - 1 && !L[f].res && !tit(L[f + 1])) f++;
+  if (L[a0].res && d === a0 && d > 0) { d--; while (d > 0 && !L[d - 1].res && !tit(L[d])) d--; }
+  L = L.slice(d, f + 1); let a = a0 - d;
+  let i = a, j = a;
+  if (L.filter(x => !x.res).length <= 6) { i = 0; j = L.length - 1; }
+  else {
+    const lie = x => /^\s*(?:donc|d'où|ainsi|alors|or|mais|et|puis|de plus|cette?|ces|il|elle|on en)\b/i.test(x.txt);
+    while (i > 0 && a - i < 2 && !L[i - 1].res && (lie(L[i]) || a - i < 1)) i--;
+    while (j < L.length - 1 && j - i < 5 && !(j > a && (L[j].res || DONC.test(L[j].txt)))) j++;
+  }
+  let P = L.slice(i, j + 1), res = P.filter(x => x.res).pop() || null;
+  if (!res && j + 1 < L.length && L[j + 1].res) res = L[j + 1];
+  P = P.filter(x => !x.res);
+  if (!res && P.length > 1 && DONC.test(P[P.length - 1].txt)) res = P.pop();
+  /* « Aucune boule ne convient : » introduit le résultat, on les garde ensemble */
+  const der = P[P.length - 1]; if (res && P.length > 1 && /:\s*$/.test(der.txt)) { P.pop(); res = { ...res, html: `<p>${der.html}</p>${res.html}` }; }
+  return { P, res };
+}
+/* Laquelle des utilisations du cours sert ici ? Aucune réponse si rien n'est clair. */
+function choisir(N, titre, pass, tout, clic) {
+  const U = window.LEMME.USAGES || {}; let best = null, sec = 0; const C = toks(pass);
+  N.forEach((id, n) => (U[id] || []).forEach((u, k) => {
+    const nb = t => { if (u[3] === ".") return 0; const g = new RegExp(u[3], "gi"), S = new Set(); let m, z = 0; while ((m = g.exec(t)) && z++ < 60) { if (!m[0]) { g.lastIndex++; continue; } S.add(m[0].toLowerCase()); } return S.size; };
+    const neg = /n'est pas|ne l'est pas|que non|pas ouvert|pas fermé|pas compact|non |ne sont pas|n'en est pas/i.test(u[0]);
+    if (neg && !/(?:n'est|ne sont|n'en est) pas|\bnon\b|contradiction|\\not|\\neq|échoue|faux|diverge/i.test(clic ? pass : titre + " " + pass)) return;
+    const nie = !neg && /^Montrer (?:que|qu'|la|une)/i.test(u[0]) && /n'est pas|ne sont pas|n'est ni|pas (?:ouvert|fermé|compact|continu)/i.test(titre);
+    const a = Math.min(2, nb(titre)), b = Math.min(3, nb(pass)), c = b ? 0 : Math.min(2, nb(tout));
+    let s = a * (clic ? .8 : 1.7) + b * 1.25 + c * .3 + (u[3] === "." ? 1.4 : 0) + (neg && (a || b) ? 1.5 : 0) - (nie ? 3 : 0);
+    const T = toks(u[0] + " " + u[1]); let h = 0; T.forEach(t => { if (C.has(t)) h += t.startsWith("w:") ? .55 : .75; }); s += Math.min(2.6, h) - n * .5 - k * .01;
+    if (!best || s > best.s) { sec = best ? best.s : 0; best = { s, id, k, u }; } else if (s > sec) sec = s;
+  }));
+  return best && best.s >= 3 && best.s - sec >= .45 ? best : null;
+}
+const nomEtape = (ex, k) => { const st = ex.steps[k], pos = ex.qnav ? qpos(ex, k) : null; return `${st.q ? `Question ${st.q}` : `Étape ${k + 1}`}${pos && pos[1] > 1 ? `, étape ${pos[0]}` : ""}`; };
+/* « Dans cet exercice » : ce qu'on utilise, le calcul avec les objets de l'exercice, ce qu'on obtient. */
+function ici(ex, k, { r, n, N }, src) {
+  const vide = { html: "", u: null, ctx: "" };
+  if (!ex || !ex.steps || ex.lite) return vide;
+  const res = N.map(id => NOTION_LIST.find(x => x.id === id)).filter(Boolean), mot = t => res.reduce((a, x) => a + (x.re.test(t) ? 1 : 0), 0);
+  const plain = st => String(st.b || "").replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, " ").replace(/<[^>]+>/g, " ");
+  const sert = ex.steps.map((st, i) => (r ? (st.rappels || []).includes(r) : mot(plain(st) + " " + st.t) > 0) ? i : -1).filter(i => i >= 0);
+  const RT = r ? toks(RAPPELS[r].t + " " + RAPPELS[r].b) : new Set(), CT = src && src.closest ? toks(texOf(src.closest("li, p, td, .sbox, .fm") || src.parentElement)) : new Set();
+  const note = (st, proche) => x => { const T = toks(x.txt); let s = mot(x.txt.replace(/\$[^$]*\$/g, " ")) * 3; T.forEach(t => { if (RT.has(t)) s += t.startsWith("w:") ? .7 : 1; if (proche && CT.has(t)) s += .6; }); return s - (x.res ? 1 : 0); };
+  if (!(k >= 0 && ex.steps[k])) { let b = -1; sert.forEach(i => { const m = Math.max(0, ...lignes(ex.steps[i].b).map(note(ex.steps[i]))); if (m > b) { b = m; k = i; } }); }
+  if (!(k >= 0)) return vide;
+  const st = ex.steps[k], p = passage(lignes(st.b), note(st, true)); if (!p) return vide;
+  const pass = p.P.map(x => x.txt).join(" ") + " " + (p.res ? p.res.txt : ""), b = choisir(N, st.t, pass, st.b, !r && etapeDe(src) >= 0), mots = r && ex.ctx && ex.ctx[r];
+  const L = (note, corps, c) => `<div class="ic${c || ""}"><p class="ic-n">${note}</p><div class="ic-c">${corps}</div></div>`;
+  const aut = sert.filter(i => i !== k).slice(0, 5);
+  const html = `<section class="here"><h4>Dans cet exercice</h4><p class="ic-t">${nomEtape(ex, k)} : ${stt(st.t)}</p>
+    ${b ? L("On utilise", `<p><b>${b.u[0]}</b></p>$$${b.u[1]}$$`) : ""}
+    ${mots || p.P.length ? L("Ici", (mots ? `<div class="ic-m">${mots}</div>` : "") + p.P.map(x => `<p>${x.html.replace(/(\$[^$]+\$)([.,])/g, "$1\u2060$2")}</p>`).join("")) : ""}
+    ${p.res ? L("On obtient", `<div class="sbox">${p.res.html}</div>`) : ""}
+    ${aut.length ? L("Sert aussi", aut.map(i => `<button type="button" class="here-go" data-go-step="${i}">${nomEtape(ex, i)} : ${stt(ex.steps[i].t)}</button>`).join("")) : ""}</section>`;
+  return { html, u: b, ctx: pass };
+}
+/* Toutes les façons de se servir de la notion, rangées par sens. */
+function usages(N, u) {
+  const U = window.LEMME.USAGES || {}, L = N.filter(id => (U[id] || []).length); if (!L.length) return "";
+  return `<section class="us"><h4>${L.length > 1 || U[L[0]].length > 1 ? "Toutes les façons de s'en servir" : "Comment s'en servir"}</h4>${L.map(id => { let s = ""; return (L.length > 1 ? `<h5>${esc(NOTIONS[id].t)}</h5>` : "") + U[id].map((x, k) => { const t = x[4] !== s ? (s = x[4], `<p class="us-s">${x[4]}</p>`) : ""; return `${t}<details${u && u.id === id && u.k === k ? ' class="on"' : ""}><summary>${x[0]}</summary><div>$$${x[1]}$$<p>${x[2]}</p></div></details>`; }).join(""); }).join("")}</section>`;
+}
+const openRappel = avecUsages(function (id, exId, src, etape) {
   const r = RAPPELS[id]; if (!r) return;
   const ex = exId && EXERCISES.find(x => x.id === exId);
-  const here = ex && ex.ctx && ex.ctx[id];
-  const links = stepLinks(ex, st => (st.rappels || []).includes(id), "Utilisé dans le corrigé");
   const dr = document.createElement("aside"); dr.className = "drawer"; dr.setAttribute("role", "dialog"); dr.setAttribute("aria-modal", "true"); dr.setAttribute("aria-labelledby", "dr-t");
-  dr.innerHTML = `<button class="iconbtn close" type="button" aria-label="Fermer le rappel">${I.close}</button><span class="kicker">Rappel de cours</span><h3 id="dr-t">${esc(r.t)}</h3><div class="body course">${annotate(r.b, ex || null, null, true)}</div>${here || links ? `<div class="here"><h4>Dans cet exercice</h4>${here ? `<div class="body course">${annotate(here, ex, null, true)}</div>` : ""}<div class="hq-slot"></div>${links}</div>` : ""}`;
-  const stp = src && !src.closest(".drawer") && src.closest(".step");
-  const res = stp && ($$(".prose .sbox", stp)[0] || $(".prose > p", stp) || $(".prose", stp));
-  const slot = $(".hq-slot", dr);
-  if (slot) { if (res) { const w = document.createElement("div"); w.innerHTML = `<p class="here-lab">À cette étape</p>`; const q = document.createElement("div"); q.className = "here-quote"; const c = res.cloneNode(true); c.querySelectorAll("button, figure").forEach(x => x.remove()); q.appendChild(c); w.appendChild(q); slot.replaceWith(w); } else slot.remove(); }
-  /* ce qui sert vraiment : le lien écrit dans l'exercice, sinon les étapes qui citent ce rappel */
-  let ctx = here || "";
-  if (ex && ex.steps) {
-    const sts = ex.steps.filter(st => (st.rappels || []).includes(id));
-    const cur = stp && player && ex.steps[player.i !== undefined ? player.i : -1];
-    ctx += " " + (cur && sts.includes(cur) ? cur.b : sts.map(st => st.b).join(" "));
-  }
-  if (!ctx.trim() && src && src.closest(".drawer")) ctx = texOf(src.closest("li, p, .sbox, .fm") || src.parentElement);
-  markUsed(dr, ctx, r.t);
-  wireHere(dr);
+  const N = notionsDe(r.t, ex), k = etape >= 0 ? etape : etapeDe(src), H = ici(ex, k, { r: id, N }, src);
+  dr.innerHTML = `<button class="iconbtn close" type="button" aria-label="Fermer le rappel">${I.close}</button><span class="kicker">Rappel de cours</span><h3 id="dr-t">${esc(r.t)}</h3><div class="body course">${annotate(r.b, ex || null, null, true)}</div>${H.html}${usages(N, H.u)}`;
+  if (!H.u) markUsed(dr, H.ctx || (src && src.closest(".drawer") ? texOf(src.closest("li, p, .sbox, .fm") || src.parentElement) : ""), r.t, !!H.html);
+  posUsed(dr); wireHere(dr);
   mountDrawer(dr);
-  const p = typeset(dr); (p || Promise.resolve()).then(() => revealUsed(dr));
-}
+  const p = typeset(dr); (p || Promise.resolve()).then(() => { fitMath(dr); revealUsed(dr); });
+});
 document.addEventListener("click", e => {
   const jp = e.target.closest("[data-jump]");
   if (jp) { try { sessionStorage.setItem("lemme-resume", jp.dataset.jump); sessionStorage.setItem("lemme-jump", "1"); } catch (_) {} DS.set("lemme-last", { id: jp.dataset.jump, i: +jp.dataset.jumpi }); }
@@ -1247,6 +1354,14 @@ function stmtList(h) {
   return n >= 2 ? out : h;
 }
 window.__lemmeAerate = aerate; window.__lemmeTexOf = el => texOf(el);
+/* Matière d'un exercice : dans une épreuve de physique, de chimie ou de SI, « base », « équivalence » ou « degré » n'ont pas leur sens mathématique. */
+const OUTILS = new Set("edl eq-caracteristique variation-constantes dl gradient primitive ipp chvar periodique systeme taylor".split(" "));
+function domaine(ex) {
+  if (!ex) return "maths"; let s = ex.subj;
+  if (s === "annales") { const c = ANN()[ex.chap], n = norm((c && c.epreuve) || ""); return /math/.test(n) ? "maths" : /physique/.test(n) ? "phys" : /anglais|info/.test(n) ? "aucun" : "autre"; }
+  return s === "physique" ? "phys" : s === "chimie" || s === "si" ? "autre" : s === "anglais" || s === "info" ? "aucun" : "maths";
+}
+const notionOk = (id, dom) => dom === "maths" ? NOTIONS[id].d !== "phys" : dom === "phys" ? NOTIONS[id].d === "phys" || OUTILS.has(id) : dom === "autre" ? OUTILS.has(id) : false;
 /* Souligne la première apparition de chaque notion dans un bloc HTML, hors formules, code et mots déjà expliqués. */
 function annotate(html, ex, used, strong) {
   html = aerate(html, strong);
@@ -1254,8 +1369,8 @@ function annotate(html, ex, used, strong) {
   used = used || new Set();
   const skip = new Set((ex && ex.noNotions) || []);
   /* Les notions de physique (d: "phys") ne servent qu'en physique, et inversement. */
-  const phys = !!ex && ex.subj === "physique";
-  for (const id in NOTIONS) if ((NOTIONS[id].d === "phys") !== phys) skip.add(id);
+  const dom = domaine(ex);
+  for (const id in NOTIONS) if (!notionOk(id, dom)) skip.add(id);
   const parts = html.split(/(\$\$[\s\S]*?\$\$|\$[^$]*?\$|<[^>]+>)/);
   let block = 0, out = "";
   for (const part of parts) {
@@ -1282,26 +1397,19 @@ function stepLinks(ex, pred, label) {
 function wireHere(dr) {
   $$("[data-go-step]", dr).forEach(b => b.addEventListener("click", () => { const k = +b.dataset.goStep; closeRappel(true); if (player && player.go) player.go(k); }));
 }
-function openNotion(id, src) {
+const openNotion = avecUsages(function (id, src) {
   const n = NOTIONS[id]; if (!n) return;
   closeTip();
-  const ex = curEx();
+  const ex = curEx(), N = [id], H = src && src.closest(".drawer .us, .drawer .body") ? { html: "", u: null, ctx: "" } : ici(ex, etapeDe(src), { n: id, N }, src);
   const dr = document.createElement("aside"); dr.className = "drawer"; dr.setAttribute("role", "dialog"); dr.setAttribute("aria-modal", "true"); dr.setAttribute("aria-labelledby", "dr-t");
-  dr.innerHTML = `<button class="iconbtn close" type="button" aria-label="Fermer la notion">${I.close}</button><span class="kicker nt-kicker">Notion de cours</span><h3 id="dr-t">${esc(n.t)}</h3><div class="body notion-body course">${annotate(n.b, ex, new Set([id]), true)}</div>`;
-  /* contexte : la phrase où le mot est souligné, et la formule qui la suit */
-  if (src && src.closest) {
-    const blk = src.closest("li, p, td, .sbox, .fm") || src.parentElement;
-    let ctx = texOf(blk);
-    let nx = blk && blk.nextElementSibling;
-    if (nx && !/^(H\d|DETAILS)$/.test(nx.tagName)) ctx += " " + texOf(nx);
-    const sn = src.closest(".sn"); if (sn) ctx = texOf(sn) + " " + texOf(sn.nextElementSibling) + " " + ctx;
-    markUsed(dr, ctx, n.t + " " + src.textContent);
-  }
+  dr.innerHTML = `<button class="iconbtn close" type="button" aria-label="Fermer la notion">${I.close}</button><span class="kicker nt-kicker">Notion de cours</span><h3 id="dr-t">${esc(n.t)}</h3><div class="body notion-body course">${annotate(n.b, ex, new Set([id]), true)}</div>${H.html}${usages(N, H.u)}`;
+  if (!H.u && src && src.closest) { const blk = src.closest("li, p, td, .sbox, .fm") || src.parentElement; markUsed(dr, texOf(blk) + " " + H.ctx, n.t + " " + src.textContent, !!H.html); }
+  posUsed(dr); wireHere(dr);
   mountDrawer(dr);
-  const p = typeset(dr); (p || Promise.resolve()).then(() => revealUsed(dr));
-}
+  const p = typeset(dr); (p || Promise.resolve()).then(() => { fitMath(dr); revealUsed(dr); });
+});
 document.addEventListener("click", e => { const n = e.target.closest("[data-n]"); if (n) { e.stopPropagation(); openNotion(n.dataset.n, n); } });
-document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-n]")) { e.preventDefault(); openNotion(e.target.dataset.n); } });
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-n]")) { e.preventDefault(); openNotion(e.target.dataset.n, e.target); } });
 
 /* ---------- Infobulles de l'énoncé ---------- */
 let tipFor = null;
@@ -1933,7 +2041,8 @@ function exBlocks(app) {
 }
 /* Un paragraphe trop serré est rouvert : « 1. … 2. … 3. … » devient une liste, « Mot : … Mot : … » aussi,
    et un long bloc est coupé en paragraphes, toujours entre deux phrases, jamais au milieu. */
-function aerer(p) {
+const txtDe = a => a.map(n => n.textContent).join("");
+function phrases(p) {
   const at = [];
   p.childNodes.forEach(n => {
     if (n.nodeType === 1) { at.push(n); return; } if (n.nodeType !== 3) return;
@@ -1943,10 +2052,16 @@ function aerer(p) {
     });
   });
   const S = []; let cur = [];
-  const txt = a => a.map(n => n.textContent).join(""), vis = t => t.replace(/\\(?:frac|operatorname|mathbb|mathcal|text|left|right|c[A-Z])/g, "").replace(/\\[a-zA-Z]+/g, "x").replace(/[{}$^_\s&]/g, "").length;
+  const txt = txtDe;
+  VIS = t => t.replace(/\\(?:frac|operatorname|mathbb|mathcal|text|left|right|c[A-Z])/g, "").replace(/\\[a-zA-Z]+/g, "x").replace(/[{}$^_\s&]/g, "").length;
   at.forEach((n, i) => { cur.push(n); const nx = at[i + 1], t = txt(cur).trimEnd();
     if (nx && /[.!?…][»)]?$/.test(t) && !/^\s*\d+\.$/.test(t) && !/(?:cf|ex|resp|p)\.$/.test(t) && !/^[a-zàâéèêîô,;:]/.test(at.slice(i + 1).map(z => z.textContent).join("").trimStart()) && (nx.nodeType === 1 || /^\s/.test(nx.textContent) || /\s$/.test(n.textContent))) { S.push(cur); cur = []; } });
   if (cur.length && txt(cur).trim()) S.push(cur); else if (cur.length && S.length) S[S.length - 1].push(...cur);
+  return S;
+}
+let VIS = null;
+function aerer(p) {
+  const S = phrases(p), txt = txtDe, vis = VIS;
   if (S.length < 2) return;
   const first = a => a.find(n => n.nodeType === 1 || n.textContent.trim()), gras = a => { const f = first(a); return f && f.nodeType === 1 && f.tagName === "B" ? f : null; };
   const num = a => { const b = gras(a), m = b && b.textContent.match(/^\s*(\d+)\s*[.)]/); return m ? +m[1] : 0; };
