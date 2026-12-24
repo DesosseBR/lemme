@@ -480,3 +480,71 @@
 30 continuite ¦ $F:x\mapsto\int_u^xf(t)\,dt$ est continue ¦ $f$ est bornée sur tout segment, disons par $M$. // Alors $|F(x)-F(y)|\leqslant M|x-y|$, donc $F(y)\to F(x)$ quand $y\to x$.
 36 independantes ¦ Les $-X_i$ sont indépendantes ¦ Chaque $-X_i$ ne dépend que de $X_i$, et les $X_i$ sont indépendantes. // $-X_i$ vaut aussi $-1$ ou $1$ avec probabilité $\frac12$ : même loi.
 38 independantes ¦ Les $X_i$ sont indépendantes ¦ C'est l'énoncé : la suite $(X_i)$ est formée de variables mutuellement indépendantes.
+@ centrale22-m1-p1
+1 inversible ¦ $M$ est inversible ¦ C'est l'énoncé : $M\in GL_n(\mathbb R)$. // Donc $MX = 0$ seulement si $X = 0$.
+4 sous-espace ¦ $F^\omega$ est un sous-espace vectoriel ¦ Il contient $0_E$. // Il est stable par combinaison linéaire, car $\omega$ est linéaire par rapport à la première variable.
+5 produit-scalaire ¦ $\omega$ n'est pas un produit scalaire ¦ $\omega$ est antisymétrique, donc $\omega(x,x) = 0$ pour tout $x$. // Pour un produit scalaire, $\langle x,x\rangle\gt0$ dès que $x\neq0$.
+6 dimension ¦ $\dim\mathcal L(E,\mathbb R) = \dim E$ ¦ En général, $\dim\mathcal L(E,F) = \dim E\times\dim F$. // Ici $F = \mathbb R$, de dimension $1$.
+6 bijective ¦ $d_\omega$ est bijective ¦ Elle est linéaire et injective. // $E$ et $\mathcal L(E,\mathbb R)$ ont la même dimension finie.
+6 isomorphisme ¦ $d_\omega$ est un isomorphisme ¦ Elle est linéaire. // Son noyau est $\{0_E\}$, donc elle est injective. // $\dim\mathcal L(E,\mathbb R) = \dim E$ : injectif donne bijectif.
+7 dimension ¦ $E$ est de dimension finie ¦ C'est l'énoncé. // En dimension finie, tout sous-espace a un supplémentaire : on complète une base de $F$ en une base de $E$.
+7 surjective ¦ $r_F$ est surjective ¦ On a pris $g\in\mathcal L(F,\mathbb R)$ quelconque. // On a construit $\ell\in\mathcal L(E,\mathbb R)$ telle que $r_F(\ell) = g$.
+8 surjective ¦ $r_F\circ d_\omega$ est surjective ¦ $d_\omega$ est bijective (question 6) et $r_F$ est surjective (question 7). // La composée de deux applications surjectives est surjective.
+12 inversible ¦ $\Omega$ est inversible ¦ C'est la question 11 : si $\Omega X = 0$, alors $X = 0$, car $\omega$ est non dégénérée.
+13 bijective ¦ $j$ est bijectif ¦ $J\cdot(-J) = I_n$, donc $J$ est inversible, d'inverse $-J$.
+16 inversible ¦ $J$ est inversible ¦ $J^2 = -I_n$ (question 13), donc $J^{-1} = -J$.
+16 sous-groupe ¦ $\operatorname{Sp}_n(\mathbb R)$ est un sous-groupe de $GL_n(\mathbb R)$ ¦ Il est inclus dans $GL_n(\mathbb R)$ et contient $I_n$. // Il est stable par produit. // Il est stable par inverse.
+22 majoree ¦ $O_n(\mathbb R)$ est bornée ¦ Les colonnes de $M$ sont de norme $1$. // Donc tous les coefficients de $M$ sont dans $[-1,1]$.
+22 dimension ¦ $\mathcal M_n(\mathbb R)$ est de dimension finie ¦ Sa dimension est $n^2$.
+22 compact ¦ $\operatorname{OSp}_n(\mathbb R)$ est compact ¦ Il est fermé : c'est l'intersection de deux images réciproques de fermés par des applications continues. // Il est borné : ses coefficients sont dans $[-1,1]$. // On est en dimension finie.
+23 orthogonal ¦ $M$ est orthogonale ¦ $M\in\operatorname{OSp}_n(\mathbb R) = \operatorname{Sp}_n(\mathbb R)\cap O_n(\mathbb R)$.
+24 orthogonal ¦ $M$ est orthogonale ¦ $M\in\operatorname{OSp}_n(\mathbb R)$, qui est inclus dans $O_n(\mathbb R)$. // $M^\top M = I_n$ donne $\det(M)^2 = 1$.
+25 symetrique ¦ $S$ est symétrique réelle ¦ C'est l'énoncé : $S\in\mathcal S_n(\mathbb R)$.
+26 groupe ¦ $\operatorname{Sp}_n(\mathbb R)$ est un groupe ¦ C'est la question 16 : stable par produit et par inverse.
+28 forme-lineaire ¦ $\ell$ est une forme linéaire ¦ $\omega$ est linéaire par rapport à la seconde variable, et $\ell(x) = \lambda\,\omega(a,x)$ est un réel.
+30 inversible ¦ $\tau_a^\lambda$ est inversible ¦ $\tau_a^{-\lambda}\circ\tau_a^\lambda = \tau_a^0 = \mathrm{id}_E$, d'après la question 28.
+39 base ¦ $(e_1,f_1)$ est une base de $P$ ¦ $P = \operatorname{Vect}(e_1,f_1)$, donc elle est génératrice. // $f_1$ n'est pas colinéaire à $e_1$ (question 34), donc elle est libre.
+39 stable ¦ $P$ est stable par $v$ ¦ Si $x\in P$, alors $v(x) = x\in P$.
+40 endomorphisme ¦ $v$ est un endomorphisme symplectique ¦ $u$ est symplectique. // $\delta$ est une composée de transvections symplectiques, donc elle conserve $\omega$. // La composée $\delta\circ u$ conserve donc aussi $\omega$.
+40 stable ¦ $P^\omega$ est stable par $v$ ¦ On a pris $x\in P^\omega$ et montré que $\omega(v(x),y) = 0$ pour tout $y\in P$. // Donc $v(x)\in P^\omega$.
+41 antisymetrique ¦ $\omega_{P^\omega}$ est antisymétrique ¦ $\omega$ est antisymétrique sur $E$, donc aussi sur $P^\omega$.
+41 dimension ¦ $\dim P^\omega = n-2$ ¦ D'après la question 8, $\dim P^\omega = \dim E-\dim P$. // $\dim P = 2$, car $(e_1,f_1)$ est une base de $P$.
+44 continuite ¦ $\gamma$ est continue ¦ Les coefficients de chaque $M_i(t)$ sont des fonctions affines de $t$. // Ceux du produit sont donc des polynômes en $t$.
+44 groupe ¦ $\operatorname{Sp}_n(\mathbb R)$ est un groupe ¦ C'est la question 16. // Un produit de matrices symplectiques est donc symplectique.
+44 connexe-arcs ¦ $\operatorname{Sp}_n(\mathbb R)$ est connexe par arcs ¦ Toute $M\in\operatorname{Sp}_n(\mathbb R)$ est reliée à $I_n$ par le chemin $\gamma$. // $\gamma$ est continu et reste dans $\operatorname{Sp}_n(\mathbb R)$. // Pour relier $M$ à $N$, on passe par $I_n$.
+50 orthogonal ¦ $J$ est orthogonale ¦ $J^\top = -J$ et $J^2 = -I_n$, donc $J^\top J = I_n$.
+51 inversible ¦ $M^\top$ est inversible ¦ $M\in\operatorname{Sp}_n(\mathbb R)\subset GL_n(\mathbb R)$ (question 16), et la transposée d'une matrice inversible est inversible.
+@ centrale22-m2-p1
+2 classe-c ¦ $f'$ est de classe $\mathcal C^1$ ¦ $f$ est de classe $\mathcal C^2$ : c'est l'énoncé.
+5 dimension ¦ $\dim\mathbb R_{K-1}[X] = K$ ¦ $(1,X,\dots,X^{K-1})$ est une base de $K$ éléments.
+5 bijective ¦ $\Psi$ est bijective ¦ Elle est linéaire et injective. // $\mathbb R_{K-1}[X]$ et $\mathbb R^K$ ont la même dimension $K$.
+5 isomorphisme ¦ $\Psi$ est un isomorphisme ¦ Elle est linéaire. // Elle est injective : un polynôme non nul de degré au plus $K-1$ n'a pas $K$ racines. // Les deux espaces ont la même dimension $K$.
+7 classe-c ¦ $g = f-P$ est de classe $\mathcal C^K$ ¦ $f$ est de classe $\mathcal C^K$ (énoncé), et un polynôme est de classe $\mathcal C^\infty$.
+7 incompatibles ¦ Les intervalles $]y_i,y_{i+1}[$ sont disjoints ¦ $y_1\lt y_2\lt\dots\lt y_{K-k}$ : chaque intervalle finit là où le suivant commence.
+10 cv-normale ¦ $\sum f_n^{(k)}$ converge normalement sur $[0,1]$ ¦ $\|f_n^{(k)}\|_\infty$ est majorée par le terme général d'une série convergente. // Donc $\sum\|f_n^{(k)}\|_\infty$ converge.
+11 bijective ¦ $\sigma$ est une bijection de $[0,1]$ sur $[a,b]$ ¦ $\sigma$ est affine, de pente $b-a\gt0$. // $\sigma(0) = a$ et $\sigma(1) = b$.
+11 cv-normale ¦ $\sum f_n^{(k)}$ converge normalement sur $[a,b]$ ¦ $\sup_{[a,b]}|f_n^{(k)}| = \frac{\|g_n^{(k)}\|_\infty}{(b-a)^k}$. // Et $\sum\|g_n^{(k)}\|_\infty$ converge, d'après la question 11.
+11 cv-absolue ¦ $\sum g_n(y_\ell)$ converge absolument ¦ $g_n(y_\ell) = f_n(\sigma(y_\ell)) = f_n(x_\ell)$. // $\sum f_n(x_\ell)$ converge absolument : c'est (H2).
+14 cv-normale ¦ $\sum f_n''$ converge normalement sur $[a,b]$ ¦ $\sup_{[a,b]}|f_n''|\leqslant(2^{-a^2})^n$. // C'est une série géométrique de raison $2^{-a^2}\lt1$, car $a\gt0$.
+14 convergente ¦ $\sum(2^{-a^2})^n$ converge ¦ C'est une série géométrique. // Sa raison $2^{-a^2}$ est dans $]0,1[$, car $a\gt0$.
+14 cv-absolue ¦ $\sum f_n(1)$ et $\sum f_n(2)$ convergent absolument ¦ Tous leurs termes sont nuls.
+16 classe-c ¦ $G$ est de classe $\mathcal C^2$ sur $[0,1]$ ¦ $F$ est de classe $\mathcal C^2$ sur $]0,+\infty[$ (question 15). // $G$ est la composée de $F$ et de $t\mapsto1+t$.
+17 convergente ¦ $\sum a_n^2$ converge ¦ C'est l'énoncé.
+17 monotone ¦ $\phi$ est strictement croissante ¦ $\phi(j+1)\geqslant\phi(j)+1$, par construction.
+18 independantes ¦ Les $X_n$ sont indépendantes ¦ C'est l'énoncé : les $X_n$ sont mutuellement indépendantes. // Les $a_nX_n$ le sont donc aussi.
+21 incompatibles ¦ Les $A_j\cap B_{j,m}$ sont disjoints deux à deux ¦ Les $B_{j,m}$ sont disjoints deux à deux (question 21). // $A_j\cap B_{j,m}$ est inclus dans $B_{j,m}$.
+22 independantes ¦ Les $X_n$ sont indépendantes ¦ C'est l'énoncé : les $X_n$ sont mutuellement indépendantes. // $\mathbb P(X = e)$ est donc le produit de $r$ facteurs égaux à $\frac12$.
+23 parite ¦ La fonction est paire ¦ $e\mapsto e'$ est une bijection de $E_\alpha$ sur $E_{-\alpha}$. // Donc ces deux ensembles ont le même nombre d'éléments.
+28 cv-absolue ¦ $\sum(S_{\phi(j+1)}-S_{\phi(j)})$ converge absolument ¦ Pour $j\geqslant J$, $|S_{\phi(j+1)}-S_{\phi(j)}|\leqslant2^{-j}$. // $\sum2^{-j}$ converge : série géométrique de raison $\frac12$.
+29 monotone ¦ $\phi$ est strictement croissante ¦ On l'a construite ainsi à la question 18.
+29 convergente ¦ $\sum X_na_n$ converge dès que $\overline B$ se réalise ¦ On a montré que ses sommes partielles $S_n$ tendent vers $s$.
+31 convergente ¦ $\sum X_nf_n(x_\ell)$ converge avec probabilité $1$ ¦ $\sum f_n(x_\ell)^2$ converge : c'est (H2'). // On applique la question 29 avec $a_n = f_n(x_\ell)$.
+32 classe-c ¦ $g_n$ est de classe $\mathcal C^K$ ¦ $f_n$ est de classe $\mathcal C^K$ (énoncé), et $P_n$ est un polynôme. // $X_n(\omega)$ est une constante, car $\omega$ est fixé.
+32 cv-absolue ¦ $\sum g_n(x_\ell)$ converge absolument ¦ $P_n(x_\ell) = f_n(x_\ell)$, donc tous les termes sont nuls.
+33 convergente ¦ $\sum X_n(\omega)f_n(x_j)$ converge ¦ On a choisi $\omega$ dans l'événement de la question 31.
+33 cv-uniforme ¦ $\sum X_n(\omega)P_n^{(k)}$ converge uniformément ¦ La norme infinie de la différence est majorée par une somme de $K$ termes. // Chacun tend vers $0$, et $K$ est fixé.
+34 cv-uniforme ¦ $\sum X_n(\omega)f_n^{(k)}$ converge uniformément ¦ C'est la somme de deux séries qui convergent uniformément : celle de la question 32 et celle des $P_n$.
+34 classe-c ¦ $G+Q$ est de classe $\mathcal C^K$ ¦ $G$ est de classe $\mathcal C^K$ (question 32). // $Q$ est un polynôme.
+35 classe-c ¦ $f_n$ est de classe $\mathcal C^2$ sur $[0,1]$ ¦ $x\mapsto1+\sin\frac xn$ est de classe $\mathcal C^2$ et strictement positive sur $[0,1]$. // $\ln$ est de classe $\mathcal C^2$ sur $]0,+\infty[$.
+35 cv-normale ¦ $\sum f_n''$ converge normalement ¦ $\|f_n''\|_\infty\leqslant\frac1{n^2}$, et $\sum\frac1{n^2}$ converge.
+35 convergente ¦ $\sum f_n(1)^2$ converge ¦ $f_n(1)^2\sim\frac1{n^2}$. // $\sum\frac1{n^2}$ converge : série de Riemann d'exposant $2\gt1$.
