@@ -52,10 +52,11 @@ const LEMME = window.LEMME = {
       let f = ps[0];
       const ann = f.subj === "annales";
       if (ann) {
-        /* numéros de questions qui repartent de 1 dans une partie : on les préfixe par le numéro de partie */
+        /* numéros de questions qui repartent de 1 dans une partie : on les préfixe par le numéro de partie
+           (num : true = les étapes portent déjà le numéro du sujet, « 2.3.1 ») */
         let restart = false;
         for (let i = 1; i < ps.length; i++) { const a = Math.max(...ps[i - 1].steps.map(s => parseFloat(s.q) || 0)), b = Math.min(...ps[i].steps.map(s => parseFloat(s.q) || 0)); if (b <= a) restart = true; }
-        if (restart) { ps = ps.map((e, k) => Object.assign({}, e, { steps: e.steps.map(s => s.q == null ? s : Object.assign({}, s, { q: `${k + 1}.${s.q}` })) })); f = ps[0]; }
+        if (restart && !f.num) { ps = ps.map((e, k) => Object.assign({}, e, { steps: e.steps.map(s => s.q == null ? s : Object.assign({}, s, { q: `${k + 1}.${s.q}` })) })); f = ps[0]; }
       }
       const pre = (f.enonce.match(/^\s*<p class="pl-pre">[\s\S]*?<\/p>/) || [""])[0];
       const body = ps.map(e => {

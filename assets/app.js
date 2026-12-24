@@ -86,7 +86,7 @@ const MT = (() => {
   };
 })();
 const ttl = e => e.tt || esc(MT(e.title) || e.title);
-const stt = t => esc(MT(t) || t);
+const stt = t => esc(String(t).includes("$") ? t : MT(t) || t);
 const ICHECK = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 /* Difficulté sur 3 étoiles, par demi-étoiles : 1 → 1, 2 → 1,5, 3 → 2, 4 → 2,5, 5 → 3 */
 const lv3 = n => Math.max(1, Math.min(3, ((n || 3) + 1) / 2));
@@ -1536,6 +1536,12 @@ function toMargin(root) {
 /* Découpe l'énoncé question par question, pour n'afficher que celle qu'on lit. */
 function splitEnonce(root, e) {
   const M = new Map(), want = new Set(e.steps.map(st => String(st.q))); let cur = null;
+  /* énoncé balisé : data-q = une question, data-c = le contexte commun à toutes les questions d'un groupe (« 2.3 » pour 2.3.1, 2.3.2…) */
+  if ($("[data-q]", root)) {
+    const dans = (q, k) => q === k || q.startsWith(k + ".") || (/^E\d*$/.test(k) && q.startsWith(k));
+    want.forEach(q => { const L = $$("[data-q], [data-c]", root).filter(x => x.dataset.q ? x.dataset.q === q : x.dataset.c.split(" ").some(k => dans(q, k))); if (L.some(x => x.dataset.q)) M.set(q, L.map(x => x.outerHTML)); });
+    return M.size === want.size ? M : null;
+  }
   const add = (k, h) => { if (!M.has(k)) M.set(k, []); M.get(k).push(h); };
   const num = el => { const b = $("b", el), t = b && !el.textContent.trim().indexOf(b.textContent.trim()) ? b.textContent.trim() : ""; const m = t.match(/^(?:Q(?:uestion)?\s*)?(\d+(?:\.\d+)?)(?=$|[\s.)°:a-z▷])/i); return m ? m[1] : null; };
   const walk = el => {
