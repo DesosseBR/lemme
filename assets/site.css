@@ -1329,3 +1329,27 @@ body mjx-container mjx-assistive-mml{width:1px!important;height:1px!important;ov
 .ms .ln > .lnb > p:first-child{margin-top:0}
 .sbox:not(.cle) mjx-container g[fill]{fill:currentColor;stroke:currentColor}
 .ms .sbox:not(.cle) mjx-container g{fill:currentColor!important;stroke:currentColor!important}
+
+/* ---------- Méthode : de l'air ---------- */
+.ms{line-height:1.8}
+.ms p,.ms li{line-height:1.8}
+.ms h2{margin-bottom:26px}
+.ms .lnb{padding-bottom:12px}
+.ms .lnb > p,.ms .mtx > p,.ms > p{margin:0 0 16px}
+.ms .lnb > :last-child{margin-bottom:12px}
+.ms h3.mt{margin:60px 0 14px;font-size:21px}
+.ms h3.mt:not(:first-child){padding-top:0}
+.ms .mtx{margin-bottom:22px}
+.ms .mex{margin-bottom:10px}
+.ms mjx-container[display="true"]{margin:20px 0!important}
+.ms .prose ul,.ms ul:not(.sbl),.ms ol{margin:0 0 20px;padding-left:1.5em}
+.ms ul:not(.sbl) > li,.ms ol > li{margin:0;padding:7px 0 7px 6px}
+.ms ol > li::marker{color:var(--note);font-weight:600}
+.ms ul.pts{list-style:none;padding-left:0}
+.ms ul.pts > li{padding-left:0}
+.ms .sbl li{padding:13px 0}
+.ms .sbox:not(.cle){margin:14px 0 18px}
+.ms .fm{margin-bottom:38px}
+.ms .fm-r{padding:16px 0}
+.ms table.mtab td,.ms table.mtab th{padding:12px 14px}
+.ms table.mtab{display:block;width:fit-content;max-width:100%;overflow-x:auto}

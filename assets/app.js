@@ -150,13 +150,15 @@ function cutTex(t, mode) { /* 0 : virgules, 1 : relations, 2 : aussi + et − */
   cut(t.length, ""); return d ? null : P;
 }
 const texLen = t => t.replace(/\\(?:left|right|displaystyle|text|mathrm|mathbf|mathbb|mathcal|operatorname|[dt]?frac|,|;|:|!)/g, "").replace(/\\[a-zA-Z]+/g, "x").replace(/[{}^_\s&]/g, "").length;
+/* Enlève les & d'alignement, mais jamais ceux d'une matrice ou d'un système. */
+function sansAmp(t) { let d = 0; return t.replace(/\\begin\{|\\end\{|\\&|&/g, m => { if (m === "\\begin{") d++; else if (m === "\\end{") d--; return m === "&" && d <= 0 ? "" : m; }); }
 function foldTex(t, max, mode) {
   /* formule entièrement colorée : on coupe à l'intérieur */
   const co = t.trim().match(/^\\(c[A-Z])\{([\s\S]*)\}\s*([.,;:]?)$/);
   if (co) { let d = 0, ok = true; for (const ch of co[2].replace(/\\[{}]/g, "")) { if (ch === "{") d++; else if (ch === "}" && --d < 0) ok = false; } if (ok && !d) { const x = foldTex(co[2] + co[3], max, mode); return x && `\\${co[1]}{${x}}`; } }
   if (mode === 3) t = t.replace(/\\(text(?:bf|it)?)\{([^{}$\\]{16,})\}/g, (m, c, x) => x.split(/(?<= )/).map(w => `\\${c}{${w}}`).join("\\wbr"));
   const one = r => {
-    const p = cutTex(r.replace(/&/g, ""), mode); if (!p || p.length < 2) return [r.includes("&") ? r : "&" + r];
+    const p = cutTex(sansAmp(r), mode); if (!p || p.length < 2) return [r.includes("&") ? r : "&" + r];
     const L = []; let head = !p[0][1] && p[1][1] === "r" && texLen(p[0][0]) < max * .4 ? p.shift()[0] : "", cur = null, n = texLen(head);
     p.forEach(([x, k]) => { const l = texLen(x); if (cur !== null && n + l > max) { L.push(cur); cur = null; n = 2; } cur = cur === null ? (L.length ? "&" + (k === "p" ? "\\quad " : "") + x : head + "&" + x) : cur + (k === "q" ? "\\quad " : "") + x; n += l; });
     L.push(cur); return L;
@@ -165,7 +167,7 @@ function foldTex(t, max, mode) {
   let rows = [t.trim()], end = "";
   if (m) { if (/\\begin|\\left(?![\s\S]*\\right)/.test(m[2])) return null; rows = m[2].split(/\\\\(?:\[[^\]]*\])?/); end = m[3]; if (rows.some(r => (r.match(/&/g) || []).length > 1)) return null; }
   const out = rows.flatMap(one); if (out.length === rows.length) return null;
-  return `\\begin{aligned}${out.join("\\\\[5pt]")}${end}\\end{aligned}`;
+  return `\\begin{aligned}${out.join("\\\\[5pt]").replace(/\\wbr/g, "")}${end}\\end{aligned}`;
 }
 function fitMath(root) {
   root = root || document;
@@ -1929,6 +1931,45 @@ function exBlocks(app) {
   mtabCards(app);
   feuille(app);
 }
+/* Un paragraphe trop serré est rouvert : « 1. … 2. … 3. … » devient une liste, « Mot : … Mot : … » aussi,
+   et un long bloc est coupé en paragraphes, toujours entre deux phrases, jamais au milieu. */
+function aerer(p) {
+  const at = [];
+  p.childNodes.forEach(n => {
+    if (n.nodeType === 1) { at.push(n); return; } if (n.nodeType !== 3) return;
+    (n.textContent.match(/\$\$[\s\S]*?\$\$|\$[^$]*\$|[^$]+|\$/g) || []).forEach(x => {
+      if (x[0] === "$") { at.push(document.createTextNode(x)); return; }
+      x.split(/(?<=[.!?…]\)?)(?=\s+[«(]?\s*[A-ZÀÂÉÈÊÎÔ])|(?<=[.!?…]\)?)(?=\s+$)/).forEach(y => y && at.push(document.createTextNode(y)));
+    });
+  });
+  const S = []; let cur = [];
+  const txt = a => a.map(n => n.textContent).join(""), vis = t => t.replace(/\\(?:frac|operatorname|mathbb|mathcal|text|left|right|c[A-Z])/g, "").replace(/\\[a-zA-Z]+/g, "x").replace(/[{}$^_\s&]/g, "").length;
+  at.forEach((n, i) => { cur.push(n); const nx = at[i + 1], t = txt(cur).trimEnd();
+    if (nx && /[.!?…][»)]?$/.test(t) && !/^\s*\d+\.$/.test(t) && !/(?:cf|ex|resp|p)\.$/.test(t) && !/^[a-zàâéèêîô,;:]/.test(at.slice(i + 1).map(z => z.textContent).join("").trimStart()) && (nx.nodeType === 1 || /^\s/.test(nx.textContent) || /\s$/.test(n.textContent))) { S.push(cur); cur = []; } });
+  if (cur.length && txt(cur).trim()) S.push(cur); else if (cur.length && S.length) S[S.length - 1].push(...cur);
+  if (S.length < 2) return;
+  const first = a => a.find(n => n.nodeType === 1 || n.textContent.trim()), gras = a => { const f = first(a); return f && f.nodeType === 1 && f.tagName === "B" ? f : null; };
+  const num = a => { const b = gras(a), m = b && b.textContent.match(/^\s*(\d+)\s*[.)]/); return m ? +m[1] : 0; };
+  const cle = a => { const b = gras(a); if (!b) return false; const k = b.nextSibling, q = a[a.indexOf(b) + 1]; return /[:]\s*$/.test(b.textContent) || !!q && /^\s*:/.test(q.textContent); };
+  const trim = el => { const f = el.firstChild, l = el.lastChild; if (f && f.nodeType === 3) f.textContent = f.textContent.trimStart(); if (l && l.nodeType === 3) l.textContent = l.textContent.trimEnd(); return el; };
+  const par = a => { const x = p.cloneNode(false); x.removeAttribute("id"); x.append(...a.flat()); return trim(x); };
+  const liste = (tag, items) => { const l = document.createElement(tag); l.className = "pts"; items.forEach(a => { const li = document.createElement("li"); li.append(...a.flat()); l.append(trim(li)); }); return l; };
+  /* regroupe les phrases sous chaque numéro ou chaque mot en gras */
+  const bloc = test => { const pre = [], I = []; S.forEach(a => { if (test(a, I.length)) I.push([a]); else (I.length ? I[I.length - 1] : pre).push(a); }); return [pre, I]; };
+  let out = null, [pre, I] = bloc((a, k) => num(a) === k + 1), tag = "ol";
+  if (I.length < 2) { [pre, I] = bloc(cle); tag = "ul"; }
+  if (I.length >= 2) {
+    if (tag === "ol") I.forEach(a => { const b = gras(a[0]); b.innerHTML = b.innerHTML.replace(/^\s*\d+\s*[.)]\s*/, ""); if (!b.textContent.trim()) { a[0].splice(a[0].indexOf(b), 1); b.remove(); } });
+    const L = I[I.length - 1], suite = L.length > 1 && I.slice(0, -1).every(a => a.length === 1) ? L.splice(1) : [];
+    out = [...(pre.length ? [par(pre)] : []), liste(tag, I), ...(suite.length ? [par(suite)] : [])];
+  } else if (vis(p.textContent) > 170) {
+    const G = [[]]; let n = 0;
+    S.forEach(a => { const l = vis(txt(a)); if (n && n + l > 130) { G.push([]); n = 0; } G[G.length - 1].push(a); n += l; });
+    if (G.length > 1 && vis(txt(G[G.length - 1].flat())) < 22) G[G.length - 2].push(...G.pop());
+    if (G.length > 1) out = G.map(par);
+  }
+  if (out) p.replaceWith(...out);
+}
 /* La page Méthode est une feuille de cours : une partie à la fois, le nom de chaque étape en note dans la marge. */
 let partOf = "", partI = 0;
 function feuille(app) {
@@ -1968,6 +2009,7 @@ function feuille(app) {
     }
     if (el.matches(".sbox") && el.parentElement === prose) { const l = ligne(vu ? "" : "À retenir", []); el.replaceWith(l); $(".lnb", l).append(el); el.classList.add("cle"); vu = el; }
   });
+  $$("p", prose).forEach(p => { if (!p.closest(".sbox, table, .mlab, .fm, .htree, .tree, .lg, li, .mn, figure") && !p.matches(".ml, .mn")) aerer(p); });
   /* une partie par titre */
   const P = []; let cur = null;
   [...prose.childNodes].forEach(n => {
@@ -2343,7 +2385,7 @@ function mlLin(host) {
     const cA = [...Array(n + 1).keys()].map(j => [binom(n, j), n - 2 * j]);
     const sA = [...Array(m + 1).keys()].map(j => [binom(m, j) * (-1) ** j, m - 2 * j]);
     cA.forEach(([c1, k1]) => sA.forEach(([c2, k2]) => { P[k1 + k2 + A] += c1 * c2; }));
-    const f = `${n ? `\\cos^{${n}}x` : ""}${m ? `\\sin^{${m}}x` : ""}`.replace("^{1}", "");
+    const f = `${n ? `\\cos^{${n}}x` : ""}${m ? `\\sin^{${m}}x` : ""}`.replace(/\^\{1\}/g, " ");
     const den = 2 ** n * 2 ** m, im = ((m % 4) + 4) % 4; // (2i)^m = 2^m i^m
     const iTex = ["", "i", "-", "-i"][im];
     const st = [`$$${f}$$`];
