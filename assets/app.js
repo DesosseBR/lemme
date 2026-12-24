@@ -1426,13 +1426,32 @@ function splitEnonce(root, e) {
   const n = [...want].filter(q => M.has(q)).length;
   return n >= want.size * .9 ? M : null;
 }
+/* Quand les numéros de l'énoncé recommencent à chaque partie : on suit l'ordre des questions dans la partie.
+   Si le compte ne tombe pas juste, on montre la partie entière plutôt qu'une question fausse. */
+function splitParts(root, e) {
+  const qs = [...new Set(e.steps.map(st => String(st.q)))], S = [];
+  for (const x of root.children) { if (x.classList.contains("pl-part")) { S.push([]); continue; } if (S.length && !/^H\d$/.test(x.tagName)) S[S.length - 1].push(x); }
+  if (!S.length) return null;
+  const isQ = x => /^\s*Q\s?\d+/.test(x.textContent) && !x.classList.contains("pl-pre");
+  const units = P => { const useQ = P.some(isQ), U = [], ctx = []; let cur = null;
+    P.forEach(x => {
+      if (useQ ? isQ(x) : x.tagName === "OL" && !x.getAttribute("type")) { (useQ ? [x.outerHTML] : [...x.children].map(li => `<div>${li.innerHTML}</div>`)).forEach(h => { cur = { c: ctx.slice(), h: [h] }; U.push(cur); }); }
+      else if (useQ && cur && !x.classList.contains("pl-pre")) cur.h.push(x.outerHTML);
+      else ctx.push(x.outerHTML);
+    }); return U; };
+  const M = new Map(), put = (q, u) => M.set(q, u.c.concat(u.h)), G = new Map();
+  qs.forEach(q => { const k = q.includes(".") ? q.split(".")[0] : ""; if (!G.has(k)) G.set(k, []); G.get(k).push(q); });
+  if (G.size === S.length && !G.has("")) { [...G.values()].forEach((L, i) => { const U = units(S[i]); if (U.length === L.length) L.forEach((q, j) => put(q, U[j])); else { M.partie = M.partie || new Set(); L.forEach(q => { M.partie.add(q); M.set(q, S[i].map(x => x.outerHTML)); }); } }); return M; }
+  const U = S.flatMap(units); if (U.length !== qs.length) return null;
+  qs.forEach((q, i) => put(q, U[i])); return M;
+}
 let player = null;
 function mountPlayer(e, host) {
   enrich(e);
   const n = e.steps.length, state = { i: -1 }, seen = new Set();
   const qs = e.qnav ? [...new Set(e.steps.map(x => x.q))] : [];
   const nav = $("#qn"), full = $(".en-full"), qp = $('[data-enpane="q"]'), qt = $('[data-entab="q"]');
-  const QM = e.qnav && full ? splitEnonce(full, e) : null;
+  const QM = e.qnav && full ? splitEnonce(full, e) || splitParts(full, e) : null;
   let tab = null;
   /* sur téléphone, un long énoncé est replié : le corrigé reste à portée de pouce */
   const more = $(".en-more"); let court = matchMedia("(max-width: 940px)").matches;
@@ -1478,7 +1497,7 @@ function mountPlayer(e, host) {
     closeTip(); bindKeys(host, e); bindSrc(host); if (!last) bindAids(e, st, state.i, host, reveal); if (!last) rapWire(e, st, host, last);
     /* l'énoncé suit la question */
     const has = QM && !last && QM.has(String(curQ));
-    if (qt) { qt.hidden = !has; if (has) { qt.textContent = "Question " + curQ; qp.innerHTML = QM.get(String(curQ)).join(""); bindKeys(qp, e); if (!quiet) typeset(qp); } }
+    if (qt) { qt.hidden = !has; if (has) { qt.textContent = QM.partie && QM.partie.has(String(curQ)) ? "Cette partie" : "Question " + curQ; qp.innerHTML = QM.get(String(curQ)).join(""); bindKeys(qp, e); if (!quiet) typeset(qp); } }
     setTab(tab && tab !== "q" ? tab : has ? "q" : "e");
     if (!has) {
       const qn = last ? 0 : stepQ(e, state.i), lis = $$(".en-full > ol > li"), num = li => { const ol = li.parentElement; return (ol.hasAttribute("start") ? +ol.getAttribute("start") : 1) + [...ol.children].indexOf(li); };
