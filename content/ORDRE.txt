@@ -248,3 +248,11 @@ titles
 methodes
 exmeth
 pdfs
+pb-dirichlet
+pb-reglees
+pb-agm
+pb-fourier
+pb-liouville
+pb-newton
+pb-pointfixe
+pb-cesaro

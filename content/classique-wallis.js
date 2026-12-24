@@ -55,7 +55,7 @@ const figV = (() => { const V = [1, 2]; for (let n = 2; n <= 16; n++) V.push(2 *
     R`Volumes $V_n$ des boules unités de $\mathbb R^n$ : ils croissent jusqu'à $n = 5$ ($V_5 = \frac{8\pi^2}{15}\approx5{,}26$) puis tendent vers $0$. En grande dimension, presque tout le volume du cube $[-1,1]^n$ est hors de la boule.`, "Volume des boules"); })();
 
 LEMME.exercises([{
-  id: "pb-wallis", kind: "probleme", subj: "maths", year: "mpsi", chap: 12, classique: true, level: 3, time: "3 h", qnav: true,
+  id: "pb-wallis", kind: "probleme", subj: "maths", year: "mpsi", chap: 18, classique: true, level: 3, time: "3 h", qnav: true,
   title: "Les intégrales de Wallis : le sujet complet",
   enonce: ENONCE,
   decode: {
