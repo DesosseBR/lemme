@@ -172,7 +172,9 @@ LEMME.subject({
       { t: "Centrale-Supélec 2026 · Mathématiques 1 PSI", n: "Variables aléatoires discrètes, fonction génératrice, système complet d'événements, suite récurrente linéaire, séries entières, diagonalisation, polynôme caractéristique, récurrence", bank: "Centrale-Supélec", annee: 2026, epreuve: "Mathématiques 1", filiere: "PSI", duree: "4 heures", titre: "Obtention de piles successifs lors de lancers d'une pièce", nq: 45, pdf: "sujet-centrale-2026-psi-m1",
         intro: "Le sujet complet : combien de lancers faut-il pour obtenir n piles à la suite ? On répond avec une récurrence, avec une matrice, puis avec une fonction génératrice." },
       { t: "Centrale-Supélec 2026 · Mathématiques 2 PSI", n: "Intégrales généralisées, produit scalaire, base orthonormale, polynômes orthogonaux, racines, formule de Leibniz, intégration par parties, équation différentielle, série entière", bank: "Centrale-Supélec", annee: 2026, epreuve: "Mathématiques 2", filiere: "PSI", duree: "4 heures", titre: "Polynômes de Jacobi", nq: 42, pdf: "sujet-centrale-2026-psi-m2",
-        intro: "Le sujet complet : un produit scalaire avec poids, des polynômes orthogonaux dont toutes les racines sont entre -1 et 1, puis les polynômes de Legendre et leur série entière." }
+        intro: "Le sujet complet : un produit scalaire avec poids, des polynômes orthogonaux dont toutes les racines sont entre -1 et 1, puis les polynômes de Legendre et leur série entière." },
+      { t: "Centrale-Supélec 2026 · Physique-chimie 1 PSI", n: "Adaptation d'impédance, résonance, condensateur, énergie électrique, inductance mutuelle, effet Hall, circuit magnétique, cristallographie, ALI, oscillateur, oxydoréduction, accumulateur, Monte-Carlo", bank: "Centrale-Supélec", annee: 2026, epreuve: "Physique-Chimie 1", filiere: "PSI", duree: "4 heures", titre: "Transferts, mesures et stockage d'énergie électrique", nq: 44, pdf: "sujet-centrale-2026-psi-pc1",
+        intro: "Le sujet complet, avec les figures d'origine : transférer de l'énergie avec ou sans fil, mesurer une puissance avec l'effet Hall ou avec des ALI, puis la stocker dans une batterie lithium-air." }
     ]
   }
 });
