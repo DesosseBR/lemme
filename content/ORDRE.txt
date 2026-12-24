@@ -117,6 +117,7 @@ annales-centrale22-m1
 annales-centrale22-m2
 annales-centrale21-m1
 annales-centrale21-m2
+annales-centrale26-si
 reduction
 reduction2
 prehilbert
