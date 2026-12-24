@@ -4866,7 +4866,11 @@ function route(keepScroll) {
 function go(keepScroll) {
   const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!booted || rm || !document.startViewTransition) { booted = true; return render(keepScroll); }
-  quietVT(document.startViewTransition(() => { render(keepScroll); return Promise.race([lastTs || Promise.resolve(), new Promise(r => setTimeout(r, 260))]); }));
+  let fait = false;
+  const vt = document.startViewTransition(() => { fait = true; render(keepScroll); return Promise.race([lastTs || Promise.resolve(), new Promise(r => setTimeout(r, 260))]); });
+  quietVT(vt);
+  /* le navigateur peut tarder à dessiner (onglet caché, appareil lent) : la page change quand même, sans animation */
+  setTimeout(() => { if (!fait) vt.skipTransition(); }, 500);
 }
 function render(keepScroll) {
   const h = location.hash.slice(1) || "accueil";
