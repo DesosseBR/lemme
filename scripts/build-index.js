@@ -116,7 +116,7 @@ const stubs = L.EXERCISES.map(e => {
 const mf = ORDER.filter(f => /LEMME\.(METHODES|EXMETH)\b/.test(SRC.get(f)));
 /* Oraux : un chapitre affiche tous les concours qui y ont au moins un exercice. */
 const OR = L.SUBJECTS.find(s => s.id === "oraux");
-if (OR) OR.years.mp.forEach((c, i) => { const has = new Set([...(c.cc || []), ...L.EXERCISES.filter(e => e.subj === "oraux" && e.chap === i).map(e => e.concours)]); c.cc = ["ccinp", "mt", "c1", "c2", "mp", "x"].filter(k => has.has(k)); });
+if (OR) OR.years.mp.forEach((c, i) => { const has = new Set([...(c.cc || []), ...L.EXERCISES.filter(e => e.subj === "oraux" && e.chap === i).map(e => e.concours)]); c.cc = ["ccinp", "mt", "c1", "c2", "mp", "x", "au"].filter(k => has.has(k)); });
 const data = { SUBJECTS: L.SUBJECTS, ALIAS: L.ALIAS, NOTIONS: L.NOTIONS, PHRASES: L.PHRASES, CONCOURS: L.CONCOURS, DM: L.DM, KHOLLES: L.KHOLLES };
 const out = `/* Généré par scripts/build-index.js. Ne pas modifier à la main. */
 Object.assign(LEMME, ${JSON.stringify(data)});

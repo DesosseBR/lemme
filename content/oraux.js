@@ -565,7 +565,7 @@ LEMME.exercises([
 
 /* ---------- Oraux · Dénombrement (chapitre 6) : X-ENS ----------
    Champ h d'une étape : l'indice « coup d'œil ». Champ ctx : rappel de cours appliqué à l'exercice. */
-LEMME.CONCOURS.x = "X-ENS";
+LEMME.CONCOURS.x = "X-ENS"; LEMME.CONCOURS.au = "Autres concours";
 (() => {
 const ch = LEMME.SUBJECTS.find(s => s.id === "oraux").years.mp[5];
 if (!ch.cc.includes("x")) ch.cc.push("x");
