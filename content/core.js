@@ -90,6 +90,9 @@ const LEMME = window.LEMME = {
   dm(list) { if (!this.lazy) this.DM.push(...list); },
   kholles(list) { if (!this.lazy) this.KHOLLES.push(...list); },
   rappels(map) { Object.assign(this.RAPPELS, map); },
+  /* Rapport du jury d'un sujet : { src, gen: [remarques générales], q: { "12": remarque ou [remarques] } }, id = identifiant du sujet (première partie). */
+  JURY: {},
+  jury(id, o) { this.JURY[id] = o; },
   notions(map) { Object.assign(this.NOTIONS, map); }
 };
 

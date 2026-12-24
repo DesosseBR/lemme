@@ -552,6 +552,13 @@ function enrich(e) {
     }
   });
 }
+/* Rapport du jury : les remarques sur une question, après la dernière étape de cette question. */
+function rapJury(e, i) {
+  const J = (LEMME.JURY || {})[e.id]; if (!J || !J.q) return "";
+  const q = e.qnav ? String(e.steps[i].q) : String(i + 1), nx = e.qnav && e.steps[i + 1]; if (nx && String(nx.q) === q) return "";
+  const r = [].concat(J.q[q] || []); if (!r.length) return "";
+  return `<aside class="rj" aria-label="Rapport du jury"><p class="rj-t">Rapport du jury</p>${r.length > 1 ? `<ul>${r.map(x => `<li>${x}</li>`).join("")}</ul>` : `<p>${r[0]}</p>`}</aside>`;
+}
 function stepAids(e, st, i, veil) {
   let hint = "";
   if (st.hs && UI.hs && hintsOn()) hint = `<div class="hints">${st.hs.map((h, k) => `<div class="hstep" data-hk="${k}" hidden><span class="hn">Indice ${k + 1}</span><div class="prose">${annotate(h, e)}</div></div>`).join("")}<button type="button" class="btn btn-ghost btn-sm hnext" data-hnext>Indice 1 sur ${st.hs.length}</button></div>`;
@@ -565,6 +572,7 @@ function stepAids(e, st, i, veil) {
     ? `<div class="vue2" role="tablist" aria-label="Lecture du corrigé"><button type="button" role="tab" data-vue-b="tete" aria-selected="${v === "tete"}">Dans ma tête <kbd>T</kbd></button><button type="button" role="tab" data-vue-b="copie" aria-selected="${v === "copie"}">Ce que j'écris sur ma copie <kbd>C</kbd></button></div><div class="prose" data-vue="tete"${v === "tete" ? "" : " hidden"}>${tete}</div><div class="prose copie-v${UI.phrases ? " ph-on" : ""}" data-vue="copie"${v === "copie" ? "" : " hidden"}>${annotate(st.copie, e)}${UI.phrases ? `<button type="button" class="linkbtn phall" data-phall>Toutes les phrases types</button>` : ""}</div>`
     : `<div class="prose">${tete}</div>`;
   const hide = trouOn || veil;
+  body += rapJury(e, i);
   body = hide ? `${trouOn ? "" : `<button type="button" class="btn btn-navy reveal" data-reveal>Voir le corrigé</button>`}<div class="veiled" hidden>${body}</div>` : body;
   return hint + trou + body;
 }
@@ -776,6 +784,7 @@ function exercisePage(eid) {
   const head = `<section class="exhead"><div class="wrap"><div class="extop"><a class="exback" href="${bh}">${I.left}${esc(bt)}</a>${opts}</div><h1 class="ttl">${ttl(e)}</h1>
     <nav class="qn" id="qn" aria-label="${e.qnav ? "Questions" : "Étapes"}"></nav></div></section>`;
   const about = ann && c.intro ? `<section class="more about"><h2>À propos de ce sujet</h2><p>${c.intro.includes("$") ? c.intro : c.intro.replace(/(?<=[A-Za-zΑ-ω])_(?:\{([^}]+)\}|([a-z]+))/g, (m, a, b) => `<sub>${a || b}</sub>`)}</p></section>` : "";
+  const JR = ann && (LEMME.JURY || {})[e.id], jury = JR ? `<section class="more rj-g" id="rapport-jury"><h2>Rapport du jury</h2><p class="rj-src">${JR.src}</p><div class="rj-c">${JR.gen.map(([t, l]) => `<div><h3>${t}</h3><ul>${l.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></section>` : "";
   const nDon = (d.donnees || []).length, guide = nDon || d.but;
   const en = `<section class="side-en" aria-labelledby="h-en" tabindex="-1"><h2 id="h-en" class="sr-only">Énoncé</h2>
     <div class="entabs" role="tablist" aria-label="Énoncé"><button type="button" role="tab" data-entab="q" aria-selected="false" hidden></button><button type="button" role="tab" data-entab="e" aria-selected="true">${e.qnav ? "Tout l'énoncé" : "Énoncé"}</button>${guide ? `<button type="button" role="tab" data-entab="d" aria-selected="false">Données et but</button>` : ""}</div>
@@ -793,7 +802,7 @@ function exercisePage(eid) {
     const card = (x, dir) => x ? `<a class="pnav ${dir}" href="#e-${x.id}"><span class="pdir">${dir === "prev" ? "← Partie précédente" : "Partie suivante →"}</span><span class="plab">${esc(plab(x.part))}</span><span class="ptt">${ttl(x)}</span></a>` : `<span class="pnav ${dir} off"><span class="pdir">${dir === "prev" ? "Début du sujet" : "Fin du sujet"}</span><a class="plab" href="${home}">Retour au sujet</a></span>`;
     more = sib.length > 1 ? `<section class="more"><h2>${esc(plab(e.part))} sur ${sib.length}</h2><div class="pnavs">${card(pv, "prev")}${card(nx, "next")}</div></section>` : "";
   } else more = others.length ? `<section class="more"><h2>Dans le même chapitre</h2><div class="exgrid">${others.map(exCard).join("")}</div></section>` : "";
-  return head + `<div class="wrap ex-layout"><div class="split">${en}${cor}</div>${viz}${annSection(e)}${about}${more}</div>`;
+  return head + `<div class="wrap ex-layout"><div class="split">${en}${cor}</div>${viz}${annSection(e)}${jury}${about}${more}</div>`;
 }
 
 let exFilter = lsGet("lemme-exmat", "maths");
@@ -1621,8 +1630,8 @@ function bindSrc(root) {
 /* Rédaction complète d'un corrigé, et sa vue en grand */
 function redaction(e) {
   const nu = t => stt(String(t).replace(/^\s*Q\s*\d+(?:\.\d+)?\s*[.:]\s*/, ""));
-  if (e.qnav) return e.steps.map((st, k) => { const [j, m] = qpos(e, k); return `${j === 1 ? `<h3 class="rq">Question ${st.q}</h3>` : ""}<p class="rt"><b>${m > 1 ? `Étape ${j}. ` : ""}${nu(st.t)}</b></p>${annotate(st.b, e)}`; }).join("");
-  return e.steps.map((st, k) => `<p class="rt"><b>${/^\d+[a-z]?\)/.test(st.t) ? "" : k + 1 + ". "}${stt(st.t)}</b></p>${annotate(st.b, e)}`).join("");
+  if (e.qnav) return e.steps.map((st, k) => { const [j, m] = qpos(e, k); return `${j === 1 ? `<h3 class="rq">Question ${st.q}</h3>` : ""}<p class="rt"><b>${m > 1 ? `Étape ${j}. ` : ""}${nu(st.t)}</b></p>${annotate(st.b, e)}${rapJury(e, k)}`; }).join("");
+  return e.steps.map((st, k) => `<p class="rt"><b>${/^\d+[a-z]?\)/.test(st.t) ? "" : k + 1 + ". "}${stt(st.t)}</b></p>${annotate(st.b, e)}${rapJury(e, k)}`).join("");
 }
 function qpos(e, k) { const q = e.steps[k].q, same = e.steps.map((st, j) => [st, j]).filter(x => x[0].q === q); return [same.findIndex(x => x[1] === k) + 1, same.length]; }
 let bigReturn = null;

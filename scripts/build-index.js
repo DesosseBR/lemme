@@ -21,8 +21,9 @@ for (const f of ORDER) {
   vm.runInContext(src, ctx, { filename: f + ".js" });
   const L = ctx.LEMME;
   if (f === "core") {
-    const ex = L.exercises, ra = L.rappels;
+    const ex = L.exercises, ra = L.rappels, ju = L.jury;
     L.exercises = function (l) { l.forEach(e => add(defs, e.id, cur)); return ex.call(this, l); };
+    L.jury = function (id, o) { add(defs, id, cur); return ju.call(this, id, o); };
     L.rappels = function (m) { Object.keys(m).forEach(k => add(raps, k, cur)); return ra.call(this, m); };
     Object.keys(L.RAPPELS).forEach(k => add(raps, k, "core"));
   }

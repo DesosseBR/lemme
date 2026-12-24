@@ -118,6 +118,9 @@ annales-centrale22-m2
 annales-centrale21-m1
 annales-centrale21-m2
 annales-centrale26-si
+annales-centrale25-si
+annales-centrale26-en
+jury-centrale26
 reduction
 reduction2
 prehilbert

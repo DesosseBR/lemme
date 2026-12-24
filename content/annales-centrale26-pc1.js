@@ -1,8 +1,8 @@
 /* Annales · Centrale-Supélec 2026 MP, Physique-Chimie 1 « Spectroscopie rovibrationnelle et laser ». Énoncé transcrit (figures redessinées), corrigé rédigé pour Lemme. */
 (() => {
 const R = String.raw;
-const P = { subj: "annales", year: "mp", chap: 45, kind: "probleme", qnav: true, side: true };
-const S = (q, t, h, b, rappels) => ({ q, t, h, b, rappels });
+const P = { subj: "annales", year: "mp", chap: 45, kind: "probleme", qnav: true, side: true, num: true };
+const S = (q, t, h, b, rappels) => ({ q: +((/^Q(\d+)/.exec(t) || [])[1] || q), t, h, b, rappels });
 
 /* Outils de dessin SVG */
 const T = (x, y, s, c = "", fs) => `<text class="${c}" x="${x}" y="${y}"${fs ? ` font-size="${fs}"` : ""}>${s}</text>`;
