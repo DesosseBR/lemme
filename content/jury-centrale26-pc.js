@@ -46,4 +46,44 @@ LEMME.jury("centrale26-pcm2-p1", { src: R`Le rapport de la filière PC, session 
   ["Lire l'énoncé", [R`Beaucoup oublient trop vite ce qu'ils ont lu ou montré. Une question s'éclaire souvent avec la suite du sujet.`]],
   ["Rédiger", [R`Commente tes calculs, évite les abréviations, et fais des dessins. Il n'y en a presque jamais dans les copies.`]]
 ] });
+
+/* ---------- Physique 1 : gouttes et bulles ---------- */
+LEMME.jury("centrale26-pcp1-p1", { src: SRC, gen: [
+  ["Le cours d'abord", [R`Beaucoup de points se prennent en citant ou en appliquant le cours. Les réponses sont souvent trop vagues.`, R`La mécanique des fluides est mieux réussie que la thermodynamique et l'optique.`]],
+  ["Lire le sujet", [R`Passe les premières minutes à lire tout le sujet, pour repérer les questions faciles.`, R`Relis chaque question avant de répondre : flux « reçu » ou « sortant », masse « entrante » ou « sortante ».`]],
+  ["Les calculs", [R`Garde les notations de l'énoncé.`, R`Vérifie l'homogénéité. Va au bout du calcul. Fais les applications numériques.`, R`Un calcul faux qui arrive au résultat donné ne trompe pas le jury.`]],
+  ["La copie", [R`Presque une copie sur cinq a reçu un malus : ratures, désordre, écriture illisible.`, R`Il vaut mieux traiter bien quelques questions que toutes les survoler.`]]
+], q: {
+  1: R`Plus de $20\,\%$ des candidats n'ont aucun point. Erreur fréquente : dire que $p_{sat}$ est proportionnelle à $T$ à cause de la loi des gaz parfaits. C'est faux.`,
+  2: R`Peu de candidats disent que l'air est <b>isotrope</b>. C'est pourtant l'argument essentiel. La goutte est sphérique, mais les molécules d'eau ne le sont pas.`,
+  3: R`Question bien traitée. Ne confonds pas « unité » et « dimension ».`,
+  4: R`Écris $M_{eau}$ et pas $M$. Avec une autre notation que celle de l'énoncé, le point est perdu.`,
+  5: R`« Il faut comparer $t_1$ et $t_2$ » ne suffit pas. Dis laquelle des deux durées doit être beaucoup plus grande que l'autre.`,
+  6: R`Beaucoup supposent sans justifier que $c$ ou $p$ varie de façon affine avec $r$. C'est faux : il faut intégrer.`,
+  8: R`Donne $r_g(t)$, pas $r_g(t)^2$. S'arrêter au carré ne rapporte aucun point.`,
+  10: R`Question souvent mal traitée. Il faut penser à la diffusivité thermique et à la durée de diffusion de la chaleur dans la goutte.`,
+  11: R`Une bonne réponse sans justification ne compte pas.`,
+  12: R`Beaucoup confondent flux reçu et flux sortant, d'où des erreurs de signe.`,
+  13: R`Bien traitée. Le jury aimerait voir écrit le premier principe : $\mathrm dH = \delta Q$.`,
+  14: R`Presque $30\,\%$ des candidats la sautent, alors qu'elle est simple. Écris du vrai Python, pas une formule mathématique recopiée.`,
+  18: R`Question ouverte, moins bien réussie que le reste de cette sous-partie.`,
+  19: R`Écris le développement limité avec soin.`,
+  22: R`Seulement $46$ candidats ont eu un point à cette question ouverte.`,
+  23: R`Question de cours bien payée. Les forces sont <b>volumiques</b>. Dire « terme diffusif » pour la viscosité ne suffit pas.`,
+  26: R`Un ordre de grandeur s'écrit avec $R_0$ et $h_0$, pas avec les variables $r$ et $z$.`,
+  27: R`Même remarque : utilise les longueurs typiques du problème.`,
+  28: R`On ne peut pas prendre n'importe quelle longueur. Demande-toi dans quelle direction la vitesse varie. Sache aussi quel terme on néglige quand $\mathrm{Re}\ll1$.`,
+  29: R`Question très mal traitée. Compare l'accélération locale à la viscosité, ou calcule la durée de diffusion de la quantité de mouvement.`,
+  31: R`Le jury a apprécié ceux qui parlent de la continuité de la force de cisaillement en $z = h$.`,
+  35: R`Beaucoup confondent masse entrante et masse sortante.`,
+  37: R`Il suffit de lire l'énoncé : la hauteur est uniforme, donc $\frac{\partial h}{\partial r} = 0$.`,
+  38: R`On demande $r(t)$. S'arrêter à $r(t)^2$ ne rapporte aucun point.`,
+  40: R`Question simple, très mal traitée. Peu pensent au condenseur. Les interféromètres de Michelson ou de Young n'ont rien à faire ici.`,
+  41: R`Pas de réflexion totale quand la lumière entre dans un milieu <b>plus</b> réfringent.`,
+  42: R`Question classique, très mal traitée. Le jury attend un schéma propre, avec toutes les distances utiles.`,
+  45: R`Si tu écris $\varphi = 2p\pi$, dis ce qu'est $p$.`,
+  48: R`L'énoncé dit $m\gg1$ : il faut simplifier $\arcsin\frac1{\sqrt m}$.`,
+  49: R`Cette question et la suivante rapportent beaucoup de points, mais elles sont trop peu traitées.`,
+  50: R`Même remarque : question peu traitée, mais bien payée.`
+}});
 })();
