@@ -282,3 +282,5 @@ devoirs-5
 devoirs-6
 exos-fractions
 exos-algebre-proba
+exos-fractions-algebre-2
+exos-proba-2
