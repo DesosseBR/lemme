@@ -302,3 +302,6 @@ transition-raisonnement
 transition-inegalites
 transition-limites
 transition-derivation
+transition-probas
+transition-polynomes
+transition-arithmetique
