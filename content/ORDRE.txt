@@ -232,6 +232,9 @@ prehilbert5
 prehilbert6
 equations-differentielles
 structures-spe
+series-entieres
+integrales-parametre-2
+probas-moments
 topo3
 topo4
 topo5
