@@ -238,6 +238,7 @@ probas-moments
 normes-suites
 determinants-2
 reduction-polynomes
+integrales-generalisees
 topo3
 topo4
 topo5
