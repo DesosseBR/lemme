@@ -375,12 +375,14 @@ const favSave = () => { try { localStorage.setItem("lemme-fav", JSON.stringify([
 const IBM = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v12l-4-3-4 3z" fill="currentColor"/></svg>`;
 let diff = (() => { try { return localStorage.getItem("lemme-diff") || ""; } catch (_) { return ""; } })();
 const byDiff = list => diff ? list.filter(e => dOf(e.level) === diff) : list;
+/* Choix de la difficulté : la même liste déroulante que pour les sujets de concours. */
 function diffBar(list) {
-  return `<div class="diffbar" role="group" aria-label="Difficulté">${DIFFS.map(([k, lab]) => { const n = k ? list.filter(e => dOf(e.level) === k).length : list.length; return `<button type="button" data-diff="${k}" aria-pressed="${diff === k}"${n ? "" : " disabled"}>${lab}</button>`; }).join("")}</div>`;
+  return `<div class="diffbar"><label class="tfsel${diff ? " on" : ""}"><span class="sr-only">Difficulté</span><select data-dsel><option value="">Difficulté</option>${DIFFS.slice(1).map(([k, lab]) => `<option value="${k}"${diff === k ? " selected" : ""}${diff === k || list.some(e => dOf(e.level) === k) ? "" : " disabled"}>${lab}</option>`).join("")}</select></label>${diff ? `<button type="button" class="lk" data-dreset>Effacer</button>` : ""}</div>`;
 }
-function exList(list, emptyHtml) {
+const RIEN = () => empty("Aucun exercice à ce niveau", " Choisis une autre difficulté.");
+function exList(list) {
   const f = byDiff(list);
-  return diffBar(list) + (f.length ? `<div class="exgrid">${f.map(exCard).join("")}</div>` : empty("Rien à ce niveau", ""));
+  return diffBar(list) + (f.length ? `<div class="exgrid">${f.map(exCard).join("")}</div>` : RIEN());
 }
 function plusList(list) {
   if (!list.length) return empty("Bientôt", "");
@@ -449,7 +451,7 @@ function subjectPage(id) {
   const tabs = tabsHtml([["chapitres", "Chapitres", list.length], ["classiques", "Classiques", classics.length]], subjTab);
   const row = (c, i) => { const xs = exOf(id, year, i), n = xs.length, d = xs.filter(e => doneN(e.id)).length, r = c.r || PDFS.has(`resume-${id}-${year}-${pad(i + 1)}`) || PDFS.has(`cours-${id}-${year}-${pad(i + 1)}`); return chRow(`#c-${id}-${year}-${i}`, c.t, n ? faits(d) : r ? "" : "En préparation", !n && !r); };
   const body = subjTab === "classiques"
-    ? (classics.length ? `<div class="exgrid">${classics.map(exCard).join("")}</div>` : empty("Bientôt", ` Les classiques de ${s.name.toLowerCase()} en ${YEARS[year]} sont en préparation.`))
+    ? (classics.length ? exList(classics) : empty("Bientôt", ` Les classiques de ${s.name.toLowerCase()} en ${YEARS[year]} sont en préparation.`))
     : id !== "maths" ? `<div class="chl">${list.map(row).join("")}</div>`
       : byDom(list).map(([k, l]) => `<section class="dom"><h2>${k}</h2><div class="chl">${l.map(({ c, i }) => row(c, i)).join("")}</div></section>`).join("");
   return phead({ crumb: [[s.name]], title: s.name, tabs, side: yearSeg() }) + `<div class="wrap layout">${body}</div>`;
@@ -481,7 +483,7 @@ function chapterPage(id, y, i) {
   let body;
   const want = missing(chapTab === "methode" ? METH_F : chapTab === "formulaire" || chapTab === "cartes" ? all.flatMap(e => e.f) : []);
   if (want.length) { const h0 = location.hash; body = `<p class="wait">Chargement</p>`; loadFiles(want).then(() => { if (location.hash === h0) render(true); }, () => { const w = $(".wait"); if (w) w.textContent = "Le chargement a échoué. Vérifie ta connexion, puis recharge la page."; }); }
-  else if (oral) { const ce = exs.filter(e => e.concours === chapTab); body = ce.length ? `<div class="exgrid">${ce.map(exCard).join("")}</div>` : empty("Exercices en préparation", ` Les exercices ${CONC[chapTab] || ""} de ce chapitre arrivent bientôt.`); }
+  else if (oral) { const ce = exs.filter(e => e.concours === chapTab); body = ce.length ? exList(ce) : empty("Exercices en préparation", ` Les exercices ${CONC[chapTab] || ""} de ce chapitre arrivent bientôt.`); }
   else if (chapTab === "cours") body = `<div data-pdf="${cs}" data-title="Cours · ${esc(c.t)}"></div>`;
   else if (chapTab === "resume") body = c.r
     ? `<article class="panelbox resume"><p class="rs-prog"><b>Au programme</b>${esc(c.n)}</p><h2>L'essentiel</h2><div class="prose">${c.r}</div>${PDFS.has(rs) ? `<a class="btn btn-ghost btn-sm rs-dl" href="pdf/${rs}.pdf" download>${I.dl}Télécharger en PDF</a>` : ""}</article>`
@@ -809,7 +811,7 @@ function exercisesPage(onlyClassics) {
   const L = s.years[year] || [];
   const groups = s.id === "maths" ? byDom(L).map(([k, l]) => { const h = l.map(({ c, i }) => ch(c, i)).join(""); return h ? `<section class="dom"><h2>${k}</h2>${h}</section>` : ""; }).join("") : `<section class="dom">${L.map(ch).join("")}</section>`;
   return phead({ crumb: [[onlyClassics ? "Classiques" : "Exercices corrigés"]], title: onlyClassics ? "Classiques" : "Exercices corrigés", side: yearSeg() })
-    + `<div class="wrap layout">${chips}${list.length ? diffBar(list) + (f.length ? (onlyClassics ? `<div class="exgrid">${f.map(exCard).join("")}</div>` : groups) : empty("Rien à ce niveau", "")) : none}</div>`;
+    + `<div class="wrap layout">${chips}${list.length ? diffBar(list) + (f.length ? (onlyClassics ? `<div class="exgrid">${f.map(exCard).join("")}</div>` : groups) : RIEN()) : none}</div>`;
 }
 document.addEventListener("toggle", ev => {
   const d = ev.target; if (!d.matches || !d.matches("[data-exch]")) return;
@@ -822,8 +824,8 @@ document.addEventListener("toggle", ev => {
 /* Problèmes de maths longs (plusieurs parties), rangés par chapitre. */
 function problemesPage() {
   const L = sid("maths").years[year] || [], pb = EXERCISES.filter(e => e.subj === "maths" && e.year === year && e.kind === "probleme");
-  const secs = L.map((c, i) => { const xs = pb.filter(e => e.chap === i).sort((a, b) => a.level - b.level); return xs.length ? `<section class="dom"><h2>${esc(c.t)}</h2><div class="exgrid">${xs.map(exCard).join("")}</div></section>` : ""; }).join("");
-  return phead({ crumb: [["Problèmes"]], title: "Problèmes", side: yearSeg() }) + `<div class="wrap layout">${secs || empty("Rien pour l'instant", ` Passe en ${year === "mpsi" ? "Spé" : "Sup"}.`)}</div>`;
+  const secs = L.map((c, i) => { const xs = byDiff(pb).filter(e => e.chap === i).sort((a, b) => a.level - b.level); return xs.length ? `<section class="dom"><h2>${esc(c.t)}</h2><div class="exgrid">${xs.map(exCard).join("")}</div></section>` : ""; }).join("");
+  return phead({ crumb: [["Problèmes"]], title: "Problèmes", side: yearSeg() }) + `<div class="wrap layout">${pb.length ? diffBar(pb) + (secs || RIEN()) : empty("Rien pour l'instant", ` Passe en ${year === "mpsi" ? "Spé" : "Sup"}.`)}</div>`;
 }
 
 let dmSel = 0;
@@ -2352,6 +2354,25 @@ function mtabCards(app) {
   });
 }
 
+/* Bouton « Imprimer » en haut à droite d'un arbre : l'arbre seul, sur une page A4, à la plus grande taille possible. */
+function boutonArbre(t) {
+  const sec = t.closest(".ms") || t.parentNode, h = $("h2", sec), b = document.createElement("button");
+  b.type = "button"; b.className = "btn btn-ghost btn-sm arb-p"; b.innerHTML = `${IC.print}Imprimer`;
+  if (h && $$(".htree, .lg", sec).length === 1) { const w = document.createElement("div"); w.className = "arb-t"; h.replaceWith(w); w.append(h, b); }
+  else { b.classList.add("seul"); t.before(b); }
+  b.addEventListener("click", () => {
+    const old = $("#arbre-print"); if (old) old.remove();
+    const box = document.createElement("div"), c = t.cloneNode(true), css = document.createElement("style"); box.id = "arbre-print";
+    c.style.zoom = ""; c.removeAttribute("id"); box.innerHTML = `<h1>${h ? h.innerHTML : ""}</h1>`; box.append(c, css); document.body.append(box);
+    /* A4 moins 12 mm de marge, en pixels : on garde le sens de la feuille qui donne le plus grand arbre */
+    const el = c.firstElementChild || c, W = Math.max(c.scrollWidth, el.scrollWidth), H = c.scrollHeight, top = $("h1", box).offsetHeight + 34, A = 1031, B = 702;
+    const pay = Math.min(A / W, (B - top) / H), por = Math.min(B / W, (A - top) / H), ok = pay >= por;
+    c.style.zoom = String(Math.min(1.7, ok ? pay : por) * .985);
+    css.textContent = `@page{size:A4 ${ok ? "landscape" : "portrait"};margin:12mm}`;
+    const fin = () => { box.remove(); removeEventListener("afterprint", fin); }; addEventListener("afterprint", fin);
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => print()));
+  });
+}
 function braceTree(el) {
   /* L'arbre de décision, dessiné comme les autres arbres (htree) : racine, branches, questions, conclusions. */
   const root = el.querySelector(".troot"), brs = [...el.querySelectorAll(".tb")];
@@ -5048,7 +5069,7 @@ function render(keepScroll) {
   else if (h === "dm") html = dmPage();
   else if (h === "ds") html = dsPage();
   else if (h === "kholles") html = khollesPage();
-  else if (h === "a-revoir") { const L = EXERCISES.filter(e => FAV.has(e.id)); html = phead({ crumb: [["À revoir"]], title: "À revoir" }) + `<div class="wrap layout"><div>${L.length ? `<div class="exgrid">${L.map(exCard).join("")}</div>` : empty("Rien pour l'instant", " Sur un exercice, clique sur « Garder pour plus tard ».")}</div></div>`; }
+  else if (h === "a-revoir") { const L = EXERCISES.filter(e => FAV.has(e.id)); html = phead({ crumb: [["À revoir"]], title: "À revoir" }) + `<div class="wrap layout"><div>${L.length ? exList(L) : empty("Rien pour l'instant", " Sur un exercice, clique sur « Garder pour plus tard ».")}</div></div>`; }
   else if (h === "oral") html = oralPage();
   else if (h === "tableau") html = dashPage();
   else html = notFound();
@@ -5082,11 +5103,9 @@ function wire(ex) {
     route(true);
   }));
   $$("[data-f]", app).forEach(b => b.addEventListener("click", () => { exFilter = b.dataset.f; lsSet("lemme-exmat", exFilter); route(true); }));
-  $$(".diffbar [data-diff]", app).forEach(b => b.addEventListener("click", () => {
-    diff = b.dataset.diff;
-    try { localStorage.setItem("lemme-diff", diff); } catch (_) {}
-    route(true);
-  }));
+  const setDiff = v => { diff = v; try { localStorage.setItem("lemme-diff", diff); } catch (_) {} route(true); const x = $("[data-dsel]", app); if (x) x.focus({ preventScroll: true }); };
+  $$("[data-dsel]", app).forEach(x => x.addEventListener("change", () => setDiff(x.value)));
+  $$("[data-dreset]", app).forEach(b => b.addEventListener("click", () => setDiff("")));
   if (EXT && $(".methode", app)) exBlocks(app);
   fixLabm(app);
   $$(".potence", app).forEach(renderPotence);
@@ -5096,6 +5115,7 @@ function wire(ex) {
   $$(".htree", app).forEach(t => { const inner = t.firstElementChild; if (!inner || !window.ResizeObserver) return;
     const fit = () => { t.style.zoom = ""; const w = inner.scrollWidth, c = t.clientWidth; if (w > c + 2) t.style.zoom = String(Math.max(.55, c / w)); };
     new ResizeObserver(fit).observe(inner); fit(); });
+  $$(".htree, .methode .lg", app).forEach(boutonArbre);
   $$(".msum a, .btree a, .lg a, .htree a", app).forEach(a => a.addEventListener("click", ev => { const t = document.getElementById(a.getAttribute("href").slice(1)); if (t) { ev.preventDefault(); const mf = t.closest(".mfeuille"); if (mf && mf.montrer) mf.montrer(t); t.scrollIntoView({ behavior: "smooth", block: "start" }); if (a.closest(".btree, .lg, .htree")) backTo(a); } }));
   $$("[data-print]", app).forEach(b => b.addEventListener("click", () => print()));
   $$(".flash", app).forEach(fl => { $$(".fcard", fl).forEach(c => c.addEventListener("click", () => c.classList.toggle("flip"))); $$("[data-fl]", fl).forEach(b => b.addEventListener("click", () => flashGo(fl, +b.dataset.fl))); });
