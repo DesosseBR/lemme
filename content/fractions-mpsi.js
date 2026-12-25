@@ -32,7 +32,7 @@ X^{3}&&&&\ \ X^{2}-3X+2\\
   methode: R`Les coefficients des pôles d'ordre maximal se lisent par « multiplier puis évaluer » ; les autres se déterminent par la limite de $xF(x)$ en $+\infty$, une évaluation en un point simple, la parité ou la conjugaison.`
 },
 { id: "fra-derivee-logarithmique", ...C12, level: 1, time: "15 min",
-  title: "Décomposition en éléments simples de P′/P",
+  title: "Décomposition en éléments simples de $\\dfrac{P'}P$",
   enonce: R`<p>Soit $P$ un polynôme complexe non constant. Exprimer, en fonction des racines de $P$ et de leurs multiplicités, la décomposition en éléments simples de la fraction $P'/P$.</p>`,
   decode: { donnees: [R`$P = a\prod_{k=1}^m(X-\lambda_k)^{\alpha_k}$ ; la dérivée d'un produit est la somme des produits obtenus en ne dérivant qu'un facteur.`], but: R`$\dfrac{P'}P = \sum_{k=1}^m\dfrac{\alpha_k}{X-\lambda_k}$, puis unicité de la décomposition.`, cles: {} },
   steps: [
@@ -43,7 +43,7 @@ X^{3}&&&&\ \ X^{2}-3X+2\\
   methode: R`La dérivée logarithmique $P'/P$ transforme un produit en somme : $\dfrac{P'}P = \sum\dfrac{\alpha_k}{X-\lambda_k}$ (utile pour les relations sur les racines).`
 },
 { id: "fra-eltsimples-n-factoriel", ...C12, level: 1, time: "15 min",
-  title: "Décomposition de n!/(X(X − 1)…(X − n))",
+  title: "Décomposition de $\\dfrac{n!}{X(X-1)\\cdots(X-n)}$",
   enonce: R`<p>Soit $n\in\mathbb N$. Former la décomposition en éléments simples de $\dfrac{n!}{X(X-1)\cdots(X-n)}$.</p>`,
   decode: { donnees: [R`Le dénominateur a $n+1$ racines simples $0,1,\dots,n$ : la décomposition est $\sum_{k=0}^n\dfrac{a_k}{X-k}$ (partie entière nulle car degré $\lt0$).`], but: R`$a_k = (-1)^{n-k}\binom nk$.`, cles: {} },
   steps: [
