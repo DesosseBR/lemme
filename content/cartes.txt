@@ -31,6 +31,12 @@ Négation de « $f$ est croissante » ¦ $\exists x\lt y,\ f(x)\gt f(y)$ // Ce n
 Quand choisir une récurrence **forte** ? ¦ Quand $P(n+1)$ a besoin d'un rang plus petit que $n$, qu'on ne connaît pas à l'avance.
 Quand choisir la contraposée ? ¦ Quand la conclusion $Q$ est une négation, ou quand non $Q$ donne une information facile à utiliser.
 Montrer que $\sqrt2\notin\mathbb Q$ : idée ¦ On suppose $\sqrt2 = \dfrac pq$ irréductible. Alors $p^2 = 2q^2$, donc $p$ est pair, puis $q$ est pair : contradiction.
+Négation de « $(u_n)$ est bornée » ¦ $\forall M\geqslant0,\ \exists n,\ |u_n|\gt M$
+Négation de « $f = 0$ sur $I$ » ¦ $\exists x\in I,\ f(x)\neq0$ // Et pas « $f$ ne s'annule jamais ».
+Disjonction de cas : quand l'utiliser ? ¦ Parité, signe, valeur absolue, partie entière : un calcul différent dans chaque cas.
+Une implication $P\Rightarrow Q$ avec $P$ fausse ¦ Elle est **vraie**.
+Récurrence finie sur $[\![0,N]\!]$ ¦ L'hérédité se montre pour $n\leqslant N-1$ seulement.
+Résoudre une équation avec une racine carrée : piège ¦ Élever au carré n'est pas une équivalence : on vérifie les solutions à la fin.
 
 ## maths mpsi 1 ¦ Ensembles et applications
 Comment montrer $A\subset B$ ? ¦ On prend $x\in A$ quelconque et on montre que $x\in B$.
@@ -460,6 +466,15 @@ $\dfrac1{X(X+1)(X+2)}$ décomposé ¦ $\frac{1/2}X-\frac1{X+1}+\frac{1/2}{X+2}$
 Pôle double $a$ : trouver $c_2$ dans $\dfrac{c_1}{X-a}+\dfrac{c_2}{(X-a)^2}$ ¦ $c_2 = \big((X-a)^2F\big)(a)$
 À quoi sert une décomposition en éléments simples ? ¦ À calculer une primitive, une somme télescopique, ou une dérivée $n$-ième.
 $\displaystyle\sum_{k}\frac1{a-x_k}$ sur les racines simples $x_k$ de $P$ ¦ $\frac{P'(a)}{P(a)}$
+Fraction **irréductible** : définition ¦ $F = \dfrac AB$ avec $A\wedge B = 1$
+Théorème de décomposition sur $\mathbb C$ : quels termes ? ¦ La partie entière, puis pour chaque pôle $a$ d'ordre $m$ : $\dfrac{c_1}{X-a}+\dots+\dfrac{c_m}{(X-a)^m}$
+$\displaystyle\int\frac{\mathrm dx}{(x-a)(x-b)}$, $a\neq b$ ¦ $\dfrac1{a-b}\ln\Big|\dfrac{x-a}{x-b}\Big|$ + constante, sur un intervalle sans $a$ ni $b$
+Première étape si $\deg A\geqslant\deg B$ ¦ Division euclidienne de $A$ par $B$.
+$\dfrac{X^2}{X^2-1}$ décomposé ¦ $1+\dfrac12\Big(\dfrac1{X-1}-\dfrac1{X+1}\Big)$
+$\dfrac1{X^2+1}$ sur $\mathbb C$ ¦ $\dfrac i2\Big(\dfrac1{X+i}-\dfrac1{X-i}\Big)$
+Dérivée $n$-ième de $\dfrac1{X-a}$ ¦ $\dfrac{(-1)^nn!}{(X-a)^{n+1}}$
+Vérifier une décomposition ¦ On évalue les deux membres en une valeur simple, comme $X = 0$.
+$\deg(F+G)$ et $\deg(FG)$ ¦ $\deg(FG) = \deg F+\deg G$ // $\deg(F+G)\leqslant\max(\deg F,\deg G)$
 
 ## maths mpsi 13 ¦ Matrices et systèmes linéaires
 Coefficient $(i,j)$ de $AB$ ¦ $\sum_{k=1}^pa_{i,k}b_{k,j}$
@@ -665,6 +680,14 @@ $\displaystyle\int_0^1f = f(c)$ : existe-t-il un tel $c$ ? ¦ Oui si $f$ est con
 $f$ continue sur $[a,b]$ avec $\displaystyle\int_a^bf(t)P(t)\,\mathrm dt = 0$ pour tout polynôme $P$ ¦ $f = 0$ // On approche $f$ par des polynômes (Weierstrass, vu en Spé).
 Reste de Taylor pour montrer $\displaystyle\sum_{k=0}^n\frac{x^k}{k!}\to\mathrm e^x$ ¦ $\Big|\mathrm e^x-\sum_{k=0}^n\frac{x^k}{k!}\Big|\leqslant\frac{|x|^{n+1}}{(n+1)!}\mathrm e^{|x|}$
 $\displaystyle\int_0^{\pi}f(\sin t)\,\mathrm dt$ : symétrie utile ¦ $t\mapsto\pi-t$ : c'est $2\displaystyle\int_0^{\pi/2}f(\sin t)\,\mathrm dt$.
+Fonction en escalier sur $[a,b]$ ¦ Constante sur chaque intervalle ouvert d'une subdivision finie.
+Intégration par parties : hypothèse ¦ $u$ et $v$ de classe $\mathcal C^1$ sur $[a,b]$
+Changement de variable $x = \varphi(t)$ : hypothèses et formule ¦ $\varphi$ de classe $\mathcal C^1$, $f$ continue : $\displaystyle\int_{\varphi(\alpha)}^{\varphi(\beta)}f = \int_\alpha^\beta f(\varphi(t))\varphi'(t)\,\mathrm dt$
+$\displaystyle\Big|\int_a^bfg\Big|$ avec $|f|\leqslant M$ ¦ $\leqslant M\displaystyle\int_a^b|g|$
+Produit $\displaystyle\prod_{k=1}^n$ et somme de Riemann ¦ On passe au $\ln$ : le produit devient une somme.
+Intégrale nulle de $f$ continue sur $[a,b]$ : que dire ? ¦ $f$ s'annule au moins une fois. // Elle n'est pas forcément nulle.
+Intégrale d'une fonction à valeurs complexes ¦ $\displaystyle\int f = \int\operatorname{Re}f+i\int\operatorname{Im}f$
+Limite de $\displaystyle\int_0^1x^nf(x)\,\mathrm dx$, $f$ continue ¦ $0$, car $\Big|\displaystyle\int_0^1x^nf\Big|\leqslant\dfrac{\max|f|}{n+1}$
 
 ## maths mpsi 19 ¦ Séries numériques
 $\sum u_n$ converge : définition ¦ La suite des sommes partielles $S_n = \displaystyle\sum_{k=0}^nu_k$ converge.
@@ -694,6 +717,13 @@ $u_n = O\Big(\dfrac1{n^2}\Big)$ ¦ $\sum u_n$ converge absolument.
 Convergente mais pas absolument : exemple ¦ $\sum\frac{(-1)^n}n$
 Séries de Bertrand $\displaystyle\sum\frac1{n\ln n}$ ¦ Diverge (comparaison avec $\displaystyle\int\frac{\mathrm dt}{t\ln t} = \ln(\ln t)$).
 Développement décimal d'un réel $x\in[0,1[$ ¦ $x = \sum_{n=1}^{+\infty}\frac{a_n}{10^n},\quad a_n\in[\![0,9]\!]$
+Modifier un nombre **fini** de termes d'une série ¦ La nature ne change pas. La somme, si.
+Somme d'une série convergente et d'une série divergente ¦ Elle **diverge**.
+Somme géométrique $\displaystyle\sum_{n=0}^{+\infty}q^n$, $|q|\lt1$ ¦ $\dfrac1{1-q}$
+Série positive divergente : limite des sommes partielles ¦ $+\infty$
+$\displaystyle\sum\frac{(-1)^n}{n^\alpha}$ : nature ¦ Converge si $\alpha\gt0$. // Converge absolument si $\alpha\gt1$.
+Encadrement du reste par une intégrale ($f$ décroissante positive) ¦ $\displaystyle\int_{n+1}^{+\infty}f\leqslant R_n\leqslant\int_n^{+\infty}f$ (limites d'intégrales)
+Constante d'Euler ¦ $\gamma = \lim(H_n-\ln n)\simeq0{,}577$
 
 ## maths mpsi 20 ¦ Dénombrement
 Nombre de $p$-listes d'un ensemble à $n$ éléments ¦ $n^p$
@@ -720,6 +750,13 @@ Nombre de chemins de $(0,0)$ à $(a,b)$, vers la droite ou le haut ¦ $\binom{a+
 Nombre de façons d'asseoir $n$ personnes en ligne ¦ $n!$
 Preuve combinatoire de $\displaystyle\sum_k\binom nk = 2^n$ ¦ On compte les parties d'un ensemble à $n$ éléments, en les rangeant par taille.
 Le lemme des bergers ¦ Si chaque élément de $F$ a exactement $p$ antécédents : $\operatorname{Card}E = p\operatorname{Card}F$.
+Nombre de parties de cardinal pair d'un ensemble à $n\geqslant1$ éléments ¦ $2^{n-1}$
+Nombre de couples $(A,B)$ de parties de $E$ avec $A\subset B$, $\operatorname{Card}E = n$ ¦ $3^n$ // Chaque élément a trois places possibles.
+Nombre de solutions de $x_1+\dots+x_p = n$ dans $\mathbb N^p$ ¦ $\dbinom{n+p-1}{p-1}$ // On place $p-1$ séparations parmi $n+p-1$ positions.
+Compter « au moins un » ¦ On compte le **contraire** : « aucun ».
+Nombre de mains de $5$ cartes dans un jeu de $52$ ¦ $\dbinom{52}5$ : ni ordre ni remise
+Preuve par double comptage ¦ On compte le même ensemble de deux façons. Les deux résultats sont égaux.
+Nombre de façons d'asseoir $n$ personnes autour d'une table ronde (à rotation près) ¦ $(n-1)!$
 
 ## maths mpsi 21 ¦ Probabilités sur un univers fini
 $P(A\cup B)$ ¦ $P(A)+P(B)-P(A\cap B)$
@@ -814,6 +851,13 @@ Dérivées partielles en polaires : $\dfrac{\partial g}{\partial\theta}$ ¦ $-r\
 $\dfrac{\partial f}{\partial x} = 0$ sur $\mathbb R^2$ ¦ $f(x,y) = \varphi(y)$ : $f$ ne dépend que de $y$.
 Nature d'un point critique : méthode directe ¦ On étudie le signe de $f(a+h,b+k)-f(a,b)$ pour $h$ et $k$ petits.
 Montrer qu'un point critique n'est pas un extremum ¦ On trouve deux directions où l'écart a des signes contraires.
+Fonction de classe $\mathcal C^1$ sur un ouvert ¦ Ses dérivées partielles existent et sont **continues** sur cet ouvert.
+Point critique ¦ $\nabla f(a,b) = 0$
+Extremum sur un ouvert : le sens qui est faux ¦ Point critique n'entraîne **pas** extremum : $x^2-y^2$ en $(0,0)$.
+Ligne de niveau et gradient ¦ Le gradient est orthogonal à la ligne de niveau.
+Extremum sur un disque fermé : méthode ¦ Points critiques à l'intérieur, puis étude sur le bord (cercle paramétré).
+Ouvert de $\mathbb R^2$ : définition ¦ Autour de chaque point, une petite boule reste dans l'ensemble.
+Dérivée partielle d'une composée : $f(u(x,y),v(x,y))$ par rapport à $x$ ¦ $\dfrac{\partial u}{\partial x}\dfrac{\partial f}{\partial u}+\dfrac{\partial v}{\partial x}\dfrac{\partial f}{\partial v}$
 
 ## maths mp 0 ¦ Compléments d'algèbre
 Éléments inversibles de $\mathbb Z/n\mathbb Z$ ¦ Les $\overline k$ avec $k\wedge n = 1$.
@@ -972,6 +1016,12 @@ $\displaystyle\sum_{n\geqslant0}(n+1)x^n$ par produit de Cauchy ($|x|\lt1$) ¦ $
 Exponentielle : preuve de $\mathrm e^{a+b} = \mathrm e^a\mathrm e^b$ avec les séries ¦ Produit de Cauchy et formule du binôme.
 Transformation d'Abel : l'idée ¦ On écrit $b_k = B_k-B_{k-1}$, puis on regroupe. C'est une intégration par parties pour les sommes.
 $\displaystyle\sum\frac{\sin n}n$ : nature ¦ Elle converge (transformation d'Abel). Elle ne converge pas absolument.
+Série produit : $\displaystyle\Big(\sum_{n\geqslant0}\frac{x^n}{n!}\Big)\Big(\sum_{n\geqslant0}\frac{y^n}{n!}\Big)$, coefficient d'ordre $n$ ¦ $\dfrac{(x+y)^n}{n!}$
+Famille $\Big(\dfrac1{i^\alpha j^\beta}\Big)_{i,j\geqslant1}$ sommable : condition ¦ $\alpha\gt1$ et $\beta\gt1$
+$\displaystyle\sum_{n\geqslant1}\frac{a_n}{S_n}$, $a_n\gt0$, $S_n = a_1+\dots+a_n$ ¦ Même nature que $\sum a_n$ // Exercice classique.
+Convergence absolue entraîne convergence : dans quel cadre ? ¦ Dimension **finie** (espace complet en général).
+Comparaison série-intégrale : ce qu'elle donne en plus de la nature ¦ Un encadrement des sommes partielles ou des restes, donc un équivalent.
+Règle de d'Alembert : cas $\ell = 1$ ¦ On ne peut **rien** dire : $\dfrac1n$ et $\dfrac1{n^2}$.
 
 ## maths mp 4 ¦ Suites et séries de fonctions
 $(f_n)$ converge simplement vers $f$ sur $I$ ¦ $\forall x\in I,\ f_n(x)\to f(x)$
@@ -1002,6 +1052,12 @@ Dériver $p$ fois terme à terme ¦ $\sum f_n^{(k)}$ converge simplement pour $k
 Limite simple de fonctions convexes ¦ Elle est convexe.
 Limite simple de fonctions croissantes ¦ Elle est croissante.
 Convergence simple sans convergence uniforme : bosse glissante ¦ $f_n(x) = nx\,\mathrm e^{-nx}$ sur $[0,1]$ : limite $0$, mais $f_n\Big(\dfrac1n\Big) = \dfrac1{\mathrm e}$.
+$x^n$ sur $[0,1]$ : convergence ¦ Simple, pas uniforme : la limite n'est pas continue en $1$.
+$x^n(1-x)$ sur $[0,1]$ : convergence ¦ Uniforme : le maximum est $\sim\dfrac1{n\mathrm e}$.
+Convergence uniforme sur tout segment de $\mathbb R$ : la limite est-elle continue ? ¦ Oui, car la continuité est une propriété **locale**.
+Fonction limite uniforme de polynômes sur $\mathbb R$ ¦ C'est un polynôme.
+Échanger limite et intégrale sur un intervalle non borné ¦ La convergence uniforme ne suffit pas : on utilise la convergence dominée.
+Majorer un reste sans calculer la somme ¦ $|R_n(x)|\leqslant\displaystyle\sum_{k\gt n}\|f_k\|_\infty$ si la convergence est normale
 
 ## maths mp 5 ¦ Séries entières
 Rayon de convergence de $\sum a_nz^n$ ¦ $R = \sup\{r\geqslant0\mid(a_nr^n)\text{ bornée}\}$
@@ -1036,6 +1092,12 @@ Montrer que $R\geqslant r$ ¦ On montre que $(a_nr^n)$ est bornée, ou que $\sum
 Montrer que $R\leqslant r$ ¦ On montre que $\sum a_nr^n$ diverge, ou que $a_nr^n\not\to0$.
 Une fonction $\mathcal C^\infty$ qui n'est pas développable en série entière en $0$ ¦ $f(x) = \mathrm e^{-1/x^2}$ et $f(0) = 0$ : toutes les dérivées en $0$ sont nulles.
 $\displaystyle\sum_{n\geqslant0}P(n)x^n$ avec $P$ polynôme : méthode ¦ On écrit $P$ dans la base $1$, $n+1$, $(n+1)(n+2)$, …, ou on dérive $\dfrac1{1-x}$.
+Rayon de $\sum a_nz^{2n}$ quand $\sum a_nz^n$ a pour rayon $R$ ¦ $\sqrt R$
+Rayon de $\displaystyle\sum n!\,z^n$, de $\displaystyle\sum\frac{z^n}{n!}$ ¦ $0$ et $+\infty$
+$\displaystyle\sum_{n\geqslant0}nx^n$ ¦ $\dfrac x{(1-x)^2}$ pour $|x|\lt1$
+$-\ln(1-x)$ en série entière ¦ $\displaystyle\sum_{n=1}^{+\infty}\frac{x^n}n$, $R = 1$
+Rayon de la série de Taylor en $0$ d'une fraction rationnelle ¦ Le plus petit **module** d'un pôle complexe.
+$a_nr^n = \dfrac1{2\pi}\displaystyle\int_0^{2\pi}\dots$ ¦ $f(r\mathrm e^{i\theta})\,\mathrm e^{-in\theta}\,\mathrm d\theta$, pour $0\lt r\lt R$
 
 ## maths mp 6 ¦ Intégration sur un intervalle quelconque
 $f$ intégrable sur $I$ ¦ $f$ est continue par morceaux et $\int_I|f|$ converge.
@@ -1130,6 +1192,13 @@ Dérivée de $t\mapsto M(t)^2$ ¦ $M'M+MM'$
 Théorème fondamental pour $f : I\to E$ continue ¦ $t\mapsto\int_a^tf$ est de classe $\mathcal C^1$, de dérivée $f$.
 Sommes de Riemann pour une fonction vectorielle ¦ La même formule que pour les fonctions réelles.
 Tangente en un point où $M'(t_0) = 0$ ¦ Dirigée par le premier vecteur dérivé non nul.
+Dérivée de $t\mapsto\langle f(t),g(t)\rangle$ ¦ $\langle f'(t),g(t)\rangle+\langle f(t),g'(t)\rangle$
+$\|f(t)\|$ constante : conséquence ¦ $f'(t)\perp f(t)$ // Exemple : mouvement sur un cercle.
+$t\mapsto P(t)\in\mathcal O_n(\mathbb R)$ dérivable : que dire de $P^\top P'$ ? ¦ Elle est **antisymétrique**.
+Dériver une fonction vectorielle en pratique ¦ On dérive chaque **coordonnée** dans une base fixe.
+Formule de Leibniz pour un produit bilinéaire ¦ $B(f,g)^{(n)} = \displaystyle\sum_{k=0}^n\binom nkB(f^{(k)},g^{(n-k)})$
+Taylor-Young pour $f : I\to E$ de classe $\mathcal C^n$ ¦ $f(a+h) = \displaystyle\sum_{k=0}^n\frac{h^k}{k!}f^{(k)}(a)+o(h^n)$
+Théorème de Rolle pour $f : I\to\mathbb R^2$ ¦ **Faux** : le cercle $t\mapsto(\cos t,\sin t)$ revient au même point sans vitesse nulle.
 
 ## maths mp 9 ¦ Équations différentielles linéaires
 Cauchy-Lipschitz linéaire ¦ $A$ et $B$ continues sur $I$ : $X' = A(t)X+B(t)$, $X(t_0) = X_0$ a une **unique** solution sur $I$ entier.
@@ -1159,6 +1228,12 @@ Deux solutions de $y''+ay'+by = 0$ qui s'annulent au même point ¦ Elles sont p
 Zéros d'une solution non nulle de $y''+ay'+by = 0$ ¦ Ils sont isolés.
 Lemme de Grönwall (exercice classique) ¦ $u(t)\leqslant c+\int_0^tu\,v\Rightarrow u(t)\leqslant c\exp\Big(\int_0^tv\Big)$ // $u,v\geqslant0$ continues.
 Chercher une solution polynomiale : première étape ¦ On regarde le terme de plus haut degré : il donne le degré possible.
+$\exp(P^{-1}AP)$ ¦ $P^{-1}\exp(A)P$
+Valeurs propres de $\exp A$ (sur $\mathbb C$) ¦ $\mathrm e^\lambda$ pour $\lambda$ valeur propre de $A$, avec les mêmes multiplicités
+$X' = AX$ : solutions bornées sur $\mathbb R$ avec $A$ diagonalisable sur $\mathbb C$ ¦ Toutes bornées si et seulement si toutes les valeurs propres sont **imaginaires pures** (ou nulles).
+$\exp$ d'une matrice $\theta\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ ¦ La rotation $\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$
+Méthode pour $X' = AX$ en pratique ¦ Valeurs propres, vecteurs propres $V_i$, puis $X = \displaystyle\sum c_i\mathrm e^{\lambda_it}V_i$ si $A$ est diagonalisable.
+Raccord en un point où le coefficient de $y''$ s'annule ¦ On résout de chaque côté, puis on cherche les solutions qui se raccordent avec leurs dérivées.
 
 ## maths mp 10 ¦ Calcul différentiel
 $f$ différentiable en $a$ ¦ $f(a+h) = f(a)+\mathrm df(a)\cdot h+o(\|h\|)$ // avec $\mathrm df(a)$ **linéaire**.
@@ -1212,6 +1287,15 @@ Jensen avec l'espérance ($f$ convexe) ¦ $f(E(X))\leqslant E(f(X))$
 Intersection de parties convexes ¦ C'est une partie convexe.
 Somme de deux fonctions convexes ; produit ¦ Somme : convexe. Produit : pas forcément.
 $x\ln x$, $\mathrm e^x$, $x^2$, $\ln x$, $\sqrt x$ : convexes ou concaves ? ¦ Convexes : $x\ln x$, $\mathrm e^x$, $x^2$. // Concaves : $\ln x$, $\sqrt x$.
+$f$ convexe : définition ¦ $f(\lambda x+(1-\lambda)y)\leqslant\lambda f(x)+(1-\lambda)f(y)$, pour $\lambda\in[0,1]$
+$f$ deux fois dérivable : critère de convexité ¦ $f''\geqslant0$ sur l'intervalle
+$f$ dérivable : critère de convexité ¦ $f'$ croissante
+Position de la corde et de la tangente ($f$ convexe) ¦ Courbe **sous** ses cordes et **au-dessus** de ses tangentes.
+$\mathrm e^x\geqslant1+x$, $\ln x\leqslant x-1$ : preuve ¦ Position par rapport à la tangente, en $0$ et en $1$.
+Fonction convexe et minimum local ¦ Tout minimum local est un minimum **global**.
+$f$ strictement convexe : nombre de minimums ¦ Au plus un.
+$f$ convexe sur $\mathbb R$ et majorée ¦ $f$ est constante.
+Point d'inflexion ¦ La courbe traverse sa tangente : $f''$ change de signe.
 
 ## maths mp 12 ¦ Probabilités et variables aléatoires discrètes
 Tribu $\mathcal A$ sur $\Omega$ ¦ $\Omega\in\mathcal A$, stable par complémentaire et par union **dénombrable**.
@@ -1273,6 +1357,10 @@ Onde stationnaire : forme mathématique ¦ $s(x,t) = A\cos(\omega t+\varphi)\cos
 Battements entre $f_1$ et $f_2$ proches : fréquence des battements ¦ $|f_1-f_2|$
 Mesurer une longueur d'onde avec deux récepteurs ¦ On éloigne un récepteur : à chaque remise en phase, on a avancé de $\lambda$.
 Milieu dispersif ¦ La vitesse de phase dépend de la fréquence.
+Un son passe de l'air à l'eau : que garde-t-il ? ¦ Sa **fréquence**. // Sa célérité change, donc sa longueur d'onde change aussi.
+Distance entre deux nœuds voisins ¦ $\dfrac\lambda2$ // Entre un nœud et un ventre voisins : $\dfrac\lambda4$.
+Intensité résultante de deux ondes de même amplitude, déphasées de $\varphi$ ¦ $I = 2I_0(1+\cos\varphi)$ // Elle va de $0$ à $4I_0$.
+Écart angulaire de la tache centrale de diffraction : effet de $a$ et de $\lambda$ ¦ Fente plus étroite : tache plus large. // Longueur d'onde plus grande : tache plus large.
 
 ## physique mpsi 1 ¦ Optique géométrique
 Indice d'un milieu ¦ $n = \frac cv$ // $\lambda = \dfrac{\lambda_0}n$ dans le milieu.
@@ -1343,6 +1431,14 @@ Analogie mécanique-électrique ¦ $x\leftrightarrow q$, $v\leftrightarrow i$, $
 Régime critique : intérêt ¦ C'est le retour à l'équilibre le plus rapide sans oscillation.
 Décrément logarithmique ¦ $\delta = \ln\frac{x(t)}{x(t+T)}$ // Pour $Q$ grand : $\delta\simeq\dfrac\pi Q$.
 Énergie d'un oscillateur harmonique ¦ $\frac12kA^2$ : proportionnelle au carré de l'amplitude.
+Énergie cinétique et énergie potentielle moyennes d'un oscillateur harmonique ¦ Elles sont **égales** : chacune vaut la moitié de l'énergie mécanique.
+Pseudo-période avec $T_0$ et $Q$ ($Q\gt\dfrac12$) ¦ $T = \dfrac{T_0}{\sqrt{1-\dfrac1{4Q^2}}}$
+Équation caractéristique d'un oscillateur amorti ¦ $r^2+\dfrac{\omega_0}Qr+\omega_0^2 = 0$
+Solution en régime apériodique : forme ¦ $A\mathrm e^{r_1t}+B\mathrm e^{r_2t}$, avec $r_1\lt0$ et $r_2\lt0$ // Pas d'oscillation.
+Solution en régime critique : forme ¦ $(At+B)\mathrm e^{-\omega_0t}$
+Solution en régime pseudo-périodique : forme ¦ $\mathrm e^{-\omega_0t/2Q}\big(A\cos\omega t+B\sin\omega t\big)$
+Ressort vertical : longueur à l'équilibre avec une masse $m$ ¦ $\ell_{\text{éq}} = \ell_0+\dfrac{mg}k$ // La pulsation reste $\sqrt{\dfrac km}$.
+Deux conditions initiales d'un RLC série : lesquelles ? ¦ La continuité de $u_C$ et la continuité de $i$. // On en déduit $\dfrac{\mathrm du_C}{\mathrm dt}(0^+) = \dfrac{i(0^+)}C$.
 
 ## physique mpsi 4 ¦ Filtrage linéaire
 Impédances de $R$, $L$, $C$ ¦ $R,\qquad jL\omega,\qquad\frac1{jC\omega}$
@@ -1391,6 +1487,12 @@ Référentiel galiléen usuel pour une expérience au laboratoire ¦ Le référe
 Flèche d'un tir (hauteur maximale) ¦ $\frac{v_0^2\sin^2\alpha}{2g}$
 Frottement fluide **quadratique** : vitesse limite ($F = kv^2$) ¦ $v_{\lim} = \sqrt{\frac{mg}k}$
 Pente limite avant glissement (coefficient $f$) ¦ $\tan\alpha = f$
+Pourquoi $\vec v$ est-elle tangente à la trajectoire ? ¦ $\vec v = \dfrac{\mathrm d\overrightarrow{OM}}{\mathrm dt}$ : c'est la limite d'un petit déplacement divisé par sa durée.
+Mouvement uniforme : l'accélération est-elle nulle ? ¦ Pas toujours. // Si la trajectoire tourne, il reste $\dfrac{v^2}R$ vers le centre.
+Mouvement accéléré ou ralenti : quel test ? ¦ Le signe de $\vec v\cdot\vec a$. // Positif : la vitesse augmente.
+Tension d'un fil idéal qui passe sur une poulie idéale ¦ Même norme des deux côtés.
+Pendule simple : tension du fil à l'angle $\theta$ ¦ $T = mg\cos\theta+m\ell\dot\theta^2$ // Projection sur $\vec u_r$.
+Chute avec frottement $-\alpha\vec v$ : équation ¦ $\dfrac{\mathrm dv}{\mathrm dt}+\dfrac\alpha mv = g$ (axe vers le bas)
 
 ## physique mpsi 6 ¦ Énergétique du point
 Travail élémentaire et puissance d'une force ¦ $\delta W = \vec F\cdot\mathrm d\vec{OM},\qquad P = \vec F\cdot\vec v$
@@ -1414,6 +1516,12 @@ Barrière de potentiel : condition pour la passer ¦ $E_m\gt E_{p,\max}$
 Puissance moyenne ¦ $\frac W{\Delta t}$
 Travail d'une force constante sur un déplacement rectiligne $\overrightarrow{AB}$ ¦ $W = \vec F\cdot\overrightarrow{AB}$
 Looping sans décrocher (rayon $R$, sans frottement) : hauteur de départ minimale ¦ $h = \frac52R$
+Pourquoi l'énergie potentielle est-elle définie à une constante près ? ¦ Seules ses **variations** comptent : $W = -\Delta E_p$.
+Lire une force sur une courbe $E_p(x)$ ¦ $F = -\dfrac{\mathrm dE_p}{\mathrm dx}$ : l'opposé de la pente. // La force pousse vers les $E_p$ plus basses.
+Travail d'un frottement de norme constante $f$ sur une longueur $L$ ¦ $W = -fL$ // Il dépend du chemin : la force n'est pas conservative.
+Vitesse du pendule en bas, lâché sans vitesse à l'angle $\theta_0$ ¦ $v = \sqrt{2g\ell(1-\cos\theta_0)}$
+Distance d'arrêt à la vitesse $v$ avec une force de freinage $F$ ¦ $d = \dfrac{mv^2}{2F}$ // Deux fois plus vite : quatre fois plus loin.
+Énergie ou deuxième loi de Newton : comment choisir ? ¦ Vitesse en fonction de la **position** : énergie. // Mouvement en fonction du **temps**, ou force de liaison : Newton.
 
 ## physique mpsi 7 ¦ Mouvement dans un champ de force centrale
 Moment cinétique par rapport à $O$ ¦ $\vec L_O = \overrightarrow{OM}\wedge m\vec v$
@@ -1435,6 +1543,12 @@ Vitesse de libération de la Terre ¦ Environ $11{,}2\ \mathrm{km\cdot s^{-1}}$
 Points extrêmes d'une orbite elliptique : que vaut $\dot r$ ? ¦ $\dot r = 0$ : la vitesse est perpendiculaire au rayon. // $r_Pv_P = r_Av_A$
 Demi-grand axe avec le périgée et l'apogée ¦ $a = \frac{r_P+r_A}2$
 Champ de pesanteur à l'altitude $h$ ¦ $g(h) = g_0\Big(\frac{R}{R+h}\Big)^2$
+Pourquoi un mouvement à force centrale est-il plan ? ¦ $\vec L_O$ est constant, et $\overrightarrow{OM}\perp\vec L_O$ à chaque instant.
+Énergie mécanique et nature d'une trajectoire (force de gravitation) ¦ $E_m\lt0$ : ellipse. // $E_m = 0$ : parabole. // $E_m\gt0$ : hyperbole.
+Vitesses au périgée et à l'apogée ¦ $r_Pv_P = r_Av_A$ // Le satellite est le plus rapide au plus près.
+Mouvement circulaire dans un champ en $\dfrac1{r^2}$ : pourquoi est-il uniforme ? ¦ $C = r^2\dot\theta$ est constante et $r$ aussi : donc $\dot\theta$ est constant.
+Un satellite freiné par l'atmosphère : que fait sa vitesse ? ¦ Elle **augmente** : il descend, et $v = \sqrt{\dfrac{GM}r}$. // Son énergie mécanique, elle, diminue.
+Orbite de transfert entre deux orbites circulaires $r_1$ et $r_2$ ¦ Demi-ellipse de demi-grand axe $\dfrac{r_1+r_2}2$
 
 ## physique mpsi 8 ¦ Solide en rotation autour d'un axe fixe
 Moment cinétique d'un solide en rotation autour de $\Delta$ ¦ $L_\Delta = J_\Delta\,\omega$
@@ -1451,6 +1565,13 @@ Couple de forces ¦ Forces de somme nulle mais de moment non nul.
 Liaison pivot parfaite : moment sur l'axe ¦ Il est nul.
 Théorème de l'énergie cinétique pour un solide indéformable en rotation ¦ $\Delta\Big(\frac12J_\Delta\omega^2\Big) = \sum W(\text{actions extérieures})$
 Système **déformable** : que faut-il ajouter ? ¦ Le travail des forces **intérieures**.
+Pendule pesant : pulsation des petites oscillations ¦ $\omega_0 = \sqrt{\dfrac{mgd}{J}}$ // $d$ : distance de l'axe au centre d'inertie, $J$ : moment d'inertie par rapport à l'axe.
+Pendule de torsion : équation ¦ $J\ddot\theta+C\theta = 0$, donc $\omega_0 = \sqrt{\dfrac CJ}$
+Moment d'une force dont la droite d'action coupe l'axe ¦ Nul : le bras de levier est nul.
+Patineur qui ramène ses bras ¦ $J\omega$ est constant : $J$ diminue, donc $\omega$ augmente. // Son énergie cinétique augmente : les muscles travaillent.
+Analogie translation et rotation ¦ $m\leftrightarrow J$ // $v\leftrightarrow\omega$ // $F\leftrightarrow M_\Delta$ // $p = mv\leftrightarrow L = J\omega$
+Signe d'un moment par rapport à un axe orienté ¦ Positif si la force fait tourner dans le sens direct autour de l'axe, négatif sinon.
+Énergie mécanique d'un pendule pesant ¦ $E_m = \dfrac12J\dot\theta^2+mgd(1-\cos\theta)$
 
 ## physique mpsi 9 ¦ Particules chargées
 Force de Lorentz ¦ $\vec F = q(\vec E+\vec v\wedge\vec B)$
@@ -1467,6 +1588,13 @@ Période de rotation dans $\vec B$ uniforme ¦ $T = \frac{2\pi m}{|q|B}$
 Vitesse trop grande ($v\gt0{,}1c$) ¦ La mécanique classique n'est plus exacte : il faut la relativité.
 Déviation dans un condensateur (entrée $\vec v_0$ parallèle aux plaques, longueur $L$) ¦ $y = \frac{qEL^2}{2mv_0^2}$
 Champs $\vec E$ et $\vec B$ croisés : vitesse non déviée ¦ $v = \frac EB$
+Rayon de la trajectoire dans $\vec B$ uniforme ¦ $R = \dfrac{mv}{|q|B}$
+Spectromètre de masse : que sépare-t-on ? ¦ Les ions selon $\dfrac mq$ : le rayon change avec la masse.
+Cyclotron : pourquoi la fréquence de la tension peut-elle rester fixe ? ¦ La période $T = \dfrac{2\pi m}{|q|B}$ ne dépend pas de la vitesse.
+Cyclotron : rôle de $\vec E$ et de $\vec B$ ¦ $\vec E$ **accélère** entre les deux moitiés. // $\vec B$ **courbe** la trajectoire.
+Trajectoire dans $\vec B$ uniforme si $\vec v_0$ n'est pas perpendiculaire à $\vec B$ ¦ Une **hélice** : cercle dans le plan perpendiculaire et vitesse constante le long de $\vec B$.
+Énergie cinétique gagnée par une charge $q$ sous la tension $U$ ¦ $\Delta E_c = |qU|$ si elle est accélérée // $1\ \mathrm{eV}$ : un électron sous $1\ \mathrm V$.
+Sens de la force magnétique ¦ $q\vec v\wedge\vec B$ : règle de la main droite, puis on change le sens si $q\lt0$.
 
 ## physique mpsi 10 ¦ Thermodynamique
 Loi des gaz parfaits ¦ $PV = nRT$ // $R = 8{,}31\ \mathrm{J\cdot K^{-1}\cdot mol^{-1}}$, $T$ en kelvins.
@@ -1515,6 +1643,14 @@ Vases communicants (même liquide) ¦ Les surfaces libres sont au même niveau.
 Résultante de pression sur un mur vertical (hauteur $H$, largeur $L$, liquide seul) ¦ $\frac12\rho gH^2L$
 Fraction immergée d'un corps qui flotte ¦ $\frac{V_{\text{im}}}V = \frac{\rho_{\text{corps}}}{\rho_{\text{fluide}}}$
 Hauteur caractéristique de l'atmosphère ¦ Environ $8\ \mathrm{km}$.
+Dans quelles directions agit la pression dans un fluide au repos ? ¦ La force est **normale** à chaque surface, et dirigée du fluide vers la surface.
+Surfaces isobares dans un fluide au repos (pesanteur seule) ¦ Des plans horizontaux.
+Presse hydraulique ¦ $\dfrac{F_1}{S_1} = \dfrac{F_2}{S_2}$ // Petite force sur petite surface, grande force sur grande surface.
+Point d'application de la poussée d'Archimède ¦ Le centre d'inertie du **fluide déplacé**.
+Loi $P(z)$ dans l'atmosphère isotherme : hypothèses ¦ Gaz parfait, température uniforme, pesanteur uniforme, équilibre.
+Un corps flotte : condition d'équilibre ¦ Poids du corps = poids du fluide déplacé.
+Baromètre à mercure : hauteur pour $1\ \mathrm{bar}$ ¦ Environ $75\ \mathrm{cm}$ // $h = \dfrac P{\rho g}$, avec $\rho = 13\,600\ \mathrm{kg\cdot m^{-3}}$.
+Facteur de Boltzmann dans l'atmosphère isotherme ¦ $P(z) = P_0\,\mathrm e^{-mgz/k_BT}$ // On compare l'énergie $mgz$ d'une molécule à $k_BT$.
 
 ## physique mpsi 12 ¦ Champ magnétique et forces de Laplace
 Moment magnétique d'une spire ¦ $\vec m = iS\,\vec n$ // $\vec n$ est orienté par $i$ (règle de la main droite).
@@ -1531,6 +1667,12 @@ Moment magnétique : unité ¦ $\mathrm{A\cdot m^2}$
 Rail de Laplace moteur : force sur la tige ¦ $\vec F = i\,\vec\ell\wedge\vec B$, appliquée au milieu de la tige.
 Champ tournant : comment l'obtenir ? ¦ Deux bobines perpendiculaires, avec des courants déphasés de $\dfrac\pi2$.
 Carte de champ : où est la source ? ¦ Les lignes de $\vec B$ tournent autour des courants et ne partent d'aucun point.
+Boussole posée dans un champ $\vec B$ : que fait-elle ? ¦ Elle s'aligne avec $\vec B$, dans le même sens.
+Résultante des forces de Laplace sur un circuit fermé dans $\vec B$ uniforme ¦ Nulle. Il reste seulement un **couple** $\vec m\wedge\vec B$.
+Deux fils parallèles parcourus par des courants de même sens ¦ Ils **s'attirent**. // Sens contraires : ils se repoussent.
+Où le champ d'un aimant droit est-il le plus fort ? ¦ Près des pôles : les lignes de champ y sont resserrées.
+Travail élémentaire d'un couple de moment $\Gamma$ ¦ $\delta W = \Gamma\,\mathrm d\theta$ // Puissance : $P = \Gamma\omega$.
+Moteur synchrone : principe ¦ Un champ tournant entraîne un aimant. // En régime permanent, l'aimant tourne à la **même** vitesse que le champ.
 
 ## physique mpsi 13 ¦ Induction
 Flux magnétique ($\vec B$ uniforme) ¦ $\Phi = \vec B\cdot S\vec n$
@@ -1550,6 +1692,12 @@ Freinage par courants de Foucault ¦ Les courants induits dans un métal qui bou
 Alternateur : force électromotrice d'une spire qui tourne à $\omega$ ¦ $e = BS\omega\sin\omega t$
 Méthode pour un problème d'induction ¦ Orienter, flux, fém, équation électrique, force de Laplace, équation mécanique, couplage.
 Haut-parleur, microphone ¦ Haut-parleur : électrique vers mécanique. Microphone : l'inverse.
+Signe de la force électromotrice : quelle convention ? ¦ On oriente le circuit. Le vecteur surface suit la règle de la main droite. // Alors $e = -\dfrac{\mathrm d\Phi}{\mathrm dt}$, orientée comme $i$.
+Énergie stockée dans une bobine ¦ $\dfrac12Li^2$
+Rail de Laplace générateur : effet de la force de Laplace ¦ Elle **freine** la tige : c'est la loi de Lenz.
+Pourquoi transporter l'électricité sous haute tension ? ¦ Pour la même puissance, le courant est plus petit. // Les pertes $RI^2$ diminuent.
+Flux propre d'une bobine ¦ $\Phi_p = Li$ // Il est créé par le courant de la bobine elle-même.
+Circuit ouvert dans un flux variable ¦ Il y a une tension induite, mais pas de courant, donc pas de force de Laplace.
 
 ## physique mpsi 14 ¦ Introduction à la physique quantique
 Énergie et quantité de mouvement d'un photon ¦ $E = h\nu = \frac{hc}\lambda,\qquad p = \frac h\lambda$
@@ -1565,6 +1713,14 @@ Expérience des fentes d'Young avec des électrons un par un ¦ Chaque électron
 Énergie de confinement dans une largeur $a$ : ordre de grandeur ¦ $E\sim\frac{\hbar^2}{2ma^2}$
 Énergies de l'atome d'hydrogène ¦ $E_n = -\frac{13{,}6\ \mathrm{eV}}{n^2}$
 Énergie d'un photon visible ¦ Entre $1{,}6$ et $3{,}1\ \mathrm{eV}$ environ.
+Onde ou particule : quand l'aspect ondulatoire compte-t-il ? ¦ Quand la longueur d'onde de de Broglie est comparable à la taille des obstacles.
+Effet photoélectrique : fréquence seuil ¦ $\nu_s = \dfrac Wh$, avec $W$ le travail d'extraction // En dessous, aucun électron ne sort, même avec beaucoup de lumière.
+Effet photoélectrique : rôle de l'intensité lumineuse ¦ Plus de lumière : plus d'électrons, mais la **même** énergie cinétique maximale.
+Relation $E$, $p$ d'un photon ¦ $E = pc$ // Le photon n'a pas de masse.
+Puits infini : pourquoi l'énergie est-elle quantifiée ? ¦ La fonction d'onde s'annule aux bords : $L = n\dfrac\lambda2$, comme une corde fixée.
+Énergie minimale d'une particule confinée : peut-elle être nulle ? ¦ Non. $\Delta x$ est limité, donc $\Delta p$ ne peut pas être nul.
+Absorption et émission : lien avec les niveaux ¦ Absorption : l'atome monte. Émission : l'atome descend. // Dans les deux cas : $h\nu = |E_2-E_1|$.
+Nombre de photons par seconde dans un faisceau ¦ $\dfrac P{h\nu}$, avec $P$ la puissance du faisceau
 
 ## physique mp 0 ¦ Mécanique en référentiel non galiléen
 Force d'inertie d'entraînement ¦ $\vec F_{ie} = -m\vec a_e$
@@ -1588,6 +1744,12 @@ Vitesse de rotation de la Terre ¦ $\Omega\simeq7{,}3\cdot10^{-5}\ \mathrm{rad\c
 Quand négliger la force de Coriolis ? ¦ Quand la durée du mouvement est petite devant un jour.
 Puissance totale des forces de contact solide entre deux solides ¦ $P = \vec T\cdot\vec v_g\leqslant0$ // Nulle sans glissement.
 Équilibre relatif dans un référentiel tournant ¦ Forces réelles + force centrifuge $= \vec0$. La force de Coriolis est nulle.
+Deux référentiels galiléens : quel mouvement l'un par rapport à l'autre ? ¦ Translation rectiligne uniforme.
+Référentiel en translation accélérée : force d'inertie ¦ $-m\vec a_e$, la même pour tous les points. // Un pendule dans un train qui freine se penche vers l'avant.
+Pendule de Foucault : cause ¦ La force de Coriolis : le plan d'oscillation tourne lentement.
+Marées : cause ¦ La différence entre l'attraction de la Lune (ou du Soleil) au point considéré et au centre de la Terre.
+Force centrifuge à l'équateur, comparée au poids ¦ Environ $0{,}3\,\%$ de $g$
+Surface libre d'un liquide dans un récipient qui tourne à $\Omega$ ¦ Une **parabole** : $z = z_0+\dfrac{\Omega^2r^2}{2g}$
 
 ## physique mp 1 ¦ Traitement du signal
 Développement en série de Fourier d'un signal de période $T$ ¦ $s(t) = c_0+\sum_{n\geqslant1}c_n\cos(n\omega t+\varphi_n)$ // $c_0$ : valeur moyenne. $n = 1$ : fondamental.
@@ -1608,6 +1770,12 @@ Nombre de points d'une acquisition ¦ $N = f_e\,T_a$
 Modulation d'amplitude : spectre pour une porteuse $f_p$ et un signal $f_m$ ¦ Trois raies : $f_p-f_m$, $f_p$, $f_p+f_m$.
 Démodulation synchrone : étapes ¦ On multiplie par la porteuse, puis on filtre avec un passe-bas.
 Fenêtre d'acquisition mal choisie ¦ Les raies s'élargissent. Il vaut mieux un nombre entier de périodes.
+Échantillonner un signal de fréquence $f$ : combien de points par période au minimum ? ¦ Plus de $2$ : $f_e\gt2f$
+Spectre d'un signal échantillonné ¦ Le spectre du signal, répété autour de chaque multiple de $f_e$.
+Critère de Shannon : signal audio jusqu'à $20\ \mathrm{kHz}$ ¦ $f_e\gt40\ \mathrm{kHz}$ // Le CD utilise $44{,}1\ \mathrm{kHz}$.
+Une raie repliée à la fréquence $f'$, avec $\dfrac{f_e}2\lt f\lt f_e$ ¦ $f' = f_e-f$
+Filtre passe-haut et créneau de basse fréquence ¦ Il reste des pics aux instants des sauts : le filtre dérive à basse fréquence.
+Pourquoi une démodulation par détection de crête échoue-t-elle parfois ? ¦ L'indice de modulation dépasse $1$, ou la constante de temps du détecteur est mal choisie.
 
 ## physique mp 2 ¦ Optique ondulatoire
 Chemin optique ¦ $(AB) = \int_A^Bn\,\mathrm ds$
@@ -1630,6 +1798,14 @@ Doublet de longueurs d'onde ($\lambda_1$, $\lambda_2$) : écart entre deux broui
 Lumière blanche : que voit-on près de $\delta = 0$ ? ¦ Des franges irisées, puis un blanc d'ordre supérieur.
 Réseau : effet du nombre de traits éclairés ¦ Plus il y en a, plus les maxima sont fins.
 Trous d'Young et lentille de focale $f'$ (écran au foyer) : interfrange ¦ $i = \frac{\lambda f'}a$
+Deux sources **incohérentes** : que fait l'intensité ? ¦ Les intensités s'additionnent : $I = I_1+I_2$, sans franges.
+Trous d'Young dans l'air, écran à la distance $D$ : interfrange ¦ $i = \dfrac{\lambda D}a$
+Déplacer la source ponctuelle perpendiculairement à l'axe des trous d'Young ¦ Les franges se **déplacent**, l'interfrange ne change pas.
+Temps de cohérence et largeur spectrale ¦ $\tau_c\,\Delta\nu\simeq1$ // Longueur de cohérence : $\ell_c = c\,\tau_c$.
+Réseau en incidence normale : ordre maximal visible ¦ $p\leqslant\dfrac a\lambda$, car $\sin\theta\leqslant1$
+Michelson en lame d'air : figure observée ¦ Des **anneaux**, à l'infini ou au foyer d'une lentille.
+Michelson en coin d'air : figure observée ¦ Des franges **rectilignes** et parallèles à l'arête, au voisinage des miroirs.
+On rapproche la lame d'air du contact optique : que font les anneaux ? ¦ Ils rentrent vers le centre, et ils sont de moins en moins nombreux.
 
 ## physique mp 3 ¦ Électrostatique
 Théorème de Gauss ¦ $\oiint\vec E\cdot\mathrm d\vec S = \frac{Q_{\text{int}}}{\varepsilon_0}$
@@ -1673,6 +1849,13 @@ Champ dans un fil cylindrique de rayon $R$ (courant uniforme, $r\lt R$) ¦ $\vec
 Inductance propre avec l'énergie magnétique ¦ $\frac12LI^2 = \iiint\frac{B^2}{2\mu_0}\,\mathrm d\tau$
 Vitesse des électrons de conduction dans un fil : ordre de grandeur ¦ Moins de $1\ \mathrm{mm\cdot s^{-1}}$.
 Perméabilité du vide ¦ $\mu_0 = 4\pi\cdot10^{-7}\ \mathrm{H\cdot m^{-1}}$ environ
+Champ créé par un fil : effet de la distance ¦ Il décroît en $\dfrac1r$.
+Pourquoi le champ hors d'un solénoïde infini est-il nul ? ¦ Ampère : il est uniforme dehors, et nul loin du solénoïde.
+Règle pour le sens de $\vec B$ autour d'un fil ¦ Main droite : le pouce suit $I$, les doigts suivent $\vec B$.
+Inductance d'un solénoïde long ($n$ spires par mètre, volume $V$) ¦ $L = \mu_0n^2V$
+$\operatorname{div}\vec B = 0$ : conséquence sur les lignes de champ ¦ Pas de source : elles se referment sur elles-mêmes. // Le flux est le même à travers toute section d'un tube de champ.
+Densité de courant et vitesse des porteurs ¦ $\vec j = nq\,\vec v$, avec $n$ le nombre de porteurs par unité de volume
+Champ entre deux plans parallèles parcourus par des courants surfaciques opposés $j_s$ ¦ $B = \mu_0j_s$ entre les plans, $0$ dehors
 
 ## physique mp 5 ¦ Équations de Maxwell et ondes électromagnétiques
 Quatre équations de Maxwell ¦ $\operatorname{div}\vec E = \frac\rho{\varepsilon_0},\qquad\operatorname{div}\vec B = 0$ // $\overrightarrow{\operatorname{rot}}\vec E = -\dfrac{\partial\vec B}{\partial t},\qquad\overrightarrow{\operatorname{rot}}\vec B = \mu_0\vec j+\mu_0\varepsilon_0\dfrac{\partial\vec E}{\partial t}$
@@ -1726,6 +1909,12 @@ Analogie électrique-thermique ¦ $U\leftrightarrow\Delta T$, $I\leftrightarrow\
 Onde thermique dans le sol : profondeur de pénétration ¦ $\delta = \sqrt{\frac{2D}\omega}$
 Diffusion de particules : loi de Fick ¦ $\vec j_n = -D\,\overrightarrow{\operatorname{grad}}n$
 Ailette de refroidissement : longueur caractéristique (rayon $a$) ¦ $L = \sqrt{\frac{\lambda a}{2h}}$
+Régime stationnaire en écoulement : débit massique ¦ Le même à l'entrée et à la sortie : $\rho_1S_1v_1 = \rho_2S_2v_2$
+Compresseur calorifugé, énergies cinétique et potentielle négligées ¦ $w_u = \Delta h$, positif // Turbine : $w_u = \Delta h$, négatif.
+Échangeur calorifugé ¦ $D_1\Delta h_1+D_2\Delta h_2 = 0$ // Ce que l'un perd, l'autre le gagne.
+Diffusivité thermique ¦ $D = \dfrac\lambda{\rho c}$, en $\mathrm{m^2\cdot s^{-1}}$
+Contact entre deux matériaux : conditions ¦ Même température (contact parfait) et même flux des deux côtés.
+Régime quasi stationnaire en diffusion : condition ¦ La durée de l'évolution est grande devant $\dfrac{L^2}D$.
 
 ## physique mp 7 ¦ Physique quantique
 Équation de Schrödinger (dimension 1) ¦ $i\hbar\frac{\partial\psi}{\partial t} = -\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2}+V(x)\psi$
@@ -1745,6 +1934,14 @@ Marche de potentiel avec $E\gt V_0$ ¦ Il y a une réflexion partielle, contrair
 Marche de potentiel avec $E\lt V_0$ : forme dans la marche ¦ $\varphi(x) = A\,\mathrm e^{-\kappa x}$ avec $\kappa = \frac{\sqrt{2m(V_0-E)}}\hbar$. Réflexion totale.
 Puits fini : comparer ses énergies à celles du puits infini ¦ Elles sont un peu plus basses, et en nombre fini.
 États symétrique et antisymétrique d'un double puits ¦ Deux énergies proches. Leur écart donne la fréquence des oscillations entre les puits.
+$|\psi(x,t)|^2$ d'un état stationnaire ¦ Il ne dépend **pas** du temps.
+Nombre de zéros de $\varphi_n$ à l'intérieur d'un puits infini ¦ $n-1$ // Plus d'oscillations : plus d'énergie.
+Barrière large et haute : ordre de grandeur de la transmission ¦ $T\simeq\mathrm e^{-2qa}$, avec $q = \dfrac{\sqrt{2m(V_0-E)}}\hbar$ et $a$ la largeur
+Longueur de pénétration dans une marche ($E\lt V_0$) ¦ $\delta = \dfrac\hbar{\sqrt{2m(V_0-E)}}$
+Condition de raccordement à un mur infini ¦ $\varphi = 0$ au mur. // $\varphi'$ n'est pas continue à cet endroit.
+Microscope à effet tunnel : pourquoi est-il si sensible ? ¦ Le courant varie **exponentiellement** avec la distance entre la pointe et la surface.
+Énergies permises : état lié, état de diffusion ¦ État lié : énergies **discrètes**. // État de diffusion : énergies **continues**.
+Paquet d'ondes : pourquoi ne pas utiliser une onde plane ? ¦ Une onde plane n'est pas normalisable : elle est étalée sur tout l'espace.
 
 ## physique mp 8 ¦ Thermodynamique statistique
 Facteur de Boltzmann ¦ Probabilité d'un état d'énergie $E$ : $p\propto\mathrm e^{-E/k_BT}$
@@ -1762,6 +1959,12 @@ Capacité thermique et fluctuations d'énergie ¦ $C_V = \frac{(\Delta E)^2}{k_B
 Gaz parfait monoatomique : énergie moyenne d'une molécule ¦ $\frac32k_BT$
 Vitesse quadratique moyenne d'une molécule ¦ $\sqrt{\frac{3k_BT}m}$ // Environ $500\ \mathrm{m\cdot s^{-1}}$ pour l'air.
 Capacité thermique d'un système à deux niveaux ¦ Elle passe par un maximum (anomalie de Schottky), et tend vers $0$ à basse et à haute température.
+Énergie moyenne par degré de liberté quadratique ¦ $\dfrac12k_BT$
+Capacité molaire d'un solide à haute température ¦ $3R\simeq25\ \mathrm{J\cdot K^{-1}\cdot mol^{-1}}$
+Pourquoi la vibration de $\mathrm{N_2}$ est-elle « gelée » à température ambiante ? ¦ L'écart entre ses niveaux est grand devant $k_BT$.
+Quand l'équipartition est-elle valable ? ¦ Énergie quadratique, et écarts entre niveaux petits devant $k_BT$.
+Système à deux niveaux : énergie moyenne à très haute température ¦ La moyenne des deux énergies : les populations sont égales.
+$N$ particules indépendantes : écart quadratique de l'énergie totale ¦ Il est en $\sqrt N$, alors que la moyenne est en $N$.
 
 ## chimie mpsi 0 ¦ Transformation de la matière
 Quotient de réaction ($\alpha\mathrm A+\beta\mathrm B = \gamma\mathrm C+\delta\mathrm D$) ¦ $Q_r = \frac{a(\mathrm C)^\gamma a(\mathrm D)^\delta}{a(\mathrm A)^\alpha a(\mathrm B)^\beta}$
@@ -1780,6 +1983,12 @@ Taux d'avancement ¦ $\tau = \frac{\xi_f}{\xi_{\max}}$
 Taux de dissociation ¦ Quantité dissociée divisée par quantité de départ.
 Système hors équilibre alors que la réaction semble finie ¦ Un réactif solide a disparu, ou la réaction est bloquée par la cinétique.
 Méthode pour trouver un état final ¦ Tableau, relation $Q_r = K^\circ$, hypothèse simple si $K^\circ$ est très grand ou très petit, puis **vérification**.
+Loi d'action de masse ¦ À l'équilibre : $Q_{r,\text{éq}} = K^\circ(T)$
+De quoi dépend $K^\circ$ ? ¦ De la **température** seulement.
+$K^\circ$ quand on multiplie l'équation par $n$ ¦ $(K^\circ)^n$
+Activité d'un gaz parfait dans un mélange ¦ $a = \dfrac{P_i}{P^\circ}$, avec $P^\circ = 1\ \mathrm{bar}$
+Un solide est dans l'équation : rupture d'équilibre ¦ Si le solide disparaît, l'équilibre n'existe plus : $Q_r\neq K^\circ$.
+Avancement maximal ¦ La valeur de $\xi$ qui annule la quantité du réactif limitant.
 
 ## chimie mpsi 1 ¦ Cinétique chimique
 Vitesse volumique de réaction ¦ $v = \frac1{\nu_i}\frac{\mathrm d[\mathrm A_i]}{\mathrm dt}$ // À volume constant.
@@ -1800,6 +2009,14 @@ Trempe chimique ¦ On refroidit ou on dilue brutalement pour arrêter la réacti
 Suivi par conductimétrie : loi de Kohlrausch ¦ $\sigma = \sum_i\lambda_i[\mathrm X_i]$
 Trouver $E_a$ sur un graphe ¦ On trace $\ln k$ en fonction de $\dfrac1T$ : la pente vaut $-\dfrac{E_a}R$.
 Radioactivité : ordre ¦ C'est une loi d'ordre 1 : $N = N_0\,\mathrm e^{-\lambda t}$.
+Réaction d'ordre 1 : que vaut $[\mathrm A]$ après $3$ demi-vies ? ¦ $\dfrac{[\mathrm A]_0}8$
+Acte élémentaire : loi de vitesse ¦ Loi de Van't Hoff : les ordres sont les coefficients de l'équation.
+Molécularité d'un acte élémentaire ¦ Le nombre d'entités de réactifs : $1$, $2$, rarement $3$.
+Étape cinétiquement déterminante ¦ L'étape lente : elle impose la vitesse de la réaction.
+Intermédiaire de réaction, état de transition ¦ Intermédiaire : un **creux** d'énergie, il existe. // État de transition : un **sommet**, on ne l'isole pas.
+Approximation des états quasi stationnaires ¦ Intermédiaire très réactif : vitesse de formation = vitesse de disparition.
+Rôle d'un catalyseur ¦ Il propose un autre chemin, avec une énergie d'activation plus basse. // Il ne change pas l'état final.
+Méthode intégrale : comment valider un ordre ? ¦ On trace la fonction qui doit donner une droite, puis on regarde l'alignement des points.
 
 ## chimie mpsi 2 ¦ Architecture de la matière
 Règle de Klechkowski ¦ On remplit par $n+\ell$ croissant, puis $n$ croissant : // $1s\,2s\,2p\,3s\,3p\,4s\,3d\,4p\dots$
@@ -1846,6 +2063,14 @@ Structure $\mathrm{CsCl}$ : coordinence ¦ $8$ pour $8$ // Contact : $a\sqrt3 = 
 Cristal covalent : exemple et propriété ¦ Diamant : très dur, température de fusion très haute.
 Cristal métallique : propriétés ¦ Conducteur, malléable : les électrons sont délocalisés.
 Site octaédrique, tétraédrique : coordinence ¦ $6$ ; $4$
+CFC : le long de quelle direction les atomes se touchent-ils ? ¦ Le long de la **diagonale d'une face** : $a\sqrt2 = 4r$
+CC : le long de quelle direction les atomes se touchent-ils ? ¦ Le long de la **grande diagonale** du cube : $a\sqrt3 = 4r$
+Rayon maximal dans un site octaédrique de la CFC ¦ $r_O = \dfrac a2-r = (\sqrt2-1)\,r\simeq0{,}41\,r$
+Rayon maximal dans un site tétraédrique de la CFC ¦ $r_T = \dfrac{a\sqrt3}4-r\simeq0{,}22\,r$
+Contribution d'un atome : sommet, face, centre d'une maille cubique ¦ $\dfrac18$, $\dfrac12$, $1$
+Cristal ionique : quelles sphères se touchent ? ¦ En général, un cation et un anion voisins. // Deux ions de même signe ne doivent pas se toucher.
+Structure ZnS (blende) ¦ $\mathrm S^{2-}$ : CFC. // $\mathrm{Zn^{2+}}$ : un site tétraédrique sur deux.
+Structure $\mathrm{NaCl}$ : relation entre $a$ et les rayons ¦ $a = 2(r_++r_-)$
 
 ## chimie mpsi 4 ¦ Réactions acide-base
 $\mathrm{pH}$ ¦ $\mathrm{pH} = -\log a(\mathrm{H_3O^+}) = -\log\frac{[\mathrm{H_3O^+}]}{c^\circ}$
@@ -1885,6 +2110,13 @@ $\mathrm{pH}$ de début de précipitation d'un hydroxyde $\mathrm{M(OH)_2}$ ¦ $
 Ligand, ion central ¦ Ligand : a un doublet non liant. Ion central : le reçoit.
 Constante de dissociation d'un complexe ¦ $K_d = \frac1{\beta}$ : plus le complexe est stable, plus $K_d$ est petite.
 Dissoudre un solide avec un ligand ¦ Le ligand consomme l'ion métallique : la solubilité augmente.
+Le solide est présent : que vaut $Q_r$ ? ¦ $Q_r = K_s$
+Quotient $Q_r\lt K_s$ : que se passe-t-il ? ¦ Pas de solide : tout reste dissous, et la solution est **non saturée**.
+Comparer la solubilité de deux solides avec leurs $K_s$ : piège ¦ On ne compare directement que des solides de **même formule** ($\mathrm{AB}$ avec $\mathrm{AB}$).
+Hydroxyde amphotère : exemple ¦ $\mathrm{Al(OH)_3}$ : soluble en milieu acide ($\mathrm{Al^{3+}}$) et en milieu très basique ($\mathrm{Al(OH)_4^-}$).
+Constantes successives et constante globale d'un complexe ¦ $\beta_n = K_{f1}K_{f2}\cdots K_{fn}$
+Diagramme de prédominance en $\mathrm pL$ ¦ Petit $\mathrm pL$ (beaucoup de ligand) : complexe le plus riche en ligand.
+Effet de la température sur la solubilité ¦ $K_s$ dépend de $T$. // En général, un solide est plus soluble à chaud.
 
 ## chimie mpsi 6 ¦ Oxydoréduction
 Oxydant, réducteur ¦ Oxydant : capte des électrons. Réducteur : en cède.
@@ -1907,6 +2139,12 @@ Rôle du pont salin ¦ Il ferme le circuit et garde les solutions neutres.
 Pile usée ¦ $e = 0$ : $E_+ = E_-$, équilibre atteint.
 Somme des nombres d'oxydation ¦ Elle est égale à la charge de l'espèce.
 Prévoir une réaction avec les $E^\circ$ ¦ Règle du gamma : l'oxydant le plus haut réagit avec le réducteur le plus bas.
+Nombre d'oxydation d'un corps simple, d'un ion monoatomique ¦ Corps simple : $0$. // Ion monoatomique : sa charge.
+Oxydation, réduction : que fait le nombre d'oxydation ? ¦ Oxydation : il **augmente**. // Réduction : il **diminue**.
+Sens des électrons dans une pile qui débite ¦ Dans le fil : du pôle $-$ (anode) vers le pôle $+$ (cathode).
+Demi-équation de $\mathrm{Cr_2O_7^{2-}/Cr^{3+}}$ ¦ $\mathrm{Cr_2O_7^{2-}+14H^++6e^- = 2Cr^{3+}+7H_2O}$
+Demi-équation de $\mathrm{S_4O_6^{2-}/S_2O_3^{2-}}$ ¦ $\mathrm{S_4O_6^{2-}+2e^- = 2S_2O_3^{2-}}$
+Deux couples dans une même solution à l'équilibre ¦ Leurs potentiels de Nernst sont **égaux**.
 
 ## chimie mpsi 7 ¦ Diagrammes potentiel-pH
 Pente d'une frontière redox : $m\,\mathrm H^+$ et $n\,\mathrm e^-$ ¦ $-0{,}06\,\frac mn\ \mathrm{V}$ par unité de $\mathrm{pH}$
@@ -1922,6 +2160,14 @@ Convention de frontière : deux espèces dissoutes ¦ Égalité des concentratio
 Domaine de stabilité de l'eau ¦ Entre les deux droites de l'eau : hauteur $1{,}23\ \mathrm V$ à tout $\mathrm{pH}$.
 Continuité des frontières ¦ Les segments se rejoignent. Un point anguleux correspond à une frontière verticale.
 Trouver $K_s$ sur un diagramme ¦ On lit le $\mathrm{pH}$ de la frontière verticale ion-hydroxyde, puis on calcule.
+Pente de la droite $\mathrm{H^+/H_2}$ ou $\mathrm{O_2/H_2O}$ ¦ $-0{,}06\ \mathrm V$ par unité de $\mathrm{pH}$ (à $25\,°\mathrm C$)
+Frontière horizontale : que veut-elle dire ? ¦ Aucun $\mathrm H^+$ n'est échangé dans la demi-équation.
+Frontière verticale : quel type de réaction ? ¦ Acide-base ou précipitation : pas de changement de nombre d'oxydation.
+Où est le métal sur le diagramme ? ¦ En bas : c'est la forme la plus réduite.
+Une espèce dont le domaine est au-dessus de la droite $\mathrm{O_2/H_2O}$ ¦ Elle peut **oxyder l'eau** en $\mathrm{O_2}$. // Souvent, la réaction est très lente.
+Tracé pour une concentration $C_{\text{tra}}$ : que change une autre valeur ? ¦ Les frontières avec les espèces dissoutes bougent. Les pentes restent les mêmes.
+Méthode de Winkler : ce que l'on dose ¦ Le dioxygène dissous dans l'eau, avec le manganèse puis l'iode.
+Deux domaines avec une partie commune : conclusion ¦ Les deux espèces **peuvent** exister ensemble : pas de réaction.
 
 ## chimie mp 0 ¦ Thermodynamique de la transformation chimique
 $\Delta_rG^\circ$ avec $\Delta_rH^\circ$ et $\Delta_rS^\circ$ ¦ $\Delta_rG^\circ = \Delta_rH^\circ-T\Delta_rS^\circ$
@@ -1945,6 +2191,11 @@ $K^\circ(T_2)$ avec $K^\circ(T_1)$ ¦ $\ln\frac{K^\circ(T_2)}{K^\circ(T_1)} = -\
 Transfert thermique à $P$ constante, avancement $\xi$ ¦ $Q = \xi\,\Delta_rH^\circ$ (température constante)
 État standard d'un gaz ¦ Gaz parfait pur à $p^\circ = 1\ \mathrm{bar}$, à la même température.
 Entropie créée par une réaction ($T$, $P$ fixées) ¦ $\delta S_{\text{créée}} = -\frac{\Delta_rG\,\mathrm d\xi}T$
+$\Delta_rG$ au cours d'une réaction spontanée ¦ $\Delta_rG\,\mathrm d\xi\lt0$ : l'enthalpie libre $G$ diminue jusqu'à l'équilibre.
+$\Delta_rH^\circ$ avec les enthalpies de formation ¦ $\Delta_rH^\circ = \displaystyle\sum_i\nu_i\,\Delta_fH_i^\circ$, avec $\nu_i\lt0$ pour les réactifs
+$\Delta_rS^\circ$ avec les entropies molaires ¦ $\Delta_rS^\circ = \displaystyle\sum_i\nu_iS_{m,i}^\circ$
+Mesurer $\Delta_rH^\circ$ avec $K^\circ$ à plusieurs températures ¦ On trace $\ln K^\circ$ en fonction de $\dfrac1T$ : pente $-\dfrac{\Delta_rH^\circ}R$.
+Changement d'état : entropie ¦ $\Delta S = \dfrac{\Delta H}T$ à la température du changement d'état
 
 ## chimie mp 1 ¦ Optimisation d'un procédé
 Augmenter $T$ à pression constante ¦ Déplace l'équilibre dans le sens **endothermique**.
@@ -1960,6 +2211,14 @@ Ajouter un réactif à $T$ et $P$ constantes : est-ce toujours le sens direct ? 
 Degrés de liberté : calcul de la variance ¦ Nombre de paramètres intensifs $-$ nombre de relations entre eux.
 Enlever un produit gazeux au fur et à mesure, à $T$ et $V$ constants ¦ $Q_r$ diminue : l'équilibre se déplace dans le sens direct.
 Équilibre avec un solide : effet d'un ajout de solide ¦ Aucun, si le solide est déjà présent.
+Principe de modération : énoncé pour $T$ ¦ Une hausse de température déplace l'équilibre dans le sens **endothermique**.
+Principe de modération : énoncé pour $P$ ¦ Une hausse de pression déplace l'équilibre dans le sens qui **diminue** la quantité de gaz.
+Pression sans effet sur l'équilibre : quand ? ¦ Quand la quantité de gaz ne change pas : $\displaystyle\sum_i\nu_{i,\text{gaz}} = 0$
+Synthèse de l'ammoniac : conditions favorables ¦ $\mathrm{N_2+3H_2 = 2NH_3}$, exothermique : pression forte, température modérée, catalyseur.
+Proportions stœchiométriques : intérêt ¦ À $T$ et $P$ fixées, la fraction molaire du produit formé est maximale.
+Recycler les réactifs non transformés : intérêt ¦ On augmente le rendement **global**, même si l'avancement à chaque passage est faible.
+Équilibre monovariant : que peut-on fixer ? ¦ Un seul paramètre. Fixer $T$ fixe alors $P$.
+Rendement et taux d'avancement ¦ Rendement : quantité obtenue sur quantité maximale possible. // On précise toujours par rapport à quel réactif.
 
 ## chimie mp 2 ¦ Électrochimie
 Courant et sens de la réaction à une électrode ¦ $i\gt0$ : oxydation (anode). $i\lt0$ : réduction (cathode).
@@ -1978,6 +2237,12 @@ Rendement énergétique d'une pile ¦ $\frac{\text{énergie électrique reçue}}
 Raffinage du cuivre : anode, cathode ¦ Anode : cuivre impur, qui s'oxyde. Cathode : cuivre pur qui se dépose.
 Relation entre $\Delta_rG^\circ$ et $E^\circ$ ¦ $\Delta_rG^\circ = -n\mathcal FE^\circ$ pour une demi-équation (sens réduction).
 Entropie de réaction avec la tension d'une pile ¦ $\Delta_rS = n\mathcal F\frac{\mathrm de}{\mathrm dT}$
+Surtension ¦ L'écart entre le potentiel appliqué et le potentiel d'équilibre : $\eta = E-E_{\text{éq}}$
+Pile qui débite : tension ¦ $U = E_c-E_a-RI$ // Les surtensions diminuent encore $E_c-E_a$.
+Chute ohmique ¦ Le terme $RI$, dû à la résistance de la solution.
+Augmenter un palier de diffusion : comment ? ¦ Concentration plus grande, surface d'électrode plus grande, solution agitée.
+Constante de Faraday ¦ $F = N_Ae\simeq96\,500\ \mathrm{C\cdot mol^{-1}}$
+Vague du solvant : pourquoi n'a-t-elle pas de palier ? ¦ Le solvant est en grande quantité partout : pas de limite de diffusion.
 
 ## chimie mp 3 ¦ Corrosion
 Corrosion humide du fer : demi-équation à l'anode ¦ $\mathrm{Fe}\to\mathrm{Fe^{2+}}+2\mathrm e^-$
@@ -1992,6 +2257,14 @@ Corrosion uniforme ¦ Tout le métal est attaqué de la même façon : pas de zo
 Galvanisation ¦ On couvre l'acier de zinc. S'il y a une rayure, le zinc protège encore le fer.
 Étamage (couche d'étain) : problème si rayure ¦ L'étain est moins réducteur que le fer : le fer est attaqué plus vite.
 Effet du sel sur la corrosion ¦ L'eau conduit mieux le courant : la corrosion est plus rapide.
+Corrosion sèche ¦ Réaction du métal avec un gaz, comme $\mathrm{O_2}$, sans solution aqueuse.
+Vitesse de corrosion et courant ¦ $v = \dfrac{i_{\text{corr}}}{nF}$, en moles par seconde
+Goutte d'eau salée sur du fer : où est l'anode ? ¦ Au **centre** : il y a moins de $\mathrm{O_2}$. // Le bord est la cathode.
+Zinc rayé sur du fer : que se passe-t-il ? ¦ Le zinc s'oxyde à la place du fer : le fer reste protégé.
+Couche passivante efficace : propriétés ¦ Elle couvre bien, elle adhère, et elle est imperméable. // Exemple : $\mathrm{Al_2O_3}$ sur l'aluminium.
+Petite anode et grande cathode : danger ¦ Le même courant passe sur une petite surface : la corrosion est rapide et locale.
+Deux façons de protéger sans courant extérieur ¦ Un revêtement (peinture, métal), ou une anode sacrificielle.
+Rouille : formule ¦ $\mathrm{Fe_2O_3}$ hydraté : $\mathrm{Fe^{2+}}$ est ensuite oxydé en fer III par $\mathrm{O_2}$.
 
 ## si mpsi 0 ¦ Analyse des systèmes
 Chaîne de puissance : fonctions dans l'ordre ¦ Alimenter, stocker, moduler, convertir, transmettre, agir. // Selon le système, certaines fonctions manquent.
@@ -2008,6 +2281,12 @@ Transmetteur : exemples ¦ Réducteur, courroie, vis-écrou.
 Capteur : grandeurs d'entrée et de sortie ¦ Une grandeur physique donne un signal électrique.
 Diagramme de séquence, diagramme d'états ¦ Séquence : échanges dans le temps. États : comportement selon les événements.
 Relations SysML : composition ¦ Losange plein : « est composé de ».
+Chaîne d'information et chaîne de puissance : qui commande qui ? ¦ La chaîne d'information envoie des **ordres**. // La chaîne de puissance agit, et les capteurs renvoient des mesures.
+Convertisseur (ou préactionneur modulateur), hacheur : rôle ¦ Il règle la puissance envoyée à l'actionneur. // Hacheur : tension continue réglable avec le rapport cyclique.
+Rendement de plusieurs composants en série ¦ Le **produit** des rendements.
+Les trois niveaux : cahier des charges, réel, simulé ¦ Attendu, mesuré, calculé. // On compare toujours deux performances de même nature.
+Écart relatif entre une mesure et une simulation ¦ $\dfrac{|\text{mesure}-\text{simulation}|}{|\text{mesure}|}$
+Écart trop grand entre modèle et mesure : que faire ? ¦ On cherche une hypothèse fausse : frottement oublié, jeu, solide déformable, saturation.
 
 ## si mpsi 1 ¦ Modélisation des systèmes asservis
 Transformée de Laplace de $f'(t)$ (conditions de Heaviside) ¦ $pF(p)$
@@ -2030,6 +2309,11 @@ Forme canonique d'une fonction de transfert ¦ $H(p) = \frac K{p^\alpha}\cdot\fr
 Système à deux entrées (consigne et perturbation) ¦ Superposition : on calcule avec une entrée nulle, puis l'autre, et on additionne.
 Écart et erreur ¦ Écart : à la sortie du comparateur. Erreur : consigne $-$ sortie.
 Condition pour un asservissement cohérent ¦ Écart nul quand la sortie est égale à la consigne : adaptateur et capteur ont le même gain.
+Transformée de Laplace de $f''(t)$ (conditions de Heaviside) ¦ $p^2F(p)$
+Déplacer un point de prélèvement après un bloc $H$ ¦ On ajoute $\dfrac1H$ sur la branche déplacée.
+Déplacer un sommateur après un bloc $H$ ¦ On ajoute $H$ sur l'autre entrée du sommateur.
+Transformée de $t\,\mathrm e^{-at}u(t)$ ¦ $\dfrac1{(p+a)^2}$
+Passer un schéma-bloc à un retour unitaire ¦ $\dfrac{H}{1+HK} = \dfrac1K\times\dfrac{HK}{1+HK}$
 
 ## si mpsi 2 ¦ Réponses temporelles
 Premier ordre : forme canonique ¦ $H(p) = \frac K{1+\tau p}$
@@ -2048,6 +2332,13 @@ Second ordre avec $z\gt1$ ¦ Produit de deux premiers ordres.
 Trois critères de performance ¦ Rapidité, précision, stabilité.
 Dépassement pour $z = 0{,}7$ ; pour $z = 0{,}4$ ¦ Environ $5\,\%$ ; $25\,\%$.
 Trouver $z$ et $\omega_0$ sur une réponse qui oscille ¦ Le premier dépassement donne $z$. La pseudo-période donne $\omega_0$.
+Premier ordre : valeur atteinte en $\tau$, $2\tau$, $3\tau$ ¦ $63\,\%$, $86\,\%$, $95\,\%$ de la valeur finale
+Second ordre : pôles pour $z\lt1$ ¦ $-z\omega_0\pm i\omega_0\sqrt{1-z^2}$
+Augmenter $\omega_0$ à $z$ fixé ¦ La réponse est plus rapide, avec le **même** dépassement relatif.
+Erreur de traînage d'un premier ordre de gain $1$ (rampe de pente $a$) ¦ $a\tau$ // La sortie suit avec un retard $\tau$.
+Réponse impulsionnelle et réponse à un échelon ¦ La réponse impulsionnelle est la **dérivée** de la réponse à un échelon unitaire.
+Gain statique sur une réponse à un échelon $E_0$ ¦ $K = \dfrac{s(+\infty)-s(0)}{E_0}$
+Second ordre avec $z = 1$ ¦ Le plus rapide **sans** dépassement.
 
 ## si mpsi 3 ¦ Réponses fréquentielles
 Gain en décibels et phase ¦ $G_{\mathrm{dB}} = 20\log|H(j\omega)|,\qquad\varphi = \arg H(j\omega)$
@@ -2064,6 +2355,13 @@ Retard pur $\mathrm e^{-\tau p}$ dans Bode ¦ Le gain ne change pas. La phase ba
 Une décade, une octave ¦ Pulsation multipliée par $10$ ; par $2$.
 Tracer un Bode asymptotique : méthode ¦ Forme canonique, pulsations de cassure rangées, on ajoute les pentes de gauche à droite.
 Bande passante à $-3\ \mathrm{dB}$ et rapidité ¦ Plus la bande passante est large, plus le système est rapide.
+Premier ordre : pente et phase à haute fréquence ¦ $-20\ \mathrm{dB/décade}$ et $-90°$
+Bode de $\dfrac{K}{p(1+\tau p)}$ : pentes et phases ¦ $-20$ puis $-40\ \mathrm{dB/décade}$ ; phase de $-90°$ à $-180°$
+Entrée $E_0\sin\omega t$ : sortie en régime permanent ¦ $E_0|H(j\omega)|\sin(\omega t+\arg H(j\omega))$
+Écart entre l'asymptote et la courbe réelle d'un premier ordre, à la cassure ¦ $3\ \mathrm{dB}$
+$|H|$ en décibels : somme ou produit ? ¦ Gains multipliés : décibels **additionnés**. Les phases s'additionnent aussi.
+Lire $z$ d'un second ordre sur le gain en $\omega_0$ ¦ $|H(j\omega_0)| = \dfrac K{2z}$
+Système à phase minimale : lien entre gain et phase ¦ Une pente de $-20n\ \mathrm{dB/décade}$ va avec une phase de $-90n°$ (loin des cassures).
 
 ## si mpsi 4 ¦ Cinématique du solide
 Champ des vitesses d'un solide ¦ $\vec V(B) = \vec V(A)+\overrightarrow{BA}\wedge\vec\Omega$
@@ -2083,6 +2381,13 @@ Liaison équivalente en parallèle : méthode ¦ On ajoute les torseurs statique
 Liaison équivalente en série : méthode ¦ On additionne les torseurs cinématiques.
 Vitesse de glissement ¦ $\vec V(I,2/1)$ au point de contact $I$, dans le plan tangent.
 Degré d'hyperstatisme (méthode cinématique) ¦ $h = m+6\gamma-I_c$ // $m$ : mobilités, $\gamma$ : boucles, $I_c$ : inconnues cinématiques.
+Mouvement de translation : champ des vitesses ¦ Le même vecteur en **tous** les points du solide.
+Vitesse d'un point $M$ d'un solide en rotation autour de $(O,\vec z)$ ¦ $\vec V(M) = \dot\theta\,\vec z\wedge\overrightarrow{OM}$
+Translation circulaire ¦ Le solide garde son orientation, et chaque point décrit un cercle de même rayon.
+Où est le centre instantané de rotation ? ¦ À l'intersection des perpendiculaires aux vitesses de deux points.
+Trois solides en mouvement plan : position des trois CIR ¦ Ils sont **alignés**.
+Figures planes : pourquoi dérive-t-on les vecteurs de base ? ¦ $\dfrac{\mathrm d\vec x_1}{\mathrm dt} = \dot\theta\,\vec y_1$ : le vecteur tourne avec le solide.
+Mobilité d'un mécanisme ¦ Le nombre de paramètres indépendants qu'il faut fixer pour connaître sa position.
 
 ## si mpsi 5 ¦ Lois entrée-sortie
 Fermeture géométrique ¦ La somme des vecteurs le long de la chaîne fermée est nulle. // On projette dans un repère, puis on élimine les paramètres inutiles.
@@ -2098,6 +2403,15 @@ Vis sans fin : rapport de réduction ($z$ filets, roue à $Z$ dents) ¦ $\frac z
 Poulies-courroie ¦ $R_1\omega_1 = R_2\omega_2$ : même sens de rotation.
 Pignon-crémaillère ¦ $v = R\omega$
 Projection de deux vecteurs unitaires d'angle $\theta$ ¦ $\vec x_1 = \cos\theta\,\vec x_0+\sin\theta\,\vec y_0$ // $\vec y_1 = -\sin\theta\,\vec x_0+\cos\theta\,\vec y_0$
+Bielle-manivelle : distance parcourue par le piston en un tour ¦ $2$ courses, soit $4e$ avec $e$ le rayon de la manivelle
+Engrenage : entraxe extérieur ¦ $a = \dfrac{m(Z_1+Z_2)}2$
+Engrenage intérieur : signe du rapport ¦ Positif : les deux roues tournent dans le **même** sens.
+Roue folle (intermédiaire) : effet ¦ Elle change le **sens**, pas la valeur du rapport.
+Croix de Malte, came : type de mouvement ¦ Entrée continue, sortie intermittente (croix) ou programmée par le profil (came).
+Joint de cardan simple : défaut ¦ Il n'est pas homocinétique : la vitesse de sortie oscille. // Deux cardans bien montés corrigent ce défaut.
+Fermeture géométrique : que projette-t-on ? ¦ La somme des vecteurs de la boucle est nulle. On projette sur **deux** axes en mouvement plan.
+Vis-écrou : vitesse de translation ¦ $v = \dfrac p{2\pi}\omega$
+Vérifier une loi entrée-sortie ¦ On teste une position simple : $\theta = 0$, puis $\theta = \dfrac\pi2$.
 
 ## si mpsi 6 ¦ Statique du solide
 Principe fondamental de la statique ¦ $\sum\vec F = \vec0$ et $\sum\vec M_A = \vec0$ // Pour les actions **extérieures** au système isolé.
@@ -2116,6 +2430,13 @@ Arc-boutement ¦ Le frottement bloque le mouvement, quelle que soit la force app
 Résistance au roulement ¦ Couple $C_r\leqslant\delta N$, qui s'oppose au roulement.
 Glisseur, couple ¦ Glisseur : moment nul en un point. Couple : résultante nulle.
 Moment d'une force $\vec F$ appliquée en $B$, au point $A$ ¦ $\vec M_A = \overrightarrow{AB}\wedge\vec F$
+Action de contact : torseur d'une rotule parfaite ¦ Une résultante quelconque et un moment **nul** au centre.
+Action de contact : torseur d'un appui plan parfait de normale $\vec z$ ¦ Effort suivant $\vec z$, moments suivant $\vec x$ et $\vec y$.
+Action de contact : torseur d'une glissière parfaite d'axe $x$ ¦ Tout, sauf l'effort suivant $\vec x$.
+Équilibre strict et limite de glissement ¦ $\|\vec T\|\lt f\|\vec N\|$ : adhérence. // À la limite : $\|\vec T\| = f\|\vec N\|$.
+Sens de l'effort tangentiel quand ça glisse ¦ Opposé à la vitesse de glissement.
+Répartition linéaire de pression : point d'application de la résultante ¦ Au centre de poussée : au tiers de la hauteur en partant du côté le plus chargé, pour un triangle.
+Principe des actions réciproques ¦ L'action de $1$ sur $2$ est l'opposée de l'action de $2$ sur $1$.
 
 ## si mpsi 7 ¦ Systèmes à événements discrets
 Lois de De Morgan (logique) ¦ $\overline{a+b} = \overline a\cdot\overline b,\qquad\overline{a\cdot b} = \overline a+\overline b$
@@ -2132,6 +2453,14 @@ Codeur incrémental : trouver le sens de rotation ¦ Deux voies décalées d'un 
 Hexadécimal : combien de bits par chiffre ? ¦ $4$
 État initial, état final dans un diagramme d'états ¦ Rond noir plein ; rond noir entouré.
 Logique combinatoire, logique séquentielle ¦ Combinatoire : la sortie dépend des entrées. // Séquentielle : elle dépend aussi du passé.
+Bascule, mémoire : rôle ¦ Garder une information : la sortie dépend aussi du **passé**.
+Chronogramme ¦ Les entrées et les sorties tracées en fonction du temps, les unes sous les autres.
+Complément de $a+b$, de $ab$ ¦ $\overline{a+b} = \overline a\,\overline b$ // $\overline{ab} = \overline a+\overline b$
+Transition d'un diagramme d'états : les trois parties ¦ Événement `[condition]` / action
+Activité associée à un état : `entry`, `do`, `exit` ¦ À l'entrée, pendant l'état, à la sortie.
+Codeur incrémental à $N$ traits et deux voies : positions par tour ¦ Jusqu'à $4N$, en comptant tous les fronts des deux voies.
+Codeur absolu : avantage ¦ Il donne la position dès la mise sous tension.
+Filtre anti-rebond ¦ Il attend que l'entrée soit stable avant de la prendre en compte.
 
 ## si mp 0 ¦ Stabilité des systèmes asservis
 Système stable : critère avec les pôles ¦ Tous les pôles de la fonction de transfert en boucle fermée ont une partie réelle **strictement négative**.
@@ -2147,6 +2476,12 @@ Pôles dominants ¦ Ceux qui sont les plus proches de l'axe imaginaire : ils imp
 Pôles complexes conjugués : effet sur la réponse ¦ Oscillations. La partie réelle donne l'amortissement.
 Diminuer le gain de $x\ \mathrm{dB}$ pour obtenir une marge : méthode ¦ On cherche la pulsation où la phase vaut $-180°+M_\varphi$, puis on ramène le gain à $0\ \mathrm{dB}$ en ce point.
 Marge de phase et dépassement ¦ Une petite marge de phase donne un grand dépassement.
+Pôle en $0$ ou sur l'axe imaginaire : le système est-il stable ? ¦ Non, au sens « entrée bornée, sortie bornée ».
+Retard dans la boucle : effet ¦ Il baisse la phase sans changer le gain : la marge de phase diminue.
+Boucle ouverte du premier ordre : la boucle fermée peut-elle être instable ? ¦ Non (gain positif) : la phase reste au-dessus de $-180°$.
+Troisième ordre $p^3+ap^2+bp+c$ : condition de stabilité ¦ $a,b,c\gt0$ et $ab\gt c$ // (HP) : critère de Routh.
+Pourquoi garder une marge et pas seulement la stabilité ? ¦ Le modèle n'est pas exact, et une marge faible donne beaucoup d'oscillations.
+Pôle $-a$ : temps de décroissance ¦ $\mathrm e^{-at}$ : environ $\dfrac3a$ pour perdre $95\,\%$.
 
 ## si mp 1 ¦ Précision et correction
 Erreur statique, entrée échelon $E_0$, boucle ouverte de classe $0$ et de gain $K$ ¦ $\varepsilon_s = \frac{E_0}{1+K}$
@@ -2164,6 +2499,12 @@ Correcteur à retard de phase ¦ $C(p) = K\frac{1+Tp}{1+bTp},\ b\gt1$ // Il augm
 Pourquoi un dérivateur pur n'existe pas ? ¦ Il amplifie trop les hautes fréquences (bruit). On ajoute un filtre.
 Compensation de pôle ¦ On choisit $T_i$ égal à la plus grande constante de temps du système.
 Saturation d'un actionneur ¦ La commande dépasse ce que l'actionneur peut donner : le modèle linéaire n'est plus vrai.
+Avance de phase : pulsation du maximum pour $\dfrac{1+aTp}{1+Tp}$, $a\gt1$ ¦ $\omega_m = \dfrac1{T\sqrt a}$
+Intégrateur placé après la perturbation : l'effet est-il annulé ? ¦ Non. Il faut un intégrateur **avant** le point d'entrée de la perturbation.
+Précision et stabilité : pourquoi s'opposent-elles ? ¦ Augmenter le gain réduit l'erreur, mais diminue souvent la marge de phase.
+Bande passante et rapidité ¦ Plus $\omega_{0\,\mathrm{dB}}$ est grande, plus la boucle fermée est rapide.
+Erreur statique avec un gain de boucle $K$ (classe $0$, échelon $E_0$) : pour $1\,\%$ ¦ $\dfrac1{1+K} = 0{,}01$ : $K = 99$
+Emballement de l'intégrateur ¦ L'actionneur est saturé et l'intégrale continue de grandir : gros dépassement ensuite.
 
 ## si mp 2 ¦ Dynamique du solide
 Principe fondamental de la dynamique ¦ $\sum\vec F_{\text{ext}} = m\,\vec a(G)$ et $\sum\vec M_A = \vec\delta_A$ // Repère galiléen.
@@ -2181,6 +2522,13 @@ Changer de point pour le moment cinétique ¦ $\vec\sigma_B = \vec\sigma_A+\over
 Équation du mouvement d'un solide en rotation autour d'un axe fixe $\Delta$ ¦ $J_\Delta\ddot\theta = \sum M_\Delta$
 Moment d'inertie d'une boule pleine ¦ $\frac25mR^2$
 Quel solide isoler pour trouver une équation de mouvement ? ¦ Celui (ou l'ensemble) dont la liaison avec le bâti laisse une mobilité : on projette sur cette mobilité.
+Moment d'inertie : unité ¦ $\mathrm{kg\cdot m^2}$
+Torseur dynamique : résultante ¦ $m\,\vec\Gamma(G)$
+Moment dynamique en un point quelconque $A$ ¦ $\vec\delta(A) = \vec\delta(G)+\overrightarrow{AG}\wedge m\vec\Gamma(G)$
+Ensemble de solides : moment cinétique ¦ Somme des moments cinétiques, tous au **même** point.
+Matrice d'inertie d'un parallélépipède ($a$, $b$, $c$) : moment autour de l'axe $z$ en $G$ ¦ $\dfrac m{12}(a^2+b^2)$, avec $a$ et $b$ perpendiculaires à $z$
+Matrice d'inertie d'une forme percée ¦ Matrice de la forme pleine **moins** matrice du trou, au même point et dans la même base.
+Gyroscope : effet d'un couple perpendiculaire à l'axe ¦ L'axe tourne perpendiculairement au couple : précession.
 
 ## si mp 3 ¦ Approche énergétique
 Théorème de l'énergie cinétique (puissances) ¦ $\frac{\mathrm dE_c}{\mathrm dt} = P_{\text{ext}}+P_{\text{int}}$ // Repère galiléen.
@@ -2197,6 +2545,13 @@ Masse équivalente ramenée à une translation $v$ ¦ $E_c = \frac12m_{\text{éq
 Rapport de réduction optimal pour l'accélération (inertie moteur $J_m$, charge $J_c$) ¦ $r = \sqrt{\frac{J_m}{J_c}}$, avec $\omega_c = r\,\omega_m$ : adaptation d'inertie.
 Énergie stockée par un ressort ; par un volant d'inertie ¦ $\frac12kx^2$ ; $\frac12J\omega^2$
 Choisir un moteur : trois vérifications ¦ Vitesse maximale, couple maximal, couple thermique (efficace).
+Couple résistant ramené au moteur (rapport $r = \dfrac{\omega_s}{\omega_m}$) ¦ $r\,C_r$ sans perte
+Puissance d'une liaison avec frottement visqueux $f$ ¦ $-f\,\omega_{\text{rel}}^2$, toujours négative
+Énergie cinétique d'un solide qui roule sans glisser ($v = R\omega$) ¦ $\dfrac12\Big(m+\dfrac J{R^2}\Big)v^2$
+Phase d'accélération constante d'un moteur : couple ¦ $C_m = J_{\text{éq}}\dot\omega_m+C_{r,\text{éq}}$
+Couple efficace sur un cycle de durée $T$ ¦ $\sqrt{\dfrac1T\displaystyle\int_0^TC_m^2(t)\,\mathrm dt}$
+Freinage : où va l'énergie cinétique ? ¦ En chaleur dans les freins, ou vers la batterie si le moteur récupère.
+Rendement d'un réducteur : quand le sens de la puissance s'inverse ¦ Le rendement change de place dans la formule : on repère d'abord l'entrée et la sortie de la puissance.
 
 ## info mpsi 0 ¦ Bases de la programmation en Python
 Quotient et reste de la division de `a` par `b` ¦ `a // b` et `a % b`
@@ -2218,6 +2573,14 @@ Somme et maximum d'une liste sans fonction toute faite ¦ Une boucle avec un acc
 Lire un fichier ligne par ligne ¦ `with open(nom) as f:` puis `for ligne in f:`
 Couper et recoller une chaîne ¦ `s.split(',')` ; `','.join(L)`
 Division réelle et entière ¦ `7 / 2` donne `3.5` ; `7 // 2` donne `3`.
+`L[a:b]` : quels indices ? ¦ De `a` compris à `b` **exclu** : `b - a` éléments.
+`range(n)` : première et dernière valeur ¦ `0` et `n - 1`
+`"abc" + "de"`, `[1] * 3` ¦ `"abcde"` et `[1, 1, 1]`
+Boucle `for` ou boucle `while` : comment choisir ? ¦ `for` : le nombre de tours est connu. // `while` : on attend une condition.
+`L = L.append(3)` : erreur classique ¦ `append` renvoie `None` : on perd la liste. On écrit `L.append(3)`.
+Fonction qui modifie une liste reçue en argument ¦ La liste de départ est **modifiée** : c'est le même objet.
+`[[0] * p] * n` : pourquoi est-ce un piège ? ¦ Les `n` lignes sont la **même** liste : en modifier une les modifie toutes.
+Tester qu'un entier `n` est pair ¦ `n % 2 == 0`
 
 ## info mpsi 1 ¦ Représentation des nombres
 Valeur en base 2 de $(b_{n-1}\dots b_0)_2$ ¦ $\sum_{k=0}^{n-1}b_k2^k$
@@ -2234,6 +2597,13 @@ Précision relative d'un flottant sur 64 bits ¦ Environ $2^{-52}\simeq2\cdot10^
 Absorption ¦ Ajouter un nombre très petit à un très grand ne change rien : `1e20 + 1 == 1e20`.
 Cancellation ¦ Soustraire deux nombres très proches fait perdre beaucoup de chiffres exacts.
 Hexadécimal : chiffres ¦ De `0` à `9`, puis `A` ($10$) à `F` ($15$).
+Nombre de chiffres de $N$ en base $2$ ¦ $\lfloor\log_2N\rfloor+1$ (pour $N\geqslant1$)
+$-1$ sur $8$ bits en complément à deux ¦ $11111111$
+Reconnaître un entier négatif en complément à deux ¦ Son bit de gauche vaut $1$.
+Entiers de Python : y a-t-il un dépassement ? ¦ Non, leur taille n'est pas limitée. // Dans `numpy`, si.
+$0{,}5$ et $0{,}1$ en base $2$ ¦ $0{,}5 = 0{,}1_2$ est exact. // $0{,}1$ a une infinité de chiffres : il est arrondi.
+Flottant $64$ bits : répartition ¦ $1$ bit de signe, $11$ d'exposant, $52$ de mantisse
+Sommer des flottants de tailles très différentes : dans quel ordre ? ¦ Du plus petit au plus grand : on perd moins de chiffres.
 
 ## info mpsi 2 ¦ Preuves et complexité
 Invariant de boucle ¦ Propriété vraie avant la boucle, et conservée à chaque tour. // Elle sert à prouver la **correction**.
@@ -2250,6 +2620,15 @@ Complexité en mémoire ¦ La place utilisée en plus des données.
 $\displaystyle\sum_{i=0}^{n-1}i$ opérations (boucle triangulaire) ¦ $\dfrac{n(n-1)}2 = O(n^2)$
 `L.append(x)`, `L.pop()`, `L.pop(0)` : coûts ¦ $O(1)$ ; $O(1)$ ; $O(n)$
 Jeu de tests ¦ Cas normaux, cas limites (liste vide, un élément), cas d'erreur.
+Complexité de deux boucles l'une après l'autre ¦ On **additionne**, et on garde le plus grand terme.
+$C(n) = C(n-1)+O(n)$ ¦ $O(n^2)$
+$C(n) = C(n/2)+O(1)$ ¦ $O(\log n)$
+$C(n) = 2C(n/2)+O(n)$ ¦ $O(n\log n)$
+$C(n) = 2C(n-1)+O(1)$ ¦ $O(2^n)$
+Doubler $n$ : effet sur le temps en $O(n)$, $O(n^2)$, $O(\log n)$ ¦ Fois $2$, fois $4$, presque rien de plus.
+Invariant pour la somme d'une liste ¦ Au début du tour `i` : `s` est la somme de `L[0]` à `L[i-1]`.
+Montrer qu'un `while` termine : phrase à écrire ¦ « `v` est un entier positif qui diminue strictement à chaque tour. »
+Ordre de grandeur : opérations simples par seconde en Python ¦ Environ $10^7$ // $O(n^2)$ avec $n = 10^5$ : beaucoup trop long.
 
 ## info mpsi 3 ¦ Recherche dichotomique
 Condition pour une recherche dichotomique ¦ La liste doit être **triée**.
@@ -2262,6 +2641,14 @@ Dichotomie : erreur classique avec `g = m` ¦ La boucle peut ne jamais finir. On
 Trouver la **première** place d'un élément dans une liste triée avec répétitions ¦ Quand `L[m] == x`, on continue à gauche en gardant `m`.
 Nombre d'étapes pour une précision $\varepsilon$ sur $[a,b]$ ¦ Environ $\log_2\dfrac{b-a}\varepsilon$.
 Invariant de la dichotomie ¦ Si `x` est dans la liste, il est entre les indices `g` et `d`.
+Recherche dichotomique : nombre d'étapes pour un million d'éléments ¦ Environ $20$, car $2^{20}\simeq10^6$
+Élément absent : comment la recherche s'arrête-t-elle ? ¦ L'intervalle devient vide : `g > d`.
+Dichotomie pour $f(x) = 0$ : quelle moitié garder ? ¦ Celle où $f$ change de signe : `f(g) * f(m) <= 0`, alors `d = m`.
+Dichotomie récursive avec `L[:m]` et `L[m:]` : problème ¦ Les tranches recopient la liste : on perd le coût $O(\log n)$. On passe les indices.
+Insérer dans une liste triée : coût total ¦ $O(\log n)$ pour trouver la place, mais $O(n)$ pour décaler.
+Dichotomie ou parcours simple ? ¦ Une seule recherche dans une liste **non** triée : parcours simple. // Beaucoup de recherches : on trie d'abord.
+Dichotomie sur la réponse ¦ On cherche le plus petit $x$ qui vérifie une condition **croissante** : fausse, puis vraie.
+Méthode de Newton ou dichotomie ¦ Newton : très rapide, mais peut échouer. // Dichotomie : plus lente, mais sûre.
 
 ## info mpsi 4 ¦ Récursivité
 Fonction récursive : deux parties obligatoires ¦ Un **cas de base**, et un appel sur une entrée plus petite.
@@ -2275,6 +2662,15 @@ PGCD récursif ¦ `return a if b == 0 else pgcd(b, a % b)`
 Récursivité et boucle : avantage de chacune ¦ Récursif : plus court à écrire. Boucle : pas de pile d'appels.
 Coût d'une fonction récursive ¦ On écrit une relation sur $C(n)$, puis on la résout.
 Parties d'une liste : idée récursive ¦ Pour chaque partie du reste : sans le premier élément, puis avec lui.
+Récursivité infinie : message de Python ¦ `RecursionError` : la pile d'appels est trop grande.
+Exponentiation rapide : nombre de produits ¦ $O(\log n)$, au lieu de $n-1$
+Somme d'une liste en récursif, sans tranche ¦ `def s(L, i=0): return 0 if i == len(L) else L[i] + s(L, i + 1)`
+Fibonacci naïf : ordre du nombre d'appels ¦ Exponentiel : environ $1{,}6^n$
+Arbre des appels : à quoi sert-il ? ¦ À voir les appels qui se répètent, et à compter les opérations.
+Récursivité croisée ¦ Deux fonctions s'appellent l'une l'autre. // Exemple : `pair(n)` appelle `impair(n - 1)`.
+Diviser pour régner : trois étapes ¦ **Diviser** en morceaux, **résoudre** chaque morceau, **combiner** les réponses.
+Prouver qu'une fonction récursive est juste ¦ Récurrence sur la taille : cas de base, puis on suppose les appels plus petits justes.
+Retour sur trace (backtracking) ¦ On essaie un choix, on continue, et on l'annule s'il mène à une impasse.
 
 ## info mpsi 5 ¦ Algorithmes de tri
 Tri par insertion : principe et coût ¦ On insère chaque élément à sa place dans la partie déjà triée. // Pire cas $O(n^2)$, meilleur cas $O(n)$.
@@ -2290,6 +2686,14 @@ Meilleur coût possible d'un tri par comparaisons ¦ $O(n\log n)$ dans le pire d
 Choisir un bon pivot pour le tri rapide ¦ Au hasard, ou la médiane de trois éléments.
 Mémoire du tri fusion ¦ $O(n)$ en plus : il crée de nouvelles listes.
 Trouver la médiane : méthode simple ¦ Trier, puis prendre l'élément du milieu : $O(n\log n)$.
+Tri par insertion sur une liste déjà triée ¦ $O(n)$ : le meilleur cas.
+Tri rapide : pire des cas ¦ $O(n^2)$ : le pivot est toujours le plus petit ou le plus grand.
+Tri par sélection : nombre d'échanges ¦ Au plus $n-1$, mais toujours $O(n^2)$ comparaisons.
+`L.sort()` et `sorted(L)` ¦ `L.sort()` modifie `L` et renvoie `None`. // `sorted(L)` renvoie une **nouvelle** liste.
+Trier des couples selon le deuxième élément ¦ `sorted(L, key=lambda c: c[1])`
+Tri fusion : cas de base ¦ Une liste de $0$ ou $1$ élément est déjà triée.
+Tri à bulles : principe ¦ On échange deux voisins mal rangés, jusqu'à ne plus rien échanger. Coût $O(n^2)$.
+Pourquoi trier d'abord ? ¦ Doublons côte à côte, médiane au milieu, recherche dichotomique : beaucoup de questions deviennent faciles.
 
 ## info mpsi 6 ¦ Graphes
 Matrice d'adjacence ¦ `M[i][j]` vaut $1$ s'il y a une arête de $i$ à $j$. // Mémoire $O(n^2)$.
@@ -2310,6 +2714,12 @@ Garder le chemin dans un parcours ¦ On note le **prédécesseur** de chaque som
 Puissance $k$ de la matrice d'adjacence ¦ Le coefficient $(i,j)$ compte les chemins de longueur $k$ de $i$ à $j$.
 Coût de Dijkstra avec une file de priorité ¦ $O((n+m)\log n)$
 File en Python avec un bon coût ¦ `from collections import deque` : `append` et `popleft` en $O(1)$.
+Représenter un graphe avec un dictionnaire ¦ `G = {"A": ["B", "C"], "B": ["A"], "C": ["A"]}`
+Matrice ou listes d'adjacence : mémoire ¦ Matrice : $O(S^2)$. // Listes : $O(S+A)$, mieux si le graphe a peu d'arêtes.
+Pourquoi marquer les sommets déjà vus ? ¦ Sinon, le parcours tourne sans fin dans un cycle.
+Parcours en largeur : dans quel ordre voit-on les sommets ? ¦ Par distance croissante au départ.
+Tri topologique : pour quel graphe ? ¦ Graphe orienté **sans cycle** : chaque tâche vient après celles dont elle dépend.
+Graphe biparti : test ¦ On colorie avec deux couleurs pendant un parcours : deux voisins ne doivent pas avoir la même.
 
 ## info mpsi 7 ¦ Dictionnaires
 Créer un dictionnaire, lire et écrire ¦ `d = {}` ; `d[c] = v` ; `d[c]`
@@ -2324,6 +2734,14 @@ Taille d'un dictionnaire ¦ `len(d)`
 Fonction de hachage ¦ Elle transforme une clé en un entier, qui donne la place dans la table.
 Enlever les doublons d'une liste ¦ On met les éléments comme clés d'un dictionnaire : $O(n)$ en moyenne.
 Dictionnaire de listes pour regrouper ¦ `d.setdefault(c, []).append(x)` // Ou un test `if c not in d`.
+`d.get(k, 0)` ¦ La valeur de `k`, ou `0` si la clé n'existe pas.
+Lire une clé absente avec `d[k]` ¦ Erreur `KeyError`
+Pourquoi une liste ne peut-elle pas être une clé ? ¦ Elle est modifiable : son hachage changerait. // On prend un `tuple`.
+Coût de `k in d` (dictionnaire) et de `x in L` (liste) ¦ $O(1)$ en moyenne et $O(n)$
+Inverser un dictionnaire (valeurs différentes) ¦ `{v: k for k, v in d.items()}`
+Trouver la clé de plus grande valeur ¦ `max(d, key=d.get)`
+Dictionnaire pour la mémoïsation ¦ Clé : les arguments. // Valeur : le résultat déjà calculé.
+Deux listes ont-elles un élément commun ? Méthode rapide ¦ On met la première dans un dictionnaire (ou `set`), puis on teste la seconde : $O(n+m)$.
 
 ## info mp 0 ¦ Programmation dynamique
 Programmation dynamique : quand l'utiliser ? ¦ La solution optimale contient des solutions optimales de sous-problèmes, et ces sous-problèmes se répètent.
@@ -2340,6 +2758,14 @@ Distance d'édition : trois opérations ¦ Insertion, suppression, substitution.
 Rendu de monnaie optimal : relation ¦ $N(s) = 1+\min_{p\leqslant s}N(s-p)$ // $N(0) = 0$
 Fibonacci avec mémoïsation : coût ¦ $O(n)$ au lieu d'un coût exponentiel.
 Nombre de sous-problèmes et coût total ¦ Coût = nombre de sous-problèmes $\times$ coût de chacun.
+Sous-structure optimale ¦ Une solution optimale contient des solutions optimales des sous-problèmes.
+Haut en bas ou bas en haut ? ¦ Haut en bas : récursif avec mémoïsation. // Bas en haut : un tableau rempli dans le bon ordre.
+Plus longue sous-suite croissante : idée ¦ `T[i]` : longueur maximale d'une suite croissante qui **finit** en `i`. Coût $O(n^2)$.
+Découpe d'une barre de longueur $n$ : relation ¦ $V(n) = \displaystyle\max_{1\leqslant k\leqslant n}\big(p_k+V(n-k)\big)$
+Chemin de coût minimal dans une grille (droite ou bas) : relation ¦ $C(i,j) = c_{i,j}+\min\big(C(i-1,j),\,C(i,j-1)\big)$
+Pourquoi le glouton échoue-t-il pour le sac à dos ? ¦ Le meilleur choix du moment peut empêcher une meilleure combinaison ensuite.
+Bellman-Ford : intérêt ¦ Plus courts chemins avec des poids **négatifs**, sans cycle négatif.
+Choisir l'ordre de remplissage d'un tableau ¦ Chaque case doit être calculée **après** celles dont elle dépend.
 
 ## info mp 1 ¦ Bases de données
 Choisir des colonnes et des lignes en SQL ¦ `SELECT colonnes FROM table WHERE condition`
@@ -2360,6 +2786,14 @@ Auto-jointure ¦ On joint une table avec elle-même, avec deux noms : `FROM T AS
 Association plusieurs à plusieurs ¦ On crée une table intermédiaire avec les deux clés étrangères.
 Lignes qui n'ont pas de correspondance ¦ `LEFT JOIN`, ou `EXCEPT`, ou `NOT IN`.
 Projection, sélection ¦ Projection : on choisit des colonnes. Sélection : on choisit des lignes.
+`JOIN` sans condition : résultat ¦ Le produit cartésien : toutes les paires de lignes.
+Un attribut dans `SELECT` avec `GROUP BY` : règle ¦ Il doit être dans le `GROUP BY`, ou dans une fonction d'agrégation.
+Trouver les deux plus grandes valeurs ¦ `ORDER BY x DESC LIMIT 2`
+`COUNT(*)` et `COUNT(x)` ¦ `COUNT(*)` compte les lignes. // `COUNT(x)` ignore les valeurs `NULL`.
+Lignes dont une valeur dépasse la moyenne ¦ `SELECT ... WHERE x > (SELECT AVG(x) FROM T)`
+Tester une valeur absente ¦ `x IS NULL`, et pas `x = NULL`
+`LEFT JOIN` ¦ Il garde toutes les lignes de la table de gauche, même sans correspondance.
+Modèle entité-association : association un à plusieurs ¦ Une clé étrangère du côté « plusieurs ».
 
 ## info mp 2 ¦ Algorithmes pour l'intelligence artificielle
 $k$ plus proches voisins : principe ¦ On cherche les $k$ exemples les plus proches, et on prend la classe majoritaire. // Apprentissage **supervisé**.
@@ -2378,6 +2812,13 @@ Taux de bonnes réponses avec la matrice de confusion ¦ Somme de la diagonale, 
 Stratégie gagnante ¦ Une façon de jouer qui gagne, quels que soient les coups de l'adversaire.
 Jeu de Nim (enlever $1$ à $3$ objets, celui qui prend le dernier gagne) ¦ On laisse un multiple de $4$ à l'adversaire.
 Élagage alpha-bêta ¦ On arrête d'explorer une branche qui ne peut plus changer le résultat.
+$k$ plus proches voisins : pourquoi normaliser les données ? ¦ Une grandeur aux grandes valeurs écraserait les autres dans la distance.
+$k = 1$ dans les plus proches voisins : danger ¦ Une seule donnée fausse suffit à se tromper.
+Données d'entraînement et données de test ¦ On apprend sur les unes et on mesure la qualité sur les **autres**.
+$k$-moyennes : quand s'arrête-t-on ? ¦ Quand les groupes ne changent plus.
+$k$-moyennes : effet du choix de départ ¦ Le résultat peut changer : on relance plusieurs fois et on garde le meilleur.
+Calcul des attracteurs : point de départ ¦ Les positions gagnantes finales. On remonte ensuite les coups.
+Faux positif, faux négatif ¦ Faux positif : on dit oui à tort. // Faux négatif : on dit non à tort.
 
 ## info mp 3 ¦ Graphes : compléments
 A* : quel sommet choisit-on ? ¦ Celui qui a le plus petit $d(s)+h(s)$ // $d$ : distance depuis le départ. $h$ : heuristique.
@@ -2389,3 +2830,11 @@ A* : ce qu'on range dans la file de priorité ¦ Les sommets, avec la priorité 
 Heuristique cohérente ¦ $h(u)\leqslant\text{poids}(u,v)+h(v)$ // Alors chaque sommet est traité une seule fois.
 Distance à vol d'oiseau : est-elle admissible pour un trajet en route ? ¦ Oui : une route n'est jamais plus courte que la ligne droite.
 Graphe d'états d'un problème ¦ Sommets : les situations. Arêtes : les coups possibles.
+A* : formule de la priorité ¦ $f(s) = g(s)+h(s)$ // $g$ : distance depuis le départ. $h$ : estimation jusqu'au but.
+Heuristique trop grande : conséquence ¦ A* peut renvoyer un chemin qui n'est **pas** le plus court.
+Heuristique sur une grille avec diagonales de coût $1$ ¦ $\max(|\Delta x|,|\Delta y|)$
+Dijkstra avec un poids négatif : que se passe-t-il ? ¦ Un sommet fermé trop tôt peut avoir une distance fausse.
+Reconstruire le chemin à la fin ¦ On garde le **père** de chaque sommet, puis on remonte depuis l'arrivée.
+Dijkstra ou Floyd-Warshall ? ¦ Dijkstra : depuis **un** sommet. // Floyd-Warshall : entre **toutes** les paires, en $O(S^3)$.
+S'arrêter plus tôt dans Dijkstra ¦ Quand le sommet d'arrivée **sort** de la file de priorité, sa distance est définitive.
+Deux heuristiques admissibles : laquelle choisir ? ¦ La plus **grande** des deux : elle explore moins de sommets, et reste admissible.

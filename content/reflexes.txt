@@ -825,6 +825,7 @@ Montrer que la limite d'une suite est unique ¦ Supposer deux limites, avec $\va
 ## maths mpsi 2 Algèbre linéaire ¦ un
 Analyse-synthèse pour l'unicité : que doit donner l'analyse ? ¦ Une seule forme possible pour la solution ¦ La vérification que la solution convient ¦ Une majoration de la solution ¦ Un exemple de solution ¦ L'analyse donne l'unicité, la synthèse donne l'existence. On écrit les deux.
 Montrer l'unicité du couple $(D,N)$ ou $(S,T)$ dans une décomposition ¦ La différence est dans l'intersection ¦ Calculer les deux décompositions et comparer ¦ Compter les dimensions des deux espaces seulement ¦ Prendre la trace des deux membres ¦ $S+T = S'+T'$ donne $S-S' = T'-T$, élément des deux ensembles. On montre que cette intersection est $\{0\}$.
+Montrer l'unicité de l'application linéaire avec $u(e_i) = f_i$, $(e_i)$ base ¦ Deux applications linéaires égales sur une base sont égales ¦ Compter les vecteurs $f_i$ ¦ Montrer que les $f_i$ forment une base ¦ Calculer le noyau de $u$ dans tous les cas possibles ¦ $x = \sum x_ie_i$ donne $u(x) = \sum x_if_i$. Les $f_i$ peuvent être quelconques, même tous nuls.
 
 ## maths mpsi 2 Polynômes ¦ un
 Montrer l'unicité d'un polynôme $P$ de degré $\leqslant n$ avec $n+1$ conditions **linéaires** ¦ Montrer que les conditions nulles donnent $P = 0$ ¦ Compter les conditions et conclure tout de suite ¦ Calculer les coefficients un par un ¦ Dériver $n$ fois le polynôme ¦ L'application linéaire « conditions » va de dimension $n+1$ vers $n+1$ : injective, donc bijective. On a l'existence en même temps.
@@ -843,18 +844,21 @@ Montrer une propriété pour tout $x\in\mathbb Q$, vraie pour les entiers ¦ Éc
 
 ## maths mpsi 2 Fonctions et dérivées ¦ pt
 Une égalité $\varphi(x,y) = 0$ vraie **pour tous** $x$ et $y$ ¦ Fixer $y$, et dériver par rapport à $x$ ¦ Prendre $x = y = 0$ et s'arrêter là ¦ Résoudre en $x$ ¦ Prendre la limite quand $x$ et $y$ tendent vers l'infini ¦ Chaque variable peut bouger seule. On peut donc dériver, choisir une valeur, ou faire tendre une seule des deux.
+Montrer $f(x) = g(x)$ pour tout $x$ réel, en sachant que c'est vrai sur $\mathbb Q$, $f$ et $g$ continues ¦ Suite de rationnels qui tend vers $x$ ¦ Récurrence sur $x$ ¦ Accroissements finis entre deux rationnels ¦ $\mathbb Q$ est infini, donc c'est vrai partout ¦ $f(x) = \lim f(r_n) = \lim g(r_n) = g(x)$. Il faut densité **et** continuité.
 
 ## maths mpsi Polynômes ¦ pt
 Une égalité de polynômes vraie pour tout réel $x$ dans $]0,1[$ ¦ Elle est vraie pour les polynômes eux-mêmes ¦ Elle est vraie seulement sur $]0,1[$ ¦ Il faut la vérifier aussi en $0$ et en $1$ ¦ Il faut dériver pour l'étendre ¦ Une infinité de racines : la différence est le polynôme nul. On peut donc remplacer $X$ par un complexe ou une matrice.
 
 ## maths mpsi 2 Algèbre linéaire ¦ pt
 Montrer que $P(u) = 0$ pour un endomorphisme $u$ ¦ Le vérifier sur une base, ou sur des sous-espaces supplémentaires ¦ Le vérifier sur un seul vecteur non nul ¦ Calculer sa trace ¦ Calculer le déterminant de $P(u)$ et montrer qu'il est nul ¦ Un endomorphisme nul sur une base est nul partout.
+Montrer que $u$ est nul, en sachant $\langle u(x),x\rangle = 0$ **pour tout** $x$, $u$ de matrice symétrique ¦ Remplacer $x$ par $x+y$ ¦ Prendre $x$ dans une base seulement ¦ Prendre $x = 0$ ¦ Simplifier par $x$ dans le produit scalaire ¦ On trouve $\langle u(x),y\rangle = 0$ pour tous $x,y$. Sans symétrie, c'est faux : rotation d'angle $\dfrac\pi2$.
 
 ## maths mpsi Espaces euclidiens ¦ pt
 On sait que $\langle x,a\rangle = \langle x,b\rangle$ pour tout $x$ ¦ Prendre $x = a-b$ ¦ Diviser par $x$ des deux côtés ¦ Prendre $x = 0$ ¦ Prendre la norme des deux membres ¦ On obtient $\|a-b\|^2 = 0$, donc $a = b$. Le bon $x$ est celui qu'on veut voir disparaître.
 
 ## maths mpsi 2 Suites et réels ¦ pt
 On sait que $|a|\leqslant\varepsilon$ pour tout $\varepsilon\gt0$ ¦ Conclure $a = 0$ ¦ Conclure que $a$ est petit mais non nul ¦ Prendre $\varepsilon = 0$ ¦ Conclure que $a = \varepsilon$ ¦ Si $a\neq0$, le choix $\varepsilon = \dfrac{|a|}2$ donne une contradiction.
+Une propriété est vraie pour **une infinité** d'entiers : peut-on dire « à partir d'un certain rang » ? ¦ Non : penser à une suite extraite ¦ Oui, c'est la même chose ¦ Oui, si la suite est bornée ¦ Non, sauf si la propriété est fausse pour $n = 0$ ¦ $(-1)^n = 1$ pour une infinité de $n$, mais pas à partir d'un rang. Une infinité : on peut **extraire**.
 
 ## maths mp Réduction ¦ eg
 Montrer que $\operatorname{tr}(A)$ est la somme des valeurs propres complexes ¦ Trigonaliser $A$ sur $\mathbb C$ ¦ Diagonaliser $A$ sur $\mathbb R$ ¦ Calculer $\chi_A(1)$ ¦ Additionner les coefficients de chaque ligne ¦ Une matrice complexe est toujours trigonalisable, pas toujours diagonalisable. La trace ne change pas par similitude.
@@ -922,6 +926,7 @@ Majorer $\Big|\displaystyle\int_x^{+\infty}f\Big|$ quand $x\to+\infty$ ¦ Compar
 ## maths mp 2 Intégrales généralisées et à paramètre ¦ in
 Montrer $\Gamma(x)^2\leqslant\Gamma(x-1)\Gamma(x+1)$ ¦ Cauchy-Schwarz en partageant $t^{x-1}\mathrm e^{-t}$ ¦ Intégration par parties dans $\Gamma(x)$ ¦ Relation $\Gamma(x+1) = x\Gamma(x)$ seule ¦ Développement en série de $\mathrm e^{-t}$ ¦ $t^{x-1} = t^{\frac{x-2}2}\,t^{\frac x2}$. Un carré à gauche et un produit à droite : c'est la forme de Cauchy-Schwarz.
 Montrer $\Big(\displaystyle\int_I|fg|\Big)^2\leqslant\int_If^2\int_Ig^2$, $I$ non borné ¦ $|fg|\leqslant\dfrac{f^2+g^2}2$ d'abord, puis Cauchy-Schwarz ¦ Cauchy-Schwarz directement, sans rien vérifier ¦ Intégration par parties sur un segment qui grandit ¦ Majoration de $f$ et $g$ par leurs maximums ¦ Il faut montrer que $fg$ est intégrable **avant** d'écrire son intégrale.
+Majorer $\displaystyle\int_x^{+\infty}\mathrm e^{-t^2}\,\mathrm dt$ pour $x\gt0$ ¦ $1\leqslant\dfrac tx$ sur $[x,+\infty[$ ¦ $\mathrm e^{-t^2}\leqslant1$ ¦ $\mathrm e^{-t^2}\leqslant\mathrm e^{-t}$ pour tout $t$ ¦ Intégrer $\mathrm e^{-x^2}$ sur la demi-droite ¦ On obtient $\dfrac{\mathrm e^{-x^2}}{2x}$, qui est aussi l'équivalent. Ajouter le facteur qui manque pour savoir intégrer.
 
 ## maths mp Suites et séries de fonctions ¦ in
 Majorer $|f_n(x)|$ pour une convergence normale ¦ Chercher un majorant **sans** $x$ ¦ Chercher un majorant sans $n$ ¦ Fixer $x$ et majorer la suite obtenue ¦ Prendre la limite en $n$ ¦ Sans $n$, c'est la domination (convergence dominée). Sans $x$, c'est la convergence normale. Ne pas confondre.
@@ -988,10 +993,12 @@ Montrer l'unicité du point d'un convexe fermé le plus proche de $x$ (norme euc
 
 ## maths mp 2 Espaces euclidiens et matrices symétriques ¦ un
 Montrer l'unicité de la racine carrée $R\in\mathcal S_n^+$ de $S$ ¦ Comparer les sous-espaces propres de $R$ et de $S$ ¦ Soustraire deux racines et factoriser $R^2-R'^2$ ¦ Calculer les coefficients de $R$ ¦ Comparer les déterminants ¦ $\operatorname{Ker}(R-\mu I)\subset\operatorname{Ker}(S-\mu^2I)$, avec égalité par dimension. $R^2-R'^2$ ne se factorise pas si $R$ et $R'$ ne commutent pas.
+Montrer l'unicité de $(\Omega,S)$ dans $A = \Omega S$, $A$ inversible ¦ $S^2 = A^\top A$, et la racine positive est unique ¦ $\det A = \det\Omega\det S$ ¦ $\Omega$ et $S$ commutent ¦ $\Omega$ et $S$ commutent, donc on les diagonalise ensemble ¦ Une fois $S$ connue, $\Omega = AS^{-1}$. Si $A$ n'est pas inversible, $\Omega$ n'est plus unique.
 
 ## maths mp 2 Équations différentielles et calcul différentiel ¦ un
 Montrer que deux solutions d'une équation linéaire sont égales ¦ Une même condition initiale suffit ¦ Comparer leurs limites en $+\infty$ ¦ Comparer leurs zéros ¦ Vérifier l'égalité en beaucoup de points ¦ Cauchy-Lipschitz : à l'ordre $2$, il faut la même valeur **et** la même dérivée en un point.
 Montrer l'unicité d'une solution **développable en série entière** avec $y(0) = 1$ ¦ La relation de récurrence fixe tous les $a_n$ ¦ Cauchy-Lipschitz linéaire en $0$, même si le coefficient de $y''$ y est nul ¦ Calculer le rayon de convergence ¦ Prendre deux solutions et leur produit ¦ Si le coefficient de $y''$ s'annule en $0$, le théorème de Cauchy ne s'applique pas en ce point. L'identification marche.
+Montrer qu'une solution de $y''+a(t)y'+b(t)y = 0$ avec $y(t_0) = y'(t_0) = 0$ est nulle ¦ Unicité dans Cauchy : la fonction nulle convient ¦ Calculer $y''(t_0) = 0$ et s'arrêter ¦ Développer $y$ en série entière au voisinage de $t_0$ ¦ Équation caractéristique en $t_0$ ¦ Conséquence : les zéros d'une solution non nulle sont **simples** et isolés.
 
 ## maths mp Espaces euclidiens et matrices symétriques ¦ un
 Montrer l'unicité du projeté orthogonal, ou d'un minimum de distance ¦ Pythagore sur la différence ¦ Dériver la distance ¦ Montrer que le sous-espace est compact ¦ Prendre une base quelconque ¦ $\|x-y\|^2 = \|x-p\|^2+\|p-y\|^2$ : le minimum est atteint seulement en $y = p$.
@@ -1041,6 +1048,7 @@ Montrer « $S\in\mathcal S_n^+\iff\operatorname{Sp}S\subset\mathbb R_+$ » ¦ Ve
 ## maths mp 2 Topologie ¦ eq
 Montrer « $\varphi$ continue $\iff\operatorname{Ker}\varphi$ fermé », $\varphi$ forme linéaire ¦ Contraposée : suite $x_n$ avec $\varphi(x_n) = 1$ et $x_n\to0$ ¦ Compacité de la boule unité ¦ Théorème du rang, puis équivalence des normes sur l'espace $E$ ¦ Matrice de $\varphi$ dans une base ¦ Si $\varphi$ n'est pas continue, on fabrique cette suite. Alors $x_0-x_n$ est dans le noyau, et sa limite $x_0$ n'y est pas.
 Montrer « $\lim A^k = 0\iff$ toutes les valeurs propres sont de module $\lt1$ » ¦ Trigonaliser, ou lemme des noyaux ¦ Diagonaliser $A$, toujours possible sur $\mathbb C$ ¦ Regarder les coefficients de $A$ ¦ Utiliser $\|A\|\lt1$ pour toute norme ¦ On écrit $A = D+N$ sur chaque bloc : le terme $\dbinom kj\lambda^{k-j}$ tend vers $0$. $\|A\|\lt1$ est suffisant, pas nécessaire.
+Montrer « $\operatorname{Ker}f$ d'intérieur non vide $\iff f = 0$ », $f$ linéaire ¦ Un sous-espace qui contient une boule est tout l'espace ¦ Compacité de la boule ¦ Le noyau est fermé, donc égal à $E$ ¦ Le noyau est fermé et non vide, donc il est égal à $E$ ¦ Si $B(a,r)\subset F$, alors $B(0,r)\subset F$, et tout vecteur est multiple d'un vecteur de cette boule.
 
 ## maths mp Probabilités discrètes ¦ eq
 Montrer « $X$ et $Y$ indépendantes $\iff$ … » ¦ $P(X = x,Y = y) = P(X = x)P(Y = y)$ pour tous $x,y$ ¦ $\operatorname{Cov}(X,Y) = 0$ ¦ $E(XY) = E(X)E(Y)$ ¦ $E(XY) = E(X)E(Y)$ et $V(X+Y) = V(X)+V(Y)$ ¦ Les trois autres sont des conséquences, pas des équivalences.
@@ -1055,6 +1063,7 @@ Montrer $\operatorname{Ker}u = \operatorname{Ker}u^2$ ¦ Montrer $\operatorname{
 ## maths mpsi 2 Algèbre linéaire ¦ en
 Montrer $\operatorname{Im}u = \operatorname{Ker}v$ ¦ $v\circ u = 0$, puis les dimensions ¦ $u\circ v = 0$, puis les dimensions ¦ $\operatorname{rg}u = \operatorname{rg}v$ ¦ $u+v$ bijectif ¦ $v\circ u = 0$ donne $\operatorname{Im}u\subset\operatorname{Ker}v$. L'égalité vient de $\operatorname{rg}u+\operatorname{rg}v = n$.
 Montrer $\operatorname{Ker}(u\circ v) = v^{-1}(\operatorname{Ker}u)$ ¦ Traduire $x\in\operatorname{Ker}(u\circ v)$ ¦ Utiliser le théorème du rang ¦ Supposer $v$ bijective et composer par son inverse ¦ Montrer que les deux ont la même dimension ¦ $u(v(x)) = 0\iff v(x)\in\operatorname{Ker}u$. $v^{-1}$ désigne une image réciproque : $v$ n'est pas supposée bijective.
+Trouver l'ensemble des matrices (ou endomorphismes) qui **commutent** avec un objet donné ¦ Se placer dans une base où l'objet est simple ¦ Écrire $n^2$ équations dans la base de départ ¦ Prendre les homothéties seulement ¦ Prendre les puissances de l'objet et s'arrêter ¦ Diagonale à coefficients distincts : matrices diagonales. Avec $E_{i,j}$ pour toutes : homothéties.
 
 ## maths mpsi Espaces euclidiens ¦ en
 Montrer $F = G^\perp$ en dimension finie ¦ $F\subset G^\perp$ et les dimensions ¦ $F\cap G = \{0\}$ seulement ¦ $F+G = E$ seulement ¦ $F$ et $G$ ont des bases orthonormées ¦ $\dim G^\perp = n-\dim G$. Un supplémentaire n'est pas toujours l'orthogonal.
@@ -1101,6 +1110,7 @@ Montrer que $n^2+1$ n'est jamais divisible par $3$, ou par $7$ ¦ Tester tous le
 Montrer qu'aucune fonction continue $f : \mathbb R\to\mathbb R$ ne prend chaque valeur exactement deux fois ¦ Valeurs intermédiaires près d'un extremum ¦ Limites en $\pm\infty$ seulement ¦ Rolle, car $f$ prend deux fois la même valeur ¦ Étude de la dérivée ¦ $f$ n'est pas supposée dérivable. Entre deux points de même valeur, il y a un extremum, et on trouve un troisième antécédent.
 Montrer que $\sin$ n'est pas un polynôme, ni une fraction rationnelle ¦ Compter ses zéros ¦ Calculer sa dérivée ¦ Comparer les valeurs en $0$ ¦ Développer $\sin$ en $0$ ¦ Une infinité de zéros, sans être nulle. On peut aussi utiliser qu'elle est bornée et non constante. Pour $\exp$ : la croissance en $+\infty$.
 Montrer qu'il n'existe pas de fonction continue $f : \mathbb R\to\mathbb R$ avec $f(\mathbb Q)\subset\mathbb R\setminus\mathbb Q$ et $f(\mathbb R\setminus\mathbb Q)\subset\mathbb Q$ ¦ $f(\mathbb R)$ serait un intervalle dénombrable ¦ $f$ serait bijective et croissante ¦ $f$ serait dérivable en un point au moins ¦ $f$ serait bornée sur $\mathbb Q$ ¦ $f(\mathbb R)$ est un intervalle (valeurs intermédiaires), et il est dénombrable : c'est un point. Contradiction. (HP) pour la dénombrabilité en Sup.
+Montrer que $x\mapsto\sin(x^2)$ n'est **pas** périodique ¦ Elle n'est pas uniformément continue, ou ses zéros se rapprochent ¦ $x^2$ n'est pas périodique, donc c'est clair ¦ Elle n'est pas dérivable ¦ Elle est paire, et une fonction paire n'est jamais périodique sur $\mathbb R$ ¦ Une fonction continue périodique est uniformément continue. Autre voie : la distance entre deux zéros voisins tend vers $0$.
 
 ## maths mpsi Polynômes ¦ im
 Montrer qu'aucun polynôme non constant ne vérifie $P(X+1) = P(X)$ ¦ Une racine en donne une infinité ¦ Développer et comparer les constantes ¦ Dériver et prendre $X = 0$ ¦ Calculer $P(0)$ et $P(1)$ ¦ $P-P(0)$ s'annule en tous les entiers. Le degré donne aussi la réponse : $P(X+1)-P(X)$ est de degré $n-1$.
@@ -1130,11 +1140,13 @@ Trouver la limite d'un quotient de sommes de puissances, de logs, d'exponentiell
 Trouver un équivalent de $u_n$ avec $u_{n+1}-u_n\to\ell\neq0$ ¦ Cesàro : $u_n\sim n\ell$ ¦ Télescopage : $u_n\to u_0+\ell$ ¦ $u_n\sim\ell$ ¦ $u_n\sim\ell^n$ ¦ $\dfrac{u_n-u_0}n$ est la moyenne des différences. On cherche une transformation de $u_n$ dont les écarts ont une limite.
 Limite de $\sqrt{n^2+n}-n$ ¦ Quantité conjuguée, ou développement de $\sqrt{1+x}$ ¦ $\sqrt{n^2+n}\sim n$, donc la limite est $0$ ¦ Encadrer entre $0$ et $\sqrt n$, puis gendarmes entre ces deux suites ¦ Croissances comparées entre $n^2$ et $n$ ¦ $\dfrac n{\sqrt{n^2+n}+n}\to\dfrac12$. On ne soustrait pas des équivalents.
 Équivalent de la solution $x_n$ de $x+\ln x = n$ ¦ Montrer $x_n\to+\infty$, puis $\ln x_n = o(x_n)$ ¦ Négliger $x$ devant $\ln x$ ¦ Résoudre exactement avec l'exponentielle ¦ Prendre $x_n = n$ et dire que $\ln n$ est nul ¦ $x_n\sim n$, puis $x_n = n-\ln n+o(1)$. On réinjecte chaque résultat dans l'équation.
+Limite de $\sqrt[n]n$, de $\sqrt[n]{n!}$, de $\sqrt[n]{a^n+b^n}$ ¦ Passer à l'exponentielle, ou factoriser le plus grand ¦ $1$ dans les trois cas ¦ $1$ dans les trois cas, car l'exposant $\dfrac1n$ tend vers $0$ ¦ Prendre l'équivalent $\sqrt[n]n\sim n$ ¦ $1$, $+\infty$, et $\max(a,b)$ pour $a,b\gt0$. $\mathrm e^{\frac{\ln n}n}$ règle la première.
 
 ## maths mpsi 3 Suites et réels ¦ li
 Trouver un équivalent de $u_n\to0$ avec $u_{n+1} = u_n-cu_n^{p}+o(u_n^{p})$ ¦ Étudier $u_{n+1}^{1-p}-u_n^{1-p}$ ¦ Étudier $\dfrac{u_{n+1}}{u_n}$ et conclure à une suite géométrique ¦ Prendre $u_n\sim cn$ ¦ Passer au logarithme ¦ Cette différence tend vers $c(p-1)$, puis Cesàro. Le quotient tend vers $1$ : la suite n'est pas géométrique.
 Équivalent de $u_n$ avec $u_{n+1} = \sin u_n$, $u_0\in\,]0,\pi[$ ¦ $\dfrac1{u_{n+1}^2}-\dfrac1{u_n^2}\to\dfrac13$, puis Cesàro ¦ $\dfrac{u_{n+1}}{u_n}\to1$, donc $u_n\to u_0$ ¦ $u_n\sim\dfrac1n$ par comparaison à une suite géométrique ¦ $u_{n+1}-u_n\to0$, donc $u_n\sim\ln n$ ¦ $u_n\sim\sqrt{\dfrac3n}$. L'exposant $-2$ vient de $\sin x = x-\dfrac{x^3}6+\dots$ : on prend $1-p$ avec $p = 3$.
 Équivalent de $\displaystyle\sum_{k=1}^nk!$ ¦ Le dernier terme domine ¦ Comparaison à une intégrale ¦ $n\times n!$, car il y a $n$ termes ¦ Télescopage de $(k+1)!-k!$ ¦ $\dfrac1{n!}\displaystyle\sum k!\to1$. Croissance très rapide : dernier terme. Croissance lente : intégrale.
+Limite de $\{(2+\sqrt3)^n\}$ (partie fractionnaire), ou de $\sin\big(\pi(2+\sqrt3)^n\big)$ ¦ Ajouter le conjugué $(2-\sqrt3)^n$ : la somme est entière ¦ Équivalent $(2+\sqrt3)^n\sim4^n$ ¦ La suite est dense, donc pas de limite ¦ Encadrer entre deux entiers consécutifs ¦ $(2-\sqrt3)^n\to0$ : le nombre est juste **sous** un entier. Limites : $1$ et $0$.
 
 ## maths mpsi Développements limités et équivalents ¦ li
 Trouver $\displaystyle\lim_{x\to0}\frac{\mathrm e^x-\cos x-x}{x^2}$ ¦ Développements limités à l'ordre $2$ ¦ Équivalents additionnés : $x-x = 0$ ¦ Développements limités à l'ordre $1$ ¦ Croissances comparées ¦ Le dénominateur donne l'ordre. On trouve $\dfrac{x^2}2+\dfrac{x^2}2 = x^2$ : la limite est $1$.
@@ -1173,6 +1185,7 @@ Trouver le comportement en $+\infty$ d'une solution de $y'+a(t)y = b(t)$ ¦ Écr
 ## maths mp 2 Probabilités discrètes ¦ li
 Trouver la limite de $P(X_n = k)$ quand $n\to+\infty$, à $k$ fixé ¦ Stirling, ou équivalent à $k$ fixé ¦ Loi faible des grands nombres ¦ Bienaymé-Tchebychev ¦ Continuité croissante ¦ Pour une binomiale avec $np\to\lambda$ : loi de Poisson. Les lois limites se calculent terme par terme.
 Limite de $P(S_n\geqslant na)$, avec $a\gt m$, $S_n$ somme de variables indépendantes de même loi ¦ Loi faible, ou Chernoff pour la vitesse ¦ $\dfrac12$ par symétrie ¦ Markov avec $E(S_n) = nm$ ¦ Loi de Poisson de paramètre $na$ ¦ $\dfrac{S_n}n$ est proche de $m$, donc la probabilité tend vers $0$. Markov donne seulement $\dfrac ma$, qui ne tend pas vers $0$.
+Limite de $\mathrm e^{-n}\displaystyle\sum_{k=0}^{2n}\frac{n^k}{k!}$ ¦ Probabilité pour une loi de Poisson de paramètre $n$ ¦ Équivalent de Stirling pour chaque terme ¦ Reste de la série exponentielle avec $x = 1$ ¦ $\mathrm e^{-n}\to0$, donc $0$ ¦ $P(X\leqslant2n)$ avec $E(X) = V(X) = n$ : Bienaymé-Tchebychev donne $1$. Une somme peut cacher une probabilité.
 
 ## maths mpsi Fonctions et dérivées ¦ na
 Montrer que $f$ est **dérivable** en un point de raccord ¦ Taux d'accroissement, ou limite de $f'$ ¦ Continuité en ce point ¦ Limite de $f$ seulement ¦ Dérivée calculée à gauche seulement ¦ La limite de la dérivée demande la continuité en ce point. Si $f'$ n'a pas de limite, on revient au taux d'accroissement.
@@ -1228,6 +1241,7 @@ $\displaystyle\sum_{k=1}^n\frac1{n+k}$ quand $n\to+\infty$ ¦ Factoriser $\dfrac
 $\displaystyle\prod_{k=1}^n\Big(1+\frac k{n^2}\Big)$ quand $n\to+\infty$ ¦ Prendre le $\ln$ et encadrer $\ln(1+x)$ ¦ Dire que chaque facteur tend vers $1$ ¦ Développer le produit entièrement ¦ Écrire le produit avec des factorielles ¦ $x-\dfrac{x^2}2\leqslant\ln(1+x)\leqslant x$ donne une somme proche de $\dfrac12$. La limite est $\sqrt{\mathrm e}$.
 $\displaystyle\Big(\prod_{k=1}^n\Big(1+\frac kn\Big)\Big)^{1/n}$ quand $n\to+\infty$ ¦ Prendre le $\ln$ : somme de Riemann ¦ Prendre le plus grand facteur ¦ Écrire que la racine $n$-ième tend vers $1$ ¦ Comparer à une suite géométrique ¦ $\displaystyle\int_0^1\ln(1+x)\,\mathrm dx = 2\ln2-1$. La limite est $\dfrac4{\mathrm e}$.
 $\displaystyle\sum_{k=1}^n\frac k{2^k}$ ou $\displaystyle\sum_{k=1}^nkx^k$ ¦ Dériver la somme géométrique ¦ Factoriser $k$ devant la somme ¦ Comparer à $\displaystyle\int tx^t\,\mathrm dt$ ¦ Utiliser la formule du binôme ¦ Autre méthode : calculer $S-xS$ et retrouver une somme géométrique.
+$\displaystyle\sum_{n\geqslant1}\frac{2n+1}{n^2(n+1)^2}$ ¦ $\dfrac1{n^2}-\dfrac1{(n+1)^2}$ ¦ Comparer à $\displaystyle\sum\frac2{n^3}$ pour la valeur ¦ Séparer en deux séries divergentes ¦ Intégrale de $\dfrac{2x+1}{x^2(x+1)^2}$ ¦ $(n+1)^2-n^2 = 2n+1$ : le numérateur est une différence. La somme vaut $1$.
 
 ## maths mpsi 2 Sommes et calcul algébrique ¦ so
 $\displaystyle\sum_{1\leqslant i\lt j\leqslant n}x_ix_j$ ¦ La relier au carré de $\sum x_i$ ¦ Séparer en deux sommes indépendantes ¦ Factoriser $x_i$ et sommer sur tous les $j$ ¦ Faire une somme de Riemann ¦ $\Big(\sum x_i\Big)^2 = \sum x_i^2+2\displaystyle\sum_{i\lt j}x_ix_j$. Les indices sont liés : on ne peut pas séparer.
@@ -1277,6 +1291,7 @@ $\displaystyle\int_0^1\operatorname{Arctan}x\,\mathrm dx$ ¦ Intégrer par parti
 $\displaystyle\int_0^1\sqrt{1-x^2}\,\mathrm dx$ ¦ Poser $x = \sin t$ ¦ Poser $u = 1-x^2$ ¦ Primitive $\dfrac23(1-x^2)^{3/2}$ ¦ Développer la racine ¦ On trouve $\displaystyle\int_0^{\pi/2}\cos^2t\,\mathrm dt = \frac\pi4$ : un quart de disque. Pour $\sqrt{1+x^2}$, on pose $x = \operatorname{sh}t$.
 $\displaystyle\int\frac{\mathrm dx}{\mathrm e^x+1}$ ¦ Multiplier par $\mathrm e^{-x}$ en haut et en bas ¦ $\ln(\mathrm e^x+1)$ ¦ Séparer en $\displaystyle\int\mathrm e^{-x}\,\mathrm dx+\int1\,\mathrm dx$ ¦ Poser $u = \mathrm e^x+1$ et oublier $\mathrm dx$ ¦ $\dfrac{\mathrm e^{-x}}{1+\mathrm e^{-x}}$ : forme $\dfrac{u'}u$. Ou bien poser $u = \mathrm e^x$.
 $\displaystyle\int_0^1x^n\ln(1+x)\,\mathrm dx$, comportement quand $n\to+\infty$ ¦ Intégrer par parties en intégrant $x^n$ ¦ Calculer exactement pour tout $n$ ¦ Remplacer $\ln(1+x)$ par $x$ ¦ Dire que $x^n\to0$, donc $0$, et s'arrêter ¦ Le crochet donne $\dfrac{\ln2}{n+1}$, le reste est en $\dfrac1{n^2}$. L'équivalent est $\dfrac{\ln2}n$.
+$\displaystyle\int\frac{\mathrm dx}{x\ln x}$, $\displaystyle\int\frac{\ln x}x\,\mathrm dx$ ¦ Voir $\dfrac1x$ comme la dérivée de $\ln x$ ¦ Intégrer par parties deux fois ¦ Développer $\ln x$ en $1$ ¦ Poser $u = \dfrac1x$ dans les deux cas ¦ $\ln|\ln x|$ et $\dfrac{(\ln x)^2}2$. Avant tout calcul, on cherche une forme $u'\varphi(u)$.
 
 ## maths mp Intégrales généralisées et à paramètre ¦ it
 $\displaystyle\int_0^{+\infty}t^n\mathrm e^{-at}\,\mathrm dt$ ¦ Poser $u = at$ : fonction $\Gamma$ ¦ Développer $\mathrm e^{-at}$ en série entière ¦ Poser $u = t^n$ ¦ Convergence dominée ¦ $\dfrac{n!}{a^{n+1}}$. On peut aussi dériver $n$ fois $\dfrac1a$ par rapport à $a$.
@@ -1287,10 +1302,12 @@ $\displaystyle\int_0^{+\infty}\mathrm e^{-t^2}\cos(xt)\,\mathrm dt$ ¦ Dériver 
 $\displaystyle\int_0^1\frac{\ln t}{1-t}\,\mathrm dt$ ¦ Développer $\dfrac1{1-t}$ en série géométrique ¦ Intégrer par parties avec $\ln(1-t)$ et s'arrêter ¦ Poser $u = 1-t$ et conclure que c'est nul ¦ Dire qu'elle diverge en $1$ ¦ $\displaystyle\int_0^1t^n\ln t\,\mathrm dt = -\frac1{(n+1)^2}$ : on trouve $-\dfrac{\pi^2}6$. En $1$, la fonction tend vers $-1$ : faux problème.
 $\displaystyle\int_0^{+\infty}\frac{\ln t}{1+t^2}\,\mathrm dt$ ¦ Poser $u = \dfrac1t$ ¦ Intégrer par parties avec $\operatorname{Arctan}$ ¦ Développer $\dfrac1{1+t^2}$ sur $\mathbb R_+$ ¦ Poser $u = \ln t$ et s'arrêter ¦ On trouve $I = -I$, donc $I = 0$. Sur $]0,+\infty[$, l'échange $t\leftrightarrow\dfrac1t$ se teste en premier.
 $\displaystyle\int_0^{\pi/2}\ln(\sin t)\,\mathrm dt$ ¦ $I = \displaystyle\int_0^{\pi/2}\ln(\cos t)\,\mathrm dt$, puis ajouter ¦ Développer $\ln(\sin t)$ en $0$ et intégrer ¦ Poser $u = \sin t$ et conclure ¦ Intégrer par parties avec $t$, puis s'arrêter ¦ $2I = \displaystyle\int\ln\frac{\sin2t}2 = I-\frac\pi2\ln2$, donc $I = -\dfrac\pi2\ln2$. L'intégrabilité en $0$ vient de $\ln t$.
+$\displaystyle\int_0^{+\infty}\frac{\mathrm dt}{(1+t^2)^2}$ ¦ Poser $t = \tan\theta$, ou parties avec $\dfrac1{1+t^2}$ ¦ Éléments simples sur $\mathbb R$ ¦ Carré de $\displaystyle\int_0^{+\infty}\frac{\mathrm dt}{1+t^2}$ ¦ Série géométrique sur $\mathbb R_+$ ¦ $\displaystyle\int_0^{\pi/2}\cos^2\theta\,\mathrm d\theta = \frac\pi4$. L'intégrale d'un carré n'est pas le carré de l'intégrale.
 
 ## maths mp 3 Intégrales généralisées et à paramètre ¦ it
 $\displaystyle\int_0^{+\infty}\frac{\sin t}t\,\mathrm dt$ ¦ Ajouter un paramètre : $\mathrm e^{-xt}$ ¦ Développer $\sin t$ en série entière et échanger ¦ Majorer $|\sin t|$ par $1$ ¦ Calculer une primitive ¦ $F(x) = \displaystyle\int_0^{+\infty}\frac{\sin t}t\mathrm e^{-xt}\,\mathrm dt$ a pour dérivée $-\dfrac1{1+x^2}$. Le passage en $x = 0$ demande un argument à part.
 $\displaystyle\int_0^{+\infty}\frac{\mathrm dt}{1+t^n}$ ou $\displaystyle\int_0^{+\infty}\frac{t^{a-1}}{1+t}\,\mathrm dt$ ¦ Couper en $1$, poser $u = \dfrac1t$ sur $[1,+\infty[$, puis série ¦ Série géométrique sur tout $\mathbb R_+$ ¦ Éléments simples dans $\mathbb C$, pour tout $a$ réel ¦ Convergence dominée quand $n\to+\infty$ ¦ On se ramène à $[0,1]$, où $\dfrac1{1+t}$ se développe. Le résultat est $\dfrac\pi{\sin\pi a}$ pour $0\lt a\lt1$.
+$\displaystyle\int_0^1\frac{t^{a}-t^b}{\ln t}\,\mathrm dt$, $a,b\gt-1$ ¦ $\dfrac{t^a-t^b}{\ln t} = \displaystyle\int_b^at^x\,\mathrm dx$, puis échanger ou dériver ¦ Intégrer par parties en dérivant $\ln t$ ¦ Séparer en deux intégrales ¦ Développer $\ln t$ en $1$ ¦ $\ln\dfrac{a+1}{b+1}$. Dériver en $a$ fait disparaître $\ln t$ : on cherche toujours quel paramètre simplifie.
 
 ## maths mpsi Fonctions et dérivées ¦ ef
 Trouver $f$ avec $f(xy) = f(x)+f(y)$ sur $]0,+\infty[$, $f$ continue ¦ Se ramener à $g(t) = f(\mathrm e^t)$ ¦ Prendre $x = 0$ ¦ Écrire $f = \exp$ ¦ Dériver sans hypothèse ¦ $g(s+t) = g(s)+g(t)$ : $g$ est linéaire, donc $f = a\ln$. On ne peut pas prendre $x = 0$, hors du domaine.
@@ -1299,21 +1316,25 @@ Trouver $f$ avec $f(x+y) = f(x)f(y)$ ¦ Chercher si $f$ s'annule, puis prendre l
 ## maths mpsi 2 Fonctions et dérivées ¦ ef
 Trouver $f$ continue en $0$ avec $f(2x) = f(x)$ pour tout $x$ ¦ Itérer : $f(x) = f\Big(\dfrac x{2^n}\Big)$ ¦ Dériver l'égalité ¦ Poser $x = 1$ ¦ Chercher $f$ polynomiale ¦ On fait tendre $n$ vers l'infini : $f(x) = f(0)$. Une relation entre $x$ et $2x$ s'itère vers $0$.
 Trouver $f$ avec $f(x+y)+f(x-y) = 2f(x)f(y)$, $f$ continue ¦ Prendre $y = 0$, puis reconnaître $\cos$ et $\operatorname{ch}$ ¦ Prendre le $\ln$ des deux membres pour obtenir une fonction linéaire ¦ Écrire $f$ linéaire ¦ Poser $x = y = 1$ et conclure ¦ $f(0)$ vaut $0$ ou $1$. Si $f$ est $\mathcal C^2$, on dérive deux fois en $y$ : $f'' = f''(0)f$.
+Trouver $f$ continue avec $f\Big(\dfrac{x+y}2\Big) = \dfrac{f(x)+f(y)}2$ ¦ Retirer $f(0)$, puis reconnaître une fonction additive ¦ Prendre $x = y$ et conclure ¦ Dériver deux fois, car $f$ est continue ¦ Dériver deux fois, car une fonction continue est dérivable presque partout ¦ $g = f-f(0)$ vérifie $g(x+y) = g(x)+g(y)$. Donc $f(x) = ax+b$.
 
 ## maths mpsi 2 Équations différentielles et fonctions usuelles ¦ ef
 Trouver $f$ dérivable avec $f(x+y) = f(x)+f(y)+xy$ ¦ Enlever une solution particulière $\dfrac{x^2}2$ ¦ Poser $x = y$ et conclure ¦ Prendre l'exponentielle ¦ Résoudre une équation caractéristique ¦ $g(x) = f(x)-\dfrac{x^2}2$ est additive. Comme pour toute équation linéaire : particulière + homogène.
 
 ## maths mpsi 2 Suites et réels ¦ ef
 Une relation $f(x) = g(f(h(x)))$ avec $h$ contractante ¦ Itérer et passer à la limite ¦ Résoudre pour $x = 0$ seulement ¦ Dériver deux fois ¦ Intégrer entre $0$ et $x$ ¦ $h^n(x)$ tend vers le point fixe de $h$ : la continuité en ce point détermine $f$ partout.
+Trouver les suites avec $u_{n+2} = 5u_{n+1}-6u_n+2^n$ ¦ Homogène, puis particulière $\lambda n2^n$ ¦ Particulière $\lambda2^n$ ¦ Calculer dix termes et deviner ¦ Poser $v_n = u_n+2$ ¦ $2$ est racine de $r^2-5r+6$ : il faut le facteur $n$. Même règle que pour les équations différentielles.
 
 ## maths mpsi 2 Polynômes ¦ ef
 Trouver les polynômes avec $P(X^2+1) = P(X)^2+1$ et $P(0) = 0$ ¦ Trouver une infinité de points où $P(x) = x$ ¦ Chercher $P$ de degré $2$ ¦ Comparer les coefficients dominants et conclure ¦ Dériver l'équation ¦ La suite $u_0 = 0$, $u_{n+1} = u_n^2+1$ est strictement croissante et $P(u_n) = u_n$. Donc $P = X$.
+Trouver les polynômes avec $P(X+1)-P(X) = X^2$ ¦ $\deg P = 3$, puis coefficients ¦ $P = \dfrac{X^3}3$ ¦ Une infinité de degrés possibles ¦ Poser $X = 0$ seulement ¦ La différence baisse le degré de $1$. On trouve ensuite $\displaystyle\sum_{k=0}^{n}k^2 = P(n+1)-P(0)$.
 
 ## maths mp 2 Suites et séries de fonctions ¦ ef
 Trouver $f$ continue sur $[0,1]$ avec $f(x) = 1+\displaystyle\frac12\int_0^1K(x,t)f(t)\,\mathrm dt$, $|K|\leqslant1$ ¦ Point fixe d'une application contractante, norme infinie ¦ Dériver l'équation en $x$ ¦ Théorème de Cauchy pour les équations différentielles linéaires ¦ Transformer en équation d'ordre $2$ ¦ $\|T(f)-T(g)\|_\infty\leqslant\dfrac12\|f-g\|_\infty$. On itère et la série des écarts converge normalement.
 
 ## maths mp 2 Équations différentielles et calcul différentiel ¦ ef
 Trouver $f$ de classe $\mathcal C^1$ sur $\mathbb R^2$ avec $x\dfrac{\partial f}{\partial x}+y\dfrac{\partial f}{\partial y} = 0$ ¦ Étudier $t\mapsto f(tx,ty)$ ¦ Résoudre d'abord en $x$ avec $y$ fixé ¦ Chercher $f$ polynomiale ¦ Annuler les deux dérivées ¦ Cette fonction est constante : $f(x,y) = f(0,0)$ par continuité. En polaires : $\dfrac{\partial f}{\partial r} = 0$.
+Trouver $f$ de classe $\mathcal C^1$ sur $\mathbb R^2$ avec $\dfrac{\partial f}{\partial x} = \dfrac{\partial f}{\partial y}$ ¦ Changer de variables : $u = x+y$, $v = x-y$ ¦ Intégrer en $x$ avec $y$ constant et s'arrêter ¦ Dire que $f$ est symétrique ¦ Chercher $f$ de la forme $g(x)h(y)$ seulement ¦ $\dfrac{\partial}{\partial v} = 0$ : $f(x,y) = \varphi(x+y)$, avec $\varphi$ quelconque de classe $\mathcal C^1$.
 
 ## maths mpsi Matrices et déterminants ¦ re
 $A^2 = A+I_n$ ¦ Calculer $A^n$ avec une récurrence sur les coefficients ¦ Conclure que $A$ est diagonale, avec le nombre d'or sur la diagonale ¦ Prendre la racine carrée des deux membres ¦ Écrire $A = 1+\dfrac1A$ ¦ $A^n = a_nA+b_nI$. Et $A(A-I) = I$ : $A$ est inversible, d'inverse $A-I$.
@@ -1324,6 +1345,8 @@ $A^2B = A$, avec $A,B\in\mathcal M_n(\mathbb K)$ ¦ Comparer les rangs et les no
 $M\begin{pmatrix}A&B\\0&C\end{pmatrix}$, ou une matrice par blocs triangulaire ¦ Traiter les blocs comme des nombres, sans les commuter ¦ Traiter les blocs comme des nombres, et échanger leur ordre ¦ Dire que $M$ est diagonale ¦ Permuter les blocs librement ¦ Déterminant : $\det A\det C$. Inverse : on le cherche sous la même forme.
 $A^k = 0$ pour un certain $k$ ¦ $I-A$ inversible, $\operatorname{tr}$ et rang : suite des noyaux ¦ $A = 0$, car une puissance est nulle ¦ $A$ est diagonale avec des zéros, donc $A$ est nulle ¦ $A$ est diagonale avec des zéros ¦ $(I-A)(I+A+\dots+A^{k-1}) = I$. Les noyaux $\operatorname{Ker}A^i$ grandissent strictement, donc $A^n = 0$ avec $n$ la taille.
 $ABA = A$ ¦ $AB$ et $BA$ sont des projecteurs ¦ $B = A^{-1}$ ¦ $AB = I$ ¦ $A$ et $B$ sont inverses l'une de l'autre ¦ $(AB)^2 = (ABA)B = AB$. $A$ n'est pas forcément inversible : on ne simplifie pas.
+$A^\top A = 0$, $A$ réelle ¦ Trace : $\sum a_{i,j}^2 = 0$, donc $A = 0$ ¦ Déterminant nul, donc $A$ non inversible, et c'est tout ¦ Simplifier par $A^\top$ ¦ $A$ est antisymétrique ¦ Sur $\mathbb C$, c'est faux : $A = \begin{pmatrix}1\\i\end{pmatrix}$.
+$A^2-3A+2I = 0$ ¦ $(A-I)(A-2I) = 0$, sans simplifier ¦ $A = I$ ou $A = 2I$ ¦ $\det A = 2$ ¦ $A$ est diagonale, avec des $1$ et des $2$ ¦ On trouve $A^{-1} = \dfrac12(3I-A)$, et $A^n$ avec le reste de $X^n$ dans la division par $X^2-3X+2$.
 
 ## maths mpsi 2 Algèbre linéaire ¦ re
 $u\circ v = \mathrm{id}$, sans dimension finie ¦ $u$ surjective, $v$ injective, $v\circ u$ projecteur ¦ $u$ et $v$ bijectives ¦ $v = u^{-1}$ ¦ $u$ injective, $v$ surjective, $v\circ u = \mathrm{id}$ ¦ En dimension finie, on aurait $v = u^{-1}$. Sinon, non : dérivée et primitive sur les polynômes.
@@ -1336,12 +1359,14 @@ $A^2 = A^\top$, $A$ réelle ¦ Calculer $A^4$ de deux façons ¦ Conclure $A = I
 $\operatorname{Com}$, $A^\top$ et $A$ dans une même relation, comme $AA^\top A = I$ ¦ Exprimer $A^\top$ avec $A$, puis utiliser le théorème spectral ¦ Prendre la trace des deux membres, puis conclure que $A$ est semblable à $I$ ¦ Diagonaliser $A$ sur $\mathbb C$ ¦ Conclure que $A$ est orthogonale ¦ $A^\top = A^{-2}$, donc $A^2 = (A^\top)^{-1}$. On montre que $A$ est symétrique, puis $A^3 = I$ donne $A = I$.
 $A^3 = A+I$, $A$ réelle : signe de $\det A$ ¦ Racines de $X^3-X-1$, une réelle et deux conjuguées ¦ Prendre le déterminant des deux membres ¦ $A$ est inversible, donc $\det A\gt0$ ¦ $A$ est inversible, et une matrice inversible réelle a un $\det\gt0$ ¦ Le produit des racines est $1$, la racine réelle est positive. Les autres vont par paires conjuguées de produit positif : $\det A\gt0$.
 $M^2 = 0$ : que dire du rang ? ¦ $\operatorname{Im}M\subset\operatorname{Ker}M$, donc $\operatorname{rg}M\leqslant\dfrac n2$ ¦ $M = 0$, donc rang $0$ ¦ $\operatorname{rg}M = n-1$ ¦ $\operatorname{rg}M = 1$ ¦ Théorème du rang : $\operatorname{rg}M+\dim\operatorname{Ker}M = n$. $M$ est semblable à des blocs $\begin{pmatrix}0&1\\0&0\end{pmatrix}$ et à des zéros.
+$A = B^2$, ou $A = B^\top B$ : à quoi reconnaître chaque forme ? ¦ $B^\top B$ : symétrique positive. $B^2$ : pas de règle simple ¦ Les deux : symétriques positives ¦ Les deux : déterminant positif, cela suffit ¦ $B^2$ : toujours diagonalisable ¦ $\begin{pmatrix}0&1\\0&0\end{pmatrix}$ n'est le carré d'aucune matrice, même complexe : $B$ serait nilpotente de taille $2$, donc $B^2 = 0$.
 
 ## maths mp 3 Réduction ¦ re
 $AM = MB$ avec $A$ et $B$ sans valeur propre commune ¦ Montrer $P(A)M = MP(B)$ et prendre $P = \chi_A$ ¦ Multiplier par $M^{-1}$ ¦ Comparer les traces de $A$ et $B$ ¦ Multiplier par $M^{-1}$ et dire que $A$ et $B$ sont semblables ¦ $0 = M\chi_A(B)$, et $\chi_A(B)$ est inversible : $M = 0$. On ne sait pas si $M$ est inversible.
 
 ## maths mp 2 Espaces euclidiens et matrices symétriques ¦ re
 $A^\top = -A$, $A$ réelle ¦ Étudier $\langle AX,X\rangle$, $A^2$ et $\mathrm e^A$ ¦ Diagonaliser $A$ sur $\mathbb R$ ¦ Conclure $\det A = 0$ dans tous les cas ¦ Conclure $A = 0$ ¦ $\langle AX,X\rangle = 0$, $A^2$ est symétrique négative, $I+A$ est inversible. $\det A = 0$ seulement en taille impaire.
+$A^\top = A^{-1}$ et $A$ a une valeur propre **réelle** ¦ $\lambda = \pm1$, et l'orthogonal est stable ¦ $\lambda\gt0$ ¦ $A$ est diagonalisable sur $\mathbb R$ ¦ $A = \pm I$ ¦ $\|AX\| = \|X\|$ donne $|\lambda| = 1$. On réduit alors dans l'orthogonal, de dimension $n-1$.
 
 ## maths mpsi Algèbre linéaire ¦ pa
 Un système avec un paramètre $m$ ¦ Pivot, en isolant les valeurs qui annulent un pivot ¦ Diviser par $m$ tout de suite ¦ Résoudre pour $m = 0$ et $m = 1$, puis généraliser le résultat ¦ Calculer seulement le cas général ¦ Avant de diviser, on se demande quand c'est nul. Ces valeurs se traitent à part.
@@ -1556,6 +1581,7 @@ Un résultat avec deux masses $m_1$ et $m_2$ ¦ Tester $m_1 = m_2$, puis $m_2\to
 ## physique mpsi 2 Mécanique ¦ fm
 Un dénominateur peut **s'annuler** dans ton résultat ¦ Chercher ce que ce cas veut dire physiquement ¦ Interdire cette valeur sans explication ¦ Changer le signe ¦ Simplifier la fraction ¦ Souvent une résonance, une vitesse critique, ou une image à l'infini. Ou bien une erreur : $1-v^2$ n'est pas homogène.
 Un ordre de grandeur est demandé **sans données** ¦ Modèle simple, valeurs usuelles, un seul chiffre ¦ Calcul complet avec cinq chiffres significatifs et une incertitude ¦ Donner cinq chiffres significatifs ¦ Recopier une valeur lue quelque part ¦ On écrit ses hypothèses : homme $\simeq70\ \mathrm{kg}$, air $\simeq1\ \mathrm{kg\cdot m^{-3}}$. La puissance de dix compte.
+Une accélération trouvée de $400\ \mathrm{m\cdot s^{-2}}$ pour une voiture ¦ Rejeter : c'est $40g$ ¦ Accepter, une voiture va vite ¦ Convertir en kilomètres par heure ¦ Diviser par la masse ¦ Une voiture : quelques $\mathrm{m\cdot s^{-2}}$. Comparer à $g$ donne un avis immédiat.
 
 ## physique mpsi Électricité et ondes ¦ fm
 Vérifier vite une constante de temps ¦ $RC$ et $\dfrac LR$ sont des temps ¦ $LC$ et $RC$ sont des temps ¦ $RL$ et $\dfrac CR$ sont des temps ¦ $\dfrac RC$ et $\dfrac RL$ sont des temps ¦ $\sqrt{LC}$ est aussi un temps. Avec ces trois-là, on vérifie presque tous les circuits.
@@ -1602,6 +1628,7 @@ Un nuage de points expérimentaux qui n'est pas une droite ¦ Changer de variabl
 
 ## physique mpsi 2 Mécanique ¦ pi
 « L'énergie mécanique est conservée pour le pendule tiré par un moteur. » ¦ Faux : le moteur fournit du travail ¦ Vrai, car le poids est conservatif ¦ Vrai sans frottement ¦ Vrai aux petits angles ¦ On liste **toutes** les forces, puis celles qui travaillent, avant d'écrire une conservation.
+« La force de frottement vaut $fN$. » ¦ Seulement s'il y a glissement ¦ Vrai, c'est la loi de Coulomb ¦ Vrai si l'objet est immobile ¦ Faux : elle vaut toujours $0$ sans mouvement ¦ Sans glissement : $T\leqslant fN$, et $T$ se trouve avec l'équilibre. Une voiture qui roule sans glisser a un frottement non nul.
 
 ## physique mp Champs et ondes ¦ fm
 Le champ d'une distribution **finie**, très loin ¦ Tester : comme une charge ponctuelle en $\dfrac1{r^2}$ ¦ Tester : le champ devient constant ¦ Tester : le champ devient infini ¦ Tester : le champ devient constant, comme pour un plan ¦ Si la charge totale est nulle, c'est un dipôle : $\dfrac1{r^3}$. Un fil ou un plan infini ne suit pas cette règle.
@@ -1636,6 +1663,7 @@ Une relation de dispersion **tracée** $\omega(k)$ ¦ Droite par l'origine : vit
 
 ## physique mp 2 Optique, thermique, quantique, référentiels ¦ pi
 « En régime permanent, la température est uniforme. » ¦ Faux : elle ne dépend plus du **temps** ¦ Vrai ¦ Vrai dans un métal ¦ Faux : elle augmente toujours ¦ Permanent ne veut pas dire équilibre : le flux peut être non nul et constant.
+« L'équation de la chaleur est réversible, comme l'équation des ondes. » ¦ Faux : elle change si $t\to-t$ ¦ Vrai, les deux viennent de Newton ¦ Vrai en régime permanent ¦ Faux : aucune des deux n'est réversible ¦ Dérivée **première** en temps : elle change de signe. Dérivée seconde : non.
 
 ## chimie mpsi Réactions et solutions ¦ fm
 Une concentration trouvée est **négative** ou plus grande que le départ ¦ Reprendre le tableau d'avancement : signe de $\xi$, bornes ¦ Prendre la valeur absolue ¦ Prendre l'autre racine sans vérifier ¦ Arrondir à $0$ et continuer, car l'erreur est sûrement petite ¦ $\xi$ est entre $0$ et $\xi_{\max}$. Une équation du second degré a souvent une seule racine physique.
@@ -1681,12 +1709,15 @@ Un code modifie une liste **pendant** qu'il la parcourt ¦ Le voir comme une err
 `for i in range(n): for j in range(i): ...` ¦ $\dfrac{n(n-1)}2$ tours : $O(n^2)$ ¦ $n+i$ tours : $O(n)$ ¦ $n\times i$ tours : $O(n)$ ¦ $2^n$ tours ¦ $0+1+\dots+(n-1)$. La boucle triangulaire reste quadratique.
 `while n > 0: n = n // 2` ¦ Environ $\log_2n$ tours ¦ $\dfrac n2$ tours ¦ $n$ tours ¦ Boucle infinie ¦ On divise par $2$ à chaque tour. C'est aussi le nombre de chiffres en base $2$.
 `if a == 0.3:` avec `a = 0.1 + 0.2` ¦ Comparer avec une tolérance ¦ C'est vrai, rien à changer ¦ Écrire `a is 0.3` ¦ Convertir `a` en entier ¦ $0{,}1$ n'est pas exact en base $2$. On écrit `abs(a - 0.3) < 1e-9`.
+`m = (g + d) // 2` puis `if L[m] < x: g = m` ¦ Boucle infinie quand `d = g + 1` ¦ Correct, c'est la dichotomie du cours ¦ Trop lent : $O(n)$ ¦ Erreur d'indice à la fin de la liste ¦ `m` vaut alors `g` : rien ne change. On écrit `g = m + 1`.
+`for i in range(len(L)): if L[i] == L[i+1]:` ¦ Erreur d'indice au dernier tour ¦ Correct ¦ Trop lent ¦ Correct, `range` s'arrête avant la fin ¦ `range(len(L) - 1)`. Dès qu'on voit `i+1` ou `i-1`, on vérifie les deux bouts.
 
 ## info mpsi Algorithmes ¦ pi
 « `M = L` crée une copie de la liste. » ¦ Faux : deux noms pour la même liste ¦ Vrai ¦ Vrai pour une petite liste ¦ Faux : c'est une erreur Python ¦ `M = L[:]` copie. Pour une liste de listes, il faut copier chaque ligne.
 
 ## info mpsi 2 Algorithmes ¦ pi
 « Le tri rapide est toujours en $O(n\log n)$. » ¦ Faux : $O(n^2)$ dans le pire cas ¦ Vrai ¦ Vrai si la liste est déjà triée ¦ Faux : il est en $O(n)$ ¦ Liste déjà triée avec le premier élément pour pivot : c'est justement un pire cas.
+« Mon programme donne le bon résultat sur dix tests, donc il est correct. » ¦ Faux : un test montre une erreur, jamais son absence ¦ Vrai, dix tests suffisent ¦ Vrai si les tests sont grands et choisis au hasard ¦ Faux : il en faut cent ¦ La preuve, c'est l'invariant. Les tests servent à trouver les erreurs, surtout aux bords.
 
 ## info mp Algorithmes avancés ¦ al
 Une requête SQL à **lire** ¦ Commencer par `FROM` et `JOIN`, puis `WHERE`, puis `GROUP BY` ¦ Commencer par `SELECT`, puis lire les lignes de haut en bas, dans l'ordre ¦ Commencer par `ORDER BY` ¦ Regarder seulement `SELECT` ¦ C'est l'ordre dans lequel la base travaille. `SELECT` vient presque à la fin.
@@ -1727,6 +1758,7 @@ Montrer qu'il existe un unique $A\in E$ avec $\varphi(P) = \langle A,P\rangle$, 
 
 ## maths mpsi 2 Suites et réels ¦ un
 Montrer que $x_n$, solution de $f_n(x) = 0$, est unique, puis étudier $(x_n)$ ¦ Comparer $f_{n+1}(x_n)$ à $0$ ¦ Résoudre $f_n(x) = 0$ avec une formule exacte ¦ Prendre la limite de $f_n$ et sa racine ¦ Dériver $x_n$ par rapport à $n$ ¦ Le signe de $f_{n+1}(x_n)$ et la monotonie de $f_{n+1}$ donnent $x_{n+1}\geqslant x_n$ ou l'inverse. C'est la méthode des suites implicites.
+Montrer l'unicité d'une solution **positive** de $x^n+x = 1$ ¦ $x\mapsto x^n+x$ strictement croissante sur $\mathbb R_+$ ¦ Calculer la solution avec des racines $n$-ièmes ¦ Montrer que $0$ et $1$ ne conviennent pas ¦ Dériver deux fois l'équation en $x$ ¦ L'existence vient des valeurs intermédiaires : la fonction vaut $0$ en $0$ et $2$ en $1$.
 
 ## maths mpsi Suites et réels ¦ pt
 On doit montrer « pour tout $\varepsilon\gt0$ » ¦ Fixer $\varepsilon$ et chercher un rang qui en dépend ¦ Prendre $\varepsilon = 1$ et conclure ¦ Choisir un rang, puis un $\varepsilon$ qui convient ¦ Faire tendre $\varepsilon$ vers $0$ tout de suite ¦ L'ordre compte : $\varepsilon$ est donné **avant**, le rang est choisi **après**.
@@ -1800,6 +1832,7 @@ Montrer $P(A) = 1$ ou $P(A) = 0$ pour un événement « à l'infini » ¦ Suite 
 
 ## maths mpsi 2 Fonctions et dérivées ¦ eq
 Montrer « $f$ injective $\iff f$ strictement monotone », $f$ continue sur un intervalle ¦ Valeurs intermédiaires pour le sens difficile ¦ Dérivée de signe constant dans les deux sens ¦ Rolle sur chaque segment ¦ Suites extraites convergentes ¦ $f$ n'est pas dérivable. Si $f$ change de sens, une valeur est prise deux fois.
+Montrer « $f$ constante $\iff|f(x)-f(y)|\leqslant(x-y)^2$ pour tous $x,y$ » ¦ Taux d'accroissement : $f' = 0$ ¦ Prendre $x = y$ ¦ Valeurs intermédiaires entre $x$ et $y$ ¦ Dire que $f$ est lipschitzienne, donc constante ¦ $\Big|\dfrac{f(x)-f(y)}{x-y}\Big|\leqslant|x-y|\to0$. $f$ n'est pas supposée dérivable : c'est l'inégalité qui le montre.
 
 ## maths mpsi 3 Suites et réels ¦ eq
 Montrer « $\sum a_n$ converge $\iff\displaystyle\prod(1+a_n)$ converge vers un réel non nul », $a_n\geqslant0$ ¦ Passer au $\ln$ : $\ln(1+a_n)$ et $a_n$ ¦ Développer le produit et garder les premiers termes ¦ Montrer que $a_n\to0$, ce qui suffit ¦ Comparer à une suite géométrique ¦ Si $a_n\to0$, $\ln(1+a_n)\sim a_n$. Il faut dire à part que, si $a_n\not\to0$, les deux divergent.
@@ -1818,6 +1851,7 @@ Trouver l'ensemble des $z$ avec $|z-a| = |z-b|$ ¦ Médiatrice de $[ab]$ ¦ Cerc
 
 ## maths mpsi 2 Polynômes ¦ im
 Montrer que $\mathrm e^x$ n'est égal à aucune fraction rationnelle sur un intervalle ¦ Dériver $F = \dfrac PQ$ et comparer les degrés ¦ Compter les zéros de $\mathrm e^x$ ¦ Prendre $x = 0$ et $x = 1$ ¦ Utiliser que $\mathrm e$ est irrationnel ¦ $F' = F$ donne $P'Q-PQ' = PQ$ : le degré de gauche est trop petit. On ne peut pas regarder en $+\infty$ sans prolonger l'égalité.
+Montrer que $P$ à coefficients entiers, avec $P(0)$ et $P(1)$ **impairs**, n'a pas de racine entière ¦ Travailler modulo $2$ ¦ Étudier les variations de $P$ ¦ Tester les diviseurs de $P(0)$ un par un ¦ Appliquer les valeurs intermédiaires ¦ $P(n)\equiv P(0)$ ou $P(1)$ modulo $2$ : toujours impair, donc jamais $0$.
 
 ## maths mpsi 3 Polynômes ¦ im
 Montrer que $X^4+1$ n'est pas irréductible sur $\mathbb R$, alors qu'il n'a **pas** de racine réelle ¦ Écrire $(X^2+1)^2-2X^2$ ¦ Conclure qu'il est irréductible ¦ Chercher une racine réelle avec les valeurs intermédiaires ¦ Dériver et trouver un minimum ¦ $(X^2-\sqrt2X+1)(X^2+\sqrt2X+1)$. Sans racine réelle ne veut dire irréductible que pour les degrés $2$ et $3$.
@@ -1831,6 +1865,7 @@ Montrer que $(\sin n)$ n'a **pas** de limite ¦ Supposer une limite et utiliser 
 
 ## maths mpsi 3 Développements limités et équivalents ¦ li
 Limite de $\dfrac{\sin(\tan x)-\tan(\sin x)}{x^7}$ en $0$, et ce genre de calcul ¦ Développer à l'ordre $7$, bien organisé ¦ Équivalents : $\sin(\tan x)\sim x$, donc $0$ ¦ Accroissements finis entre $\sin x$ et $\tan x$ ¦ Dériver sept fois le numérateur ¦ Les ordres $1$, $3$, $5$ se compensent. C'est long : on pose $\sin x = x+a$, et on ne garde que les puissances utiles.
+Développement limité d'une fonction **réciproque** $f^{-1}$ en $0$ ¦ Écrire $f^{-1}(f(x)) = x$ avec des coefficients inconnus ¦ Prendre l'inverse $\dfrac1f$ ¦ Prendre l'inverse $\dfrac1f$ et développer avec $\dfrac1{1+u}$ ¦ Dériver $f$ trois fois ¦ On connaît la forme (Taylor-Young), et on identifie. Si $f$ est impaire, $f^{-1}$ aussi : la moitié des coefficients est nulle.
 
 ## maths mpsi 2 Séries ¦ li
 Équivalent du reste $\displaystyle\sum_{k\gt n}\frac1{k^2}$ ¦ Encadrer par des intégrales : $\dfrac1n$ ¦ Prendre le premier terme du reste : $\dfrac1{n^2}$ ¦ Dire que le reste tend vers $0$, donc $\sim0$ ¦ Soustraire $\dfrac{\pi^2}6$ et un équivalent ¦ $\displaystyle\int_n^{+\infty}\frac{\mathrm dt}{t^2} = \frac1n$. On peut aussi télescoper $\dfrac1{k(k-1)}$.
@@ -1864,6 +1899,7 @@ Montrer qu'une suite d'**entiers** qui converge est stationnaire ¦ Prendre $\va
 ## maths mpsi 3 Sommes et calcul algébrique ¦ so
 $\displaystyle\sum_{k=1}^n\operatorname{Arctan}\frac1{k^2+k+1}$ ¦ $\operatorname{Arctan}(k+1)-\operatorname{Arctan}k$ ¦ Équivalent $\dfrac1{k^2}$, puis valeur de $\displaystyle\sum\frac1{k^2}$ ¦ $\operatorname{Arctan}$ de la somme ¦ Intégrale de $\dfrac1{x^2+x+1}$ ¦ $\dfrac{(k+1)-k}{1+k(k+1)}$ : c'est la formule de la tangente d'une différence. La somme vaut $\operatorname{Arctan}(n+1)-\dfrac\pi4$.
 $\displaystyle\sum_{k=0}^{\lfloor n/2\rfloor}\binom n{2k}$, ou un indice sur trois ¦ Ajouter le binôme en $1$ et en $-1$ ¦ Prendre la moitié des termes de $2^n$ sans justifier ¦ Changer d'indice $j = 2k$ et appliquer le binôme ¦ Formule de Pascal répétée $n$ fois ¦ $\dfrac{(1+1)^n+(1-1)^n}2$. Pour un indice sur trois, on prend $1$, $j$ et $j^2$.
+$\displaystyle\sum_{A\subset E}\operatorname{Card}A$, $\operatorname{Card}E = n$ ¦ Chaque élément est dans $2^{n-1}$ parties : $n2^{n-1}$ ¦ $\dfrac{n(n+1)}2$ ¦ $n\times2^n$ ¦ Somme des $k$ pour $k$ de $0$ à $n$, soit $\dfrac{n(n+1)}2$, à doubler ¦ Autre voie : $A$ et son complémentaire ont ensemble $n$ éléments, donc une moyenne de $\dfrac n2$.
 
 ## maths mpsi 2 Complexes et trigonométrie ¦ so
 $\displaystyle\sum_{k=0}^{n-1}|\omega^k-1|$, $\omega = \mathrm e^{2i\pi/n}$ ¦ $|\omega^k-1| = 2\sin\dfrac{k\pi}n$, puis somme de sinus ¦ La somme des $\omega^k$ est nulle, donc $0$ ¦ Le module de la somme est la somme des modules ¦ Identité du parallélogramme pour chaque terme ¦ On trouve $\dfrac2{\tan\frac\pi{2n}}$. L'angle moitié donne le module.
@@ -1874,10 +1910,14 @@ Déterminant avec $a$ sur la diagonale et $b$ partout ailleurs ¦ Ajouter toutes
 ## maths mpsi 3 Intégrales ¦ it
 $\displaystyle\int_0^{\pi}\frac{x\sin x}{1+\cos^2x}\,\mathrm dx$ ¦ Poser $t = \pi-x$ ¦ Intégrer par parties avec $x$ dérivé, puis s'arrêter ¦ Poser $u = \cos x$ tout de suite ¦ Poser $t = \tan\dfrac x2$ ¦ $2I = \pi\displaystyle\int_0^\pi\frac{\sin x}{1+\cos^2x}\,\mathrm dx$. Le $x$ gênant disparaît. On trouve $\dfrac{\pi^2}4$.
 $\displaystyle\int_{-1}^1\frac{\mathrm dx}{(1+x^2)(1+\mathrm e^x)}$ ¦ Poser $t = -x$ et ajouter ¦ Éléments simples en $\mathrm e^x$ ¦ Dire que la fonction est impaire ¦ Intégrer par parties ¦ $\dfrac1{1+\mathrm e^x}+\dfrac1{1+\mathrm e^{-x}} = 1$ : donc $2I = \displaystyle\int_{-1}^1\frac{\mathrm dx}{1+x^2} = \frac\pi2$.
+$\displaystyle\int_0^1\frac{x^4(1-x)^4}{1+x^2}\,\mathrm dx$, ou une fraction de grand degré ¦ Division euclidienne, puis $\operatorname{Arctan}$ ¦ Intégration par parties répétée ¦ Poser $x = \tan t$ avant tout ¦ Éléments simples sans partie entière ¦ On trouve $\dfrac{22}7-\pi$. L'intégrale est positive : cela prouve $\pi\lt\dfrac{22}7$.
+$\displaystyle\int_0^{2\pi}\mathrm e^{ikt}\,\mathrm dt$ et $\displaystyle\int_0^{2\pi}P(\mathrm e^{it})\mathrm e^{-int}\,\mathrm dt$ ¦ $0$ sauf si l'exposant est nul : un coefficient sort ¦ Toujours $2\pi$ ¦ Toujours $0$, car la fonction est périodique et change de signe ¦ $\dfrac1{ik}$ ¦ La seconde vaut $2\pi a_n$. C'est la façon la plus rapide de lire ou de majorer un coefficient.
 
 ## maths mpsi 3 Fonctions et dérivées ¦ ef
 Trouver $f$ dérivable sur $\mathbb R$ avec $f'(x) = f(-x)$ ¦ Dériver une fois de plus : $f'' = -f$ ¦ Dire que $f$ est paire, donc que $f' = f$ ¦ Prendre $f = \exp$ ¦ Dire que $f$ est paire ¦ On trouve $a\cos x+b\sin x$, puis on revient à l'équation de départ : $a = b$. Dériver ajoute des solutions : la vérification est obligatoire.
 Trouver $f$ avec $f(x)+f\Big(\dfrac1x\Big) = \dots$, ou $f(x)$ et $f(1-x)$ dans la même équation ¦ Remplacer $x$ par $\dfrac1x$ (ou $1-x$) : système ¦ Dériver l'équation ¦ Prendre $x = 1$ seulement ¦ Chercher $f$ polynomiale et identifier les coefficients ¦ On obtient deux équations avec deux inconnues $f(x)$ et $f\Big(\dfrac1x\Big)$, si les coefficients sont différents.
+Trouver $f$ dérivable en $0$ avec $f(x+y) = \dfrac{f(x)+f(y)}{1-f(x)f(y)}$ ¦ Reconnaître $\tan$, puis taux d'accroissement ¦ Prendre l'exponentielle des deux membres ¦ Poser $x = y$ et résoudre ¦ Chercher $f$ polynomiale de degré $2$ ¦ On montre $f' = f'(0)(1+f^2)$ : donc $f(x) = \tan(ax)$ près de $0$. Sur $\mathbb R$ entier, seule la fonction nulle convient. Chaque formule d'addition cache une fonction usuelle.
+Trouver $f$ continue bornée avec $f(x+1) = f(x)$ et $f(x+\sqrt2) = f(x)$ ¦ Le groupe des périodes est dense : $f$ constante ¦ $f(x) = \sin(2\pi x)$ convient ¦ $f$ est de période $1+\sqrt2$, et c'est tout ¦ $f$ est nulle ¦ $\mathbb Z+\sqrt2\,\mathbb Z$ est dense dans $\mathbb R$. $f$ vaut $f(0)$ sur ce groupe, donc partout par continuité.
 
 ## maths mpsi 3 Équations différentielles et fonctions usuelles ¦ ef
 Trouver $f$ continue avec $f(x) = 1+\displaystyle\int_0^x(x-t)f(t)\,\mathrm dt$ ¦ Sortir $x$ de l'intégrale, puis dériver deux fois ¦ Dériver directement en remplaçant $t$ par $x$ ¦ Poser $u = x-t$ et conclure ¦ Intégrer par parties en dérivant $f$ ¦ $x\displaystyle\int_0^xf-\int_0^xtf$ : $f'' = f$, $f(0) = 1$, $f'(0) = 0$. Donc $f = \operatorname{ch}$. $f$ est dérivable grâce à l'équation.
@@ -1914,6 +1954,7 @@ Montrer « $\displaystyle\int_0^{+\infty}f$ converge $\iff\sum f(n)$ converge »
 
 ## maths mp 2 Topologie ¦ en
 Trouver l'**adhérence** de $GL_n(\mathbb K)$, et son intérieur ¦ $\mathcal M_n(\mathbb K)$ : dense ; et $GL_n$ est ouvert ¦ $GL_n$ : il est fermé ¦ Les matrices de déterminant $\geqslant0$ ¦ Les matrices de rang $n-1$ ¦ $\det$ est continu : $GL_n = \det^{-1}(\mathbb K^*)$ est ouvert. Et $A+\dfrac1kI$ est inversible pour $k$ grand.
+Trouver l'**intérieur** et l'adhérence de $\mathbb Q$ dans $\mathbb R$, des matrices triangulaires dans $\mathcal M_n$ ¦ $\varnothing$ et $\mathbb R$ ; $\varnothing$ et elles-mêmes ¦ $\mathbb Q$ et $\mathbb R$ ; $\varnothing$ et tout l'espace ¦ $\varnothing$ et $\mathbb Q$ ; tout l'espace ¦ $\mathbb R$ et $\mathbb Q$ ; elles-mêmes et $\varnothing$ ¦ Un sous-espace de dimension finie est fermé. S'il n'est pas tout l'espace, son intérieur est vide.
 
 ## maths mp 3 Topologie ¦ en
 Montrer que l'adhérence de $\mathcal O$, ensemble des matrices semblables à $A$, contient $0$ si et seulement si $A$ est **nilpotente** ¦ $\chi$ est continu et constant sur $\mathcal O$ ¦ $\mathcal O$ est compact ¦ $\det$ est constant sur $\mathcal O$, donc cela suffit ¦ $\mathcal O$ est convexe ¦ $\chi_A = \chi_0 = X^n$. Dans l'autre sens : on trigonalise et on conjugue par $\operatorname{diag}(1,\varepsilon,\varepsilon^2,\dots)$.
@@ -1926,6 +1967,7 @@ Trouver les **inversibles** d'un anneau comme $\mathbb Z[i]$ ou $\mathbb Z[\sqrt
 
 ## maths mp 2 Réduction ¦ en
 Trouver tous les sous-espaces **stables** par $u$ diagonalisable ¦ Sommes de sous-espaces des $\operatorname{Ker}(u-\lambda\,\mathrm{id})$ ¦ Les droites propres seulement ¦ Les noyaux et les images de $u$ ¦ Tous les sous-espaces de $E$ ¦ La restriction de $u$ à un sous-espace stable est diagonalisable. Avec $n$ valeurs propres distinctes : $2^n$ sous-espaces stables.
+Trouver le noyau et l'image d'un **polynôme** en $u$ quand $P\wedge Q = 1$ et $PQ(u) = 0$ ¦ $\operatorname{Im}P(u) = \operatorname{Ker}Q(u)$ ¦ $\operatorname{Im}P(u) = \operatorname{Ker}P(u)$ ¦ $\operatorname{Ker}P(u) = \{0\}$ ¦ $\operatorname{Im}P(u) = E$ ¦ Une inclusion est immédiate, l'autre vient de Bézout $AP+BQ = 1$.
 
 ## maths mp 3 Réduction ¦ im
 Montrer qu'il n'existe pas $A\in\mathcal M_n(\mathbb Q)$ avec $A^2 = 2I_n$, $n$ impair ¦ $\det(A)^2 = 2^n$ ¦ $\operatorname{tr}(A)^2 = 2n$ ¦ $A = \sqrt2I$ n'est pas rationnelle ¦ $X^2-2$ n'a pas de racine réelle ¦ $2^n$ avec $n$ impair n'est pas le carré d'un rationnel. Dire « $A = \sqrt2I$ » oublie toutes les autres solutions réelles.
@@ -2006,6 +2048,7 @@ Allure des solutions de $X' = AX$ selon un paramètre, $A$ de taille $2$ ¦ Sign
 
 ## maths mp 2 Suites et séries de fonctions ¦ pa
 Convergence de $\displaystyle\sum f_n(x)$ selon $x$ : simple, puis normale, puis uniforme ¦ Dans cet ordre, avec $\sup|f_n|$ ¦ Uniforme d'abord ¦ Normale sur le domaine entier, toujours ¦ Simple en un point, puis conclure partout ¦ Si la convergence n'est pas normale sur tout le domaine, on essaie sur $[a,+\infty[$ ou sur un segment. Puis le reste, si la série est alternée.
+Étudier $\displaystyle\sum\frac{x^n}{1+x^{2n}}$ selon $x$ ¦ $|x|\lt1$, $|x|\gt1$, $|x| = 1$ à part ¦ $x\gt0$ et $x\lt0$ seulement ¦ Rayon de convergence par d'Alembert ¦ Convergence normale sur $\mathbb R$ ¦ Le terme ne change pas quand $x\to\dfrac1x$. En $\pm1$, il ne tend pas vers $0$ : divergence.
 
 ## maths mp 2 Probabilités discrètes ¦ pa
 Une loi avec un paramètre $\lambda$ **aléatoire** (ou un nombre aléatoire de tirages) ¦ Conditionner, puis probabilités totales ¦ Remplacer $\lambda$ par son espérance ¦ Remplacer $\lambda$ par son espérance dans la loi ¦ Additionner les deux variances ¦ $P(X = k) = \displaystyle\sum_nP(N = n)P(X = k\mid N = n)$. Remplacer par l'espérance donne la bonne moyenne, mais pas la bonne loi.
@@ -2037,6 +2080,7 @@ Le résultat d'un bilan : signe de $Q$, $W$, $\Delta S$ ¦ Dire en français qui
 
 ## physique mpsi 3 Électricité et ondes ¦ fm
 Un facteur de qualité trouvé $Q = \dfrac{RC\omega_0}{\dots}$ : que tester ? ¦ Résistance nulle : l'oscillation ne s'amortit plus ¦ $\omega_0 = 0$ ¦ $Q$ doit toujours rester entre $0$ et $1$, comme un rendement ¦ Dimension d'un temps ¦ $Q$ n'a pas de dimension. RLC **série** : $R\to0$ donne $Q\to+\infty$. RLC **parallèle** : c'est $R\to+\infty$.
+Un condensateur et une bobine : quel ordre de grandeur de fréquence pour $C = 1\ \mathrm{\mu F}$ et $L = 10\ \mathrm{mH}$ ? ¦ $f_0 = \dfrac1{2\pi\sqrt{LC}}\simeq1{,}6\ \mathrm{kHz}$ ¦ $f_0 = \dfrac1{LC} = 10^8\ \mathrm{Hz}$ ¦ $f_0 = \sqrt{LC} = 10^{-4}\ \mathrm{Hz}$ ¦ $f_0 = \dfrac LC = 10^4\ \mathrm{Hz}$ ¦ $\sqrt{LC} = 10^{-4}\ \mathrm s$. Oublier $2\pi$ est l'erreur la plus fréquente : $\omega_0 = 10^4\ \mathrm{rad\cdot s^{-1}}$.
 
 ## physique mpsi Mécanique ¦ hy
 L'énoncé dit « **sans frottement** » ¦ Énergie mécanique conservée (si les autres forces ne travaillent pas ou sont conservatives) ¦ Vitesse constante pendant tout le mouvement, car aucune force ne ralentit l'objet étudié ¦ Accélération nulle ¦ Réaction du support nulle ¦ La réaction reste normale au support. Elle existe, mais ne travaille pas sur un support **fixe**.
@@ -2071,6 +2115,7 @@ L'énoncé dit « régime **permanent**, sans source de chaleur » ¦ Le flux es
 
 ## physique mp 2 Optique, thermique, quantique, référentiels ¦ hy
 L'énoncé dit « source **ponctuelle monochromatique** », puis « source **étendue** » ¦ Franges partout, puis franges localisées ¦ Franges localisées, puis partout ¦ Pas de franges dans les deux cas ¦ Même figure, plus lumineuse ¦ Avec une source large, il faut la division d'amplitude (Michelson), et regarder à l'infini ou sur les miroirs.
+L'énoncé dit « **gaz parfait en écoulement** permanent, calorifugé, sans pièce mobile » ¦ $h$ constante, donc $T$ constante ¦ $s$ constante ¦ $P$ constante ¦ $\Delta u = 0$ par définition ¦ C'est la détente de Joule-Thomson. L'entropie, elle, augmente : la pression baisse.
 
 ## physique mp 2 Champs et ondes ¦ li
 Un champ ou une onde à très **haute** fréquence dans un plasma ou un métal ¦ Le milieu ne répond plus : comme le vide ¦ Le champ devient infini ¦ L'onde s'arrête toujours ¦ L'épaisseur de peau tend vers l'infini ¦ Plasma : $k\simeq\dfrac\omega c$ si $\omega\gg\omega_p$. L'effet de peau, lui, diminue l'épaisseur quand $\omega$ augmente (modèle d'Ohm simple).
@@ -2098,9 +2143,11 @@ Une énergie quantique trouvée : comment vérifier vite ? ¦ Forme $\dfrac{\hba
 
 ## physique mpsi 2 Thermodynamique, fluides, induction ¦ pi
 « L'entropie d'un système ne peut pas diminuer. » ¦ Faux : seulement s'il est isolé ¦ Vrai, second principe ¦ Vrai pour un gaz parfait ¦ Faux : elle est constante ¦ De l'eau qui gèle perd de l'entropie, et en donne plus à l'extérieur. C'est $S_{\text{créée}}$ qui est toujours positive.
+« La loi de Laplace $PV^\gamma$ est valable, car la paroi est calorifugée. » ¦ Il manque « réversible » et « gaz parfait » ¦ Vrai, calorifugé suffit ¦ Il manque « isotherme » ¦ Il manque « volume constant » et « température constante » ¦ Détente dans le vide : calorifugée, mais $T$ reste constante pour un gaz parfait. Laplace serait fausse.
 
 ## physique mpsi 3 Électricité et ondes ¦ pi
 « À la résonance, la tension est maximale aux bornes de tous les dipôles. » ¦ Faux : résonance de $i$ et de $u_C$ à des fréquences différentes ¦ Vrai ¦ Vrai : tous les dipôles ont leur maximum à la même fréquence $\omega_0$ ¦ Faux : il n'y a qu'une résonance, celle de $u_L$ ¦ Résonance en intensité : toujours, à $\omega_0$. En $u_C$ : seulement si $Q\gt\dfrac1{\sqrt2}$, un peu avant $\omega_0$.
+« La lumière est déviée vers la normale quand elle change de milieu. » ¦ Seulement si l'indice **augmente** ¦ Vrai, par la loi de Descartes ¦ Vrai si la lumière est rouge ¦ Faux : elle n'est jamais déviée ¦ $n_1\sin i_1 = n_2\sin i_2$. De l'eau vers l'air, elle s'éloigne de la normale.
 
 ## physique mp 2 Champs et ondes ¦ pi
 « $\operatorname{div}\vec E = 0$ dans le vide, donc $\vec E$ est uniforme. » ¦ Faux : champ d'une charge ponctuelle ¦ Vrai ¦ Vrai en régime permanent ¦ Faux : $\operatorname{div}\vec E$ n'est jamais nulle ¦ Hors de la charge, le champ en $\dfrac1{r^2}$ a une divergence nulle et varie avec $r$.
@@ -2140,6 +2187,7 @@ Le rendement d'une synthèse exothermique comme $\mathrm{NH_3}$ : quelle tempér
 
 ## chimie mp 2 Thermochimie et électrochimie ¦ pi
 « $\Delta_rG^\circ\gt0$, donc la réaction ne peut pas avoir lieu. » ¦ Faux : c'est le signe de $\Delta_rG$ qui compte ¦ Vrai ¦ Vrai si la réaction est exothermique ¦ Faux : c'est $\Delta_rH^\circ$ qui compte ¦ $\Delta_rG = \Delta_rG^\circ+RT\ln Q_r$ : si $Q_r$ est très petit, la réaction avance un peu.
+« La corrosion s'arrête dès que le métal est couvert d'oxyde. » ¦ Seulement si la couche est compacte et adhérente ¦ Vrai, c'est la passivation ¦ Vrai pour le fer dans l'air humide ¦ Faux : l'oxyde accélère toujours la corrosion ¦ Aluminium, chrome : oui. Fer : la rouille est poreuse, l'eau et $\mathrm{O_2}$ passent.
 
 ## si mpsi Modéliser ¦ hy
 L'énoncé dit « **roulement sans glissement** » ¦ Vitesse nulle au point de contact ¦ Vitesse nulle au centre de la roue ¦ Rotation nulle ¦ Effort tangentiel nul ¦ $V = R\omega$. L'effort tangentiel existe, mais sa puissance est nulle.
@@ -2175,12 +2223,15 @@ Montrer qu'une boucle `while` **se termine**, et qu'elle est juste ¦ Un variant
 
 ## info mpsi 3 Algorithmes ¦ al
 `def f(L): return L[0] + f(L[1:])` avec un cas de base ¦ $O(n^2)$ à cause des copies `L[1:]` ¦ $O(n)$, car il y a $n$ appels ¦ $O(\log n)$ ¦ $O(2^n)$ ¦ Chaque tranche recopie la liste : $n+(n-1)+\dots$ On passe plutôt un indice.
+`def f(x, L=[]): L.append(x); return L` appelée deux fois ¦ La même liste est gardée entre les appels ¦ Deux listes différentes de un élément ¦ Erreur au second appel ¦ La liste est vidée à chaque appel ¦ La valeur par défaut est créée **une seule fois**. On écrit `L=None`, puis `if L is None: L = []`.
 
 ## info mp 2 Algorithmes avancés ¦ al
 `SELECT ... WHERE COUNT(*) > 3` ¦ Erreur : un agrégat se teste avec `HAVING` ¦ Correct ¦ Il faut `ORDER BY COUNT(*)` ¦ Correct : `WHERE` accepte toutes les conditions, même `COUNT` ¦ `WHERE` filtre les lignes **avant** le regroupement, `HAVING` filtre les groupes **après**.
+`SELECT nom, MAX(note) FROM Eleves` ¦ `nom` n'est pas celui du maximum : sous-requête ¦ Correct : le nom du meilleur élève ¦ Il manque seulement `DISTINCT` ¦ Il faut `ORDER BY nom` ¦ `SELECT nom FROM Eleves WHERE note = (SELECT MAX(note) FROM Eleves)`. Cela donne aussi les ex æquo.
 
 ## info mp 3 Algorithmes avancés ¦ al
 Un algorithme **glouton** : est-il juste ? ¦ Chercher un petit contre-exemple, ou prouver par échange ¦ Oui, car il prend toujours le meilleur choix ¦ Non, jamais ¦ Oui, car chaque étape prend le meilleur choix du moment, donc le total est le meilleur ¦ Rendu de monnaie avec $1$, $3$, $4$ pour $6$ : glouton donne $4+1+1$, l'optimum est $3+3$.
+Une mémoïsation avec `memo = {}` créé **dans** la fonction récursive ¦ Inutile : le dictionnaire est vide à chaque appel ¦ Correct, chaque appel a sa mémoire ¦ Correct : chaque appel garde ses propres résultats en mémoire ¦ Erreur de Python ¦ Le dictionnaire doit être créé une seule fois, dehors, puis partagé par tous les appels.
 
 ## maths mpsi 2 Fonctions et dérivées ¦ hy
 L'énoncé dit « $f$ dérivable, $f(0) = 0$ » ¦ $\dfrac{f(x)}x\to f'(0)$, et $f(x) = \displaystyle\int_0^xf'$ si $f$ est $\mathcal C^1$ ¦ $f'(0) = 0$ ¦ $f(x)\sim x$ ¦ $f'(0) = 0$, donc $f$ est négligeable devant $x$ au voisinage de $0$ ¦ $f(0) = 0$ n'est presque jamais décoratif : il permet d'écrire $f$ avec sa dérivée.
@@ -2201,7 +2252,7 @@ L'énoncé dit « $u$ de **rang 1** » ¦ $u(x) = \varphi(x)a$ ; matrice colonne
 L'énoncé dit « $a\wedge b = 1$ » ¦ Bézout, Gauss, et $a\wedge b^n = 1$ ¦ $a$ et $b$ sont premiers ¦ $a$ ou $b$ est pair ¦ $a\lt b$ ¦ $8$ et $9$ sont premiers entre eux, sans être premiers. Bézout sert à **inverser**, Gauss à **simplifier**.
 
 ## maths mpsi 2 Espaces euclidiens ¦ hy
-L'énoncé dit « famille **orthonormée** » ¦ Coordonnées $\langle x,e_i\rangle$, Pythagore, liberté gratuite ¦ La famille engendre $E$ ¦ La famille est une base de $E$, quel que soit son cardinal ¦ La famille est de cardinal $\dim E$ ¦ Une famille orthonormée est toujours libre, mais pas toujours une base.
+L'énoncé dit « famille **orthonormée** » ¦ Coordonnées $\langle x,e_i\rangle$, Pythagore, liberté automatique ¦ La famille engendre $E$ ¦ La famille est une base de $E$, quel que soit son cardinal ¦ La famille est de cardinal $\dim E$ ¦ Une famille orthonormée est toujours libre, mais pas toujours une base.
 
 ## maths mpsi 3 Suites et réels ¦ pi
 « $(u_n)$ bornée et une seule valeur possible pour les limites d'extraites. » Peut-on conclure ? ¦ Oui : $(u_n)$ converge ¦ Non, il faut la monotonie ¦ Non, il faut calculer la limite ¦ Oui, même si $(u_n)$ n'est pas bornée ¦ Par l'absurde et Bolzano-Weierstrass. Sans « bornée » : $0$, $1$, $0$, $2$, $0$, $3$… a pour seule limite finie $0$.
@@ -2326,3 +2377,331 @@ Probabilité d'**extinction** d'une population, chaque individu ayant $X$ enfant
 
 ## maths mp 3 Équations différentielles et calcul différentiel ¦ na
 Montrer que les zéros des solutions de $y''+q(t)y = 0$ s'**intercalent** ¦ Wronskien entre deux zéros consécutifs ¦ Rolle pour $y_1y_2$ ¦ Résoudre avec des sinus et cosinus ¦ Énergie $y'^2+qy^2$ constante ¦ Si $y_1$ ne s'annule pas entre deux zéros de $y_2$, $w$ aurait deux signes différents, alors qu'il est constant.
+
+## physique mpsi 3 Mécanique ¦ in
+Montrer qu'un looping est réussi, avec une vitesse **minimale** ¦ $N\geqslant0$ en haut, puis énergie ¦ Vitesse nulle en haut, puis énergie ¦ Énergie cinétique plus grande que l'énergie potentielle, partout ¦ Accélération nulle au sommet ¦ En haut : $\dfrac{mv^2}R\geqslant mg$. Avec une vitesse nulle au sommet, le mobile serait tombé avant.
+
+## physique mpsi 2 Mécanique ¦ in
+Montrer qu'un objet posé ne **bascule** pas ¦ La réaction reste dans la base d'appui ¦ Le poids est plus grand que la force appliquée ¦ La réaction est nulle au centre de l'objet ¦ Le frottement est plus petit que $fN$ ¦ On écrit l'équilibre des moments. Le frottement parle de glissement, pas de basculement.
+
+## physique mpsi 3 Thermodynamique, fluides, induction ¦ in
+Montrer que le rendement d'un moteur réel est plus petit que celui de Carnot ¦ Les deux principes sur un cycle, avec $S_{\text{créée}}\geqslant0$ ¦ Premier principe seul, avec $W+Q_c+Q_f = 0$ ¦ Loi de Laplace sur chaque étape du cycle ¦ Comparaison des volumes au début et à la fin ¦ $\dfrac{Q_c}{T_c}+\dfrac{Q_f}{T_f}\leqslant0$. Le premier principe seul autorise un rendement de $1$.
+
+## physique mpsi 2 Mécanique ¦ eg
+Montrer que l'énergie mécanique est constante ¦ Bilan des forces : aucune force non conservative ne travaille ¦ Vérifier sa valeur à deux instants bien choisis ¦ Dire qu'il n'y a pas de frottement, c'est toujours suffisant ¦ Montrer que la vitesse est constante ¦ Un moteur ou une main peut fournir du travail sans aucun frottement.
+
+## physique mpsi 3 Mécanique ¦ eg
+Montrer $\dfrac{T^2}{a^3} = \dfrac{4\pi^2}{GM}$ ¦ Cas circulaire avec Newton, puis on admet pour l'ellipse ¦ Conservation de l'énergie mécanique seule ¦ Analyse dimensionnelle, qui donne aussi $4\pi^2$ ¦ Conservation de l'énergie mécanique entre le périgée et l'apogée ¦ $\dfrac{v^2}r = \dfrac{GM}{r^2}$ et $T = \dfrac{2\pi r}v$. Les dimensions donnent la forme, jamais la constante.
+
+## physique mpsi 3 Électricité et ondes ¦ eg
+Montrer que l'énergie fournie par le générateur est partagée en deux pendant la charge d'un condensateur ¦ Multiplier la loi des mailles par $i$, puis intégrer ¦ Calculer seulement $\dfrac12CE^2$ ¦ Dire que la résistance prend la moitié du courant ¦ Remplacer $R$ par $0$ dans le calcul ¦ $CE^2 = \dfrac12CE^2+\displaystyle\int Ri^2\,\mathrm dt$. La résistance dissipe $\dfrac12CE^2$, quelle que soit sa valeur.
+
+## physique mpsi 3 Mécanique ¦ pa
+Un anneau glisse sur un cerceau qui tourne à la vitesse $\omega$ : positions d'équilibre selon $\omega$ ¦ Énergie potentielle effective, puis nombre de minimums ¦ Équilibre toujours en bas, quel que soit $\omega$ ¦ Résolution complète de l'équation du mouvement ¦ Conservation de l'énergie mécanique dans le laboratoire ¦ Au-delà de $\omega = \sqrt{\dfrac gR}$, le bas devient instable et deux positions apparaissent. L'opérateur qui fait tourner fournit du travail.
+
+## physique mpsi 2 Électricité et ondes ¦ pa
+Le régime d'un RLC selon la valeur de $R$ ¦ Signe du discriminant : comparer $Q$ à $\dfrac12$ ¦ Comparer $R$ à $\dfrac LC$ ¦ Comparer la constante de temps $RC$ à une seconde ¦ Comparer $Q$ à $\dfrac1{\sqrt2}$ ¦ RLC série : $R_c = 2\sqrt{\dfrac LC}$. La valeur $\dfrac1{\sqrt2}$ concerne la **résonance** en tension.
+
+## physique mpsi 3 Électricité et ondes ¦ pa
+Une lentille, et on cherche où mettre l'objet pour une image nette sur un écran fixe à la distance $D$ ¦ Conjugaison : équation du second degré, deux positions si $D\gt4f'$ ¦ Une seule position, à la distance $2f'$ de l'écran ¦ Toujours possible, il suffit de déplacer la lentille ¦ Relation de grandissement seule ¦ Le discriminant donne la condition. La distance entre les deux positions donne $f'$ : méthode de Bessel.
+
+## physique mpsi 2 Mécanique ¦ eq
+Montrer qu'une position d'équilibre est **stable** ¦ Minimum de $E_p$ : $E_p'' \gt0$ ¦ $E_p = 0$ en ce point ¦ $E_p' = 0$ en ce point ¦ La vitesse est nulle en ce point ¦ $E_p' = 0$ dit seulement « équilibre ». Le signe de la dérivée seconde dit « stable ou non ».
+
+## physique mpsi 2 Thermodynamique, fluides, induction ¦ ex
+Trouver le chemin pour calculer $\Delta U$, $\Delta H$ ou $\Delta S$ d'une transformation **irréversible** ¦ Un chemin réversible entre les mêmes états ¦ Le chemin réel, même s'il n'est pas connu à chaque instant ¦ Une transformation adiabatique, toujours ¦ Un calcul direct de $\displaystyle\int P\,\mathrm dV$ pour le gaz ¦ Ce sont des fonctions d'état : le chemin ne compte pas. $W$ et $Q$, eux, dépendent du chemin réel.
+
+## physique mpsi 2 Mécanique ¦ lq
+Une question demande l'énergie, la suivante « en déduire l'équation du mouvement » ¦ Dériver l'énergie, puis simplifier par la vitesse ¦ Refaire un bilan de forces depuis le début ¦ Résoudre $E_m = 0$ ¦ Intégrer l'énergie par rapport au temps ¦ On écrit que la vitesse n'est pas toujours nulle avant de simplifier.
+
+## physique mpsi 2 Électricité et ondes ¦ lq
+Une question donne la fonction de transfert, la suivante demande l'**équation différentielle** ¦ Remplacer $j\omega$ par $\dfrac{\mathrm d}{\mathrm dt}$ ¦ Prendre le module, puis dériver ¦ Repartir des lois de Kirchhoff en complexes ¦ Remplacer $\omega$ par $\dfrac{2\pi}t$ ¦ Produit en croix d'abord : $\underline s\,(1+jRC\omega) = \underline e$ devient $s+RC\dfrac{\mathrm ds}{\mathrm dt} = e$.
+
+## physique mpsi 2 Électricité et ondes ¦ hy
+L'énoncé dit « lentille utilisée dans les conditions de **Gauss** » ¦ Rayons peu inclinés et proches de l'axe : formules valables ¦ Lumière d'une seule couleur, obligatoirement ¦ Objet placé à l'infini ¦ Lumière d'une seule couleur, et objet placé très loin de la lentille ¦ Un point donne presque un point (stigmatisme), et un plan donne un plan (aplanétisme).
+
+## physique mpsi 2 Thermodynamique, fluides, induction ¦ hy
+L'énoncé dit « cycle **réversible** entre deux sources » ¦ $\dfrac{Q_c}{T_c}+\dfrac{Q_f}{T_f} = 0$ ¦ $Q_c+Q_f = 0$, car rien n'est perdu ¦ $W = 0$ ¦ $T_c = T_f$ ¦ Avec le premier principe, on a tout : rendement ou efficacité de Carnot en deux lignes.
+
+## physique mpsi 3 Électricité et ondes ¦ hy
+L'énoncé dit « le circuit est alimenté **depuis très longtemps** » ¦ Régime permanent : condensateur ouvert, bobine en fil ¦ Tous les courants sont nuls ¦ Tous les condensateurs sont vides ¦ Conditions initiales nulles : tous les condensateurs sont vides ¦ Ces valeurs deviennent les conditions initiales au moment où l'interrupteur change.
+
+## physique mpsi 3 Thermodynamique, fluides, induction ¦ pi
+« Un gaz reçoit de la chaleur, donc sa température augmente. » ¦ Faux : il peut fournir du travail en même temps ¦ Vrai, par le premier principe ¦ Vrai pour un gaz parfait, toujours ¦ Faux : la chaleur diminue la température ¦ Isotherme : $Q = -W$ et $\Delta T = 0$. Et pendant un changement d'état, $T$ reste fixe.
+
+## physique mp 2 Champs et ondes ¦ eg
+Montrer $\operatorname{div}\vec j+\dfrac{\partial\rho}{\partial t} = 0$ ¦ Divergence de Maxwell-Ampère, puis Maxwell-Gauss ¦ Rotationnel de Maxwell-Faraday ¦ Loi d'Ohm locale, puis dérivation ¦ Théorème d'Ampère en régime permanent ¦ $\operatorname{div}(\overrightarrow{\operatorname{rot}}) = 0$. C'est aussi un bilan de charge sur un petit volume.
+
+## physique mp 3 Champs et ondes ¦ eg
+Montrer que $\vec E$ vérifie l'équation de d'Alembert dans le vide ¦ Rotationnel du rotationnel ¦ Divergence de Maxwell-Gauss ¦ Dérivée temporelle de Maxwell-Gauss ¦ Loi d'Ohm dans Maxwell-Ampère ¦ $\overrightarrow{\operatorname{rot}}(\overrightarrow{\operatorname{rot}}\,\vec E) = -\Delta\vec E$ car $\operatorname{div}\vec E = 0$. Ensuite, Maxwell-Ampère remplace $\overrightarrow{\operatorname{rot}}\,\vec B$.
+
+## physique mp 3 Optique, thermique, quantique, référentiels ¦ eg
+Montrer que la probabilité de présence d'un état stationnaire ne dépend pas du temps ¦ $\psi = \varphi(x)\,\mathrm e^{-iEt/\hbar}$, puis module ¦ Normaliser $\varphi$ ¦ Résoudre l'équation de Schrödinger complète avec le temps ¦ Utiliser l'inégalité de Heisenberg ¦ Le facteur de phase a un module $1$. Avec **deux** états superposés, un terme en $\cos$ apparaît.
+
+## physique mp 3 Champs et ondes ¦ im
+Montrer qu'aucun champ électrostatique ne peut piéger une charge dans le vide (équilibre stable) ¦ Flux de $\vec E$ à travers une petite sphère ¦ Champ nul au point d'équilibre, donc impossible ¦ Énergie cinétique trop grande ¦ Symétrie de la distribution de charges ¦ Stable : $q\vec E$ pointe vers l'intérieur partout, donc un flux non nul. Or il n'y a pas de charge dedans : contradiction avec Gauss.
+
+## physique mp 2 Champs et ondes ¦ im
+Montrer qu'une onde ne peut **pas** se propager dans un plasma ¦ $k^2\lt0$ : onde évanescente ¦ $\omega = 0$ ¦ $\vec E$ et $\vec B$ sont perpendiculaires ¦ Vitesse de phase plus grande que $c$ ¦ $k^2 = \dfrac{\omega^2-\omega_p^2}{c^2}$. Une vitesse de phase $\gt c$ est permise : elle ne transporte pas d'énergie.
+
+## physique mp 2 Optique, thermique, quantique, référentiels ¦ im
+Montrer que la chaleur ne va jamais du froid vers le chaud toute seule ¦ Entropie créée négative : impossible ¦ Premier principe non vérifié ¦ Flux trop faible pour être mesuré ¦ Température négative ¦ $S_{\text{créée}} = Q\Big(\dfrac1{T_f}-\dfrac1{T_c}\Big)$. Le premier principe, lui, serait respecté.
+
+## physique mp 3 Optique, thermique, quantique, référentiels ¦ in
+Estimer l'énergie **minimale** d'un électron dans un atome ¦ $p\gtrsim\dfrac\hbar r$, puis minimum en $r$ ¦ $p = 0$ et $r\to0$ ¦ Énergie potentielle seule ¦ Équation de Schrödinger avec trois variables ¦ $E(r) = \dfrac{\hbar^2}{2mr^2}-\dfrac{e^2}{4\pi\varepsilon_0r}$ : le minimum donne le rayon de Bohr et $-13{,}6\ \mathrm{eV}$.
+
+## physique mp 2 Optique, thermique, quantique, référentiels ¦ in
+Montrer que l'on peut **négliger** la conduction devant la convection, ou l'inverse ¦ Comparer deux résistances thermiques ¦ Comparer deux températures ¦ Comparer deux masses volumiques ¦ Comparer les couleurs des matériaux ¦ $\dfrac e{\lambda S}$ et $\dfrac1{hS}$ : le rapport $\dfrac{he}\lambda$ n'a pas de dimension. En série, la plus **grande** résistance compte.
+
+## physique mp 3 Champs et ondes ¦ ef
+Une équation $\dfrac{\partial^2\vec E}{\partial x^2} = \mu_0\gamma\dfrac{\partial\vec E}{\partial t}$ : quel phénomène ? ¦ Diffusion : dérivée première en temps ¦ Propagation : dérivée seconde en temps ¦ Oscillation libre ¦ Champ statique ¦ Même équation que la chaleur, avec $D = \dfrac1{\mu_0\gamma}$. En sinusoïdal, elle donne l'épaisseur de peau.
+
+## physique mp 2 Optique, thermique, quantique, référentiels ¦ ef
+Une équation aux dérivées partielles avec des conditions aux bords ¦ Chercher $f(x)g(t)$, variables séparées ¦ Intégrer deux fois en $x$ et oublier $t$ ¦ Poser $x = ct$ dans tous les cas ¦ Remplacer les dérivées par des différences ¦ Deux équations ordinaires liées par une constante. Les bords choisissent les valeurs permises.
+
+## physique mp 3 Champs et ondes ¦ pa
+Une onde arrive sur un milieu dont l'indice complexe dépend de $\omega$ ¦ Réel : transmission. Imaginaire pur : réflexion totale ¦ Toujours une réflexion totale ¦ Toujours une transmission totale ¦ Réel : réflexion totale. Imaginaire pur : transmission totale ¦ $r = \dfrac{1-\underline n}{1+\underline n}$ : si $\underline n$ est imaginaire pur, $|r| = 1$. C'est pour cela que l'ionosphère renvoie les ondes radio basses.
+
+## physique mp 3 Optique, thermique, quantique, référentiels ¦ pa
+La figure du Michelson quand on déplace un miroir **ou** qu'on l'incline ¦ Lame d'air : anneaux. Coin d'air : franges droites ¦ Lame d'air : franges droites. Coin d'air : anneaux ¦ Anneaux dans les deux cas ¦ Aucune frange si la source est large ¦ On dessine d'abord les miroirs et l'image de l'un par la séparatrice. Parallèles ou inclinés ? Tout est dit.
+
+## physique mp 3 Optique, thermique, quantique, référentiels ¦ hy
+L'énoncé dit « détecteur de rayon $a$ **pas petit** devant l'interfrange » ¦ Moyenner l'intensité : le contraste baisse ¦ L'interfrange change ¦ L'intensité est nulle ¦ La source devient incohérente : plus de franges ¦ On intègre $1+\cos$ sur la surface. Même effet qu'une source trop large.
+
+## physique mp 2 Champs et ondes ¦ hy
+L'énoncé dit « onde polarisée **rectilignement**, plane, progressive, sinusoïdale » ¦ $\vec E = E_0\cos(\omega t-kx)\,\vec u$, $\vec u$ fixe et $\perp$ à la propagation ¦ $\vec E$ est parallèle à la direction de propagation ¦ $\vec E$ tourne autour de la direction de propagation ¦ $\vec E$ a la même valeur partout à chaque instant ¦ On écrit $\vec E$, puis $\vec B$, puis Poynting. Un champ qui tourne : polarisation circulaire.
+
+## physique mp 3 Champs et ondes ¦ pi
+« La vitesse de phase dépasse $c$, donc le calcul est faux. » ¦ Non : l'énergie va à la vitesse de groupe ¦ Oui, la relativité l'interdit ¦ Oui, sauf dans un métal ¦ Non : $c$ n'est pas la même dans un plasma ¦ Plasma : $v_\varphi v_g = c^2$, avec $v_g\lt c$. L'information ne dépasse pas $c$.
+« $\vec B$ ne travaille pas, donc un aimant ne peut pas soulever un objet. » ¦ C'est la force sur **une charge** qui ne travaille pas ¦ Vrai, un aimant ne soulève rien ¦ Faux : $\vec B$ travaille toujours sur une charge ¦ Vrai en régime permanent ¦ $q\vec v\wedge\vec B\perp\vec v$. Pour un circuit ou un aimant, l'énergie vient du générateur ou de l'énergie magnétique.
+
+## physique mp 2 Champs et ondes ¦ lq
+Une question demande le champ, la suivante le **potentiel**, puis la capacité ¦ $V = -\displaystyle\int\vec E\cdot\mathrm d\vec\ell$, puis $C = \dfrac QU$ ¦ Gauss une deuxième fois pour $V$ ¦ Équation de Poisson avec $\rho$ inconnue ¦ Énergie d'abord, puis dérivation ¦ Chemin classique : champ (Gauss), tension (circulation), capacité (quotient). La capacité ne dépend que de la géométrie.
+
+## physique mp 2 Optique, thermique, quantique, référentiels ¦ lq
+On demande la température en régime permanent, puis « la durée pour l'atteindre » ¦ Analyse dimensionnelle : $\dfrac{L^2}D$ ¦ Résoudre exactement l'équation en $x$ et $t$ ¦ Diviser l'énergie par la température ¦ C'est impossible sans ordinateur ¦ Un ordre de grandeur suffit. On compare ensuite à la durée de l'expérience.
+
+## chimie mpsi 2 Réactions et solutions ¦ eg
+Montrer que $\ln\dfrac{[\mathrm A]_0}{[\mathrm A]} = \alpha kt$ pour un ordre $1$ ¦ Séparer les variables, puis intégrer entre $0$ et $t$ ¦ Remplacer $[\mathrm A]$ par sa valeur finale ¦ Remplacer $[\mathrm A]$ par sa valeur finale, puis prendre le logarithme ¦ Dériver $\ln[\mathrm A]$ et prendre $t = 0$ ¦ $-\dfrac1\alpha\dfrac{\mathrm d[\mathrm A]}{\mathrm dt} = k[\mathrm A]$. Il ne faut pas oublier le coefficient $\alpha$ de $\mathrm A$ dans l'équation.
+
+## chimie mpsi 3 Réactions et solutions ¦ eg
+Relier trois constantes ($K_a$, $K_s$, $\beta$) à celle d'une réaction **compliquée** ¦ Combiner les équations : on multiplie les constantes ¦ Additionner les constantes ¦ Prendre la plus grande des trois ¦ Écrire Nernst pour chaque espèce, puis additionner les potentiels ¦ Équation $= $ somme d'équations connues. On inverse la constante quand on retourne une équation.
+
+## chimie mpsi 2 Réactions et solutions ¦ pa
+Quelle espèce domine selon le $\mathrm{pH}$ ? ¦ Comparer le $\mathrm{pH}$ aux $\mathrm pK_a$ successifs ¦ Comparer le $\mathrm{pH}$ à $7$ ¦ Calculer toutes les concentrations exactement ¦ Prendre l'espèce la plus chargée ¦ $\mathrm{pH}\lt\mathrm pK_a$ : la forme acide. À une unité de $\mathrm pK_a$, le rapport des concentrations vaut déjà $10$.
+
+## chimie mpsi 3 Réactions et solutions ¦ pa
+La solubilité d'un solide $\mathrm{MA}$ quand le $\mathrm{pH}$ change, $\mathrm A^-$ étant une **base** ¦ $s = [\mathrm A^-]+[\mathrm{HA}]$, puis $K_s$ et $K_a$ ¦ $s = \sqrt{K_s}$, quel que soit le $\mathrm{pH}$ ¦ $s = K_s\times10^{-\mathrm{pH}}$ ¦ $s$ augmente avec le $\mathrm{pH}$ ¦ $s = \sqrt{K_s\Big(1+\dfrac{[\mathrm H^+]}{K_a}\Big)}$. Milieu acide : $\mathrm A^-$ est consommée, donc le solide se dissout.
+Un cristal ionique : quel type de site pour le petit ion ? ¦ Comparer le rapport $\dfrac{r_+}{r_-}$ aux valeurs limites ¦ Compter les ions de la maille ¦ Regarder la charge de l'ion seulement ¦ Toujours le site tétraédrique, qui est plus petit ¦ Limites géométriques : $0{,}41$ pour l'octaédrique, $0{,}22$ pour le tétraédrique. Le petit ion doit toucher ses voisins.
+
+## chimie mpsi 2 Réactions et solutions ¦ fm
+Une masse volumique de cristal trouvée de $8\ \mathrm{kg\cdot m^{-3}}$ ¦ Rejeter : un solide est autour de $10^3$ à $10^4$ ¦ Accepter, un cristal contient beaucoup de vide ¦ Multiplier par le nombre d'Avogadro ¦ Changer la valeur de la maille ¦ Erreurs habituelles : grammes au lieu de kilogrammes, ou picomètres mal convertis au cube.
+
+## chimie mpsi 3 Réactions et solutions ¦ fm
+Un potentiel d'équilibre qui dépend des quantités de matière et pas des **concentrations** ¦ Erreur d'activité : reprendre chaque espèce ¦ Correct si le volume est connu ¦ Correct si le volume de la solution est connu ¦ Erreur de signe dans $\Delta_rG$ ¦ Soluté : concentration. Gaz : pression partielle. Solide et solvant : $1$. Le logarithme n'accepte que des nombres sans dimension.
+
+## chimie mpsi 2 Réactions et solutions ¦ pi
+« À l'équivalence d'un titrage acide-base, le $\mathrm{pH}$ vaut $7$. » ¦ Seulement pour un acide fort et une base forte ¦ Vrai, par définition de l'équivalence ¦ Vrai pour un acide faible ¦ Faux : il vaut $\mathrm pK_a$ ¦ Acide faible par base forte : il reste une base, donc $\mathrm{pH}\gt7$. Le $\mathrm pK_a$ se lit à la **demi**-équivalence.
+« Le solide a le plus petit $K_s$, donc il est le moins soluble. » ¦ Faux si les formules sont différentes ¦ Vrai, c'est la définition de $K_s$ ¦ Vrai dans l'eau pure ¦ Faux : le plus petit $K_s$ est le plus soluble ¦ $\mathrm{AgCl}$ : $s = \sqrt{K_s}$. $\mathrm{Ag_2CrO_4}$ : $s = \sqrt[3]{\dfrac{K_s}4}$. On compare les solubilités, pas les $K_s$.
+
+## chimie mpsi 3 Réactions et solutions ¦ pi
+« Le catalyseur augmente le rendement à l'équilibre. » ¦ Faux : on arrive plus vite au **même** équilibre ¦ Vrai, il augmente $K^\circ$ ¦ Vrai, il augmente $K^\circ$ sans changer la température ¦ Faux : il diminue le rendement ¦ Il accélère les deux sens autant. En pratique, le rendement obtenu **en un temps donné** peut augmenter.
+
+## chimie mpsi 2 Réactions et solutions ¦ lq
+Un énoncé donne un diagramme $E$-$\mathrm{pH}$, puis un protocole de dosage à **expliquer** ¦ Lire quelles espèces sont stables au $\mathrm{pH}$ de chaque étape ¦ Écrire tout de suite l'équation finale ¦ Calculer les concentrations d'abord ¦ Ignorer le diagramme, fait pour une autre partie ¦ On passe du milieu basique au milieu acide : les domaines changent, donc les réactions aussi. C'est la méthode de Winkler.
+
+## chimie mp 3 Thermochimie et électrochimie ¦ eg
+Montrer $\dfrac{\mathrm d\ln K^\circ}{\mathrm dT} = \dfrac{\Delta_rH^\circ}{RT^2}$ ¦ Dériver $\dfrac{\Delta_rG^\circ}T$ avec Gibbs-Helmholtz ¦ Dériver $Q_r$ à l'équilibre ¦ Intégrer la loi de Hess entre deux températures ¦ Écrire $\Delta_rG = 0$ et dériver $\Delta_rG$ ¦ $\ln K^\circ = -\dfrac{\Delta_rG^\circ}{RT}$. Avec $\Delta_rH^\circ$ et $\Delta_rS^\circ$ constants, une ligne suffit.
+Montrer $\Delta_rG = -nFE$ pour une pile ¦ Travail électrique maximal reçu, à $T$ et $P$ constantes ¦ Loi d'Ohm dans la pile ¦ Premier principe à volume constant ¦ Loi de Nernst des deux couples, puis $E = 0$ ¦ $\mathrm dG = \delta W_{\text{élec}}$ dans le cas réversible. Donc $\Delta_rS^\circ = nF\dfrac{\mathrm dE^\circ}{\mathrm dT}$.
+
+## chimie mp 3 Thermochimie et électrochimie ¦ pa
+Le sens d'évolution quand on ajoute un **réactif** à $T$ et $P$ constantes ¦ Calculer $Q_r$ avec les quantités, puis comparer à $K^\circ$ ¦ Toujours le sens direct, par modération ¦ Aucun effet, car $K^\circ$ ne change pas ¦ Toujours le sens inverse, à cause de la dilution ¦ L'ajout augmente aussi la quantité totale de gaz, donc change **toutes** les pressions partielles. Pour $\mathrm{NH_3}$ avec beaucoup de $\mathrm{N_2}$, le sens peut s'inverser.
+
+## chimie mp 2 Thermochimie et électrochimie ¦ pa
+Trouver la température où un métal est réduit par le carbone ¦ Croisement des droites $\Delta_rG^\circ(T)$ ¦ Température de fusion du métal ¦ Température où $\Delta_rH^\circ = 0$ ¦ Température ambiante, par définition ¦ On écrit les deux réactions pour **une** mole de $\mathrm{O_2}$. La droite du dessous réduit l'oxyde de celle du dessus.
+
+## chimie mp 2 Thermochimie et électrochimie ¦ im
+Montrer qu'un solide a **entièrement disparu** ¦ Supposer l'équilibre, trouver une quantité négative ¦ Montrer que $K^\circ$ est petite devant $1$ à cette température ¦ Montrer que $K^\circ$ est petite ¦ Montrer que $\Delta_rH^\circ\lt0$ ¦ L'hypothèse « il y a équilibre » donne une absurdité. On recalcule alors un état final sans solide, et on vérifie $Q_r\lt K^\circ$.
+
+## chimie mp 2 Thermochimie et électrochimie ¦ fm
+Une température de flamme trouvée de $15\,000\ \mathrm K$ ¦ Chercher l'erreur : azote oublié, joules et kilojoules ¦ Accepter, une flamme est très chaude ¦ Remplacer les kelvins par des degrés Celsius ¦ Diviser par $\gamma$ ¦ Une flamme dans l'air : $2\,000$ à $2\,500\ \mathrm K$. Les capacités thermiques sont en $\mathrm J$, les enthalpies en $\mathrm{kJ}$.
+
+## chimie mp 3 Thermochimie et électrochimie ¦ fm
+Une masse déposée par électrolyse beaucoup trop grande ¦ Vérifier $n$, les secondes, et le rendement faradique ¦ Vérifier la couleur du dépôt ¦ Prendre $F = 1$ ¦ Vérifier la couleur et l'épaisseur du dépôt obtenu ¦ $m = \dfrac{ItM}{nF}$ : $n$ est au **dénominateur**. $1\ \mathrm{A\cdot h} = 3\,600\ \mathrm C$.
+
+## chimie mp 3 Thermochimie et électrochimie ¦ pi
+« $E^\circ$ du couple est plus haut, donc c'est lui qui réagit à la cathode. » ¦ Il faut aussi regarder les **surtensions** ¦ Vrai, la thermodynamique décide ¦ Vrai si le métal est pur ¦ Faux : c'est toujours l'eau qui réagit ¦ Le zinc se dépose dans l'eau acide alors que $\mathrm{H^+}$ devrait réagir d'abord : $\mathrm{H_2}$ se forme très lentement sur le zinc.
+
+## si mpsi 3 Modéliser ¦ im
+Montrer qu'un mécanisme est **bloqué** par arc-boutement ¦ Forces dans les cônes de frottement, quelle que soit l'intensité ¦ L'effort moteur est plus petit que le poids des pièces en mouvement ¦ La vitesse est nulle à cet instant ¦ Le poids est trop grand ¦ Pousser plus fort ne change rien : seule la **géométrie** compte. C'est le principe du serre-joint.
+
+## si mpsi 2 Modéliser ¦ li
+La valeur finale et la pente à l'origine d'une réponse, **sans** la calculer ¦ Limites de $pS(p)$ en $0$ et de $p^2S(p)$ en $+\infty$ ¦ Transformée inverse complète, puis limites ¦ Limites de $S(p)$ en $0$ et en $+\infty$ ¦ Lecture du gain à $0\ \mathrm{dB}$ ¦ Valeur finale : $p\to0$. Valeur initiale : $p\to+\infty$. La pente est la valeur initiale de la dérivée. Le système doit être stable.
+
+## si mpsi Modéliser ¦ fm
+Vérifier une fonction de transfert de moteur ¦ Homogénéité, puis cas limite : inductance nulle ¦ Vérifier que le gain est plus petit que $1$ ¦ Vérifier que tous les pôles sont positifs ¦ Vérifier que l'ordre vaut $1$ ¦ $\dfrac{\Omega}{U}$ est en $\mathrm{rad\cdot s^{-1}\cdot V^{-1}}$. Avec $L = 0$, le moteur devient un premier ordre.
+
+## si mpsi 2 Modéliser ¦ fm
+Un rapport de réduction trouvé plus grand que $1$ pour un réducteur ¦ Vérifier quelle roue est au numérateur ¦ Garder : c'est un multiplicateur ¦ Prendre l'opposé ¦ Multiplier par le module des dents ¦ $\dfrac{\omega_s}{\omega_e} = \pm\dfrac{\prod Z_{\text{menantes}}}{\prod Z_{\text{menées}}}$. Un réducteur a une sortie plus lente : le rapport est plus petit que $1$.
+
+## si mpsi 2 Modéliser ¦ pi
+« Le gain statique est grand, donc le système est rapide. » ¦ Faux : gain et rapidité sont deux réglages différents ¦ Vrai, il arrive plus haut plus vite ¦ Vrai pour un premier ordre, car la pente à l'origine augmente ¦ Faux : un grand gain rend toujours lent ¦ Premier ordre en boucle **ouverte** : la rapidité dépend de $\tau$ seulement. En boucle fermée, le gain agit sur les deux.
+
+## si mpsi 3 Modéliser ¦ pi
+« Le mécanisme est hyperstatique, donc il ne peut pas marcher. » ¦ Faux : il demande une géométrie précise ¦ Vrai, il est bloqué ¦ Vrai s'il a deux glissières ¦ Faux : hyperstatique veut dire plus mobile ¦ Une porte avec deux gonds est hyperstatique. On gagne en rigidité, mais il faut un bon alignement.
+
+## si mpsi 2 Modéliser ¦ pa
+Le choix d'un gain $K$ : rapidité, dépassement et erreur à respecter en même temps ¦ Une condition sur $K$ par exigence, puis l'intersection ¦ Le plus grand $K$ possible ¦ Le plus grand $K$ possible, puis on vérifie la précision ¦ Le $K$ qui annule l'erreur seulement ¦ Si l'intersection est vide, un simple gain ne suffit pas : il faut un autre correcteur.
+
+## si mpsi 2 Modéliser ¦ lq
+On établit la loi entrée-sortie, puis on demande la **vitesse** de sortie ¦ Dériver la relation avant d'isoler la sortie ¦ Refaire une fermeture cinématique complète ¦ Isoler la sortie avec un $\operatorname{Arctan}$, puis dériver ¦ Diviser la position par le temps ¦ Dériver l'équation de fermeture donne une équation **linéaire** en vitesses. C'est beaucoup plus court.
+
+## si mp 3 Asservissement et dynamique ¦ im
+Montrer qu'un système bouclé ne sera **jamais** instable, quel que soit le gain ¦ La phase de la boucle ouverte reste au-dessus de $-180°$ ¦ Le gain reste en dessous de $0\ \mathrm{dB}$ ¦ Le système est de classe $1$ ¦ La boucle ouverte est stable, et cela suffit toujours ¦ Vrai pour un premier ou un second ordre **modélisé**. Un vrai système a des retards et des modes oubliés : à grand gain, il oscille.
+
+## si mp 2 Asservissement et dynamique ¦ pa
+Trouver le gain qui donne une marge de phase de $45°$ ¦ Lire $\omega$ où la phase vaut $-135°$, puis y mettre $0\ \mathrm{dB}$ ¦ Mettre $0\ \mathrm{dB}$ là où la phase vaut $-45°$ ¦ Augmenter le gain jusqu'à l'instabilité, puis diviser par $2$ ¦ Calculer les pôles pour chaque valeur du gain ¦ Le gain déplace la courbe de gain verticalement et ne touche pas à la phase. $-180+45 = -135$.
+
+## si mp 3 Asservissement et dynamique ¦ pa
+Choisir un moteur pour un axe qui accélère puis avance à vitesse constante ¦ Couple maximal, couple efficace et vitesse maximale ¦ Couple maximal seulement ¦ Puissance moyenne seulement ¦ Puissance moyenne sur le cycle et masse du moteur ¦ Couple crête : accélération. Couple efficace : échauffement. Vitesse : tension d'alimentation. On ajoute l'inertie du moteur au calcul.
+
+## si mp 2 Asservissement et dynamique ¦ pi
+« On ajoute un intégrateur, donc le système est meilleur. » ¦ Plus précis, mais il perd $90°$ de phase ¦ Vrai, il est plus précis et plus stable ¦ Vrai, il est aussi plus rapide ¦ Faux : il augmente l'erreur ¦ Un correcteur PI limite la perte : le zéro redonne de la phase avant la coupure.
+
+## si mp 3 Asservissement et dynamique ¦ pi
+« $G$ est sur l'axe de rotation, donc il n'y a pas de vibration. » ¦ Faux : il faut aussi des produits d'inertie nuls ¦ Vrai, le rotor est équilibré ¦ Vrai, un rotor avec $G$ sur l'axe est toujours équilibré ¦ Faux : $G$ ne doit pas être sur l'axe ¦ Équilibrage statique, mais pas dynamique : un couple tournant en $\omega^2$ secoue les paliers.
+
+## si mp 2 Asservissement et dynamique ¦ eg
+Montrer que les inerties d'une chaîne se ramènent à **une** inertie équivalente ¦ Écrire l'énergie cinétique totale en $\dfrac12J_{\text{éq}}\omega_m^2$ ¦ Additionner les moments d'inertie ¦ Appliquer Huygens à chaque pièce ¦ Additionner les couples de chaque pièce ¦ Chaque vitesse s'écrit avec $\omega_m$ : une inertie derrière un réducteur est multipliée par $r^2$.
+
+## si mp 2 Asservissement et dynamique ¦ lq
+On a calculé l'énergie cinétique, puis les puissances, puis « en déduire le **couple** » ¦ $\dfrac{\mathrm dE_c}{\mathrm dt} = \sum P$, puis simplifier par $\omega$ ¦ Diviser l'énergie cinétique par l'angle ¦ Refaire un principe fondamental sur chaque solide ¦ Écrire que la somme des puissances est nulle ¦ La somme des puissances est nulle seulement à vitesse constante (et géométrie fixe).
+
+## si mp 2 Asservissement et dynamique ¦ li
+L'erreur en régime permanent face à une **perturbation** en échelon ¦ $\displaystyle\lim_{p\to0}p\,\varepsilon(p)$ avec la consigne nulle ¦ Gain de la chaîne directe ¦ Classe totale de la boucle ouverte seulement ¦ Marge de phase ¦ Ce qui compte : une intégration **avant** le point d'entrée de la perturbation. La classe totale peut tromper.
+
+## info mpsi 2 Algorithmes ¦ eg
+Montrer que la somme des degrés vaut $2A$ ¦ Compter chaque arête par ses deux bouts ¦ Récurrence sur le nombre de sommets ¦ Faire un parcours en largeur ¦ Vérifier sur un triangle et conclure ¦ Double comptage. Conséquence : le nombre de sommets de degré impair est pair.
+
+## info mpsi 3 Algorithmes ¦ eg
+Montrer que la récursion $T(n) = 2T(n/2)+n$ donne $n\log_2n$ ¦ Diviser par $n$ et poser $n = 2^k$ ¦ Dire que chaque niveau coûte $2$ fois plus ¦ Remplacer $T(n/2)$ par $T(n)$ ¦ Tester avec $n = 8$ et conclure ¦ $\dfrac{T(2^k)}{2^k} = \dfrac{T(2^{k-1})}{2^{k-1}}+1$ : suite arithmétique. Image : $\log_2n$ niveaux, et $n$ par niveau.
+
+## info mpsi 3 Algorithmes ¦ in
+Montrer qu'aucun tri par comparaisons ne fait mieux que $n\log n$ ¦ Arbre de décision : $2^h\geqslant n!$ feuilles ¦ Comparer les tris connus un par un ¦ Dire qu'il faut comparer chaque paire ¦ Récurrence sur la taille de la liste ¦ Chaque comparaison a deux réponses. $h\geqslant\log_2(n!)\sim n\log_2n$. Le tri par comptage ne compare pas : il échappe à cette limite.
+
+## info mpsi 2 Algorithmes ¦ pa
+Choisir une structure : liste, dictionnaire, file, pile ? ¦ Lister les opérations les plus fréquentes et leur coût ¦ Prendre une liste, qui sait tout faire ¦ Prendre un dictionnaire, toujours plus rapide ¦ Choisir selon la taille des données seulement ¦ Tester la présence : dictionnaire. Premier arrivé, premier servi : `deque`. Dernier arrivé : pile avec `append` et `pop`.
+
+## info mpsi 3 Algorithmes ¦ pi
+« Le parcours en largeur donne le plus court chemin. » ¦ Seulement si toutes les arêtes ont le même poids ¦ Vrai dans tout graphe ¦ Vrai si le graphe est orienté ¦ Faux : c'est le parcours en profondeur ¦ Avec des poids positifs différents : Dijkstra. Avec des poids négatifs, Dijkstra devient faux aussi.
+
+## info mpsi 2 Algorithmes ¦ lq
+Une question fait écrire une petite fonction, la suivante une grande ¦ Appeler la petite, sans la réécrire ¦ Recopier son code dans la grande ¦ Écrire la grande sans y penser ¦ Modifier la petite pour qu'elle fasse tout ¦ Même si tu n'as pas su écrire la première, tu peux l'**utiliser** : les points de la suite sont pour toi.
+
+## info mp 3 Algorithmes avancés ¦ eg
+Montrer qu'un algorithme **glouton** est optimal ¦ Échange : transformer une solution optimale en la solution gloutonne ¦ Tester tous les cas jusqu'à $n = 5$ ¦ Dire que chaque choix est le meilleur du moment, donc que la somme est la meilleure ¦ Comparer avec la programmation dynamique sur un exemple ¦ On prend une solution optimale, on remplace son premier choix par celui du glouton, et on montre qu'on ne perd rien.
+
+## info mp 3 Algorithmes avancés ¦ im
+Montrer qu'une position d'un jeu n'est gagnante pour **personne** ¦ Elle n'est dans aucun des deux attracteurs : on peut toujours éviter ¦ Essayer quelques parties ¦ Compter les coups possibles et montrer que leur nombre est pair à chaque tour ¦ Montrer que le jeu est trop long ¦ Chaque joueur a un coup qui reste hors de l'attracteur de l'autre : la partie ne finit pas, c'est une position nulle.
+
+## info mp 2 Algorithmes avancés ¦ li
+Le coût d'une programmation dynamique ¦ Nombre de cases $\times$ coût d'une case ¦ Nombre d'appels sans mémoïsation ¦ $2^n$, comme la version récursive ¦ Taille du résultat ¦ Sac à dos : $nP$ cases, $O(1)$ chacune. Produit de matrices : $n^2$ cases, $O(n)$ chacune, donc $O(n^3)$.
+
+## info mp 2 Algorithmes avancés ¦ pa
+Choisir $k$ dans les $k$ plus proches voisins ¦ Tester plusieurs valeurs sur des données **non apprises** ¦ Prendre $k = 1$, le plus précis sur les données apprises ¦ Prendre $k$ égal au nombre de données ¦ Prendre un $k$ pair ¦ $k$ trop petit : sensible aux erreurs. $k$ trop grand : tout le monde reçoit la même réponse.
+
+## info mp 3 Algorithmes avancés ¦ pa
+Choisir entre Dijkstra, Bellman-Ford, Floyd-Warshall et A* ¦ Signe des poids, puis une source, toutes les paires ou un seul but ¦ Nombre de sommets et d'arêtes seulement, sans regarder les poids ni la question ¦ Toujours Dijkstra, le plus connu ¦ Toujours A*, le plus rapide ¦ Poids négatifs : Bellman-Ford. Toutes les paires : Floyd-Warshall. Un but et une bonne estimation : A*. Le reste : Dijkstra.
+
+## info mp 2 Algorithmes avancés ¦ pi
+« Mon modèle a $99\,\%$ de bonnes réponses, donc il est excellent. » ¦ Regarder la matrice de confusion : classes déséquilibrées ? ¦ Vrai, $1\,\%$ d'erreur est très faible ¦ Vrai si les données de test sont assez nombreuses et bien mélangées ¦ Faux : il faut $100\,\%$ ¦ Si $99\,\%$ des patients sont sains, répondre « sain » à tous donne $99\,\%$, et ne trouve aucun malade.
+
+## maths mpsi 3 Fonctions et dérivées ¦ un
+Montrer que deux fonctions $f$, $g$ avec $f' = g'$ et $f(0) = g(0)$ sont égales, puis généraliser à $f' = F(f)$ ¦ Dériver une quantité comme $\mathrm e^{-ax}(f-g)$ ¦ Intégrer les deux membres sans constante ¦ Comparer les développements limités en $0$ ¦ Prendre $x\to+\infty$ ¦ Si $f' = af$, on étudie $\mathrm e^{-ax}f$ : dérivée nulle. On ne divise jamais par $f$, qui pourrait s'annuler.
+
+## maths mpsi 2 Matrices et déterminants ¦ un
+Montrer l'unicité de l'inverse, ou d'un élément neutre ¦ Calculer un même produit de deux façons ¦ Prendre le déterminant des deux ¦ Supposer que tout commute ¦ Vérifier sur une matrice $2\times2$ avec des nombres simples ¦ $B = B(AC) = (BA)C = C$. L'associativité suffit : c'est vrai dans tout groupe.
+
+## maths mpsi 3 Intégrales ¦ pt
+$\displaystyle\int_a^xf = \int_a^xg$ **pour tout** $x$ ¦ Dériver par rapport à $x$ ¦ Prendre $x = b$ ¦ Simplifier les intégrales ¦ Prendre la moyenne sur $[a,b]$ ¦ $f = g$ si elles sont continues. Une seule valeur de $x$ ne donnerait presque rien.
+
+## maths mpsi 2 Complexes et trigonométrie ¦ pa
+Nombre de solutions réelles de $x^3-3x+m = 0$ selon $m$ ¦ Valeurs de $x^3-3x+m$ aux extremums ¦ Formules de Cardan dans tous les cas ¦ Discriminant $9-4m$ ¦ Signe de $m$ ¦ Extremums en $\pm1$ : $m+2$ et $m-2$. Trois racines si $|m|\lt2$, deux si $|m| = 2$, une sinon.
+
+## maths mpsi 2 Matrices et déterminants ¦ pa
+Le **rang** d'une matrice selon un paramètre ¦ Pivot, ou déterminant nul puis cas par cas ¦ Calcul du rang pour une valeur au hasard ¦ Nombre de coefficients non nuls ¦ Trace selon le paramètre ¦ $\det\neq0$ : rang $n$. Pour chaque valeur qui annule le déterminant, on refait le calcul avec cette valeur.
+
+## maths mpsi 3 Intégrales ¦ pa
+Étudier $F(x) = \displaystyle\int_x^{x^2}\frac{\mathrm dt}{\ln t}$ : par où commencer ? ¦ Domaine de $\dfrac1{\ln t}$ entre $x$ et $x^2$ ¦ Dériver tout de suite ¦ Calculer une primitive de $\dfrac1{\ln t}$ ¦ Prendre $x = 1$ ¦ $t = 1$ est interdit : on sépare $]0,1[$ et $]1,+\infty[$. Ensuite dérivée, puis limite en $1$ avec $\dfrac1{t\ln t}$.
+
+## maths mpsi 2 Sommes et calcul algébrique ¦ pa
+Une somme $\displaystyle\sum_{k=0}^nx^k$, avec $x$ réel quelconque ¦ Séparer $x = 1$ et $x\neq1$ ¦ Séparer $x\gt0$ et $x\lt0$ ¦ Appliquer la formule dans tous les cas ¦ Supposer $|x|\lt1$ ¦ $x = 1$ donne $n+1$. Pour une somme **finie**, $|x|\lt1$ n'est pas nécessaire. Oublier $x = 1$ coûte des points.
+
+## maths mpsi 2 Suites et réels ¦ eq
+Montrer « $u_n\to0\iff\dfrac{u_n}{1+|u_n|}\to0$ » ¦ Exprimer $u_n$ avec $v_n$ : $|u_n| = \dfrac{|v_n|}{1-|v_n|}$ ¦ Dire que $1+|u_n|\to1$ dans les deux sens ¦ Encadrer $v_n$ entre $0$ et $1$ ¦ Prendre des équivalents tout de suite ¦ Pour le sens difficile, on ne sait pas encore que $u_n\to0$ : on inverse la relation.
+
+## maths mpsi 3 Algèbre linéaire ¦ eq
+Montrer « $\operatorname{Ker}u = \operatorname{Im}u\iff u^2 = 0$ et $n = 2\operatorname{rg}u$ » ¦ $u^2 = 0$ donne une inclusion, les dimensions donnent l'égalité ¦ $u^2 = 0$ suffit pour les deux sens, car le noyau contient l'image ¦ $u^2 = 0$ suffit pour les deux sens ¦ Somme directe du noyau et de l'image ¦ $u^2 = 0\iff\operatorname{Im}u\subset\operatorname{Ker}u$. Puis théorème du rang. En dimension impaire, c'est impossible.
+
+## maths mpsi 2 Complexes et trigonométrie ¦ eq
+Montrer « $z$ réel $\iff\overline z = z$ », « imaginaire pur $\iff\overline z = -z$ » : à quoi cela sert ? ¦ À éviter d'écrire $z = a+ib$ ¦ À calculer le module ¦ À trouver l'argument exact ¦ À résoudre une équation du second degré ¦ On conjugue l'expression entière. Avec $|z| = 1$, on remplace en plus $\overline z$ par $\dfrac1z$.
+
+## maths mpsi 3 Matrices et déterminants ¦ re
+$A$ et $B$ avec $AB = 0$ : que dire des rangs ? ¦ $\operatorname{Im}B\subset\operatorname{Ker}A$ : $\operatorname{rg}A+\operatorname{rg}B\leqslant n$ ¦ L'un des deux rangs est nul ¦ $\operatorname{rg}A = \operatorname{rg}B$ ¦ $BA = 0$ aussi, donc rangs égaux ¦ $BA$ peut être non nulle. Chaque relation « produit nul » se lit avec un noyau et une image.
+
+## maths mpsi 2 Fonctions et dérivées ¦ en
+Trouver $f([a,b])$ pour $f$ continue : combien de vérifications ? ¦ C'est $[\min f,\max f]$ : deux valeurs ¦ C'est $[f(a),f(b)]$ ¦ C'est un intervalle ouvert ¦ Il faut étudier chaque valeur entre $f(a)$ et $f(b)$ ¦ L'image d'un segment est un segment. $f(a)$ et $f(b)$ ne sont pas toujours les extremums.
+
+## maths mpsi 2 Arithmétique et dénombrement ¦ en
+Trouver l'ensemble des $n$ avec $n+3$ qui divise $n^2+5$ ¦ $n^2+5 = (n+3)(n-3)+14$ : diviseurs de $14$ ¦ Tester $n$ de $1$ à $100$ ¦ Résoudre $n^2+5 = n+3$ ¦ Montrer que $n+3$ et $n^2+5$ sont premiers entre eux ¦ Division euclidienne avec des lettres : le reste ne dépend plus de $n$. Il reste un nombre fini de cas.
+
+## maths mpsi 3 Matrices et déterminants ¦ im
+Montrer qu'il n'existe pas d'isomorphisme d'anneaux entre $\mathcal M_n(\mathbb K)$ et $\mathbb K^{n^2}$, $n\geqslant2$ ¦ L'un est commutatif, l'autre non ¦ Dimensions différentes ¦ Cardinaux différents ¦ L'un a des diviseurs de zéro, l'autre non ¦ Mêmes dimensions : isomorphes comme espaces vectoriels, pas comme anneaux. Les **deux** ont des diviseurs de zéro.
+
+## maths mpsi 3 Matrices et déterminants ¦ so
+Déterminant $\det\big(\cos(a_i+b_j)\big)$, ou $\det(a_i+b_j)$, taille $n\geqslant3$ ¦ Rang au plus $2$ : déterminant nul ¦ Développer selon la première ligne ¦ Reconnaître Vandermonde ¦ Factoriser chaque $a_i$ par ligne ¦ $a_i+b_j$ : colonnes combinaisons de $(a_i)$ et $(1)$. Avant de calculer, on cherche une relation entre les colonnes.
+
+## maths mp 2 Réduction ¦ un
+Montrer l'unicité du **polynôme minimal** ¦ Deux générateurs unitaires d'un même idéal se divisent ¦ Cayley-Hamilton : les deux divisent $\chi_u$, donc égaux ¦ Cayley-Hamilton ¦ Même degré, donc égaux ¦ $\pi_1\mid\pi_2$ et $\pi_2\mid\pi_1$, unitaires : ils sont égaux. Même degré ne suffit pas tout seul.
+
+## maths mp 3 Séries entières ¦ ef
+Trouver $f$ continue en $0$ avec $f(x) = (1+x)f(qx)$, ou $f(x) = \dfrac{f(qx)}{1-x}$, $|q|\lt1$ ¦ Itérer vers $0$ : produit infini ¦ Dériver l'équation en $0$ une fois ¦ Prendre $x = 1$ ¦ Chercher $f$ de la forme $\mathrm e^{ax}$ ¦ $f(x) = f(0)\displaystyle\prod_{k\geqslant0}(1+q^kx)$. Ou bien série entière : $a_n(1-q^n) = q^{n-1}a_{n-1}$.
+
+## maths mp 3 Intégrales généralisées et à paramètre ¦ ef
+Trouver $f$ continue, bornée sur $\mathbb R$ avec $f(x) = \displaystyle\int_x^{x+1}f$ ¦ $f$ est dérivable : $f'(x) = f(x+1)-f(x)$ ¦ $f$ est périodique, par définition ¦ Poser $x = 0$ et conclure ¦ Développer $f$ en série entière ¦ On regarde ensuite où $|f'|$ est presque maximal : une valeur est une moyenne de ses voisines. Seules les constantes restent.
+
+## maths mp 3 Réduction ¦ ef
+Trouver $\varphi:\mathcal M_n(\mathbb C)\to\mathbb C$ non constante avec $\varphi(AB) = \varphi(A)\varphi(B)$ ¦ Matrices élémentaires, et $\varphi$ constante sur les semblables ¦ Dire que $\varphi = \det$ directement ¦ Dériver en $I$ ¦ Dériver $\varphi$ en $I$, puis comparer avec la trace de $AB$ et de $BA$ ¦ $\varphi(A)\neq0\iff A$ inversible : c'est la première étape classique. Le déterminant n'est qu'un exemple.
+
+## maths mp 2 Espaces euclidiens et matrices symétriques ¦ pa
+Pour quels $a$ la matrice de coefficients $1$ sur la diagonale et $a$ ailleurs est-elle **définie positive** ? ¦ Valeurs propres $1-a$ et $1+(n-1)a$ ¦ $a\gt0$ ¦ $|a|\lt1$ ¦ $\det\gt0$ seulement, puisque la diagonale est positive ¦ $M = (1-a)I+aJ$. Condition : $-\dfrac1{n-1}\lt a\lt1$. $|a|\lt1$ ne suffit pas pour $n\geqslant3$.
+
+## maths mp 2 Algèbre générale ¦ pa
+Le nombre de solutions de $x^k = 1$ dans un groupe **cyclique** d'ordre $n$ ¦ $k\wedge n$ ¦ $k$ ¦ $n$ ¦ $\varphi(k)$ ¦ $x = a^m$ avec $n\mid km$. Dans $\mathbb Z/p\mathbb Z^*$, il y a donc $k\wedge(p-1)$ solutions : le nombre de carrés est $\dfrac{p-1}2$.
+
+## maths mp 3 Réduction ¦ pa
+Matrices $A+tB$, avec $t$ qui varie : pour combien de $t$ sont-elles inversibles, diagonalisables ? ¦ $\det(A+tB)$ est un polynôme en $t$ ¦ Diagonaliser $A$ et $B$ ensemble ¦ Regarder $t = 0$ et $t = 1$ ¦ Le rang est constant en $t$ ¦ Un polynôme non nul a un nombre fini de racines : tout ce qui est vrai pour **un** $t$ de cette façon l'est pour presque tous.
+
+## maths mp 2 Séries entières ¦ eq
+Montrer « $f$ paire $\iff a_{2n+1} = 0$ pour tout $n$ » pour une série entière ¦ Unicité des coefficients : $f(x)$ et $f(-x)$ ¦ Dériver une fois ¦ Prendre $x = 1$ ¦ Calculer le rayon des deux séries ¦ L'unicité sert dans toutes les identifications. Il suffit d'une égalité sur un petit intervalle autour de $0$.
+
+## maths mp 2 Probabilités discrètes ¦ eq
+Montrer « $X$ et $Y$ de même loi $\iff G_X = G_Y$ », à valeurs dans $\mathbb N$ ¦ Coefficients de la série entière : $P(X = n)$ ¦ Même espérance et même variance ¦ $G_X(1) = G_Y(1)$ ¦ Même espérance et même variance, obtenues en dérivant en $1$ ¦ $P(X = n) = \dfrac{G_X^{(n)}(0)}{n!}$. Même loi ne veut pas dire $X = Y$ : deux dés.
+
+## maths mp 3 Espaces euclidiens et matrices symétriques ¦ eq
+Montrer « $u$ et $v$ autoadjoints commutent $\iff$ même base orthonormée propre » ¦ $v$ laisse stables les sous-espaces propres de $u$ ¦ Diagonaliser $u+v$ ¦ Comparer les spectres ¦ Prendre une base propre de $u$ quelconque ¦ Sur chaque $\operatorname{Ker}(u-\lambda\,\mathrm{id})$, $v$ est encore autoadjoint : théorème spectral dedans. Une base propre de $u$ quelconque ne convient pas toujours.
+
+## maths mp 2 Séries entières ¦ en
+Trouver l'ensemble des $x$ réels où une série entière converge ¦ $]-R,R[$, puis étude en $R$ et en $-R$ ¦ $]-R,R[$ toujours ¦ $[-R,R]$ toujours ¦ $\mathbb R$ tout entier si les coefficients tendent vers $0$ ¦ Les deux bouts peuvent être différents : $\displaystyle\sum\frac{x^n}n$ converge en $-1$, pas en $1$.
+
+## maths mp 2 Séries entières ¦ im
+Montrer qu'une série entière non nulle n'a pas une infinité de zéros qui tendent vers $0$ ¦ Factoriser $x^p$, $p$ premier indice non nul ¦ Compter les zéros comme pour un polynôme ¦ Théorème de Rolle sur chaque intervalle ¦ Convergence normale près de $0$ ¦ $f(x) = x^pg(x)$ avec $g(0)\neq0$ et $g$ continue : $g$ ne s'annule pas près de $0$. C'est le principe des zéros isolés.
+
+## maths mp 3 Probabilités discrètes ¦ im
+Montrer qu'une variable de loi donnée ne peut pas être la **somme** de deux variables indépendantes non constantes ¦ Factoriser la fonction génératrice ¦ Comparer les espérances ¦ Inégalité de Markov ¦ Compter les valeurs possibles ¦ $G_{X+Y} = G_XG_Y$ : on regarde les racines du polynôme. Exemple : la somme de deux dés pipés n'est jamais uniforme sur $\{2,\dots,12\}$.
+
+## maths mp 3 Réduction ¦ in
+Montrer $\operatorname{rg}(A+B)\geqslant|\operatorname{rg}A-\operatorname{rg}B|$, ou qu'un petit changement ne **baisse** pas le rang ¦ $A = (A+B)-B$ ; rang $\geqslant r$ : un mineur non nul, ouvert ¦ Diagonaliser $A$ ¦ Comparer les déterminants ¦ Le rang est une fonction continue de la matrice, donc il ne saute pas ¦ Le rang peut **monter** d'un coup, comme $\varepsilon I$ : il n'est pas continu. L'ensemble $\operatorname{rg}\geqslant r$ est ouvert.
+
+## maths mp 3 Suites et séries de fonctions ¦ li
+Limite de $\displaystyle\sum_{k=0}^n\Big(\frac kn\Big)^n$ quand $n\to+\infty$ ¦ Poser $k = n-j$, puis domination par $\mathrm e^{-j}$ ¦ Somme de Riemann : $\displaystyle\int_0^1x^n\,\mathrm dx$ fois $n$ ¦ Dernier terme seul : $1$ ¦ Chaque terme tend vers $0$, donc $0$ ¦ $\Big(1-\dfrac jn\Big)^n\to\mathrm e^{-j}$ et $\leqslant\mathrm e^{-j}$. Limite : $\dfrac{\mathrm e}{\mathrm e-1}$. La domination marche aussi pour les séries.
