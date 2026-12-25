@@ -615,3 +615,972 @@ Un rotor qui **vibre** quand il tourne vite ¦ Vérifier l'équilibrage statique
 ## si mp 3 Asservissement et dynamique
 Un bras qui porte une charge : couple moteur variable avec la **position** ¦ Écrire l'équation, puis la linéariser autour d'une position ¦ Prendre un couple constant, égal à la moyenne sur toute la course ¦ Appliquer Laplace directement à $\sin\theta$ ¦ Négliger la pesanteur dans tous les cas ¦ Laplace demande un système linéaire. On pose $\theta = \theta_0+\varepsilon$ et $\sin\theta\simeq\sin\theta_0+\varepsilon\cos\theta_0$.
 On peut choisir le profil de vitesse (trapèze), et on veut **dimensionner** le moteur ¦ Calculer le couple dans chaque phase du mouvement ¦ Prendre le couple de la phase la plus longue, à vitesse constante ¦ Prendre la moyenne des trois couples ¦ Prendre seulement la vitesse maximale ¦ L'accélération demande le plus de couple. Le couple efficace, $\sqrt{\dfrac1T\displaystyle\int C^2}$, dit si le moteur chauffe trop.
+
+# Types de question : « ## matière année [niveau] thème ¦ type »
+
+## maths mpsi Sommes et calcul algébrique ¦ eg
+Montrer $\displaystyle\sum_{k=1}^nk\cdot k! = (n+1)!-1$ ¦ Télescopage : $k\cdot k! = (k+1)!-k!$ ¦ Comparer la somme à une intégrale de $t\cdot t!$ ¦ Utiliser la formule du binôme de Newton ¦ Reconnaître une somme géométrique ¦ On cherche à écrire le terme comme une différence $a_{k+1}-a_k$. La récurrence marche aussi, mais le télescopage explique d'où vient le résultat.
+Montrer $\displaystyle\sum_{k=0}^nk\binom nk = n2^{n-1}$ ¦ Dériver $(1+x)^n$, puis $x = 1$ ¦ Encadrer chaque terme de la somme par une intégrale ¦ Remplacer $\dbinom nk$ par $\dfrac{n^k}{k!}$ ¦ Reconnaître une somme de Riemann ¦ Un facteur $k$ devant un coefficient binomial fait penser à une dérivée, ou à $k\dbinom nk = n\dbinom{n-1}{k-1}$.
+Montrer $\displaystyle\sum_{k=1}^nk^3 = \Big(\sum_{k=1}^nk\Big)^2$ ¦ Récurrence sur $n$ ¦ Développer le carré de la somme avec tous les doubles produits ¦ Dériver les deux membres par rapport à $n$ ¦ Prendre un équivalent des deux membres ¦ L'énoncé donne le résultat : la récurrence est directe, avec $\sum k = \dfrac{n(n+1)}2$.
+
+## maths mpsi 2 Sommes et calcul algébrique ¦ eg
+Montrer $\displaystyle\sum_{k=0}^n\binom nk^2 = \binom{2n}n$ ¦ Lire un coefficient de $(1+X)^n(1+X)^n$ ¦ Dériver deux fois $(1+X)^n$ et prendre $X = 1$ ¦ Mettre au carré l'égalité $\sum\dbinom nk = 2^n$ ¦ Faire une récurrence sur $n$ avec Pascal ¦ Un produit de deux coefficients binomiaux est le coefficient d'un produit de polynômes. Ou bien : choisir $n$ personnes parmi $n$ femmes et $n$ hommes.
+
+## maths mpsi Fonctions et dérivées ¦ eg
+Montrer que deux fonctions dérivables sont égales sur un intervalle ¦ Dériver leur différence, puis une valeur ¦ Comparer leurs limites en $+\infty$ et en $-\infty$ ¦ Vérifier l'égalité en deux points bien choisis ¦ Montrer que leurs dérivées ont le même signe ¦ Dérivée nulle sur un **intervalle** : la différence est constante. Une seule valeur suffit pour la trouver.
+
+## maths mpsi Équations différentielles et fonctions usuelles ¦ eg
+Montrer $\operatorname{Arcsin}x+\operatorname{Arccos}x = \dfrac\pi2$ ¦ Dériver, puis prendre $x = 0$ ¦ Prendre le sinus des deux membres et conclure tout de suite ¦ Développer les deux fonctions à l'ordre $3$ en $0$ ¦ Élever les deux membres au carré ¦ Prendre le sinus ne suffit pas seul : deux angles différents peuvent avoir le même sinus.
+
+## maths mpsi 2 Équations différentielles et fonctions usuelles ¦ eg
+Montrer $2\operatorname{Arctan}\dfrac13+\operatorname{Arctan}\dfrac17 = \dfrac\pi4$ ¦ Calculer la tangente, puis localiser l'angle ¦ Calculer une valeur approchée à dix décimales ¦ Dériver le membre de gauche ¦ Utiliser $\operatorname{Arctan}a+\operatorname{Arctan}b = \operatorname{Arctan}(a+b)$ ¦ L'égalité des tangentes donne l'égalité à $\pi$ près. Il faut encadrer l'angle pour conclure. La dernière formule est fausse.
+
+## maths mpsi Complexes et trigonométrie ¦ eg
+Montrer une formule sur $\cos(3x)$ avec $\cos x$ ¦ Partie réelle de $(\cos x+i\sin x)^3$ ¦ Dériver trois fois la fonction $\cos$ ¦ Linéariser $\cos^3x$ avec un tableau de valeurs ¦ Développer $\cos$ en $0$ à l'ordre $3$ ¦ Moivre et binôme pour écrire $\cos(nx)$ avec $\cos x$. Euler pour le sens inverse.
+
+## maths mpsi 2 Complexes et trigonométrie ¦ eg
+Montrer que $\dfrac{z+z'}{1+zz'}$ est réel quand $|z| = |z'| = 1$ ¦ Montrer que le nombre est égal à son conjugué ¦ Écrire $z = a+ib$, $z' = c+id$ et tout développer ¦ Montrer que son module vaut $1$ ¦ Montrer que son argument est nul ¦ Avec $\overline z = \dfrac1z$, le conjugué se calcule en une ligne. Un réel peut aussi être négatif : argument $\pi$.
+
+## maths mpsi Intégrales ¦ eg
+Montrer $\displaystyle\int_0^1x^p(1-x)^q\,\mathrm dx = \int_0^1x^q(1-x)^p\,\mathrm dx$ ¦ Poser $t = 1-x$ ¦ Développer $(1-x)^q$ avec le binôme des deux côtés ¦ Intégrer par parties $p+q$ fois de suite ¦ Dériver les deux membres par rapport à $p$ ¦ L'échange de $x$ et $1-x$ se voit dans l'égalité : le changement de variable qui échange les bornes est le bon.
+
+## maths mpsi 2 Intégrales ¦ eg
+Montrer $\displaystyle\int_0^1x^p(1-x)^q\,\mathrm dx = \frac{p!\,q!}{(p+q+1)!}$ ¦ Relier $I_{p,q}$ à $I_{p+1,q-1}$ par parties ¦ Poser $x = \sin^2t$ puis linéariser le tout ¦ Montrer que les deux membres ont le même équivalent ¦ Prendre $p = q$ et faire une récurrence ¦ Une factorielle à trouver vient presque toujours d'une relation de récurrence répétée.
+
+## maths mpsi Matrices et déterminants ¦ eg
+Montrer que deux matrices $M$ et $N$ sont égales ¦ Montrer $MX = NX$ pour toute colonne $X$ ¦ Montrer qu'elles ont la même trace et le même déterminant ¦ Montrer qu'elles ont le même rang et la même taille ¦ Montrer qu'elles sont semblables à une même matrice ¦ Il suffit même de prendre les colonnes de la base canonique. Trace et déterminant ne suffisent jamais.
+
+## maths mpsi 2 Matrices et déterminants ¦ eg
+Montrer $\det(I_n+AB) = \det(I_n+BA)$ ¦ Produit de matrices par blocs ¦ Développer les deux déterminants avec les permutations ¦ Écrire $\det(I_n+AB) = 1+\det(AB)$ ¦ Supposer que $A$ et $B$ commutent ¦ Si $A$ est inversible : $I+BA = A^{-1}(I+AB)A$. Le cas général vient des blocs, ou de la densité.
+
+## maths mpsi Polynômes ¦ eg
+Montrer que deux polynômes de degré $\leqslant n$ sont égaux ¦ Trouver $n+1$ points où ils coïncident ¦ Vérifier qu'ils ont les mêmes limites en $\pm\infty$ ¦ Montrer que leurs dérivées ont le même degré ¦ Vérifier qu'ils coïncident en un point ¦ La différence est de degré $\leqslant n$ et a $n+1$ racines : elle est nulle.
+
+## maths mpsi 2 Polynômes ¦ eg
+Montrer $\displaystyle\sum_{k=0}^nL_k = 1$ pour les polynômes de Lagrange ¦ Évaluer aux points d'interpolation ¦ Développer chaque $L_k$ puis additionner les coefficients ¦ Dériver la somme et montrer que sa dérivée est nulle ¦ Faire une récurrence sur le nombre de points ¦ Les deux membres sont de degré $\leqslant n$ et valent $1$ en $n+1$ points.
+
+## maths mpsi Probabilités finies ¦ eg
+Montrer une formule pour $E(X)$ avec $X$ un **nombre** d'objets ¦ Écrire $X$ comme somme d'indicatrices ¦ Trouver d'abord la loi complète de $X$ ¦ Calculer la fonction de répartition de $X$ ¦ Montrer que $X$ suit une loi binomiale ¦ La linéarité évite de connaître la loi, et marche sans indépendance.
+
+## maths mpsi 2 Probabilités finies ¦ eg
+Montrer $E(X) = \displaystyle\sum_{k=1}^nP(X\geqslant k)$ ¦ Écrire $P(X\geqslant k)$ comme une somme et échanger ¦ Faire une récurrence sur $n$ ¦ Appliquer l'inégalité de Markov à chaque terme ¦ Supposer que $X$ suit une loi uniforme ¦ $\displaystyle\sum_k\sum_{j\geqslant k}P(X = j) = \sum_jjP(X = j)$ : chaque $j$ est compté $j$ fois.
+
+## maths mpsi Algèbre linéaire ¦ eg
+Montrer $\operatorname{rg}(u) = \operatorname{rg}(v)$ ¦ Comparer les noyaux ou passer par une bijection ¦ Montrer que $u$ et $v$ ont la même trace ¦ Montrer que $\operatorname{Im}u$ et $\operatorname{Im}v$ sont toujours égales ¦ Calculer $\det u$ et $\det v$ ¦ Même noyau, même rang (théorème du rang). Composer avec une bijection ne change pas le rang.
+
+## maths mpsi 2 Espaces euclidiens ¦ eg
+Montrer $\|x\| = \|y\|$ dans un espace euclidien ¦ Montrer que $x+y$ et $x-y$ sont orthogonaux ¦ Montrer que $x$ et $y$ sont colinéaires ¦ Montrer que $\langle x,y\rangle = 1$ ¦ Montrer que $x-y$ est nul ¦ $\langle x+y,x-y\rangle = \|x\|^2-\|y\|^2$. Souvent, on compare les **carrés** des normes.
+
+## maths mpsi Arithmétique et dénombrement ¦ eg
+Montrer que deux entiers naturels sont égaux ¦ Montrer que chacun divise l'autre ¦ Montrer qu'ils ont la même parité et le même signe ¦ Montrer qu'ils sont congrus modulo un nombre premier ¦ Montrer qu'ils ont les mêmes facteurs premiers ¦ Pour des pgcd, c'est le réflexe : $a\mid b$ et $b\mid a$. Mêmes facteurs premiers ne suffit pas : $2$ et $4$.
+
+## maths mpsi 2 Arithmétique et dénombrement ¦ eg
+Montrer $(a^n-1)\wedge(a^m-1) = a^{n\wedge m}-1$ ¦ Suivre l'algorithme d'Euclide sur les exposants ¦ Décomposer $a^n-1$ en facteurs premiers ¦ Faire une récurrence sur $a$ ¦ Utiliser le petit théorème de Fermat modulo $n$ ¦ Si $n = mq+r$, le reste de $a^n-1$ par $a^m-1$ est $a^r-1$.
+
+## maths mpsi 2 Suites et réels ¦ eg
+Montrer que deux suites ont la même limite ¦ Montrer que leur différence tend vers $0$ ¦ Montrer qu'elles ont la même monotonie ¦ Montrer que leurs premiers termes sont égaux ¦ Montrer qu'elles sont toutes les deux bornées ¦ Il faut aussi que l'une des deux converge. Avec la monotonie contraire, ce sont des suites adjacentes.
+
+## maths mpsi 3 Suites et réels ¦ eg
+Montrer $\displaystyle\prod_{k=1}^n\cos\frac x{2^k} = \frac{\sin x}{2^n\sin(x/2^n)}$ ¦ Multiplier par $\sin\dfrac x{2^n}$ ¦ Prendre le logarithme et dériver chaque terme ¦ Linéariser le produit des $n$ cosinus ¦ Utiliser un développement limité de $\cos$ ¦ $\sin(2a) = 2\sin a\cos a$ mange les cosinus un par un : c'est un télescopage multiplicatif.
+
+## maths mpsi Fonctions et dérivées ¦ in
+Montrer $\mathrm e^x\geqslant1+x$ pour tout $x$ réel ¦ Convexité : tangente en $0$ ¦ Développer $\mathrm e^x$ en $0$ et enlever le reste ¦ Comparer les limites en $+\infty$ ¦ Élever les deux membres au carré ¦ La courbe d'une fonction convexe est au-dessus de ses tangentes. Un développement limité n'est vrai que près de $0$.
+Montrer $\sin x\geqslant\dfrac2\pi x$ sur $\Big[0,\dfrac\pi2\Big]$ ¦ Concavité : corde entre les extrémités ¦ Tangente à la courbe de $\sin$ en $0$ ¦ Développement limité de $\sin$ en $0$ ¦ Accroissements finis entre $0$ et $x$ ¦ $\sin$ est concave sur cet intervalle : la courbe est au-dessus de sa corde. La tangente en $0$ donne $\sin x\leqslant x$.
+Montrer $\dfrac x{1+x}\leqslant\ln(1+x)\leqslant x$ pour $x\geqslant0$ ¦ Accroissements finis sur $[0,x]$ ¦ Développement limité de $\ln(1+x)$ à l'ordre $2$ ¦ Convexité de $x\mapsto\ln(1+x)$ ¦ Passer à l'exponentielle et comparer les limites ¦ $\ln(1+x)-\ln1 = \dfrac x{1+c}$ avec $0\lt c\lt x$. On encadre la dérivée.
+
+## maths mpsi 2 Fonctions et dérivées ¦ in
+Montrer $\Big|f(b)-f(a)-(b-a)f'(a)\Big|\leqslant M\dfrac{(b-a)^2}2$ ¦ Inégalité de Taylor-Lagrange à l'ordre $2$ ¦ Accroissements finis appliqués à $f$ ¦ Théorème de Rolle appliqué à $f'$ ¦ Développement limité de $f$ en $a$ ¦ On reconnaît le reste après le terme d'ordre $1$. $M$ majore $|f''|$.
+Montrer $a^xb^{1-x}\leqslant xa+(1-x)b$ avec $a,b\gt0$ et $x\in[0,1]$ ¦ Prendre le $\ln$ : il est concave ¦ Développer avec le binôme généralisé ¦ Dériver par rapport à $a$, puis à $b$ ¦ Multiplier les deux membres par $a+b$ ¦ $x\ln a+(1-x)\ln b\leqslant\ln(xa+(1-x)b)$. Des poids de somme $1$ annoncent la convexité.
+
+## maths mpsi Sommes et calcul algébrique ¦ in
+Montrer $ab\leqslant\dfrac{a^2+b^2}2$ ¦ Partir de $(a-b)^2\geqslant0$ ¦ Diviser les deux membres par $ab$ ¦ Séparer les cas $a\leqslant b$ et $b\leqslant a$ ¦ Dériver par rapport à $a$ et $b$ ¦ C'est le réflexe le plus utile pour majorer un produit par une somme de carrés.
+
+## maths mpsi 2 Sommes et calcul algébrique ¦ in
+Montrer $\displaystyle\Big(\sum_{i=1}^nx_i\Big)^2\leqslant n\sum_{i=1}^nx_i^2$ ¦ Cauchy-Schwarz avec des $1$ ¦ Développer le carré et majorer chaque terme par $n$ ¦ Récurrence sur $n$ sans autre idée ¦ Majorer chaque $x_i$ par le plus grand ¦ $\sum1\cdot x_i$. La récurrence est possible, mais elle demande aussi une astuce de carré.
+Montrer $\displaystyle\Big(\sum_{i=1}^nx_i\Big)\Big(\sum_{i=1}^n\frac1{x_i}\Big)\geqslant n^2$ avec $x_i\gt0$ ¦ Cauchy-Schwarz avec $\sqrt{x_i}$ et $\dfrac1{\sqrt{x_i}}$ ¦ Développer et garder seulement les termes diagonaux ¦ Dire que $\dfrac1{x_i}\geqslant1$ ¦ Appliquer Cauchy-Schwarz avec $x_i$ et $1$ ¦ Un produit de deux sommes à minorer par un carré : on cherche deux suites dont le produit est constant.
+
+## maths mpsi Suites et réels ¦ in
+Montrer $0\leqslant u_n\leqslant1$ pour tout $n$, avec $u_{n+1} = f(u_n)$ ¦ Récurrence, avec $f([0,1])\subset[0,1]$ ¦ Calculer la limite et conclure que la suite est bornée ¦ Résoudre $f(x) = x$ sur $[0,1]$ ¦ Montrer que $(u_n)$ est décroissante ¦ La stabilité de l'intervalle par $f$ est exactement l'hérédité.
+
+## maths mpsi 2 Suites et réels ¦ in
+Montrer $\displaystyle\frac1{n+1}\leqslant\ln(n+1)-\ln n\leqslant\frac1n$ ¦ Accroissements finis, ou intégrale de $\dfrac1t$ ¦ Récurrence sur $n$ ¦ Prendre l'exponentielle et développer avec le binôme ¦ Prendre un équivalent de $\ln\Big(1+\dfrac1n\Big)$ ¦ Un équivalent ne donne jamais une inégalité vraie pour **tout** $n$. L'intégrale entre $n$ et $n+1$ la donne tout de suite.
+Montrer $n!\geqslant\Big(\dfrac n{\mathrm e}\Big)^n$ ¦ Passer au $\ln$ et comparer à une intégrale ¦ Utiliser la formule de Stirling, qui est un équivalent ¦ Comparer les facteurs un par un ¦ Montrer que les deux suites ont la même limite ¦ $\ln n!\geqslant\displaystyle\int_1^n\ln t\,\mathrm dt$. Ou bien : $\mathrm e^n\geqslant\dfrac{n^n}{n!}$, un terme de la série de l'exponentielle.
+
+## maths mpsi Intégrales ¦ in
+Majorer $\Big|\displaystyle\int_a^bf(t)g(t)\,\mathrm dt\Big|$ quand $g\geqslant0$ ¦ Sortir $\max|f|$ et garder $\displaystyle\int g$ ¦ Majorer par $\displaystyle\int|f|\times\int g$ ¦ Intégrer par parties jusqu'à faire disparaître $g$ ¦ Remplacer $f$ par sa valeur moyenne ¦ Le produit des intégrales n'est pas un majorant en général. On sort ce qui est borné, on garde ce qui est petit.
+
+## maths mpsi 2 Intégrales ¦ in
+Montrer $\displaystyle\Big|\int_0^1f-\frac1n\sum_{k=1}^nf\Big(\frac kn\Big)\Big|\leqslant\frac M{2n}$ avec $|f'|\leqslant M$ ¦ Découper en $n$ morceaux et majorer sur chacun ¦ Appliquer Taylor à $f$ sur $[0,1]$ en une seule fois ¦ Dire que c'est une somme de Riemann ¦ Majorer $f$ par son maximum ¦ La somme de Riemann donne la limite, pas la vitesse. Sur chaque morceau : $|f(t)-f(k/n)|\leqslant M|t-k/n|$.
+
+## maths mpsi 3 Intégrales ¦ in
+Montrer $\displaystyle\Big(\int_a^bf\Big)\Big(\int_a^b\frac1f\Big)\geqslant(b-a)^2$ avec $f\gt0$ continue ¦ Cauchy-Schwarz avec $\sqrt f$ et $\dfrac1{\sqrt f}$ ¦ Remplacer $f$ par sa valeur moyenne ¦ Majorer $\dfrac1f$ par $\dfrac1{\min f}$ ¦ Changer de variable $u = f(t)$ ¦ C'est la version intégrale de $\big(\sum x_i\big)\big(\sum\frac1{x_i}\big)\geqslant n^2$. Une astuce sur les sommes a souvent sa version intégrale.
+
+## maths mpsi Complexes et trigonométrie ¦ in
+Montrer $|z+z'|\leqslant|z|+|z'|$ ¦ Comparer les carrés des modules ¦ Écrire $z$ et $z'$ sous forme algébrique avec des racines ¦ Comparer les arguments de $z$ et $z'$ ¦ Diviser les deux membres par $|z'|$ ¦ $|z+z'|^2 = |z|^2+2\operatorname{Re}(z\overline{z'})+|z'|^2$. Deux réels positifs se comparent par leurs carrés.
+
+## maths mpsi 2 Complexes et trigonométrie ¦ in
+Minorer $|1+z+z^2|$ quand $|z|\leqslant\dfrac14$ ¦ Seconde inégalité triangulaire : $1-|z|-|z|^2$ ¦ Inégalité triangulaire simple : $1+|z|+|z|^2$ ¦ Remplacer $z$ par sa partie réelle ¦ Factoriser avec $j$ et majorer les deux facteurs ¦ L'inégalité simple donne un **majorant**. Pour minorer, on part de $|a+b|\geqslant|a|-|b|$.
+
+## maths mpsi Algèbre linéaire ¦ in
+Montrer $\operatorname{rg}(u+v)\leqslant\operatorname{rg}u+\operatorname{rg}v$ ¦ $\operatorname{Im}(u+v)\subset\operatorname{Im}u+\operatorname{Im}v$ ¦ $\operatorname{Im}(u+v) = \operatorname{Im}u\cup\operatorname{Im}v$ ¦ $\operatorname{Ker}(u+v) = \operatorname{Ker}u+\operatorname{Ker}v$ ¦ Théorème du rang appliqué à $u$ puis à $v$ ¦ Une inégalité de rangs ou de dimensions vient presque toujours d'une inclusion.
+
+## maths mpsi 2 Algèbre linéaire ¦ in
+Montrer $\operatorname{rg}(uv)\geqslant\operatorname{rg}u+\operatorname{rg}v-n$ ¦ Théorème du rang pour $u$ restreint à $\operatorname{Im}v$ ¦ Écrire $\operatorname{Im}(uv) = \operatorname{Im}u\cap\operatorname{Im}v$ ¦ Additionner les deux théorèmes du rang ¦ Montrer que $\operatorname{rg}(uv) = \operatorname{rg}(vu)$ ¦ $\operatorname{rg}(uv) = \operatorname{rg}v-\dim(\operatorname{Ker}u\cap\operatorname{Im}v)$, et on majore cette dimension par $\dim\operatorname{Ker}u$.
+
+## maths mpsi Probabilités finies ¦ in
+Majorer $P(X\geqslant a)$ en connaissant seulement $E(X)$, $X\geqslant0$ ¦ Inégalité de Markov ¦ Inégalité de Bienaymé-Tchebychev avec la variance ¦ Formule des probabilités totales ¦ Approximation par une loi binomiale ¦ Bienaymé-Tchebychev demande la variance, qu'on ne connaît pas ici.
+
+## maths mpsi 2 Probabilités finies ¦ in
+Montrer $E(X)^2\leqslant E(X^2)$ ¦ Dire que la variance est positive ¦ Développer $E(X)^2$ comme une somme double ¦ Supposer $X$ à valeurs positives ¦ Appliquer Markov à $X^2$ ¦ $V(X) = E(X^2)-E(X)^2\geqslant0$. Une inégalité sur des moyennes cache souvent une variance.
+
+## maths mpsi Espaces euclidiens ¦ in
+Montrer $\displaystyle\Big|\int_0^1tf(t)\,\mathrm dt\Big|\leqslant\frac1{\sqrt3}\Big(\int_0^1f^2\Big)^{1/2}$ ¦ Cauchy-Schwarz avec $t$ et $f$ ¦ Majorer $t$ par $1$ dans l'intégrale ¦ Intégrer par parties en dérivant $f$ ¦ Changer de variable $u = t^2$ ¦ La constante $\dfrac1{\sqrt3}$ est la norme de $t$ : $\displaystyle\int_0^1t^2 = \frac13$. Les constantes sont des indices.
+
+## maths mpsi Séries ¦ in
+Montrer que $\displaystyle\sum_{k=1}^n\frac1{k^2}\leqslant2$ pour tout $n$ ¦ Majorer $\dfrac1{k^2}$ par $\dfrac1{k(k-1)}$ pour $k\geqslant2$ ¦ Faire une récurrence avec la majoration $S_n\leqslant2$ seule ¦ Utiliser que la somme vaut $\dfrac{\pi^2}6$ après calcul ¦ Majorer chaque terme par $\dfrac1n$ ¦ La récurrence directe échoue : $S_n\leqslant2$ ne donne pas $S_{n+1}\leqslant2$. Il faut montrer plus fort : $S_n\leqslant2-\dfrac1n$.
+
+## maths mpsi 3 Séries ¦ in
+Une récurrence sur une inégalité $S_n\leqslant C$ **bloque** à l'hérédité ¦ Montrer un résultat plus fort : $S_n\leqslant C-a_n$ ¦ Passer à une récurrence forte ¦ Changer l'initialisation ¦ Conclure que l'inégalité est fausse ¦ Une hypothèse plus forte rend l'hérédité plus facile. La récurrence forte ne donne ici aucune information en plus.
+
+## maths mpsi Fonctions et dérivées ¦ ex
+Montrer qu'il existe $c\in[a,b]$ avec $f(c) = \dfrac{f(a)+f(b)}2$, $f$ continue ¦ Valeurs intermédiaires ¦ Accroissements finis ¦ Rolle sur $[a,b]$ ¦ Théorème de la limite monotone ¦ La moyenne est entre $f(a)$ et $f(b)$. Aucune dérivée n'apparaît : on ne pense ni à Rolle ni aux accroissements finis.
+Montrer qu'il existe $c$ avec $f'(c) = \dfrac{f(b)-f(a)}{b-a}$ ¦ Accroissements finis ¦ Valeurs intermédiaires appliquées à $f$ ¦ Théorème de la bijection ¦ Intégration de $f'$ puis Cauchy-Schwarz ¦ Une pente de corde égale à une dérivée : c'est l'énoncé même du théorème.
+
+## maths mpsi 2 Fonctions et dérivées ¦ ex
+Montrer qu'il existe $c$ avec $f'(c) = 2cf(c)$, sachant $f(0) = f(1) = 0$ ¦ Rolle appliqué à $\mathrm e^{-x^2}f(x)$ ¦ Rolle appliqué à $f(x)-x^2$ ¦ Valeurs intermédiaires pour $f'$ ¦ Accroissements finis pour $x^2f(x)$ ¦ On cherche une fonction dont la dérivée contient $f'-2xf$ en facteur : on multiplie par l'exponentielle d'une primitive de $-2x$.
+Montrer qu'il existe $c$ avec $f''(c) = 0$, $f$ prenant trois fois la même valeur ¦ Rolle deux fois sur $f$, puis une fois sur $f'$ ¦ Valeurs intermédiaires sur $f''$ ¦ Taylor-Young en $c$ ¦ Accroissements finis une seule fois ¦ Trois valeurs égales : deux zéros de $f'$, puis un zéro de $f''$.
+
+## maths mpsi 3 Fonctions et dérivées ¦ ex
+Montrer qu'il existe $c$ avec $\displaystyle\int_0^cf = \int_c^1f$, $f\gt0$ continue ¦ Valeurs intermédiaires pour $x\mapsto\displaystyle\int_0^xf$ ¦ Théorème de Rolle pour $f$ ¦ Formule de la moyenne pour $f$ ¦ Intégration par parties sur $[0,1]$ ¦ La primitive est continue et va de $0$ à $\displaystyle\int_0^1f$ : elle passe par la moitié. Elle est strictement croissante, donc $c$ est unique.
+
+## maths mpsi Suites et réels ¦ ex
+Montrer qu'il existe un rang à partir duquel $u_n\gt0$, avec $u_n\to3$ ¦ Définition de la limite avec $\varepsilon = 1$ ¦ Montrer que la suite est croissante ¦ Calculer les premiers termes jusqu'à en trouver un positif ¦ Prendre une suite extraite positive ¦ Choisir un $\varepsilon$ précis est le réflexe pour « à partir d'un certain rang ».
+
+## maths mpsi 2 Suites et réels ¦ ex
+Montrer qu'une suite bornée a une suite extraite avec $u_{\varphi(n)}$ et $u_{\varphi(n)+1}$ convergentes ¦ Bolzano-Weierstrass deux fois de suite ¦ Prendre les termes de rang pair ¦ Montrer que la suite est monotone ¦ Prendre $\varphi(n) = n^2$ ¦ On extrait d'abord pour $u_n$, puis on extrait de cette extraction pour $u_{n+1}$. La première convergence est conservée.
+
+## maths mpsi Algèbre linéaire ¦ ex
+Montrer qu'il existe un vecteur non nul dans $F\cap G$ ¦ Compter les dimensions avec Grassmann ¦ Prendre une base de $F$ et une base de $G$ et les réunir ¦ Montrer que $F\cup G = E$ ¦ Montrer que $F = G$ ¦ Si $\dim F+\dim G\gt\dim E$, l'intersection n'est pas réduite à $0$.
+Montrer qu'il existe une application linéaire avec des images imposées ¦ La définir sur une base ¦ La définir sur une famille génératrice quelconque ¦ Chercher sa matrice inverse ¦ Vérifier la linéarité pour chaque vecteur ¦ Sur une famille génératrice liée, les images peuvent être incompatibles. Sur une base, il y a existence **et** unicité.
+
+## maths mpsi 2 Algèbre linéaire ¦ ex
+Montrer que $A$ annule un polynôme non nul, $A\in\mathcal M_n(\mathbb K)$ ¦ La famille $(I,A,\dots,A^{n^2})$ est trop longue ¦ Calculer son inverse avec la comatrice ¦ Montrer que $A$ est nilpotente ¦ Trouver une valeur propre réelle ¦ $n^2+1$ matrices dans un espace de dimension $n^2$ : la famille est liée.
+
+## maths mpsi 3 Algèbre linéaire ¦ ex
+Montrer qu'il existe un vecteur qui n'est dans **aucun** des hyperplans $H_1,\dots,H_p$ ($\mathbb K$ infini) ¦ Récurrence sur $p$, le long d'une droite ¦ Intersection des supplémentaires des $H_i$ ¦ Compter les dimensions des hyperplans ¦ Prendre la somme de vecteurs hors de chaque $H_i$ ¦ On prend $x\notin H_1\cup\dots\cup H_{p-1}$, $y\notin H_p$, et on étudie $x+ty$ : peu de valeurs de $t$ sont interdites.
+
+## maths mpsi Polynômes ¦ ex
+Montrer qu'un polynôme réel de degré impair a une racine réelle ¦ Limites en $\pm\infty$ et valeurs intermédiaires ¦ Théorème de Rolle ¦ Division euclidienne par $X$ ¦ Relations entre coefficients et racines ¦ Les limites sont infinies de signes contraires. On peut aussi dire : les racines non réelles vont par deux.
+
+## maths mpsi Arithmétique et dénombrement ¦ ex
+Montrer que parmi $5$ entiers, $2$ ont une différence divisible par $4$ ¦ Principe des tiroirs avec les restes modulo $4$ ¦ Calculer toutes les différences possibles ¦ Décomposer les $5$ entiers en facteurs premiers ¦ Faire une récurrence sur le nombre d'entiers ¦ $4$ restes possibles pour $5$ entiers. « Il existe deux… » dans un ensemble fini : tiroirs.
+
+## maths mpsi 2 Arithmétique et dénombrement ¦ ex
+Montrer qu'il existe $u$ avec $au\equiv1\ [n]$ quand $a\wedge n = 1$ ¦ Relation de Bézout ¦ Petit théorème de Fermat, même si $n$ n'est pas premier ¦ Essayer tous les $u$ de $1$ à $n$ ¦ Décomposer $n$ en facteurs premiers ¦ $au+nv = 1$ : on lit l'inverse directement. Fermat demande un nombre premier.
+
+## maths mpsi 2 Matrices et déterminants ¦ ex
+Montrer qu'il existe $X\neq0$ avec $AX = 0$ ¦ Montrer que $A$ n'est pas inversible ¦ Montrer que $A$ a un coefficient nul ¦ Montrer que $\operatorname{tr}A = 0$ ¦ Montrer que $A$ n'est pas symétrique ¦ Pour une matrice carrée : noyau non nul, déterminant nul, rang $\lt n$. On choisit le plus facile.
+
+## maths mpsi 2 Intégrales ¦ ex
+Montrer qu'il existe $c\in[a,b]$ avec $\displaystyle\int_a^bfg = f(c)\int_a^bg$, $g\geqslant0$ ¦ Encadrer $f$ entre son min et son max ¦ Appliquer Rolle au produit $fg$ ¦ Prendre pour $c$ le milieu du segment ¦ Appliquer les accroissements finis à $f$ ¦ $m\displaystyle\int g\leqslant\int fg\leqslant M\int g$, puis valeurs intermédiaires pour $f$.
+
+## maths mpsi Fonctions et dérivées ¦ un
+Montrer l'unicité de la solution de $f(x) = 0$ sur un intervalle ¦ Montrer que $f$ est strictement monotone ¦ Montrer que $f$ est continue et change de signe ¦ Montrer que $f'$ s'annule une seule fois ¦ Montrer que $f$ est bornée ¦ Le changement de signe donne l'**existence**. L'injectivité donne l'unicité.
+
+## maths mpsi 2 Fonctions et dérivées ¦ un
+Montrer que $f$ a au plus $2$ zéros, avec $f''\gt0$ ¦ Rolle par l'absurde avec trois zéros ¦ Valeurs intermédiaires sur trois intervalles ¦ Développement limité près de chaque zéro ¦ Montrer que $f$ est monotone ¦ Trois zéros de $f$ donneraient deux zéros de $f'$, puis un zéro de $f''$.
+
+## maths mpsi Algèbre linéaire ¦ un
+Montrer l'unicité de l'écriture $x = f+g$ avec $f\in F$, $g\in G$ ¦ Prendre deux écritures et soustraire ¦ Montrer que $F+G = E$ ¦ Montrer que $F$ et $G$ ont des bases disjointes ¦ Montrer que $\dim F = \dim G$ ¦ $f-f' = g'-g\in F\cap G = \{0\}$. « Prendre deux solutions et soustraire » marche pour tout problème linéaire.
+
+## maths mpsi Équations différentielles et fonctions usuelles ¦ un
+Montrer l'unicité d'une solution d'un problème de Cauchy linéaire ¦ La différence de deux solutions vérifie l'équation homogène ¦ Calculer les solutions et comparer ¦ Dériver l'équation encore une fois ¦ Comparer les limites des deux solutions quand $t$ tend vers l'infini ¦ La différence vérifie aussi des conditions initiales nulles : c'est la fonction nulle.
+
+## maths mpsi Suites et réels ¦ un
+Montrer que la limite d'une suite est unique ¦ Supposer deux limites, avec $\varepsilon$ plus petit que leur écart ¦ Montrer que la suite est monotone et bornée ¦ Calculer la limite de deux façons ¦ Prendre une suite extraite et montrer qu'elle a la même limite que la suite ¦ Avec $\varepsilon = \dfrac{|\ell-\ell'|}3$, les termes devraient être à deux endroits à la fois.
+
+## maths mpsi 2 Algèbre linéaire ¦ un
+Analyse-synthèse pour l'unicité : que doit donner l'analyse ? ¦ Une seule forme possible pour la solution ¦ La vérification que la solution convient ¦ Une majoration de la solution ¦ Un exemple de solution ¦ L'analyse donne l'unicité, la synthèse donne l'existence. On écrit les deux.
+
+## maths mpsi 2 Polynômes ¦ un
+Montrer l'unicité d'un polynôme $P$ de degré $\leqslant n$ avec $n+1$ conditions **linéaires** ¦ Montrer que les conditions nulles donnent $P = 0$ ¦ Compter les conditions et conclure tout de suite ¦ Calculer les coefficients un par un ¦ Dériver $n$ fois le polynôme ¦ L'application linéaire « conditions » va de dimension $n+1$ vers $n+1$ : injective, donc bijective. On a l'existence en même temps.
+
+## maths mpsi Arithmétique et dénombrement ¦ un
+Montrer l'unicité du quotient et du reste ¦ Encadrer $|r-r'|\lt|b|$ ¦ Décomposer $a$ et $b$ en facteurs premiers ¦ Faire une récurrence sur $a$ ¦ Dire que la division donne un seul résultat ¦ $b(q-q') = r'-r$ : un multiple de $b$ plus petit que $|b|$ en valeur absolue est nul.
+
+## maths mpsi Logique et raisonnement ¦ pt
+Montrer une propriété « pour tout $x\in E$ » ¦ Écrire « Soit $x\in E$ » ¦ Vérifier pour quelques valeurs bien choisies de $x$ ¦ Supposer la conclusion et chercher une contradiction à chaque fois ¦ Montrer d'abord que $E$ n'est pas vide ¦ $x$ est quelconque, mais fixé. Un exemple ne prouve jamais un « pour tout ».
+On **sait** qu'une propriété est vraie pour tout $x$ ¦ Choisir un $x$ utile ¦ Écrire « Soit $x$ » et ne rien choisir ¦ Chercher un contre-exemple ¦ Refaire la preuve de la propriété ¦ Un « pour tout » dans l'hypothèse est un cadeau : $x = 0$, $x = 1$, $y = x$, $y = -x$…
+On sait que « $\exists x,\ P(x)$ » ¦ Lui donner un nom et travailler avec ¦ Choisir la valeur de $x$ qui nous arrange ¦ Dire que $P(x)$ est vraie pour tout $x$ ¦ Chercher à calculer $x$ ¦ On ne choisit pas : on dit « soit $x$ tel que $P(x)$ ».
+Montrer une propriété pour tout $n\in\mathbb N$ ¦ Récurrence, ou preuve directe avec $n$ fixé ¦ Vérifier jusqu'à $n = 10$, puis dire que cela continue ¦ Passer à la limite quand $n\to+\infty$ ¦ Dériver par rapport à $n$ ¦ On essaie d'abord la preuve directe. Si le rang $n+1$ se ramène au rang $n$, on fait une récurrence.
+
+## maths mpsi 2 Logique et raisonnement ¦ pt
+Montrer une propriété pour tout $x\in\mathbb Q$, vraie pour les entiers ¦ Écrire $x = \dfrac pq$ et revenir aux entiers ¦ Faire une récurrence sur $x$ ¦ Utiliser la densité de $\mathbb Q$ dans $\mathbb R$ ¦ Dériver la propriété ¦ On passe de $\mathbb N$ à $\mathbb Z$, puis à $\mathbb Q$, puis à $\mathbb R$ par densité et continuité.
+
+## maths mpsi 2 Fonctions et dérivées ¦ pt
+Une égalité $\varphi(x,y) = 0$ vraie **pour tous** $x$ et $y$ ¦ Fixer $y$, et dériver par rapport à $x$ ¦ Prendre $x = y = 0$ et s'arrêter là ¦ Résoudre en $x$ ¦ Prendre la limite quand $x$ et $y$ tendent vers l'infini ¦ Chaque variable peut bouger seule. On peut donc dériver, choisir une valeur, ou faire tendre une seule des deux.
+
+## maths mpsi Polynômes ¦ pt
+Une égalité de polynômes vraie pour tout réel $x$ dans $]0,1[$ ¦ Elle est vraie pour les polynômes eux-mêmes ¦ Elle est vraie seulement sur $]0,1[$ ¦ Il faut la vérifier aussi en $0$ et en $1$ ¦ Il faut dériver pour l'étendre ¦ Une infinité de racines : la différence est le polynôme nul. On peut donc remplacer $X$ par un complexe ou une matrice.
+
+## maths mpsi 2 Algèbre linéaire ¦ pt
+Montrer que $P(u) = 0$ pour un endomorphisme $u$ ¦ Le vérifier sur une base, ou sur des sous-espaces supplémentaires ¦ Le vérifier sur un seul vecteur non nul ¦ Calculer sa trace ¦ Calculer le déterminant de $P(u)$ et montrer qu'il est nul ¦ Un endomorphisme nul sur une base est nul partout.
+
+## maths mpsi Espaces euclidiens ¦ pt
+On sait que $\langle x,a\rangle = \langle x,b\rangle$ pour tout $x$ ¦ Prendre $x = a-b$ ¦ Diviser par $x$ des deux côtés ¦ Prendre $x = 0$ ¦ Prendre la norme des deux membres ¦ On obtient $\|a-b\|^2 = 0$, donc $a = b$. Le bon $x$ est celui qu'on veut voir disparaître.
+
+## maths mpsi 2 Suites et réels ¦ pt
+On sait que $|a|\leqslant\varepsilon$ pour tout $\varepsilon\gt0$ ¦ Conclure $a = 0$ ¦ Conclure que $a$ est petit mais non nul ¦ Prendre $\varepsilon = 0$ ¦ Conclure que $a = \varepsilon$ ¦ Si $a\neq0$, le choix $\varepsilon = \dfrac{|a|}2$ donne une contradiction.
+
+## maths mp Réduction ¦ eg
+Montrer que $\operatorname{tr}(A)$ est la somme des valeurs propres complexes ¦ Trigonaliser $A$ sur $\mathbb C$ ¦ Diagonaliser $A$ sur $\mathbb R$ ¦ Calculer $\chi_A(1)$ ¦ Additionner les coefficients de chaque ligne ¦ Une matrice complexe est toujours trigonalisable, pas toujours diagonalisable. La trace ne change pas par similitude.
+
+## maths mp 2 Réduction ¦ eg
+Montrer $\chi_{AB} = \chi_{BA}$ ¦ Le montrer pour $A$ inversible, puis densité ¦ Dire que $AB$ et $BA$ sont toujours semblables ¦ Comparer les traces de $AB$ et de $BA$ ¦ Diagonaliser $A$ et $B$ en même temps ¦ Si $A$ est inversible, $BA = A^{-1}(AB)A$. Les coefficients de $\chi$ sont continus. En général, $AB$ et $BA$ ne sont pas semblables.
+Montrer $\det(\exp A) = \mathrm e^{\operatorname{tr}A}$ ¦ Trigonaliser sur $\mathbb C$ ¦ Développer la série de l'exponentielle dans le déterminant ¦ Montrer que $\exp A$ est diagonale ¦ Écrire $\det(\exp A) = \exp(\det A)$ ¦ $A = PTP^{-1}$ : $\exp T$ est triangulaire, avec les $\mathrm e^{\lambda_i}$ sur la diagonale.
+
+## maths mp Suites et séries de fonctions ¦ eg
+Montrer $\displaystyle\sum_{n\geqslant0}\int_If_n = \int_I\sum_{n\geqslant0}f_n$ ¦ Nommer le théorème et vérifier ses hypothèses ¦ Dire que l'intégrale est linéaire ¦ Montrer que chaque $f_n$ est intégrable, et c'est tout ¦ Calculer les deux membres séparément ¦ La linéarité vaut pour une somme **finie**. Sur un segment : convergence uniforme. Sinon : $\displaystyle\sum\int|f_n|$ converge.
+
+## maths mp Séries entières ¦ eg
+Montrer que deux suites $(a_n)$ et $(b_n)$ sont égales, avec $\sum a_nx^n = \sum b_nx^n$ ¦ Unicité du développement en série entière ¦ Prendre $x = 1$ dans l'égalité ¦ Comparer les rayons de convergence ¦ Dériver une fois et conclure ¦ L'égalité doit être vraie sur un voisinage de $0$. On identifie alors les coefficients.
+
+## maths mp 2 Séries entières ¦ eg
+Montrer une identité comme $\displaystyle\sum_{k=0}^n\binom{2k}k\binom{2n-2k}{n-k} = 4^n$ ¦ Produit de Cauchy de séries entières ¦ Récurrence sur $n$ avec la formule de Pascal ¦ Équivalent de chaque terme avec Stirling ¦ Dérivation du binôme de Newton ¦ La forme $\sum a_kb_{n-k}$ est un produit de Cauchy : $\Big(\dfrac1{\sqrt{1-4x}}\Big)^2 = \dfrac1{1-4x}$.
+
+## maths mp Intégrales généralisées et à paramètre ¦ eg
+Montrer $F(x) = $ une formule, avec $F$ une intégrale à paramètre ¦ Dériver $F$, puis fixer la constante ¦ Vérifier l'égalité pour deux valeurs de $x$ ¦ Développer l'intégrale en sommes de Riemann ¦ Comparer les limites en $+\infty$ ¦ On montre que les deux membres ont la même dérivée et une valeur ou une limite commune.
+
+## maths mp 2 Intégrales généralisées et à paramètre ¦ eg
+Montrer $\displaystyle\int_0^{+\infty}\frac{t}{\mathrm e^t-1}\,\mathrm dt = \sum_{n\geqslant1}\frac1{n^2}$ ¦ Développer $\dfrac1{\mathrm e^t-1}$ en $\sum\mathrm e^{-nt}$ ¦ Intégrer par parties deux fois ¦ Reconnaître une somme de Riemann ¦ Encadrer l'intégrale par la série ¦ Une intégrale égale à une série : on développe la fonction en série, puis on échange.
+
+## maths mp Espaces euclidiens et matrices symétriques ¦ eg
+Montrer que $u^* = u$ ou $u^* = -u$ ¦ Calculer $\langle u(x),y\rangle$ pour $x,y$ quelconques ¦ Écrire la matrice de $u$ dans une base quelconque ¦ Calculer les valeurs propres de $u$ ¦ Montrer que $u$ est diagonalisable ¦ On fait passer $u$ de l'autre côté du produit scalaire. La matrice convient aussi, mais dans une base **orthonormée**.
+
+## maths mp 2 Espaces euclidiens et matrices symétriques ¦ eg
+Montrer $\operatorname{Ker}(A^\top A) = \operatorname{Ker}A$ ¦ Multiplier $A^\top AX = 0$ par $X^\top$ ¦ Multiplier par l'inverse de $A^\top$ ¦ Comparer les déterminants ¦ Diagonaliser $A$ ¦ $X^\top A^\top AX = \|AX\|^2 = 0$. $A^\top$ n'est pas toujours inversible.
+
+## maths mp Probabilités discrètes ¦ eg
+Montrer que $X$ suit une loi connue ¦ Calculer $P(X = k)$, ou sa fonction génératrice ¦ Calculer son espérance et sa variance ¦ Montrer que $X$ est à valeurs dans $\mathbb N$ ¦ Montrer que $X$ est bornée ¦ Même espérance et même variance ne suffisent pas. La fonction génératrice caractérise la loi.
+
+## maths mp 2 Équations différentielles et calcul différentiel ¦ eg
+Montrer que $\exp(tA)$ vérifie une formule fermée, comme $\cos(t)I+\sin(t)A$ quand $A^2 = -I$ ¦ Séparer les puissances paires et impaires ¦ Diagonaliser $A$ sur $\mathbb R$ ¦ Calculer chaque coefficient de $\exp(tA)$ ¦ Écrire $\exp(tA) = \mathrm e^tA$ ¦ Ou : les deux membres vérifient $M' = AM$ et $M(0) = I$. L'unicité de Cauchy conclut.
+
+## maths mp 2 Topologie ¦ eg
+Montrer qu'une formule vraie pour les polynômes en $A$ reste vraie pour $\exp A$ ¦ Passer à la limite, par continuité ¦ Développer $\exp A$ terme à terme sans justification ¦ Montrer que $\exp A$ est inversible ¦ Faire une récurrence sur l'ordre du polynôme ¦ Et même mieux : $\exp A$ est un polynôme en $A$, car $\mathbb K[A]$ est fermé (dimension finie).
+
+## maths mp Topologie ¦ in
+Montrer $\|u(x)\|\leqslant C\|x\|$ en dimension finie ¦ Écrire $x$ dans une base, puis inégalité triangulaire ¦ Diagonaliser $u$, puis prendre la plus grande valeur propre ¦ Dériver $\|u(x)\|$ ¦ Prendre $C = \det u$ ¦ $\|u(x)\|\leqslant\sum|x_i|\|u(e_i)\|\leqslant\Big(\sum\|u(e_i)\|\Big)\|x\|_\infty$, puis équivalence des normes.
+
+## maths mp 2 Topologie ¦ in
+Montrer qu'il existe $\alpha\gt0$ avec $f(x)\geqslant\alpha\|x\|^2$, $f$ continue, homogène de degré $2$, $f\gt0$ hors de $0$ ¦ Minimum de $f$ sur la sphère unité ¦ Minimum de $f$ sur tout l'espace ¦ Développement limité de $f$ en $0$ ¦ Inégalité de Cauchy-Schwarz ¦ La sphère est compacte en dimension finie, et $f$ y atteint un minimum $\alpha\gt0$. On revient à $x$ par homogénéité.
+
+## maths mp Espaces euclidiens et matrices symétriques ¦ in
+Montrer $\lambda_{\min}\|x\|^2\leqslant\langle u(x),x\rangle\leqslant\lambda_{\max}\|x\|^2$ ¦ Base orthonormée de vecteurs propres ¦ Cauchy-Schwarz sur $\langle u(x),x\rangle$ ¦ Calcul de la norme subordonnée de $u$ ¦ Développement de $\chi_u$ ¦ $\langle u(x),x\rangle = \sum\lambda_ix_i^2$. Cauchy-Schwarz donne seulement un majorant avec $|\lambda|$.
+
+## maths mp 2 Espaces euclidiens et matrices symétriques ¦ in
+Montrer $|\operatorname{tr}(AB)|\leqslant\sqrt{\operatorname{tr}(A^\top A)}\sqrt{\operatorname{tr}(B^\top B)}$ ¦ Cauchy-Schwarz pour $\operatorname{tr}(M^\top N)$ ¦ Diagonaliser $A$ et $B$ dans la même base ¦ Développer la trace et majorer chaque coefficient ¦ Écrire $\operatorname{tr}(AB) = \operatorname{tr}A\operatorname{tr}B$ ¦ On prend $M = A^\top$ et $N = B$. $\operatorname{tr}(M^\top N)$ est le produit scalaire usuel des matrices réelles.
+
+## maths mp 3 Espaces euclidiens et matrices symétriques ¦ in
+Montrer $\det S\leqslant\Big(\dfrac{\operatorname{tr}S}n\Big)^n$ pour $S\in\mathcal S_n^+$ ¦ Arithmético-géométrique sur les valeurs propres ¦ Développement du déterminant et majoration ¦ Cauchy-Schwarz sur les colonnes de $S$ ¦ Récurrence sur la taille avec des blocs ¦ $\det S = \prod\lambda_i$ et $\operatorname{tr}S = \sum\lambda_i$, avec $\lambda_i\geqslant0$. Déterminant et trace ensemble : penser aux valeurs propres.
+
+## maths mp Intégrales généralisées et à paramètre ¦ in
+Majorer $\Big|\displaystyle\int_x^{+\infty}f\Big|$ quand $x\to+\infty$ ¦ Comparer $f$ à une fonction dont on connaît le reste ¦ Majorer $f$ par son maximum fois la longueur ¦ Dériver l'intégrale par rapport à $x$ ¦ Dire que c'est nul ¦ La longueur est infinie : on ne peut pas majorer par une constante. Riemann et exponentielles donnent des restes explicites.
+
+## maths mp 2 Intégrales généralisées et à paramètre ¦ in
+Montrer $\Gamma(x)^2\leqslant\Gamma(x-1)\Gamma(x+1)$ ¦ Cauchy-Schwarz en partageant $t^{x-1}\mathrm e^{-t}$ ¦ Intégration par parties dans $\Gamma(x)$ ¦ Relation $\Gamma(x+1) = x\Gamma(x)$ seule ¦ Développement en série de $\mathrm e^{-t}$ ¦ $t^{x-1} = t^{\frac{x-2}2}\,t^{\frac x2}$. Un carré à gauche et un produit à droite : c'est la forme de Cauchy-Schwarz.
+
+## maths mp Suites et séries de fonctions ¦ in
+Majorer $|f_n(x)|$ pour une convergence normale ¦ Chercher un majorant **sans** $x$ ¦ Chercher un majorant sans $n$ ¦ Fixer $x$ et majorer la suite obtenue ¦ Prendre la limite en $n$ ¦ Sans $n$, c'est la domination (convergence dominée). Sans $x$, c'est la convergence normale. Ne pas confondre.
+
+## maths mp 2 Suites et séries de fonctions ¦ in
+Majorer le reste d'une série de fonctions alternée ¦ Premier terme négligé, puis majoration sans $x$ ¦ Somme des valeurs absolues du reste ¦ Comparaison à une intégrale du terme alterné ¦ Règle de d'Alembert sur le reste ¦ $|R_n(x)|\leqslant|f_{n+1}(x)|$. La somme des valeurs absolues peut être infinie.
+
+## maths mp 2 Équations différentielles et calcul différentiel ¦ in
+Majorer une solution de $y' = a(t)y+b(t)$ sans la calculer ¦ Écrire $y$ sous forme intégrale, puis Grönwall ¦ Majorer $y'$ par $|a||y|$ et conclure que $y$ est bornée ¦ Prendre les valeurs absolues dans l'équation ¦ Résoudre avec $a$ constant ¦ On obtient $|y(t)|\leqslant C+\displaystyle\int|a||y|$. Le lemme de Grönwall est hors programme : on le redémontre.
+
+## maths mp 3 Équations différentielles et calcul différentiel ¦ in
+Montrer $f(x)\geqslant f(a)$ pour tout $x$, sur $\mathbb R^n$, avec $f$ convexe différentiable et $\nabla f(a) = 0$ ¦ Se ramener à une variable sur le segment $[a,x]$ ¦ Calculer la hessienne en $a$ et conclure ¦ Utiliser la compacité de $\mathbb R^n$ ¦ Faire un développement limité en $a$ ¦ $\varphi(t) = f(a+t(x-a))$ est convexe avec $\varphi'(0) = 0$. La hessienne et le développement ne donnent qu'un résultat **local**.
+
+## maths mp Probabilités discrètes ¦ in
+Montrer $P(|M_n-m|\geqslant\varepsilon)\to0$ ¦ Bienaymé-Tchebychev avec $V(M_n) = \dfrac{\sigma^2}n$ ¦ Markov avec $E(M_n) = m$ ¦ Calcul exact de la loi de $M_n$ ¦ Continuité décroissante de $P$ ¦ Markov donne une constante, qui ne tend pas vers $0$. La variance de la moyenne, elle, est divisée par $n$.
+
+## maths mp 2 Probabilités discrètes ¦ in
+Montrer $P(X\geqslant1)\leqslant E(X)$ et $P(X = 0)\leqslant\dfrac{V(X)}{E(X)^2}$, $X$ à valeurs dans $\mathbb N$ ¦ Markov, puis Bienaymé-Tchebychev avec $\varepsilon = E(X)$ ¦ Loi de Poisson dans les deux cas ¦ Calcul de la loi exacte de $X$ ¦ Fonction génératrice en $0$ ¦ C'est la méthode des deux moments : la première montre $X = 0$ souvent, la seconde montre $X\gt0$ souvent.
+
+## maths mp 2 Séries entières ¦ in
+Majorer $|a_n|$ en connaissant la fonction $f(z) = \sum a_nz^n$ ¦ Formule de Cauchy sur un cercle de rayon $r$ ¦ Dériver $n$ fois et majorer la dérivée en $0$ au hasard ¦ Prendre $z = 1$ dans la somme ¦ Dire que $a_n\to0$ ¦ $|a_n|\leqslant\dfrac{M(r)}{r^n}$, puis on choisit le meilleur $r$.
+
+## maths mp 2 Réduction ¦ in
+Montrer que toutes les valeurs propres vérifient $|\lambda|\leqslant\max_i\sum_j|a_{i,j}|$ ¦ Plus grande coordonnée d'un vecteur propre ¦ Calcul de $\chi_A$ et de ses racines ¦ Majoration du déterminant ¦ Théorème spectral et base orthonormée propre ¦ Dans $\lambda x_i = \sum a_{i,j}x_j$, on choisit $i$ avec $|x_i|$ maximal et on divise.
+
+## maths mp Topologie ¦ ex
+Montrer qu'il existe un point où $f$ est **maximale** ¦ Continuité sur un compact ¦ Annuler la dérivée ou le gradient ¦ Montrer que $f$ est majorée ¦ Montrer que $f$ est concave ¦ Un gradient nul ne garantit rien. Une fonction majorée n'atteint pas toujours son sup : $\operatorname{Arctan}$.
+
+## maths mp 2 Topologie ¦ ex
+Montrer que $d(A,B) = \inf\|a-b\|$ est atteint, $A$ compact et $B$ fermé, dimension finie ¦ Suites minimisantes, puis extraction ¦ Projection orthogonale de $A$ sur $B$ ¦ Montrer que $A\cap B$ n'est pas vide ¦ Montrer que $B$ est compact ¦ $\|a_n-b_n\|\to d$ : $(a_n)$ est dans un compact, et $(b_n)$ est bornée, donc on peut extraire.
+Montrer que $f(x) = x$ a une solution, avec $f$ contractante sur un fermé (dimension finie) ¦ Étudier $x_{n+1} = f(x_n)$ avec une série ¦ Appliquer les valeurs intermédiaires ¦ Minimiser $f$ sur le fermé ¦ Résoudre l'équation par le pivot de Gauss ¦ $\|x_{n+1}-x_n\|\leqslant k^n\|x_1-x_0\|$ : la série des écarts converge absolument, donc la suite aussi.
+
+## maths mp Réduction ¦ ex
+Montrer que $u$ a une valeur propre ¦ Se placer sur $\mathbb C$ : $\chi_u$ a une racine ¦ Dire que tout endomorphisme réel a une valeur propre ¦ Calculer le rang de $u$ ¦ Montrer que $u$ est inversible ¦ Sur $\mathbb R$, c'est vrai en dimension **impaire**, ou si $u$ est autoadjoint. Sinon, penser à une rotation.
+
+## maths mp 2 Réduction ¦ ex
+Montrer que $u$ réel a une droite **ou** un plan stable ¦ Vecteur propre complexe : partie réelle et partie imaginaire ¦ Théorème spectral ¦ Trigonalisation sur $\mathbb R$ ¦ Théorème des valeurs intermédiaires appliqué au polynôme $\chi_u$ ¦ Si $AZ = \lambda Z$ avec $Z = X+iY$, alors $\operatorname{Vect}(X,Y)$ est stable. Ou : un facteur irréductible de degré $\leqslant2$ de $\pi_u$.
+
+## maths mp 3 Réduction ¦ ex
+Montrer qu'il existe un vecteur propre **commun** à $u$ et $v$, qui commutent (sur $\mathbb C$) ¦ Restreindre $v$ à un sous-espace propre de $u$ ¦ Additionner un vecteur propre de $u$ et un de $v$ ¦ Diagonaliser $u+v$ ¦ Montrer que $u$ et $v$ ont le même spectre ¦ Le sous-espace propre est stable par $v$. La restriction de $v$ a une valeur propre, car on est sur $\mathbb C$.
+
+## maths mp Algèbre générale ¦ ex
+Montrer qu'il existe un élément d'ordre $d$ dans un groupe cyclique d'ordre $n$, $d\mid n$ ¦ Prendre $a^{n/d}$, avec $a$ un générateur ¦ Compter les éléments du groupe ¦ Prendre $a^d$ ¦ Utiliser le théorème chinois ¦ L'ordre de $a^k$ est $\dfrac n{n\wedge k}$. $a^d$ est d'ordre $\dfrac nd$.
+
+## maths mp 2 Séries entières ¦ ex
+Montrer qu'il existe une solution d'une équation différentielle développable en série entière ¦ Trouver les $a_n$, puis calculer le rayon **avant** de conclure ¦ Trouver les $a_n$ et conclure tout de suite ¦ Appliquer Cauchy-Lipschitz ¦ Écrire l'équation caractéristique, puis développer les exponentielles ¦ Si $R = 0$, il n'y a pas de solution. L'analyse donne les coefficients, la synthèse demande $R\gt0$.
+
+## maths mp 2 Probabilités discrètes ¦ ex
+Montrer l'existence d'une suite infinie de variables indépendantes de loi donnée ¦ Citer le théorème du cours, admis ¦ Construire $\Omega$ élément par élément ¦ Dire que c'est évident ¦ Prendre un univers fini ¦ Ce résultat est admis dans le programme : on peut l'utiliser. L'univers ne peut pas être fini.
+
+## maths mp Équations différentielles et calcul différentiel ¦ ex
+Montrer qu'une équation différentielle linéaire a une solution avec des conditions données ¦ Cauchy-Lipschitz linéaire ¦ Calcul explicite dans tous les cas ¦ Valeurs intermédiaires ¦ Développement limité ¦ Il faut des coefficients continus sur l'intervalle et une équation résolue en $y''$ (ou $X'$).
+
+## maths mp 3 Équations différentielles et calcul différentiel ¦ ex
+Montrer qu'il existe une solution **bornée**, ou périodique ¦ Écrire la solution générale et choisir la constante ¦ Montrer que toutes les solutions sont bornées ¦ Appliquer Cauchy-Lipschitz et conclure ¦ Dériver l'équation ¦ Pour une solution $T$-périodique d'une équation à coefficients périodiques : $y(T) = y(0)$ suffit, par unicité de Cauchy.
+
+## maths mp 2 Topologie ¦ un
+Montrer l'unicité du point fixe de $f$ avec $\|f(x)-f(y)\|\lt\|x-y\|$ pour $x\neq y$ ¦ Prendre deux points fixes différents ¦ Montrer que $f$ est continue ¦ Montrer que $f$ est bijective ¦ Itérer $f$ depuis deux points ¦ $\|x-y\| = \|f(x)-f(y)\|\lt\|x-y\|$ : contradiction en une ligne.
+
+## maths mp 2 Espaces euclidiens et matrices symétriques ¦ un
+Montrer l'unicité de la racine carrée $R\in\mathcal S_n^+$ de $S$ ¦ Comparer les sous-espaces propres de $R$ et de $S$ ¦ Soustraire deux racines et factoriser $R^2-R'^2$ ¦ Calculer les coefficients de $R$ ¦ Comparer les déterminants ¦ $\operatorname{Ker}(R-\mu I)\subset\operatorname{Ker}(S-\mu^2I)$, avec égalité par dimension. $R^2-R'^2$ ne se factorise pas si $R$ et $R'$ ne commutent pas.
+
+## maths mp 2 Équations différentielles et calcul différentiel ¦ un
+Montrer que deux solutions d'une équation linéaire sont égales ¦ Une même condition initiale suffit ¦ Comparer leurs limites en $+\infty$ ¦ Comparer leurs zéros ¦ Vérifier l'égalité en beaucoup de points ¦ Cauchy-Lipschitz : à l'ordre $2$, il faut la même valeur **et** la même dérivée en un point.
+
+## maths mp Espaces euclidiens et matrices symétriques ¦ un
+Montrer l'unicité du projeté orthogonal, ou d'un minimum de distance ¦ Pythagore sur la différence ¦ Dériver la distance ¦ Montrer que le sous-espace est compact ¦ Prendre une base quelconque ¦ $\|x-y\|^2 = \|x-p\|^2+\|p-y\|^2$ : le minimum est atteint seulement en $y = p$.
+
+## maths mp 3 Équations différentielles et calcul différentiel ¦ un
+Montrer l'unicité d'un minimum de $f$ ¦ Stricte convexité, ou deux minimums et leur milieu ¦ Annuler le gradient et trouver un seul point critique ¦ Compacité du domaine ¦ Hessienne au point trouvé ¦ Si $a\neq b$ sont deux minimums, $f\Big(\dfrac{a+b}2\Big)\lt\min f$ : impossible.
+
+## maths mpsi Logique et raisonnement ¦ eq
+Montrer $A\iff B$ ¦ Séparer en deux implications ¦ Montrer $A\Rightarrow B$ et dire « de même pour l'autre sens » ¦ Montrer que $A$ et $B$ sont vraies sur un exemple ¦ Montrer non $A\Rightarrow$ non $B$ et $B\Rightarrow A$ ¦ Un sens est souvent facile : on commence par lui. La dernière réponse montre deux fois **le même** sens.
+Montrer que $A$, $B$, $C$ et $D$ sont équivalentes ¦ Une chaîne $A\Rightarrow B\Rightarrow C\Rightarrow D\Rightarrow A$ ¦ Les douze implications une par une ¦ $A\Rightarrow B$, $A\Rightarrow C$ et $A\Rightarrow D$ ¦ $A\Rightarrow D$ et $D\Rightarrow A$ seulement ¦ Quatre implications suffisent si on ferme la boucle. On choisit l'ordre le plus facile.
+
+## maths mpsi 2 Logique et raisonnement ¦ eq
+Une hypothèse de la forme « non $A$ » est vague et ne donne rien ¦ Passer à la contraposée ¦ Raisonner par récurrence ¦ Ajouter l'hypothèse $A$ ¦ Chercher un exemple où $A$ est vraie ¦ On remplace une hypothèse négative par une hypothèse positive, plus facile à utiliser.
+
+## maths mpsi Algèbre linéaire ¦ eq
+Montrer « $u$ injectif $\iff\operatorname{Ker}u = \{0\}$ » ¦ $u(x) = u(y)\iff u(x-y) = 0$ ¦ Compter les dimensions ¦ Montrer que $u$ est surjectif ¦ Prendre la matrice de $u$ ¦ La linéarité transforme une égalité en noyau. Les dimensions ne sont pas supposées finies.
+
+## maths mpsi 2 Algèbre linéaire ¦ eq
+Montrer « $\operatorname{Im}u = \operatorname{Im}u^2\iff E = \operatorname{Ker}u+\operatorname{Im}u$ » ¦ Écrire $u(x) = u^2(y)$ et étudier $x-u(y)$ ¦ Utiliser le théorème du rang dans tous les cas ¦ Montrer que $u$ est un projecteur ¦ Montrer que $\operatorname{Ker}u = \operatorname{Im}u$ ¦ $x-u(y)\in\operatorname{Ker}u$, donc $x = (x-u(y))+u(y)$. La preuve marche sans dimension finie.
+
+## maths mpsi 2 Espaces euclidiens ¦ eq
+Montrer « $x\perp y\iff\forall t\in\mathbb R,\ \|x+ty\|\geqslant\|x\|$ » ¦ Élever au carré : trinôme en $t$ ¦ Prendre seulement $t = 1$ ¦ Appliquer Cauchy-Schwarz ¦ Dériver $\|x\|$ par rapport à $x$ ¦ $2t\langle x,y\rangle+t^2\|y\|^2\geqslant0$ pour tout $t$. On regarde $t$ proche de $0$, des deux côtés.
+
+## maths mpsi Séries ¦ eq
+On veut montrer que $\sum u_n$ et $\sum v_n$ ont la même nature, $u_n,v_n\geqslant0$ ¦ Montrer $u_n\sim v_n$, ou encadrer l'une par l'autre ¦ Montrer que $u_n-v_n\to0$ quand $n$ tend vers $+\infty$ ¦ Montrer que $u_n$ et $v_n$ tendent vers $0$ ¦ Montrer que $u_n\leqslant v_n$ ¦ $u_n\leqslant v_n$ ne donne qu'un sens. $u_n-v_n\to0$ ne donne rien : $\dfrac1n$ et $\dfrac1{n^2}$.
+
+## maths mpsi Fonctions et dérivées ¦ eq
+Montrer « $f$ croissante $\iff f'\geqslant0$ » ¦ Taux d'accroissement, puis accroissements finis ¦ Accroissements finis dans les deux sens ¦ Développement limité dans les deux sens ¦ Intégration de $f'$ sans hypothèse ¦ Un sens passe à la limite dans une inégalité, l'autre utilise les accroissements finis sur un intervalle.
+
+## maths mpsi Matrices et déterminants ¦ eq
+Montrer « $A$ inversible $\iff$ … » ¦ Choisir le critère le plus proche de l'énoncé ¦ Toujours calculer le déterminant ¦ Toujours chercher l'inverse avec la formule de la comatrice ¦ Toujours faire le pivot de Gauss ¦ Noyau nul, rang $n$, déterminant non nul, inverse à gauche : on prend celui qui parle la même langue que l'énoncé.
+
+## maths mp Réduction ¦ eq
+Montrer « $\lambda$ valeur propre $\iff$ … » ¦ $u-\lambda\,\mathrm{id}$ non injectif ¦ $u-\lambda\,\mathrm{id}$ nul ¦ $\det u = \lambda$ ¦ $u-\lambda\,\mathrm{id}$ nul sur une base de $E$ ¦ Toutes les traductions partent de là : noyau, rang, déterminant.
+
+## maths mp 2 Réduction ¦ eq
+Montrer « $u$ diagonalisable $\iff u^2$ diagonalisable » (sur $\mathbb C$, $u$ bijectif) ¦ Polynôme annulateur $P(X^2)$ à racines simples ¦ Racine carrée de chaque coefficient ¦ Base commune à $u$ et $u^2$ obtenue sans rien prouver ¦ Comparaison des traces ¦ Si $P = \prod(X-\mu_i)$ annule $u^2$ avec $\mu_i\neq0$, alors $P(X^2)$ est scindé à racines simples. Si $u$ n'est pas bijectif, c'est faux.
+
+## maths mp Topologie ¦ eq
+Montrer « $F$ fermé $\iff$ … » avec des suites ¦ Une suite de $F$ qui converge, limite dans $F$ ¦ Une suite de $F$ quelconque, extraction ¦ Une suite de $F$ bornée ¦ Une suite hors de $F$ ¦ L'extraction dans une suite quelconque caractérise la **compacité**.
+
+## maths mp Espaces euclidiens et matrices symétriques ¦ eq
+Montrer « $S\in\mathcal S_n^+\iff\operatorname{Sp}S\subset\mathbb R_+$ » ¦ Vecteur propre, puis base orthonormée propre ¦ Signe de tous les coefficients de $S$ et de son déterminant ¦ Signe des coefficients de $S$ ¦ Signe du déterminant et de la trace ¦ Un sens : on prend un vecteur propre. L'autre : $X^\top SX = \sum\lambda_iy_i^2$.
+
+## maths mp 2 Topologie ¦ eq
+Montrer « $\varphi$ continue $\iff\operatorname{Ker}\varphi$ fermé », $\varphi$ forme linéaire ¦ Contraposée : suite $x_n$ avec $\varphi(x_n) = 1$ et $x_n\to0$ ¦ Compacité de la boule unité ¦ Théorème du rang, puis équivalence des normes sur l'espace $E$ ¦ Matrice de $\varphi$ dans une base ¦ Si $\varphi$ n'est pas continue, on fabrique cette suite. Alors $x_0-x_n$ est dans le noyau, et sa limite $x_0$ n'y est pas.
+
+## maths mp Probabilités discrètes ¦ eq
+Montrer « $X$ et $Y$ indépendantes $\iff$ … » ¦ $P(X = x,Y = y) = P(X = x)P(Y = y)$ pour tous $x,y$ ¦ $\operatorname{Cov}(X,Y) = 0$ ¦ $E(XY) = E(X)E(Y)$ ¦ $E(XY) = E(X)E(Y)$ et $V(X+Y) = V(X)+V(Y)$ ¦ Les trois autres sont des conséquences, pas des équivalences.
+
+## maths mpsi Logique et raisonnement ¦ en
+Montrer $A = B$ avec des ensembles ¦ Double inclusion ¦ Montrer que $A$ et $B$ ont le même nombre d'éléments ¦ Trouver un élément commun ¦ Montrer $A\cap B\neq\varnothing$ ¦ On prend $x\in A$, on montre $x\in B$, puis l'inverse.
+
+## maths mpsi Algèbre linéaire ¦ en
+Montrer $F = G$ avec des sous-espaces de dimension finie ¦ Une inclusion et la même dimension ¦ La même dimension seulement ¦ Une base de $F$ égale à une base de $G$ ¦ Un vecteur non nul commun ¦ Une seule inclusion à montrer : c'est un gain de temps énorme. Deux droites différentes ont la même dimension.
+Montrer $\operatorname{Ker}u = \operatorname{Ker}u^2$ ¦ Montrer $\operatorname{Ker}u^2\subset\operatorname{Ker}u$ ¦ Montrer $\operatorname{Ker}u\subset\operatorname{Ker}u^2$ ¦ Montrer $\operatorname{Im}u = \operatorname{Im}u^2$ d'abord, sans dimension finie ¦ Montrer que $u$ est injectif ¦ L'autre inclusion est toujours vraie. On fait porter l'effort sur la seule inclusion qui utilise l'hypothèse.
+
+## maths mpsi 2 Algèbre linéaire ¦ en
+Montrer $\operatorname{Im}u = \operatorname{Ker}v$ ¦ $v\circ u = 0$, puis les dimensions ¦ $u\circ v = 0$, puis les dimensions ¦ $\operatorname{rg}u = \operatorname{rg}v$ ¦ $u+v$ bijectif ¦ $v\circ u = 0$ donne $\operatorname{Im}u\subset\operatorname{Ker}v$. L'égalité vient de $\operatorname{rg}u+\operatorname{rg}v = n$.
+
+## maths mpsi Espaces euclidiens ¦ en
+Montrer $F = G^\perp$ en dimension finie ¦ $F\subset G^\perp$ et les dimensions ¦ $F\cap G = \{0\}$ seulement ¦ $F+G = E$ seulement ¦ $F$ et $G$ ont des bases orthonormées ¦ $\dim G^\perp = n-\dim G$. Un supplémentaire n'est pas toujours l'orthogonal.
+
+## maths mpsi 2 Suites et réels ¦ en
+Montrer que l'ensemble des limites d'extraites est $[a,b]$ ¦ Montrer que tout $x\in\,]a,b[$ est approché une infinité de fois ¦ Montrer que $a$ et $b$ sont des limites, et conclure ¦ Montrer que la suite est à valeurs dans $[a,b]$ ¦ Montrer que la suite est monotone ¦ Avoir $a$ et $b$ ne suffit pas : $(-1)^n$ a seulement $-1$ et $1$.
+
+## maths mpsi Fonctions et dérivées ¦ en
+Trouver $f(I)$ pour $f$ continue sur un intervalle $I$ ¦ Tableau de variations, puis limites aux bords ¦ Calcul de $f$ aux deux bords seulement ¦ Résolution de $f'(x) = 0$ seulement ¦ Calcul de quelques valeurs, puis dessin de la courbe ¦ $f(I)$ est un intervalle : il suffit de trouver ses bornes, et de voir si elles sont atteintes.
+
+## maths mpsi Arithmétique et dénombrement ¦ en
+Montrer $a\mathbb Z+b\mathbb Z = d\mathbb Z$ ¦ C'est un sous-groupe de $\mathbb Z$, puis identifier $d$ ¦ Calculer tous ses éléments ¦ Montrer que $d = ab$ ¦ Montrer que $a$ et $b$ sont premiers entre eux ¦ Les sous-groupes de $\mathbb Z$ sont les $d\mathbb Z$. Ici $d = a\wedge b$.
+
+## maths mp Réduction ¦ en
+Montrer que deux sous-espaces propres sont égaux pour $u$ et $v$ qui commutent, $u$ à valeurs propres simples ¦ Les droites propres de $u$ sont stables par $v$ ¦ $u$ et $v$ ont le même spectre ¦ $u = v$ ¦ $u$ et $v$ ont le même spectre et le même déterminant ¦ Une droite stable par $v$ est engendrée par un vecteur propre de $v$. Donc $v$ est diagonalisable dans la même base.
+
+## maths mp Topologie ¦ en
+Montrer $\overline A = B$ ¦ $B$ fermé contenant $A$, et tout point de $B$ approché par $A$ ¦ $A\subset B$ et $B$ fermé seulement ¦ $A$ contenu dans $B$, et tout point de $A$ limite d'une suite de $B$ ¦ Tout point de $A$ est dans $B$ ¦ La première partie donne $\overline A\subset B$, la seconde $B\subset\overline A$.
+
+## maths mp Algèbre générale ¦ en
+Montrer que $H = G$ avec $H$ sous-groupe de $G$ fini ¦ Comparer les cardinaux avec Lagrange ¦ Trouver un élément commun non neutre ¦ Montrer que $H$ est commutatif ¦ Montrer que $H$ est cyclique ¦ Si $|H|\gt\dfrac{|G|}2$, alors $H = G$, car $|H|$ divise $|G|$.
+
+## maths mp 3 Réduction ¦ en
+Trouver le commutant de $A$, $A$ ayant $n$ valeurs propres distinctes ¦ Matrices diagonales dans la base propre : $\mathbb K[A]$ ¦ Matrices de même spectre que $A$ ¦ Toutes les matrices inversibles qui laissent $\chi_A$ inchangé ¦ Matrices $\lambda I_n$ seulement ¦ Les deux espaces sont de dimension $n$, et $\mathbb K[A]$ est inclus dans le commutant : ils sont égaux.
+
+## maths mpsi Logique et raisonnement ¦ im
+Montrer qu'un objet **n'existe pas** ¦ Supposer qu'il existe et chercher une contradiction ¦ Essayer beaucoup d'exemples et constater qu'aucun ne marche ¦ Montrer qu'il est unique ¦ Faire une récurrence ¦ L'existence supposée donne un objet concret, sur lequel on peut calculer.
+
+## maths mpsi Matrices et déterminants ¦ im
+Montrer que $AB-BA = I_n$ est impossible ¦ Prendre la trace ¦ Prendre le déterminant ¦ Prendre le rang ¦ Supposer $A$ inversible ¦ $\operatorname{tr}(AB-BA) = 0\neq n$. Le déterminant d'une différence ne se calcule pas.
+
+## maths mpsi 2 Matrices et déterminants ¦ im
+Montrer que $A^2 = -I_n$ est impossible avec $A$ réelle et $n$ impair ¦ Prendre le déterminant ¦ Prendre la trace ¦ Prendre la transposée ¦ Prendre $A = iI_n$ ¦ $\det(A)^2 = (-1)^n = -1$ : impossible dans $\mathbb R$. La trace de $A^2$ ne donne rien.
+
+## maths mpsi Arithmétique et dénombrement ¦ im
+Montrer que $\sqrt[3]2$ est irrationnel ¦ Écrire $\dfrac pq$ irréductible et regarder la parité ¦ Calculer cent décimales et constater qu'il n'y a pas de période ¦ Montrer que $\sqrt[3]2$ n'est pas entier ¦ Dériver $x^3-2$ ¦ $p^3 = 2q^3$ : $p$ pair, puis $q$ pair. Ou : les racines rationnelles possibles de $X^3-2$ sont $\pm1$, $\pm2$.
+
+## maths mpsi 2 Arithmétique et dénombrement ¦ im
+Montrer que $x^2+y^2 = 3z^2$ n'a que la solution nulle en entiers ¦ Modulo $3$, puis descente infinie ¦ Modulo $2$ seulement ¦ Discriminant de l'équation en $x$ ¦ Recherche sur ordinateur jusqu'à $1000$ ¦ $3$ divise $x$ et $y$, puis $z$. On divise tout par $3$ et on recommence : impossible sans fin.
+
+## maths mpsi 2 Fonctions et dérivées ¦ im
+Montrer qu'aucune fonction continue $f : \mathbb R\to\mathbb R$ ne prend chaque valeur exactement deux fois ¦ Valeurs intermédiaires près d'un extremum ¦ Limites en $\pm\infty$ seulement ¦ Rolle, car $f$ prend deux fois la même valeur ¦ Étude de la dérivée ¦ $f$ n'est pas supposée dérivable. Entre deux points de même valeur, il y a un extremum, et on trouve un troisième antécédent.
+Montrer que $\sin$ n'est pas un polynôme, ni une fraction rationnelle ¦ Compter ses zéros ¦ Calculer sa dérivée ¦ Comparer les valeurs en $0$ ¦ Développer $\sin$ en $0$ ¦ Une infinité de zéros, sans être nulle. On peut aussi utiliser qu'elle est bornée et non constante. Pour $\exp$ : la croissance en $+\infty$.
+
+## maths mpsi Polynômes ¦ im
+Montrer qu'aucun polynôme non constant ne vérifie $P(X+1) = P(X)$ ¦ Une racine en donne une infinité ¦ Développer et comparer les constantes ¦ Dériver et prendre $X = 0$ ¦ Calculer $P(0)$ et $P(1)$ ¦ $P-P(0)$ s'annule en tous les entiers. Le degré donne aussi la réponse : $P(X+1)-P(X)$ est de degré $n-1$.
+
+## maths mp 2 Topologie ¦ im
+Montrer que $\mathbb R$ et $\mathbb R^2$ ne sont pas homéomorphes ¦ Enlever un point et regarder la connexité ¦ Comparer les dimensions ¦ Comparer les cardinaux ¦ Montrer que $\mathbb R^2$ n'est pas compact ¦ $\mathbb R$ privé d'un point n'est plus connexe par arcs, $\mathbb R^2$ si. La dimension parle d'applications **linéaires**, et les deux ensembles ont le même cardinal.
+
+## maths mp 2 Réduction ¦ im
+Montrer qu'une matrice n'est **pas** diagonalisable ¦ Supposer qu'elle l'est et utiliser le spectre ¦ Montrer que $\det A = 0$, donc que $0$ est valeur propre ¦ Montrer que $\operatorname{tr}A = 0$ ¦ Montrer qu'elle n'est pas symétrique ¦ Avec une seule valeur propre $\lambda$, elle serait égale à $\lambda I$. Sinon, on compte la dimension d'un sous-espace propre.
+
+## maths mp 2 Algèbre générale ¦ im
+Montrer que deux groupes ne sont **pas** isomorphes ¦ Trouver une propriété conservée qui les distingue ¦ Montrer qu'une application donnée n'est pas un morphisme ¦ Montrer que leurs éléments sont différents ¦ Montrer que l'un est inclus dans l'autre ¦ Cardinal, commutativité, ordre des éléments, nombre de solutions de $x^2 = e$. Une seule application qui échoue ne prouve rien.
+
+## maths mp Suites et séries de fonctions ¦ im
+Montrer que la convergence n'est **pas** uniforme ¦ Une suite $x_n$ avec $f_n(x_n)-f(x_n)\not\to0$ ¦ Un $x$ fixé où $f_n(x)$ converge lentement ¦ Le calcul de $f_n'$ ¦ Une majoration de $|f_n-f|$ ¦ Ou bien une propriété perdue à la limite : continuité, bornitude. Un $x$ fixé ne dit rien sur l'uniformité.
+
+## maths mp Topologie ¦ im
+Montrer qu'un ensemble n'est **pas** compact ¦ Une suite sans extraite convergente dans l'ensemble ¦ Une suite de l'ensemble qui converge vers un point de l'ensemble ¦ Une fonction continue sur l'ensemble ¦ Un sous-ensemble non fermé ¦ En dimension finie : non fermé **ou** non borné. En dimension infinie, chercher des points tous à distance $\geqslant1$.
+
+## maths mpsi Suites et réels ¦ li
+Trouver la limite d'une suite avec une partie bornée qui oscille ¦ Encadrer ¦ Dire que la limite n'existe pas ¦ Prendre un équivalent de la partie qui oscille ¦ Prendre deux suites extraites ¦ $\dfrac{\sin n}n$ : $|\sin n|\leqslant1$. Les gendarmes n'ont pas besoin de la limite de $\sin n$, qui n'existe pas.
+Trouver la limite d'un quotient de sommes de puissances, de logs, d'exponentielles ¦ Factoriser le terme dominant ¦ Dériver le numérateur et le dénominateur en $n$ ¦ Mettre au même dénominateur ¦ Encadrer chaque terme ¦ $\ln n\ll n^\alpha\ll a^n\ll n!$. On garde le terme qui gagne, en haut et en bas.
+
+## maths mpsi 2 Suites et réels ¦ li
+Trouver un équivalent de $u_n$ avec $u_{n+1}-u_n\to\ell\neq0$ ¦ Cesàro : $u_n\sim n\ell$ ¦ Télescopage : $u_n\to u_0+\ell$ ¦ $u_n\sim\ell$ ¦ $u_n\sim\ell^n$ ¦ $\dfrac{u_n-u_0}n$ est la moyenne des différences. On cherche une transformation de $u_n$ dont les écarts ont une limite.
+
+## maths mpsi 3 Suites et réels ¦ li
+Trouver un équivalent de $u_n\to0$ avec $u_{n+1} = u_n-cu_n^{p}+o(u_n^{p})$ ¦ Étudier $u_{n+1}^{1-p}-u_n^{1-p}$ ¦ Étudier $\dfrac{u_{n+1}}{u_n}$ et conclure à une suite géométrique ¦ Prendre $u_n\sim cn$ ¦ Passer au logarithme ¦ Cette différence tend vers $c(p-1)$, puis Cesàro. Le quotient tend vers $1$ : la suite n'est pas géométrique.
+
+## maths mpsi Développements limités et équivalents ¦ li
+Trouver $\displaystyle\lim_{x\to0}\frac{\mathrm e^x-\cos x-x}{x^2}$ ¦ Développements limités à l'ordre $2$ ¦ Équivalents additionnés : $x-x = 0$ ¦ Développements limités à l'ordre $1$ ¦ Croissances comparées ¦ Le dénominateur donne l'ordre. On trouve $\dfrac{x^2}2+\dfrac{x^2}2 = x^2$ : la limite est $1$.
+
+## maths mpsi 2 Développements limités et équivalents ¦ li
+Trouver la limite de $\Big(\dfrac{a^{1/n}+b^{1/n}}2\Big)^n$ ¦ Exponentielle, puis développement du $\ln$ ¦ Dire que la base tend vers $1$, donc la limite est $1$ ¦ Binôme de Newton ¦ Encadrement par $a$ et $b$ ¦ $a^{1/n} = 1+\dfrac{\ln a}n+o\Big(\dfrac1n\Big)$. On trouve $\sqrt{ab}$.
+Trouver un équivalent d'une différence $f(x)-g(x)$ où $f\sim g$ ¦ Développer plus loin que l'équivalent ¦ Répondre $0$ ¦ Répondre $f(x)$ ¦ Prendre l'équivalent du quotient et retirer $1$ ¦ $\sin x-\tan x$ : les deux valent $x$ au premier ordre. L'ordre $3$ donne $-\dfrac{x^3}2$.
+
+## maths mpsi Séries ¦ li
+Trouver un équivalent d'une somme partielle $\displaystyle\sum_{k=1}^n\frac1{\sqrt k}$ ¦ Comparer à une intégrale ¦ Prendre le dernier terme fois $n$ ¦ Prendre le premier terme ¦ Télescoper ¦ $2\sqrt n$. Le dernier terme fois $n$ donne $\sqrt n$ : le bon ordre, mais la mauvaise constante.
+
+## maths mpsi 2 Intégrales ¦ li
+Trouver la limite de $\displaystyle\int_x^{2x}\frac{\mathrm e^t}t\,\mathrm dt$ quand $x\to0^+$ ¦ Encadrer $\mathrm e^t$ entre $\mathrm e^x$ et $\mathrm e^{2x}$ ¦ Dire que l'intervalle devient vide, donc $0$ ¦ Intégrer par parties ¦ Calculer une primitive ¦ $\displaystyle\int_x^{2x}\frac{\mathrm dt}t = \ln2$. La limite est $\ln2$ : l'intervalle rétrécit, mais $\dfrac1t$ explose.
+
+## maths mp Intégrales généralisées et à paramètre ¦ li
+Trouver $\displaystyle\lim_n\int_0^{+\infty}f_n$ ¦ Convergence dominée ¦ Calculer chaque intégrale ¦ Dériver par rapport à $n$ ¦ Encadrer $f_n$ par ses bornes ¦ Deux choses à écrire : la limite simple, et la fonction $\varphi$ intégrable sans $n$.
+
+## maths mp 2 Intégrales généralisées et à paramètre ¦ li
+Trouver un équivalent de $\displaystyle\int_0^{+\infty}\frac{\mathrm e^{-xt}}{1+t}\,\mathrm dt$ en $+\infty$ ¦ Poser $u = xt$ ¦ Remplacer $\mathrm e^{-xt}$ par $1$ ¦ Développer $\dfrac1{1+t}$ en série entière sur $[0,+\infty[$ ¦ Dériver par rapport à $x$ ¦ $\dfrac1x\displaystyle\int_0^{+\infty}\frac{\mathrm e^{-u}}{1+u/x}\,\mathrm du\sim\frac1x$. La série de $\dfrac1{1+t}$ ne vaut que pour $|t|\lt1$.
+
+## maths mp 2 Suites et séries de fonctions ¦ li
+Trouver un équivalent de $S(x) = \displaystyle\sum_{n\geqslant1}\frac1{n(1+nx)}$ quand $x\to0^+$ ¦ Comparer à une intégrale ¦ Prendre $x = 0$ dans chaque terme ¦ Convergence normale sur $[0,1]$ ¦ Garder seulement le premier terme ¦ Pour $x = 0$, la série diverge : la limite est $+\infty$. L'intégrale donne $S(x)\sim-\ln x$.
+
+## maths mp 2 Séries entières ¦ li
+Trouver la limite de $\sum a_nx^n$ quand $x\to1^-$, avec $\sum a_n$ convergente ¦ Théorème d'Abel radial ¦ Convergence normale sur $[0,1]$ dans tous les cas ¦ Double limite sans vérification ¦ Équivalent de $a_n$ ¦ La convergence normale demande $\sum|a_n|$ convergente. Abel radial demande seulement la convergence.
+
+## maths mp Réduction ¦ li
+Trouver la limite de $A^k$ quand $k\to+\infty$ ¦ Réduire $A$ et regarder les $|\lambda|$ ¦ Regarder si les coefficients sont $\lt1$ ¦ Calculer $\det(A^k)$ ¦ Calculer $\operatorname{tr}(A^k)$ ¦ $A^k\to0$ si et seulement si toutes les valeurs propres complexes sont de module $\lt1$.
+
+## maths mp 2 Équations différentielles et calcul différentiel ¦ li
+Trouver le comportement en $+\infty$ d'une solution de $y'+a(t)y = b(t)$ ¦ Écrire $y$ avec une intégrale, puis comparer ¦ Dire que $y' \to0$, donc $y\sim\dfrac ba$ ¦ Résoudre l'équation homogène seulement ¦ Développer $y$ en série entière ¦ On compare dans l'intégrale. $y'\to0$ n'est pas connu d'avance.
+
+## maths mp 2 Probabilités discrètes ¦ li
+Trouver la limite de $P(X_n = k)$ quand $n\to+\infty$, à $k$ fixé ¦ Stirling, ou équivalent à $k$ fixé ¦ Loi faible des grands nombres ¦ Bienaymé-Tchebychev ¦ Continuité croissante ¦ Pour une binomiale avec $np\to\lambda$ : loi de Poisson. Les lois limites se calculent terme par terme.
+
+## maths mpsi Fonctions et dérivées ¦ na
+Montrer que $f$ est **dérivable** en un point de raccord ¦ Taux d'accroissement, ou limite de $f'$ ¦ Continuité en ce point ¦ Limite de $f$ seulement ¦ Dérivée calculée à gauche seulement ¦ La limite de la dérivée demande la continuité en ce point. Si $f'$ n'a pas de limite, on revient au taux d'accroissement.
+
+## maths mpsi 2 Fonctions et dérivées ¦ na
+Montrer que $f$ est de classe $\mathcal C^\infty$ sur $\mathbb R$, avec une formule qui pose problème en $0$ ¦ L'écrire comme une série entière ou une intégrale ¦ Dériver une fois et conclure ¦ Dire que $f$ est continue en $0$ ¦ Montrer que $f$ est continue et dérivable une fois en $0$ ¦ $\dfrac{\sin x}x$ est la somme d'une série entière (Spé), ou $\displaystyle\int_0^1\cos(tx)\,\mathrm dt$.
+
+## maths mpsi Algèbre linéaire ¦ na
+Montrer qu'une famille est une **base** ¦ Libre, et le bon nombre de vecteurs ¦ Libre et génératrice, dans tous les cas ¦ Le bon nombre de vecteurs seulement ¦ Des vecteurs deux à deux non colinéaires ¦ En dimension connue, une seule des deux propriétés suffit avec le cardinal. Deux à deux non colinéaires ne suffit pas à partir de $3$ vecteurs.
+Montrer que $p$ est un **projecteur** ¦ Linéaire et $p\circ p = p$ ¦ $\operatorname{Ker}p\cap\operatorname{Im}p = \{0\}$ ¦ $\operatorname{tr}p = \operatorname{rg}p$ ¦ $p$ est de rang $1$ ¦ Les deux suivantes sont vraies pour un projecteur, mais ne suffisent pas.
+
+## maths mpsi Suites et réels ¦ na
+Montrer que deux suites sont **adjacentes** ¦ Monotonies contraires et différence de limite $0$ ¦ Même limite calculée ¦ Encadrement mutuel seulement ¦ Monotonies contraires seulement, et bornées toutes les deux ¦ On n'a pas besoin de connaître la limite. C'est tout l'intérêt.
+
+## maths mpsi Arithmétique et dénombrement ¦ na
+Montrer que $n$ est **premier**, ou ne l'est pas ¦ Tester les diviseurs premiers $\leqslant\sqrt n$, ou factoriser ¦ Tester tous les entiers jusqu'à $n$ ¦ Vérifier qu'il est impair et qu'il n'est pas divisible par $3$, ni par $5$ ¦ Vérifier $2^{n-1}\equiv1\ [n]$ et conclure ¦ La dernière propriété est vraie pour les premiers impairs, mais aussi pour $341 = 11\times31$. Pour une formule en $n$, on factorise.
+
+## maths mpsi Polynômes ¦ na
+Montrer que $P$ est **scindé à racines simples** sur $\mathbb R$ ¦ Trouver $\deg P$ changements de signe ou racines ¦ Montrer que $P'$ a une racine ¦ Montrer que $P$ est de degré impair, donc qu'il a une racine ¦ Montrer que $P$ est de degré impair ¦ Valeurs intermédiaires pour compter les racines. Pour la simplicité : $P\wedge P' = 1$.
+
+## maths mpsi Matrices et déterminants ¦ na
+Montrer que $A$ est **inversible** ¦ $AX = 0\Rightarrow X = 0$, ou un inverse à gauche ¦ Aucun coefficient nul sur la diagonale, et une trace non nulle ¦ Trace non nulle ¦ $A\neq0$ ¦ Si l'énoncé donne une relation polynomiale, elle donne l'inverse directement.
+
+## maths mp Réduction ¦ na
+Montrer que $A$ est **diagonalisable** : par quoi commencer ? ¦ Regarder si $A$ est symétrique réelle, ou annule un polynôme simple ¦ Calculer $\chi_A$ dans tous les cas ¦ Calculer tout de suite $P$ et $D$, puis vérifier que $A = PDP^{-1}$ ¦ Calculer le rang de $A$ ¦ Dans l'ordre : symétrique réelle, polynôme annulateur, $n$ valeurs propres distinctes, dimensions. $\chi_A$ seulement si rien d'autre ne marche.
+
+## maths mp Topologie ¦ na
+Montrer qu'un ensemble de matrices est **compact** ¦ Fermé et borné, car dimension finie ¦ Fermé seulement ¦ Coefficients bornés seulement ¦ Stable par produit ¦ Fermé : image réciproque par une application continue. Borné : une norme bien choisie.
+
+## maths mp 2 Topologie ¦ na
+Montrer qu'un ensemble est **connexe par arcs** ¦ Relier chaque point à un même point fixe ¦ Montrer qu'il est fermé ¦ Montrer qu'il est convexe, dans tous les cas ¦ Montrer qu'il est ouvert ¦ Convexe et étoilé suffisent, mais ne sont pas nécessaires. On peut aussi le voir comme image continue d'un connexe par arcs.
+Montrer qu'un ensemble est **dense** ¦ Construire une suite qui tend vers un point quelconque ¦ Montrer que son complémentaire est petit ¦ Montrer qu'il est infini et qu'il n'est pas contenu dans une boule ¦ Montrer qu'il est ouvert ¦ Pour les matrices : on perturbe avec $\dfrac1kI$, ou les coefficients diagonaux après trigonalisation.
+
+## maths mp Suites et séries de fonctions ¦ na
+Montrer qu'une somme de série est de classe $\mathcal C^1$ ¦ Convergence simple de $\sum f_n$, uniforme de $\sum f_n'$ sur tout segment ¦ Convergence normale de $\sum f_n$ ¦ Convergence simple de $\sum f_n'$ ¦ Convergence normale de $\sum f_n$ et les $f_n$ de classe $\mathcal C^1$, c'est tout ¦ L'hypothèse forte porte sur les **dérivées**.
+
+## maths mp 2 Espaces euclidiens et matrices symétriques ¦ na
+Montrer que $A$ est **définie positive** ¦ $X^\top AX$ écrit comme une somme de carrés ou une intégrale ¦ Coefficients tous positifs ¦ Déterminant positif ¦ Tous les coefficients diagonaux et le déterminant positifs ¦ D'abord, $A$ doit être symétrique. $\det\gt0$ ne suffit pas : $-I_2$.
+
+## maths mp Algèbre générale ¦ na
+Montrer que $I$ est un **idéal** ¦ Le voir comme un noyau de morphisme d'anneaux ¦ Montrer que $1\in I$ ¦ Montrer que $I$ est un sous-anneau ¦ Montrer que $I$ contient $1$ et qu'il est stable par produit ¦ Si $1\in I$, alors $I$ est l'anneau entier. Sinon : sous-groupe additif, stable par multiplication par tout l'anneau.
+
+## maths mp Intégrales généralisées et à paramètre ¦ na
+Montrer que $f$ est **intégrable** sur $]0,1]$ ¦ Équivalent en $0$, comparé à $\dfrac1{t^\alpha}$ avec $\alpha\lt1$ ¦ Équivalent en $0$, comparé à $\dfrac1{t^\alpha}$ avec $\alpha\gt1$ ¦ Limite nulle en $0$ exigée ¦ Dérivée bornée en $0$ ¦ Une fonction intégrable peut tendre vers $+\infty$ en $0$ : $\dfrac1{\sqrt t}$.
+
+## maths mpsi Séries ¦ so
+$\displaystyle\sum_{k=1}^n\ln\Big(1+\frac1k\Big)$ ¦ $\ln(k+1)-\ln k$ : télescopage ¦ $\ln\Big(1+\dfrac1k\Big)\sim\dfrac1k$, puis somme des équivalents ¦ $\ln$ de la somme ¦ Somme de Riemann de $\ln(1+x)$ ¦ On trouve $\ln(n+1)$. Le $\ln$ d'une somme n'est pas la somme des $\ln$.
+$\displaystyle\sum_{k=1}^n\frac1{n+k}$ quand $n\to+\infty$ ¦ Factoriser $\dfrac1n$ : somme de Riemann ¦ Chaque terme tend vers $0$, donc la somme aussi ¦ Télescopage en éléments simples ¦ Comparaison à une série géométrique ¦ $\dfrac1n\displaystyle\sum\frac1{1+k/n}\to\ln2$. Le nombre de termes augmente aussi : on ne peut pas passer à la limite terme par terme.
+
+## maths mpsi 2 Séries ¦ so
+$\displaystyle\prod_{k=1}^n\Big(1+\frac k{n^2}\Big)$ quand $n\to+\infty$ ¦ Prendre le $\ln$ et encadrer $\ln(1+x)$ ¦ Dire que chaque facteur tend vers $1$ ¦ Développer le produit entièrement ¦ Écrire le produit avec des factorielles ¦ $x-\dfrac{x^2}2\leqslant\ln(1+x)\leqslant x$ donne une somme proche de $\dfrac12$. La limite est $\sqrt{\mathrm e}$.
+$\displaystyle\Big(\prod_{k=1}^n\Big(1+\frac kn\Big)\Big)^{1/n}$ quand $n\to+\infty$ ¦ Prendre le $\ln$ : somme de Riemann ¦ Prendre le plus grand facteur ¦ Écrire que la racine $n$-ième tend vers $1$ ¦ Comparer à une suite géométrique ¦ $\displaystyle\int_0^1\ln(1+x)\,\mathrm dx = 2\ln2-1$. La limite est $\dfrac4{\mathrm e}$.
+$\displaystyle\sum_{k=1}^n\frac k{2^k}$ ou $\displaystyle\sum_{k=1}^nkx^k$ ¦ Dériver la somme géométrique ¦ Factoriser $k$ devant la somme ¦ Comparer à $\displaystyle\int tx^t\,\mathrm dt$ ¦ Utiliser la formule du binôme ¦ Autre méthode : calculer $S-xS$ et retrouver une somme géométrique.
+
+## maths mpsi 2 Sommes et calcul algébrique ¦ so
+$\displaystyle\sum_{1\leqslant i\lt j\leqslant n}x_ix_j$ ¦ La relier au carré de $\sum x_i$ ¦ Séparer en deux sommes indépendantes ¦ Factoriser $x_i$ et sommer sur tous les $j$ ¦ Faire une somme de Riemann ¦ $\Big(\sum x_i\Big)^2 = \sum x_i^2+2\displaystyle\sum_{i\lt j}x_ix_j$. Les indices sont liés : on ne peut pas séparer.
+$\displaystyle\sum_{i=1}^n\sum_{j=i}^n\frac ij$ ¦ Échanger l'ordre des deux sommes ¦ Calculer d'abord $\displaystyle\sum_{j=i}^n\frac1j$ ¦ Remplacer $j$ par $n$ ¦ Séparer en un produit de sommes ¦ $\displaystyle\sum_{j=1}^n\frac1j\sum_{i=1}^ji = \sum_{j=1}^n\frac{j+1}2$. Quand la somme intérieure n'a pas de formule, on échange.
+$\displaystyle\sum_{k=0}^n(-1)^k\binom nk\frac1{k+1}$ ¦ Intégrer $(1-x)^n$ sur $[0,1]$ ¦ Dériver $(1-x)^n$ et prendre $x = 1$ ¦ Critère des séries alternées ¦ Formule de Pascal répétée ¦ $\dfrac1{k+1} = \displaystyle\int_0^1x^k\,\mathrm dx$. On trouve $\dfrac1{n+1}$.
+
+## maths mpsi Complexes et trigonométrie ¦ so
+$\displaystyle\sum_{k=0}^n\binom nk\cos(kx)$ ¦ Partie réelle de $(1+\mathrm e^{ix})^n$ ¦ Linéarisation de $\cos^nx$ ¦ Dérivation de $(1+x)^n$ ¦ Somme géométrique de raison $\cos x$ ¦ Puis angle moitié : $2^n\cos^n\dfrac x2\cos\dfrac{nx}2$.
+
+## maths mpsi 3 Séries ¦ so
+$\displaystyle\sum_{k=1}^n\lfloor\sqrt k\rfloor$, ou une somme avec une partie entière ¦ Regrouper les $k$ qui ont la même valeur ¦ Remplacer $\lfloor\sqrt k\rfloor$ par $\sqrt k$ ¦ Télescoper $\lfloor\sqrt{k+1}\rfloor-\lfloor\sqrt k\rfloor$ ¦ Faire une récurrence sur $n$ sans autre idée ¦ $\lfloor\sqrt k\rfloor = m$ pour $m^2\leqslant k\lt(m+1)^2$ : il y a $2m+1$ termes égaux.
+
+## maths mp Séries entières ¦ so
+$\displaystyle\sum_{n\geqslant0}\frac{n^2}{n!}$ ¦ Écrire $n^2 = n(n-1)+n$ ¦ Dériver deux fois et prendre $x = 0$ ¦ Comparer à une intégrale ¦ Décomposer en éléments simples ¦ $\displaystyle\sum\frac{n(n-1)}{n!} = \mathrm e$ et $\displaystyle\sum\frac n{n!} = \mathrm e$ : la somme vaut $2\mathrm e$.
+
+## maths mp 2 Séries entières ¦ so
+$\displaystyle\sum_{n\geqslant0}\frac{x^{3n}}{(3n)!}$ ¦ Racines cubiques de l'unité, ou équation $y''' = y$ ¦ Remplacer $x$ par $x^3$ dans $\mathrm e^x$ ¦ Dériver une fois et reconnaître la même série ¦ Calculer le rayon et s'arrêter ¦ $\dfrac{\mathrm e^x+\mathrm e^{jx}+\mathrm e^{j^2x}}3$. $\mathrm e^{x^3}$ donne $\dfrac{x^{3n}}{n!}$, pas $\dfrac{x^{3n}}{(3n)!}$.
+
+## maths mp Probabilités discrètes ¦ so
+$\displaystyle\sum_{k\geqslant1}k(1-p)^{k-1}p$ ¦ Reconnaître une espérance de loi géométrique ¦ Reconnaître une variance de loi de Poisson de paramètre $p$ ¦ Comparer à une intégrale ¦ Utiliser Abel radial ¦ C'est $\dfrac1p$. Une somme de $kP(X = k)$ est une espérance.
+
+## maths mp 2 Séries numériques et familles sommables ¦ so
+$\displaystyle\sum_{n\geqslant1}\sum_{k\geqslant n}\frac1{k^3}$ ¦ Échanger les sommes (termes positifs) ¦ Calculer chaque reste exactement ¦ Prendre un équivalent du reste et sommer l'équivalent exactement ¦ Séparer en un produit ¦ Chaque $k$ apparaît $k$ fois : $\displaystyle\sum_k\frac k{k^3} = \frac{\pi^2}6$. Fubini positif ne demande aucune hypothèse.
+
+## maths mp 3 Séries numériques et familles sommables ¦ so
+$\displaystyle\sum_{n\geqslant1}\frac{\cos(n\theta)}n$ ¦ Partie réelle de $\sum\dfrac{z^n}n$ avec $z\to\mathrm e^{i\theta}$ ¦ Comparaison à $\displaystyle\sum\frac1n$ ¦ Convergence normale sur $\mathbb R$, puis intégration terme à terme ¦ Linéarisation de $\cos(n\theta)$ ¦ On travaille avec $r\mathrm e^{i\theta}$, $r\lt1$, puis $r\to1$. On trouve $-\ln\Big(2\Big|\sin\dfrac\theta2\Big|\Big)$.
+
+## maths mpsi Intégrales ¦ it
+$\displaystyle\int_0^1\frac{\mathrm dx}{x^2+x+1}$ ¦ Forme canonique, puis $\operatorname{Arctan}$ ¦ Éléments simples sur $\mathbb R$ ¦ $\ln(x^2+x+1)$ ¦ Intégration par parties ¦ $\Delta\lt0$ : pas de racine réelle. $\ln$ demanderait $2x+1$ au numérateur.
+$\displaystyle\int\frac{2x+3}{x^2+x+1}\,\mathrm dx$ ¦ Faire apparaître $2x+1$ au numérateur ¦ Poser $t = 2x+3$ ¦ Intégrer par parties ¦ Développer en puissances de $x$ ¦ $\dfrac{2x+1}{x^2+x+1}+\dfrac2{x^2+x+1}$ : un $\ln$ et un $\operatorname{Arctan}$.
+$\displaystyle\int\sin^3x\cos^2x\,\mathrm dx$ ¦ Poser $u = \cos x$ ¦ Linéariser tout de suite ¦ Poser $u = \sin x$ ¦ Poser $u = \tan x$ ¦ L'exposant impair est sur $\sin$ : $\sin x\,\mathrm dx = -\mathrm du$, et $\sin^2x = 1-u^2$.
+$\displaystyle\int\mathrm e^x\cos x\,\mathrm dx$ ¦ Partie réelle de $\displaystyle\int\mathrm e^{(1+i)x}\,\mathrm dx$ ¦ Une seule intégration par parties ¦ Poser $u = \mathrm e^x$ ¦ Linéariser $\cos x$ ¦ Deux intégrations par parties marchent aussi : l'intégrale de départ revient.
+
+## maths mpsi 2 Intégrales ¦ it
+$\displaystyle\int_0^{\pi/4}\ln(1+\tan x)\,\mathrm dx$ ¦ Poser $t = \dfrac\pi4-x$ ¦ Intégrer par parties ¦ Poser $u = \tan x$ et conclure ¦ Développer le $\ln$ en série ¦ $1+\tan\Big(\dfrac\pi4-x\Big) = \dfrac2{1+\tan x}$ : on trouve $I = \dfrac\pi4\ln2-I$.
+$\displaystyle\int_0^\pi xf(\sin x)\,\mathrm dx$ ¦ Poser $t = \pi-x$ ¦ Intégrer par parties en dérivant $x$ ¦ Poser $u = \sin x$ ¦ Majorer $x$ par $\pi$ ¦ $I = \dfrac\pi2\displaystyle\int_0^\pi f(\sin x)\,\mathrm dx$. La symétrie des bornes se teste en premier.
+$\displaystyle\int_{1/a}^af\Big(x+\frac1x\Big)\frac{\ln x}x\,\mathrm dx$ ¦ Poser $t = \dfrac1x$ ¦ Poser $t = \ln x$ et développer ¦ Poser $t = x+\dfrac1x$ ¦ Intégrer par parties ¦ Les bornes s'échangent, $x+\dfrac1x$ ne change pas, et $\ln x$ change de signe : l'intégrale est nulle.
+$\displaystyle\int_0^{\pi}\frac{\mathrm dx}{2+\cos x}$ ¦ Poser $t = \tan\dfrac x2$ ¦ Poser $t = \cos x$ ¦ Multiplier par $2-\cos x$ ¦ Linéariser ¦ On obtient une fraction rationnelle en $t$. C'est la méthode générale quand rien de plus simple ne marche. Résultat : $\dfrac\pi{\sqrt3}$.
+
+## maths mp Intégrales généralisées et à paramètre ¦ it
+$\displaystyle\int_0^{+\infty}t^n\mathrm e^{-at}\,\mathrm dt$ ¦ Poser $u = at$ : fonction $\Gamma$ ¦ Développer $\mathrm e^{-at}$ en série entière ¦ Poser $u = t^n$ ¦ Convergence dominée ¦ $\dfrac{n!}{a^{n+1}}$. On peut aussi dériver $n$ fois $\dfrac1a$ par rapport à $a$.
+Une intégrale sur $]0,1[$ avec $\ln t$ et une puissance ¦ Intégrer par parties, ou poser $t = \mathrm e^{-u}$ ¦ Développer $\ln t$ en $0$ ¦ Majorer $|\ln t|$ par $1$ ¦ Développer $\ln t$ en série entière au voisinage de $0$ ¦ $\ln t$ n'a pas de développement en $0$, et n'y est pas borné. Avec $t = \mathrm e^{-u}$, on retrouve $\Gamma$.
+
+## maths mp 2 Intégrales généralisées et à paramètre ¦ it
+$\displaystyle\int_0^{+\infty}\mathrm e^{-t^2}\cos(xt)\,\mathrm dt$ ¦ Dériver en $x$ : équation différentielle ¦ Intégrer par parties en $t$ et conclure ¦ Poser $u = t^2$ ¦ Prendre un équivalent ¦ $F'(x) = -\dfrac x2F(x)$, donc $F(x) = \dfrac{\sqrt\pi}2\mathrm e^{-x^2/4}$. Le développement de $\cos$ en série marche aussi.
+$\displaystyle\int_0^1\frac{\ln t}{1-t}\,\mathrm dt$ ¦ Développer $\dfrac1{1-t}$ en série géométrique ¦ Intégrer par parties avec $\ln(1-t)$ et s'arrêter ¦ Poser $u = 1-t$ et conclure que c'est nul ¦ Dire qu'elle diverge en $1$ ¦ $\displaystyle\int_0^1t^n\ln t\,\mathrm dt = -\frac1{(n+1)^2}$ : on trouve $-\dfrac{\pi^2}6$. En $1$, la fonction tend vers $-1$ : faux problème.
+
+## maths mp 3 Intégrales généralisées et à paramètre ¦ it
+$\displaystyle\int_0^{+\infty}\frac{\sin t}t\,\mathrm dt$ ¦ Ajouter un paramètre : $\mathrm e^{-xt}$ ¦ Développer $\sin t$ en série entière et échanger ¦ Majorer $|\sin t|$ par $1$ ¦ Calculer une primitive ¦ $F(x) = \displaystyle\int_0^{+\infty}\frac{\sin t}t\mathrm e^{-xt}\,\mathrm dt$ a pour dérivée $-\dfrac1{1+x^2}$. Le passage en $x = 0$ demande un argument à part.
+
+## maths mpsi Fonctions et dérivées ¦ ef
+Trouver $f$ avec $f(xy) = f(x)+f(y)$ sur $]0,+\infty[$, $f$ continue ¦ Se ramener à $g(t) = f(\mathrm e^t)$ ¦ Prendre $x = 0$ ¦ Écrire $f = \exp$ ¦ Dériver sans hypothèse ¦ $g(s+t) = g(s)+g(t)$ : $g$ est linéaire, donc $f = a\ln$. On ne peut pas prendre $x = 0$, hors du domaine.
+Trouver $f$ avec $f(x+y) = f(x)f(y)$ ¦ Chercher si $f$ s'annule, puis prendre le $\ln$ ¦ Prendre le $\ln$ tout de suite ¦ Écrire $f(x) = ax$ et trouver $a$ avec $x = y = 1$ ¦ Poser $x = y$ et conclure ¦ $f(x) = f(x/2)^2\geqslant0$. Si $f$ s'annule une fois, elle est nulle partout. Sinon $f\gt0$ et on passe au $\ln$.
+
+## maths mpsi 2 Fonctions et dérivées ¦ ef
+Trouver $f$ continue en $0$ avec $f(2x) = f(x)$ pour tout $x$ ¦ Itérer : $f(x) = f\Big(\dfrac x{2^n}\Big)$ ¦ Dériver l'égalité ¦ Poser $x = 1$ ¦ Chercher $f$ polynomiale ¦ On fait tendre $n$ vers l'infini : $f(x) = f(0)$. Une relation entre $x$ et $2x$ s'itère vers $0$.
+Trouver $f$ avec $f(x+y)+f(x-y) = 2f(x)f(y)$, $f$ continue ¦ Prendre $y = 0$, puis reconnaître $\cos$ et $\operatorname{ch}$ ¦ Prendre le $\ln$ des deux membres pour obtenir une fonction linéaire ¦ Écrire $f$ linéaire ¦ Poser $x = y = 1$ et conclure ¦ $f(0)$ vaut $0$ ou $1$. Si $f$ est $\mathcal C^2$, on dérive deux fois en $y$ : $f'' = f''(0)f$.
+
+## maths mpsi 2 Équations différentielles et fonctions usuelles ¦ ef
+Trouver $f$ dérivable avec $f(x+y) = f(x)+f(y)+xy$ ¦ Enlever une solution particulière $\dfrac{x^2}2$ ¦ Poser $x = y$ et conclure ¦ Prendre l'exponentielle ¦ Résoudre une équation caractéristique ¦ $g(x) = f(x)-\dfrac{x^2}2$ est additive. Comme pour toute équation linéaire : particulière + homogène.
+
+## maths mpsi 2 Suites et réels ¦ ef
+Une relation $f(x) = g(f(h(x)))$ avec $h$ contractante ¦ Itérer et passer à la limite ¦ Résoudre pour $x = 0$ seulement ¦ Dériver deux fois ¦ Intégrer entre $0$ et $x$ ¦ $h^n(x)$ tend vers le point fixe de $h$ : la continuité en ce point détermine $f$ partout.
+
+## maths mpsi 2 Polynômes ¦ ef
+Trouver les polynômes avec $P(X^2+1) = P(X)^2+1$ et $P(0) = 0$ ¦ Trouver une infinité de points où $P(x) = x$ ¦ Chercher $P$ de degré $2$ ¦ Comparer les coefficients dominants et conclure ¦ Dériver l'équation ¦ La suite $u_0 = 0$, $u_{n+1} = u_n^2+1$ est strictement croissante et $P(u_n) = u_n$. Donc $P = X$.
+
+## maths mp 2 Suites et séries de fonctions ¦ ef
+Trouver $f$ continue sur $[0,1]$ avec $f(x) = 1+\displaystyle\frac12\int_0^1K(x,t)f(t)\,\mathrm dt$, $|K|\leqslant1$ ¦ Point fixe d'une application contractante, norme infinie ¦ Dériver l'équation en $x$ ¦ Théorème de Cauchy pour les équations différentielles linéaires ¦ Transformer en équation d'ordre $2$ ¦ $\|T(f)-T(g)\|_\infty\leqslant\dfrac12\|f-g\|_\infty$. On itère et la série des écarts converge normalement.
+
+## maths mp 2 Équations différentielles et calcul différentiel ¦ ef
+Trouver $f$ de classe $\mathcal C^1$ sur $\mathbb R^2$ avec $x\dfrac{\partial f}{\partial x}+y\dfrac{\partial f}{\partial y} = 0$ ¦ Étudier $t\mapsto f(tx,ty)$ ¦ Résoudre d'abord en $x$ avec $y$ fixé ¦ Chercher $f$ polynomiale ¦ Annuler les deux dérivées ¦ Cette fonction est constante : $f(x,y) = f(0,0)$ par continuité. En polaires : $\dfrac{\partial f}{\partial r} = 0$.
+
+## maths mpsi Matrices et déterminants ¦ re
+$A^2 = A+I_n$ ¦ Calculer $A^n$ avec une récurrence sur les coefficients ¦ Conclure que $A$ est diagonale, avec le nombre d'or sur la diagonale ¦ Prendre la racine carrée des deux membres ¦ Écrire $A = 1+\dfrac1A$ ¦ $A^n = a_nA+b_nI$. Et $A(A-I) = I$ : $A$ est inversible, d'inverse $A-I$.
+$AB = A+B$ ¦ Factoriser $(A-I)(B-I) = I$ ¦ Diviser par $AB$ ¦ Prendre la trace, puis le déterminant ¦ Conclure $A = B$ ¦ On obtient un inverse, donc $A$ et $B$ commutent. Ajouter $I$ des deux côtés est le réflexe pour factoriser.
+
+## maths mpsi 2 Matrices et déterminants ¦ re
+$A^2B = A$, avec $A,B\in\mathcal M_n(\mathbb K)$ ¦ Comparer les rangs et les noyaux ¦ Simplifier par $A$ ¦ Prendre le déterminant et conclure ¦ Écrire $B = A^{-1}$ ¦ $\operatorname{rg}A = \operatorname{rg}(A^2B)\leqslant\operatorname{rg}(A^2)\leqslant\operatorname{rg}A$ : $A$ et $A^2$ ont le même rang. $A$ n'est pas forcément inversible.
+$M\begin{pmatrix}A&B\\0&C\end{pmatrix}$, ou une matrice par blocs triangulaire ¦ Traiter les blocs comme des nombres, sans les commuter ¦ Traiter les blocs comme des nombres, et échanger leur ordre ¦ Dire que $M$ est diagonale ¦ Permuter les blocs librement ¦ Déterminant : $\det A\det C$. Inverse : on le cherche sous la même forme.
+
+## maths mpsi 2 Algèbre linéaire ¦ re
+$u\circ v = \mathrm{id}$, sans dimension finie ¦ $u$ surjective, $v$ injective, $v\circ u$ projecteur ¦ $u$ et $v$ bijectives ¦ $v = u^{-1}$ ¦ $u$ injective, $v$ surjective, $v\circ u = \mathrm{id}$ ¦ En dimension finie, on aurait $v = u^{-1}$. Sinon, non : dérivée et primitive sur les polynômes.
+
+## maths mp Réduction ¦ re
+$u^3 = u$ ¦ Lemme des noyaux avec $X(X-1)(X+1)$ ¦ Simplifier par $u$ ¦ Conclure que $u$ est une symétrie ¦ Prendre le déterminant ¦ $E = \operatorname{Ker}u\oplus\operatorname{Ker}(u-\mathrm{id})\oplus\operatorname{Ker}(u+\mathrm{id})$. $u$ est une symétrie seulement s'il est bijectif.
+
+## maths mp 2 Réduction ¦ re
+$A^2 = A^\top$, $A$ réelle ¦ Calculer $A^4$ de deux façons ¦ Conclure $A = I$ ¦ Dire que $A$ est symétrique ¦ Appliquer le théorème spectral à $A$ ¦ $A^4 = (A^\top)^2 = (A^2)^\top = A$ : $X^4-X$ annule $A$, scindé à racines simples sur $\mathbb C$.
+$\operatorname{Com}$, $A^\top$ et $A$ dans une même relation, comme $AA^\top A = I$ ¦ Exprimer $A^\top$ avec $A$, puis utiliser le théorème spectral ¦ Prendre la trace des deux membres, puis conclure que $A$ est semblable à $I$ ¦ Diagonaliser $A$ sur $\mathbb C$ ¦ Conclure que $A$ est orthogonale ¦ $A^\top = A^{-2}$, donc $A^2 = (A^\top)^{-1}$. On montre que $A$ est symétrique, puis $A^3 = I$ donne $A = I$.
+
+## maths mp 3 Réduction ¦ re
+$AM = MB$ avec $A$ et $B$ sans valeur propre commune ¦ Montrer $P(A)M = MP(B)$ et prendre $P = \chi_A$ ¦ Multiplier par $M^{-1}$ ¦ Comparer les traces de $A$ et $B$ ¦ Multiplier par $M^{-1}$ et dire que $A$ et $B$ sont semblables ¦ $0 = M\chi_A(B)$, et $\chi_A(B)$ est inversible : $M = 0$. On ne sait pas si $M$ est inversible.
+
+## maths mp 2 Espaces euclidiens et matrices symétriques ¦ re
+$A^\top = -A$, $A$ réelle ¦ Étudier $\langle AX,X\rangle$, $A^2$ et $\mathrm e^A$ ¦ Diagonaliser $A$ sur $\mathbb R$ ¦ Conclure $\det A = 0$ dans tous les cas ¦ Conclure $A = 0$ ¦ $\langle AX,X\rangle = 0$, $A^2$ est symétrique négative, $I+A$ est inversible. $\det A = 0$ seulement en taille impaire.
+
+## maths mpsi Algèbre linéaire ¦ pa
+Un système avec un paramètre $m$ ¦ Pivot, en isolant les valeurs qui annulent un pivot ¦ Diviser par $m$ tout de suite ¦ Résoudre pour $m = 0$ et $m = 1$, puis généraliser le résultat ¦ Calculer seulement le cas général ¦ Avant de diviser, on se demande quand c'est nul. Ces valeurs se traitent à part.
+
+## maths mpsi Fonctions et dérivées ¦ pa
+Discuter le nombre de solutions de $f(x) = m$ selon $m$ ¦ Tableau de variations de $f$ ¦ Résoudre l'équation pour chaque $m$ ¦ Dériver par rapport à $m$ ¦ Calculer le discriminant ¦ On compte les intersections avec une droite horizontale. Pour $\mathrm e^x = mx$, on isole $m$ : $\dfrac{\mathrm e^x}x = m$.
+
+## maths mpsi Séries ¦ pa
+Nature de $\displaystyle\sum\frac1{n^\alpha\ln n}$ selon $\alpha$ ¦ Trois cas : $\alpha\gt1$, $\alpha\lt1$, $\alpha = 1$ ¦ Règle de d'Alembert ¦ Un seul équivalent pour tout $\alpha$ ¦ Séries alternées ¦ Le cas limite $\alpha = 1$ se traite avec une intégrale : la série diverge. Une série à paramètre a toujours un cas limite délicat.
+
+## maths mpsi Intégrales ¦ pa
+Une intégrale ou une suite qui dépend de $a\gt0$ : comment vérifier son résultat ? ¦ Tester $a\to0$, $a\to+\infty$, et une valeur simple ¦ Refaire le même calcul ¦ Dériver le résultat par rapport à $x$ ¦ Vérifier seulement le signe ¦ Un cas limite faux révèle une erreur en dix secondes.
+
+## maths mpsi 2 Suites et réels ¦ pa
+Le comportement d'une suite selon $u_0$ ¦ Placer $u_0$ par rapport aux points fixes ¦ Calculer $u_{10}$ pour quelques valeurs ¦ Prendre $u_0 = 0$ ¦ Résoudre $u_0 = \ell$ ¦ Les points fixes découpent la droite en intervalles stables. On étudie chaque intervalle avec le signe de $f(x)-x$.
+
+## maths mp Réduction ¦ pa
+Diagonalisabilité d'une matrice selon un paramètre $a$ ¦ Trouver les $a$ où des valeurs propres deviennent égales ¦ Prendre $a = 0$ ¦ Diagonaliser dans le cas général et l'étendre à tout $a$ ¦ Calculer le rang selon $a$ ¦ Valeurs propres distinctes : diagonalisable. Le travail est aux valeurs où elles se confondent.
+
+## maths mp Intégrales généralisées et à paramètre ¦ pa
+Existence de $\displaystyle\int_0^{+\infty}\frac{t^{a}}{1+t^b}\,\mathrm dt$ selon $a$ et $b$ ¦ Un équivalent en chaque borne ¦ Un équivalent en $+\infty$ seulement ¦ Une primitive selon $a$ et $b$ ¦ Une majoration par $t^a$ ¦ Pour $b\gt0$ : $a\gt-1$ en $0$, et $b-a\gt1$ en $+\infty$.
+
+## maths mp 2 Intégrales généralisées et à paramètre ¦ pa
+Le domaine de définition d'une intégrale $F(x) = \displaystyle\int_If(x,t)\,\mathrm dt$ ¦ Fixer $x$ et étudier l'intégrabilité en $t$ ¦ Fixer $t$ et étudier la limite en $x$ ¦ Dominer par une fonction de $t$ ¦ Dériver en $x$ ¦ Le domaine, c'est $x$ fixé. La domination vient ensuite, pour la continuité.
+
+## maths mp Séries entières ¦ pa
+Le rayon de $\displaystyle\sum n^\alpha z^n$ selon $\alpha$ ¦ Toujours $1$ ¦ $\alpha$ ¦ $\dfrac1\alpha$ ¦ $+\infty$ si $\alpha\lt0$ ¦ Une puissance de $n$ ne change jamais le rayon. Elle change seulement le comportement au bord.
+
+## maths mpsi Méthode et lecture du sujet ¦ mo
+La question commence par « **En déduire** » ¦ Utiliser la question précédente ¦ Refaire une preuve complète depuis le début ¦ Chercher un théorème nouveau ¦ Passer à la question suivante ¦ La réponse tient souvent en trois lignes. Si ton calcul est long, tu n'utilises pas le bon résultat.
+La question dit « **Montrer que** … $= A$ » : le résultat est donné ¦ L'utiliser pour guider et vérifier le calcul ¦ Partir du résultat et arriver à une évidence, sans équivalences ¦ Recopier le résultat ¦ Le remettre en question ¦ Et si tu ne trouves pas, tu l'admets et tu continues : les questions suivantes restent faisables.
+« **Déterminer** » ou « **Calculer** » ¦ Donner une valeur **et** la justifier ¦ Donner seulement la valeur ¦ Montrer l'existence sans calculer ¦ Faire une conjecture ¦ Une valeur sans raison rapporte peu de points. À la fin, on encadre le résultat.
+« **Justifier** l'existence de $I_n$ » ¦ Vérifier les hypothèses, sans calculer $I_n$ ¦ Calculer $I_n$ ¦ Trouver une récurrence sur $I_n$ ¦ Calculer $I_0$ et $I_1$, puis trouver une récurrence ¦ Sur un segment : fonction continue. Sinon : intégrabilité à chaque borne. Une ou deux lignes suffisent.
+« **Conjecturer** » ¦ Calculer les premiers cas et proposer une formule ¦ Donner tout de suite une preuve complète par récurrence ¦ Répondre au hasard ¦ Citer un théorème ¦ On écrit les cas testés et la formule. La preuve est demandée après.
+« **Rappeler** la définition » ou « **Énoncer** le théorème » ¦ Hypothèses, quantificateurs, conclusion ¦ Une phrase qui donne l'idée ¦ Un exemple bien choisi qui montre à quoi cela sert ¦ La démonstration complète ¦ Points faciles : il faut tout dire. Une hypothèse oubliée enlève les points.
+« Montrer que… **si et seulement si** » ¦ Annoncer et traiter les deux sens ¦ Traiter le sens facile et dire « réciproquement, c'est clair » ¦ Traiter un exemple ¦ Raisonner toujours par équivalences ¦ Un sens oublié, c'est la moitié des points. Les longues chaînes d'équivalences cachent souvent une erreur.
+
+## maths mpsi 2 Méthode et lecture du sujet ¦ mo
+« On **admet** que… » ou « on pourra utiliser sans preuve » ¦ Le résultat sert bientôt : le garder sous les yeux ¦ Le démontrer quand même pour gagner des points ¦ L'ignorer ¦ Chercher un contre-exemple ¦ Un résultat admis est une clé donnée exprès. S'il n'a pas servi à la fin de la partie, tu as raté quelque chose.
+« On **pourra** considérer… », « Indication : » ¦ Suivre l'indication d'abord ¦ Chercher une autre méthode pour montrer son niveau ¦ L'ignorer, elle n'est pas obligatoire ¦ La recopier dans la réponse ¦ L'indication donne la fonction auxiliaire, le bon polynôme ou le bon vecteur. On cherche ce que cet objet rend simple.
+« **Étudier** la suite », « discuter selon… » ¦ Annoncer un plan : tous les cas, puis chaque cas ¦ Traiter le cas le plus simple ¦ Donner la limite et dire que le reste s'en déduit ¦ Tracer un dessin et conclure ¦ « Étudier » veut dire : définition, variations, convergence, limite. On vérifie qu'aucun cas ne manque.
+
+## maths mpsi Méthode et lecture du sujet ¦ lq
+La question 3 semble **impossible** sans calcul énorme ¦ Relire les résultats des questions 1 et 2 ¦ Faire le calcul énorme ¦ Sauter toute la partie et revenir s'il reste du temps ¦ Dire que l'énoncé est faux ¦ Un sujet est un chemin. Le résultat d'avant est presque toujours l'outil de la question suivante.
+Une question a) demande une inégalité, et b) une limite ¦ Utiliser l'inégalité pour encadrer ¦ Chercher un équivalent sans lien ¦ Refaire la question a) ¦ Calculer des valeurs numériques ¦ Inégalité puis limite : gendarmes. Inégalité puis convergence de série : comparaison.
+On montre une propriété pour $n$ **pair**, puis on demande le cas général ¦ Ramener le cas impair au cas pair ¦ Refaire toute la preuve pour $n$ impair ¦ Dire que c'est pareil ¦ Faire une récurrence de pas $1$ ¦ On encadre $n$ impair entre deux pairs, ou on ajoute un terme.
+
+## maths mpsi 2 Méthode et lecture du sujet ¦ lq
+Une partie étudie un cas particulier ($n = 2$, matrice diagonale), la suivante le cas général ¦ Copier la **méthode**, ou se ramener à ce cas ¦ Utiliser le résultat particulier tel quel ¦ Ignorer la première partie ¦ Changer complètement de méthode ¦ Le cas particulier est un modèle. On se demande : qu'est-ce qui marche encore, et quoi change ?
+Le sujet définit une fonction ou un polynôme **étrange**, sans dire pourquoi ¦ Chercher quelle propriété le rend utile (zéros, dérivée, signe) ¦ Développer entièrement son expression ¦ Le laisser de côté, car il servira seulement à la fin du problème ¦ Le remplacer par un objet connu ¦ On calcule ses valeurs simples, sa dérivée, ses racines. La question suivante utilise l'une de ces propriétés.
+Tu n'as **pas réussi** la question 4, la question 5 l'utilise ¦ Admettre le résultat de la 4 et traiter la 5 ¦ Arrêter la partie, car la 5 ne rapporte rien sans la 4 ¦ Écrire une fausse preuve de la 4 ¦ Recommencer la question 1 ¦ On écrit clairement : « on admet le résultat de la question 4 ». C'est permis, et les points de la 5 comptent en entier.
+Une hypothèse est ajoutée **au milieu** du problème ¦ Noter à partir de quelle question elle est vraie ¦ L'utiliser aussi pour les questions d'avant ¦ L'oublier après cette question ¦ Vérifier qu'elle est toujours vraie ¦ « Dans cette question seulement » et « dans toute la suite » ne disent pas la même chose.
+
+## maths mpsi 3 Méthode et lecture du sujet ¦ lq
+La **dernière** question d'une partie : « Conclure » ¦ Relire l'objectif annoncé en tête de partie et assembler ¦ Résumer ce qu'on a fait en français ¦ Chercher un nouveau théorème, sans regarder les questions d'avant ¦ Refaire les calculs plus proprement ¦ On liste les résultats montrés, on regarde ce qu'il manque pour l'objectif, et on ajoute ce dernier lien.
+
+## maths mpsi Fonctions et dérivées ¦ hy
+L'énoncé dit « $f$ est de classe $\mathcal C^1$ **sur un segment** » ¦ $f'$ est bornée : $f$ est lipschitzienne ¦ $f$ est monotone : elle atteint ses bornes aux extrémités ¦ $f$ est deux fois dérivable ¦ $f$ est bijective ¦ $f'$ est continue sur un segment, donc bornée et atteint ses bornes. C'est là que sert « segment ».
+L'énoncé dit « $f$ est de classe $\mathcal C^2$ » ¦ Penser à Taylor à l'ordre $2$ ou à la convexité ¦ Penser aux valeurs intermédiaires ¦ Penser aux valeurs intermédiaires, ou à une somme de Riemann ¦ Penser à une somme de Riemann ¦ Une hypothèse de régularité annonce l'outil : $\mathcal C^1$ pour les parties ou les accroissements finis, $\mathcal C^2$ pour Taylor.
+
+## maths mpsi Algèbre linéaire ¦ hy
+L'énoncé précise « en **dimension finie** » ¦ Penser au théorème du rang ou à injectif $\iff$ surjectif ¦ Penser que toute application linéaire a une bijection réciproque ¦ Penser à la somme directe ¦ Penser au noyau d'une composée ¦ Ces deux derniers résultats sont vrais en toute dimension. Cette hypothèse sert à compter.
+
+## maths mpsi Arithmétique et dénombrement ¦ hy
+L'énoncé précise « $p$ **premier** » ¦ Fermat, Gauss, ou $\mathbb Z/p\mathbb Z$ corps ¦ Division euclidienne par $p$ ¦ Parité de $p$ ¦ Existence du pgcd ¦ La division euclidienne marche pour tout entier. « Premier » sert à simplifier ou à inverser.
+
+## maths mpsi Matrices et déterminants ¦ hy
+L'énoncé précise « $A$ **réelle** » (et pas complexe) ¦ Conjugué, carrés positifs, $\det$ réel ¦ Trigonalisation ¦ Existence d'une valeur propre ¦ Théorème de d'Alembert-Gauss ¦ Dans $\mathbb R$, une somme de carrés nulle donne des termes nuls, et les racines non réelles vont par deux.
+
+## maths mpsi 2 Suites et réels ¦ hy
+Tu as fini une preuve, mais une hypothèse n'a **pas servi** ¦ Chercher l'erreur ou l'étape trop rapide ¦ Ne rien dire ¦ Écrire que l'hypothèse est inutile ¦ Changer de méthode ¦ C'est le meilleur détecteur d'erreur. Rarement, l'hypothèse est vraiment inutile : on cherche alors un contre-exemple sans elle.
+
+## maths mpsi Intégrales ¦ hy
+L'énoncé dit « $f$ continue, $f\geqslant0$ et $f$ **non nulle** » ¦ L'intégrale est strictement positive ¦ $f$ est strictement positive ¦ $f$ a un minimum strictement positif ¦ $f$ est croissante ¦ Il existe un point où $f\gt0$, donc un petit intervalle où $f$ reste grande.
+
+## maths mpsi Probabilités finies ¦ hy
+L'énoncé dit « **indépendantes et de même loi** » ¦ Produits d'espérances, somme des variances ¦ Les variables sont égales ¦ La somme suit la même loi, avec une variance divisée par $n$ ¦ La covariance vaut $1$ ¦ Indépendantes : on multiplie. Même loi : tous les facteurs sont les mêmes, donc une puissance $n$.
+
+## maths mp Topologie ¦ hy
+L'énoncé dit « $K$ **compact** » ¦ Extraire, ou atteindre un extremum ¦ Montrer que toute suite converge ¦ Utiliser la convexité ¦ Calculer un volume ¦ Deux usages : une suite extraite qui converge, ou une fonction continue qui atteint ses bornes.
+
+## maths mp Réduction ¦ hy
+L'énoncé dit « $\mathbb K = \mathbb C$ » ¦ $\chi_u$ est scindé : valeur propre et trigonalisation ¦ $u$ est diagonalisable ¦ $u$ est diagonalisable dans une base orthonormée ¦ $\chi_u$ est à racines simples ¦ Scindé ne veut pas dire diagonalisable.
+
+## maths mp Espaces euclidiens et matrices symétriques ¦ hy
+L'énoncé dit « base **orthonormée** » ¦ Matrice de l'adjoint = transposée, coordonnées = produits scalaires ¦ Matrice symétrique ¦ Matrice diagonale ¦ Matrice de l'adjoint = matrice inverse, dans toutes les situations ¦ Dans une base quelconque, ces deux formules sont fausses.
+
+## maths mp Intégrales généralisées et à paramètre ¦ hy
+L'énoncé dit « $f$ **intégrable** et continue sur $\mathbb R_+$ » ¦ $\displaystyle\int_x^{+\infty}|f|\to0$, et $|f|$ sert à dominer ¦ $f(x)\to0$ ¦ $f$ est bornée ¦ $f(x)\to0$ quand $x\to+\infty$, donc $f$ est bornée ¦ Les trois autres sont fausses en général. Ce sont des pièges classiques.
+
+## maths mp 2 Suites et séries de fonctions ¦ hy
+L'énoncé dit « $f_n$ converge uniformément **sur tout segment** » ¦ Bon pour continuité et intégrale sur un segment ¦ Bon pour échanger une somme et une intégrale sur $\mathbb R$ ¦ Bon pour une intégrale sur $\mathbb R$ ¦ Bon pour conclure que $f$ est bornée ¦ Ce qui est local passe. Ce qui se joue à l'infini ne passe pas.
+
+## maths mpsi Suites et réels ¦ pi
+« $u_n\to\ell$ et $u_n\lt3$ pour tout $n$, donc $\ell\lt3$. » Où est l'erreur ? ¦ À la limite, l'inégalité devient large ¦ La limite d'une suite majorée n'existe pas toujours ¦ Il fallait $u_n\gt3$ ¦ Il n'y a pas d'erreur ¦ $u_n = 3-\dfrac1n$. On a seulement $\ell\leqslant3$.
+
+## maths mpsi Développements limités et équivalents ¦ pi
+« $\sin x\sim x$ et $x\sim x$, donc $\sin x-x\sim0$. » Où est l'erreur ? ¦ On n'additionne pas des équivalents ¦ $\sin x\sim x$ est faux ¦ $\sin x\sim x$ est faux au voisinage de $0$ ¦ Il n'y a pas d'erreur ¦ $\sin x-x\sim-\dfrac{x^3}6$. Écrire « $\sim0$ » n'a presque jamais de sens.
+
+## maths mpsi Algèbre linéaire ¦ pi
+« $u$ est injectif, donc $u$ est bijectif. » Que manque-t-il ? ¦ Dimension finie, égale au départ et à l'arrivée ¦ $u$ non nul ¦ $u$ continu, avec un noyau de dimension $1$ ¦ Rien ¦ $P\mapsto XP$ est injectif et non surjectif sur $\mathbb K[X]$.
+
+## maths mpsi Fonctions et dérivées ¦ pi
+« $f' = 0$ sur $\mathbb R^*$, donc $f$ est constante. » Où est l'erreur ? ¦ $\mathbb R^*$ n'est pas un intervalle ¦ $f'$ doit être continue ¦ Il fallait $f'' = 0$ ¦ Il n'y a pas d'erreur ¦ $f$ peut valoir $-1$ à gauche et $1$ à droite.
+
+## maths mpsi Séries ¦ pi
+« $u_n\to0$, donc $\sum u_n$ converge. » ¦ Faux : $\sum\dfrac1n$ diverge ¦ Vrai pour les séries positives ¦ Vrai pour toute série ¦ Faux : il faut $u_n\to1$ ¦ C'est la réciproque du théorème du cours. L'erreur la plus fréquente sur les séries.
+
+## maths mpsi Matrices et déterminants ¦ pi
+« $AB = 0$, donc $A = 0$ ou $B = 0$. » ¦ Faux : l'anneau des matrices n'est pas intègre ¦ Vrai si $A$ est carrée ¦ Vrai si $A$ et $B$ sont carrées, par le déterminant ¦ Faux seulement si $A = B$ ¦ On peut conclure si l'une des deux est inversible.
+
+## maths mpsi Intégrales ¦ pi
+« $\displaystyle\int_0^1f = 0$, donc $f = 0$. » Que manque-t-il ? ¦ $f$ continue **et** de signe constant ¦ $f$ continue seulement ¦ $f\geqslant0$ seulement ¦ $f$ dérivable, ou bien $f$ continue par morceaux ¦ $f(x) = x-\dfrac12$ est continue. Et une fonction positive nulle sauf en un point n'est pas nulle.
+
+## maths mpsi Logique et raisonnement ¦ pi
+« Pour $n = 1$, c'est vrai. On suppose que c'est vrai pour tout $n$… » ¦ On suppose le résultat à montrer ¦ L'initialisation est fausse ¦ Il fallait commencer à $n = 0$ ¦ Il n'y a pas d'erreur ¦ On écrit : « Soit $n\geqslant1$. On suppose $P(n)$ ». Le mot « tout » ruine la récurrence.
+
+## maths mpsi 2 Fonctions et dérivées ¦ pi
+« $f$ est continue sur $]0,1[$, donc $f$ est bornée. » ¦ Faux : l'intervalle est ouvert ¦ Vrai, c'est le théorème des bornes ¦ Faux : il faut $f$ dérivable ¦ Vrai si $f\geqslant0$ ¦ $\dfrac1x$. Il faut un **segment**, ou des limites finies aux bords.
+
+## maths mpsi Probabilités finies ¦ pi
+« $V(X+Y) = V(X)+V(Y)$. » Que manque-t-il ? ¦ L'indépendance, ou une covariance nulle ¦ Rien, la variance est linéaire ¦ $X$ et $Y$ de même loi et de même espérance ¦ $E(X) = E(Y)$ ¦ C'est l'espérance qui est linéaire. $V(X+X) = 4V(X)$.
+
+## maths mpsi Complexes et trigonométrie ¦ pi
+« $z^2 = w^2$, donc $z = w$. » ¦ Faux : $z = w$ ou $z = -w$ ¦ Vrai dans $\mathbb C$ ¦ Vrai si $|z| = |w|$ ¦ Faux : il faut $\overline z = w$ ¦ $(z-w)(z+w) = 0$. Prendre une racine carrée dans $\mathbb C$ est interdit sans précaution.
+
+## maths mpsi 2 Algèbre linéaire ¦ pi
+« $F\cap G = F\cap H = G\cap H = \{0\}$, donc $F$, $G$, $H$ sont en somme directe. » ¦ Faux : trois droites d'un plan ¦ Vrai, c'est la définition ¦ Vrai en dimension finie ¦ Faux seulement si $F = G$ ¦ Pour plus de deux sous-espaces, il faut l'unicité de l'écriture $f+g+h = 0$.
+
+## maths mpsi 2 Suites et réels ¦ pi
+« $(u_n)$ est croissante et majorée par $5$, donc $u_n\to5$. » ¦ Elle converge, mais peut-être ailleurs ¦ Vrai, théorème de la limite monotone ¦ Elle ne converge pas toujours ¦ Il fallait minorée ¦ La limite est la borne **supérieure**, pas n'importe quel majorant.
+
+## maths mpsi 2 Équations différentielles et fonctions usuelles ¦ pi
+Un élève divise l'équation $xy'+y = 0$ par $x$ et conclut sur $\mathbb R$ ¦ Il faut séparer $x\gt0$ et $x\lt0$, puis raccorder ¦ La division est toujours permise ¦ Il fallait dériver l'équation avant de diviser par $x$ ¦ L'équation n'a pas de solution ¦ En $x = 0$ : $y(0) = 0$. Ici, seule la fonction nulle est solution sur $\mathbb R$ entier.
+
+## maths mp Réduction ¦ pi
+« $\chi_A$ est scindé, donc $A$ est diagonalisable. » ¦ Faux : elle est seulement trigonalisable ¦ Vrai sur $\mathbb C$ ¦ Vrai, car un polynôme scindé a toujours $n$ racines ¦ Vrai si $\chi_A = \pi_A$ ¦ $\begin{pmatrix}1&1\\0&1\end{pmatrix}$. Il faut des racines simples pour un polynôme **annulateur**.
+
+## maths mp Topologie ¦ pi
+« $F$ est fermé et borné, donc compact. » Que manque-t-il ? ¦ La dimension finie ¦ La convexité ¦ Rien ¦ La connexité ¦ Dans $\mathbb K[X]$ avec la norme infinie, la suite $(X^n)$ n'a pas d'extraite convergente.
+
+## maths mp Suites et séries de fonctions ¦ pi
+« Les $f_n$ sont continues et $f_n\to f$, donc $f$ est continue. » ¦ Il faut la convergence uniforme ¦ Vrai, la limite garde la continuité ¦ Il faut $f_n$ dérivables ¦ Il faut $f_n\geqslant0$ ¦ $x^n$ sur $[0,1]$. Uniforme sur tout segment suffit, car la continuité est locale.
+
+## maths mp Intégrales généralisées et à paramètre ¦ pi
+« $f$ est continue et $f(t)\to0$ en $+\infty$, donc $f$ est intégrable. » ¦ Faux : $\dfrac1{1+t}$ ¦ Vrai si $f\geqslant0$ ¦ Vrai, comme pour une série ¦ Vrai si $f$ est décroissante ¦ $\dfrac1{1+t}$ est positive et décroissante, et n'est pas intégrable. Et pour les séries aussi, c'est faux.
+
+## maths mp Espaces euclidiens et matrices symétriques ¦ pi
+« $A$ est symétrique, donc diagonalisable. » Que manque-t-il ? ¦ $A$ à coefficients **réels** ¦ $A$ inversible ¦ $A$ à coefficients strictement positifs ¦ Rien ¦ $\begin{pmatrix}1&i\\i&-1\end{pmatrix}$ est symétrique et de carré nul.
+
+## maths mp Probabilités discrètes ¦ pi
+« $P(A) = 1$, donc $A = \Omega$. » ¦ Faux : $A$ est seulement presque sûr ¦ Vrai : une probabilité égale à $1$ veut dire certain ¦ Vrai si $\Omega$ est infini ¦ Faux : $P(A)\lt1$ toujours ¦ Avec une infinité de lancers : « obtenir au moins un pile » est presque sûr, pas certain.
+
+## maths mp 2 Équations différentielles et calcul différentiel ¦ pi
+« $\nabla f(a) = 0$ et $\det H_f(a) = 0$, donc pas d'extremum. » ¦ On ne peut rien dire : étude directe ¦ Vrai ¦ C'est toujours un minimum ¦ C'est toujours un point selle ¦ $x^4+y^4$ a un minimum, $x^3+y^3$ n'en a pas. Les deux ont une hessienne nulle.
+
+## maths mp 2 Algèbre générale ¦ pi
+« $G$ a $6$ éléments, donc il est cyclique. » ¦ Faux : $\mathfrak S_3$ ¦ Vrai, car $6 = 2\times3$ ¦ Vrai par Lagrange ¦ Faux : aucun groupe d'ordre $6$ n'est cyclique ¦ Vrai pour un cardinal premier. $\mathbb Z/6\mathbb Z$ est cyclique, $\mathfrak S_3$ n'est même pas commutatif.
+
+## maths mp 2 Séries entières ¦ pi
+« $R = 1$, donc $\sum a_n$ diverge. » ¦ Au bord, tout peut arriver ¦ Vrai, on est au bord ¦ Faux : elle converge toujours ¦ Vrai si $a_n\geqslant0$ ¦ $\displaystyle\sum\frac{x^n}{n^2}$ a pour rayon $1$ et converge en $1$, avec des termes positifs.
+
+## maths mpsi Méthode et lecture du sujet ¦ bl
+Tu ne vois **aucune idée** pour un résultat vrai pour tout $n$ ¦ Traiter $n = 1$, $2$, $3$ à la main ¦ Relire le cours en entier ¦ Écrire une récurrence sans savoir l'hérédité ¦ Passer à l'exercice suivant tout de suite ¦ Les petits cas montrent souvent le mécanisme de la preuve générale.
+L'énoncé est **abstrait** et tu ne comprends pas l'objet ¦ Prendre un exemple concret ¦ Écrire les définitions sans les comprendre ¦ Attendre l'idée ¦ Changer les notations ¦ Une matrice diagonale, $f(x) = x^2$, $n = 2$ : on voit ce que dit l'énoncé et ce qui peut rater.
+Un problème de fonctions ou de suites, et tu es bloqué ¦ Faire un dessin ¦ Dériver au hasard ¦ Écrire la définition avec $\varepsilon$ tout de suite ¦ Chercher une primitive ¦ La courbe, la droite $y = x$, une tangente : le dessin dit quoi montrer. Il ne remplace pas la preuve.
+Tu ne sais pas par où commencer ¦ Écrire ce qu'on a, ce qu'on veut, et la définition des mots ¦ Chercher un exercice semblable en mémoire et le recopier ¦ Commencer par la fin du sujet ¦ Faire un grand calcul ¦ Souvent, traduire les hypothèses donne déjà la moitié de la réponse.
+
+## maths mpsi 2 Méthode et lecture du sujet ¦ bl
+Une propriété est difficile pour un objet général ¦ La montrer pour un cas simple, puis s'y ramener ¦ La montrer pour deux exemples et conclure ¦ Ajouter une hypothèse sans le dire ¦ Raisonner par l'absurde directement ¦ Diagonale puis diagonalisable, polynôme puis continue, positive puis de signe quelconque : cas simple, puis linéarité ou densité.
+Tu bloques depuis **dix minutes** le jour de l'épreuve ¦ Admettre, noter la question, avancer ¦ Continuer, car les suivantes en dépendent ¦ Effacer tout et recommencer ¦ Écrire n'importe quoi ¦ Un sujet est trop long pour tout le monde. Les questions suivantes utilisent le résultat, pas sa preuve.
+Ton calcul devient **énorme** ¦ S'arrêter et chercher une symétrie ou une question oubliée ¦ Continuer jusqu'au bout, car un calcul commencé doit être fini ¦ Prendre des valeurs approchées ¦ Sauter à la conclusion ¦ Un calcul de deux pages est rarement voulu. On cherche un changement de variable, une factorisation, un résultat précédent.
+
+## maths mpsi 3 Méthode et lecture du sujet ¦ bl
+Une question d'oral **sans indication**, avec un objet inconnu ¦ Cas limites, petit cas, puis ce qui ressemble dans le cours ¦ Donner la définition, puis attendre que l'examinateur donne une piste ¦ Chercher tout de suite la solution complète ¦ Dire que ce n'est pas au programme ¦ L'examinateur note ta façon de chercher. Dis à voix haute ce que tu testes et pourquoi.
+Tu as une idée, mais tu ne sais pas si l'énoncé est **vrai** ¦ Chercher un contre-exemple cinq minutes ¦ Le supposer vrai et avancer ¦ Demander la réponse ¦ Tester sur un seul cas simple et conclure ¦ Les essais ratés de contre-exemple montrent pourquoi c'est vrai : c'est souvent l'idée de la preuve.
+
+## physique mpsi Mécanique ¦ fm
+Tu as trouvé $v = \sqrt{2gh}+m$ ¦ Rejeter : on n'additionne pas une vitesse et une masse ¦ Vérifier la valeur numérique avec un exemple simple, puis l'accepter ¦ Négliger $m$ ¦ Ajouter une unité à la fin ¦ L'homogénéité se vérifie avant tout. Une formule non homogène est fausse, sans discussion.
+Un résultat contient $\mathrm e^{-\alpha t}$ : que doit être $\alpha$ ? ¦ L'inverse d'un temps ¦ Un temps ¦ Un nombre sans dimension ¦ Une longueur ¦ L'intérieur d'une exponentielle, d'un cosinus ou d'un logarithme n'a pas de dimension.
+Une formule avec un angle : que tester ? ¦ $\alpha = 0$ et $\alpha = \dfrac\pi2$ ¦ $\alpha = 30°$ seulement ¦ $\alpha = 1$ ¦ Rien, l'angle n'a pas d'unité ¦ Plan incliné : à $0$ l'accélération doit être nulle, à $\dfrac\pi2$ elle doit valoir $g$. On repère tout de suite un $\sin$ mis à la place d'un $\cos$.
+Un résultat avec deux masses $m_1$ et $m_2$ ¦ Tester $m_1 = m_2$, puis $m_2\to0$ ¦ Tester $m_1 = 1\ \mathrm{kg}$ ¦ Additionner les masses ¦ Prendre la moyenne ¦ Machine d'Atwood : $a = \dfrac{m_1-m_2}{m_1+m_2}g$. Masses égales : $0$. Une masse nulle : $g$.
+
+## physique mpsi 2 Mécanique ¦ fm
+Un dénominateur peut **s'annuler** dans ton résultat ¦ Chercher ce que ce cas veut dire physiquement ¦ Interdire cette valeur sans explication ¦ Changer le signe ¦ Simplifier la fraction ¦ Souvent une résonance, une vitesse critique, ou une image à l'infini. Ou bien une erreur : $1-v^2$ n'est pas homogène.
+Un ordre de grandeur est demandé **sans données** ¦ Modèle simple, valeurs usuelles, un seul chiffre ¦ Calcul complet avec cinq chiffres significatifs et une incertitude ¦ Donner cinq chiffres significatifs ¦ Recopier une valeur lue quelque part ¦ On écrit ses hypothèses : homme $\simeq70\ \mathrm{kg}$, air $\simeq1\ \mathrm{kg\cdot m^{-3}}$. La puissance de dix compte.
+
+## physique mpsi Électricité et ondes ¦ fm
+Vérifier vite une constante de temps ¦ $RC$ et $\dfrac LR$ sont des temps ¦ $LC$ et $RC$ sont des temps ¦ $RL$ et $\dfrac CR$ sont des temps ¦ $\dfrac RC$ et $\dfrac RL$ sont des temps ¦ $\sqrt{LC}$ est aussi un temps. Avec ces trois-là, on vérifie presque tous les circuits.
+Vérifier une fonction de transfert ¦ Remplacer $C$ et $L$ à basse et haute fréquence ¦ Recalculer tout avec d'autres notations ¦ Vérifier que $|\underline H|\lt1$ ¦ Vérifier que $\underline H$ est réelle ¦ $\omega\to0$ et $\omega\to+\infty$ sur le schéma et dans la formule : les deux doivent être d'accord.
+
+## physique mpsi 2 Électricité et ondes ¦ fm
+Mettre une fonction de transfert sous forme **canonique** ¦ Faire apparaître $1$ au dénominateur, puis identifier ¦ Développer tous les produits ¦ Séparer partie réelle et partie imaginaire ¦ Séparer la partie réelle et la partie imaginaire de $\underline H$ ¦ On divise en haut et en bas par le même terme. On lit ensuite $H_0$, $\omega_0$ et $Q$ sans calcul.
+
+## physique mpsi Thermodynamique, fluides, induction ¦ fm
+Un rendement calculé vaut $1{,}3$ pour un moteur ¦ Chercher l'erreur : signe, température en °C, source inversée ¦ Conclure que la machine est excellente ¦ Diviser par $2$ ¦ Le garder : un moteur peut rendre plus de travail que la chaleur reçue ¦ Le rendement d'un moteur est $\lt1-\dfrac{T_f}{T_c}\lt1$. Une **efficacité** de pompe à chaleur, elle, peut dépasser $1$.
+Une température dans une formule de thermodynamique ¦ La mettre en kelvins ¦ La laisser en degrés Celsius ¦ Prendre une différence avec $20\,°\mathrm C$ ¦ La multiplier par $R$ ¦ Seules les **différences** de températures sont les mêmes en °C et en K.
+Une entropie créée trouvée **négative** ¦ Chercher l'erreur dans le calcul ¦ Conclure que la transformation est très réversible ¦ Prendre la valeur absolue ¦ Conclure que le système se refroidit ¦ $S_{\text{créée}}\geqslant0$ toujours. Souvent, c'est le signe de $Q$ ou $S_{\text{éch}}$ qui est faux.
+
+## physique mpsi Électricité et ondes ¦ co
+Une courbe $u(t)$ de charge : comment lire $\tau$ ? ¦ Temps à $63\,\%$, ou tangente à l'origine ¦ Temps pour atteindre la valeur finale ¦ Temps à $50\,\%$ ¦ Pente à la fin ¦ La valeur finale n'est jamais atteinte exactement. À $5\tau$, on est à $99\,\%$.
+Un diagramme de Bode en gain, à lire en premier ¦ Pentes et position des cassures ¦ Valeur exacte à $1\ \mathrm{kHz}$ ¦ Valeur exacte du gain à $1\ \mathrm{kHz}$ ¦ Phase seulement ¦ Une pente de $-20\ \mathrm{dB/décade}$ : ordre $1$, comportement intégrateur. $-40$ : ordre $2$.
+Un schéma optique avec une lentille ¦ Tracer les trois rayons utiles ¦ Écrire tout de suite la formule de conjugaison ¦ Mesurer les angles ¦ Chercher l'indice ¦ Le schéma donne le sens, la taille et la nature de l'image. La formule vient ensuite vérifier.
+
+## physique mpsi 2 Électricité et ondes ¦ co
+Une courbe de réponse libre qui **oscille** en s'amortissant ¦ Compter les oscillations pour $Q$, mesurer la pseudo-période ¦ Lire $\tau$ à $63\,\%$ ¦ Mesurer la valeur moyenne et la comparer à l'amplitude du départ ¦ Chercher un premier ordre ¦ $Q$ est de l'ordre du nombre d'oscillations visibles. Pour un $Q$ assez grand, $T\simeq T_0$.
+Un oscillogramme avec deux signaux de même fréquence ¦ Mesurer le décalage $\Delta t$ et le comparer à $T$ ¦ Mesurer la différence d'amplitude ¦ Additionner les deux courbes ¦ Mesurer la différence d'amplitude entre les deux signaux ¦ $\varphi = 2\pi\dfrac{\Delta t}T$. Le signal qui passe par son maximum **en premier** est en avance.
+
+## physique mpsi Mécanique ¦ co
+Une courbe d'énergie potentielle $E_p(x)$ ¦ Tracer la droite $E_m$ et lire les zones permises ¦ Lire la vitesse directement sur l'axe vertical ¦ Chercher les points où $E_p = 0$ ¦ Calculer l'aire sous la courbe ¦ Minimum : équilibre stable. Maximum : instable. $E_c = E_m-E_p$ est l'écart vertical.
+
+## physique mpsi Thermodynamique, fluides, induction ¦ co
+Un cycle dans le diagramme $(P,V)$ ¦ Regarder le sens de parcours ¦ Calculer la pente au départ ¦ Lire la température sur un axe ¦ Chercher le point le plus haut ¦ Sens horaire : moteur. L'aire du cycle donne le travail échangé en valeur absolue.
+
+## physique mpsi 2 Mécanique ¦ co
+Un nuage de points expérimentaux qui n'est pas une droite ¦ Changer de variables pour obtenir une droite ¦ Relier les points un par un ¦ Prendre la moyenne ¦ Enlever les points gênants et garder ceux qui sont alignés ¦ $T^2$ en fonction de $\ell$ pour un pendule, $\ln u$ en fonction de $t$ pour une décharge. La pente donne la grandeur cherchée.
+
+## physique mpsi Mécanique ¦ pi
+« La réaction du support vaut toujours $mg$. » ¦ Faux dès qu'il y a une pente ou une accélération ¦ Vrai, par la troisième loi : la réaction est opposée au poids ¦ Vrai sans frottement ¦ Faux seulement dans le vide ¦ On projette la deuxième loi sur la normale. Sur un plan incliné : $mg\cos\alpha$.
+« Il n'y a pas de force, donc le mobile s'arrête. » ¦ Faux : il garde une vitesse constante ¦ Vrai, il faut une force pour avancer ¦ Vrai dans le vide ¦ Faux : il accélère ¦ Principe d'inertie. C'est une force qui **change** la vitesse.
+
+## physique mpsi Thermodynamique, fluides, induction ¦ pi
+« Adiabatique, donc température constante. » ¦ Faux : $Q = 0$, mais $W$ change $U$ ¦ Vrai pour un gaz parfait ¦ Vrai si c'est réversible ¦ Faux : c'est la pression qui est constante ¦ Une pompe à vélo chauffe quand on comprime vite.
+
+## physique mpsi Électricité et ondes ¦ pi
+« Le courant est continu dans le condensateur à $t = 0$. » ¦ Faux : c'est la tension $u_C$ ¦ Vrai ¦ Faux : rien n'est continu ¦ Vrai s'il est déchargé ¦ $i = C\dfrac{\mathrm du}{\mathrm dt}$ peut sauter. Dans une bobine, c'est l'inverse : $i$ est continu.
+
+## physique mpsi 2 Électricité et ondes ¦ pi
+« On peut multiplier deux signaux complexes pour avoir une puissance. » ¦ Faux : revenir aux signaux réels ¦ Vrai en régime sinusoïdal ¦ Vrai si on prend le module ¦ Vrai pour une résistance ¦ $\operatorname{Re}(ab)\neq\operatorname{Re}(a)\operatorname{Re}(b)$. La notation complexe est pour les opérations **linéaires**.
+
+## physique mpsi 2 Mécanique ¦ pi
+« L'énergie mécanique est conservée pour le pendule tiré par un moteur. » ¦ Faux : le moteur fournit du travail ¦ Vrai, car le poids est conservatif ¦ Vrai sans frottement ¦ Vrai aux petits angles ¦ On liste **toutes** les forces, puis celles qui travaillent, avant d'écrire une conservation.
+
+## physique mp Champs et ondes ¦ fm
+Le champ d'une distribution **finie**, très loin ¦ Tester : comme une charge ponctuelle en $\dfrac1{r^2}$ ¦ Tester : le champ devient constant ¦ Tester : le champ devient infini ¦ Tester : le champ devient constant, comme pour un plan ¦ Si la charge totale est nulle, c'est un dipôle : $\dfrac1{r^3}$. Un fil ou un plan infini ne suit pas cette règle.
+Vérifier une formule d'électromagnétisme sans se souvenir des unités ¦ Utiliser $E\sim cB$ et $\varepsilon_0\mu_0c^2 = 1$ ¦ Écrire toutes les unités de base ¦ Remplacer $\varepsilon_0$ par $1$ ¦ Vérifier la valeur numérique ¦ $\varepsilon_0E^2$ et $\dfrac{B^2}{\mu_0}$ sont des énergies volumiques. $\vec j\cdot\vec E$ est une puissance volumique.
+
+## physique mp 2 Champs et ondes ¦ fm
+Une longueur, une durée ou une fréquence caractéristique dans une équation aux dérivées partielles ¦ Comparer les termes en ordre de grandeur ¦ Résoudre l'équation exactement ¦ Résoudre l'équation exactement, puis lire la réponse ¦ Prendre la valeur en $0$ ¦ On remplace $\dfrac{\partial}{\partial x}$ par $\dfrac1L$ et $\dfrac{\partial}{\partial t}$ par $\dfrac1T$. Le terme le plus petit peut être négligé.
+
+## physique mp Optique, thermique, quantique, référentiels ¦ fm
+Une distribution de température trouvée : que vérifier ? ¦ Les valeurs aux bords et le sens du flux ¦ La valeur au centre seulement ¦ La valeur au centre et la valeur moyenne seulement ¦ Que la température est positive ¦ La chaleur va du chaud vers le froid. Au centre d'une symétrie, le flux est nul : la pente est nulle.
+Un résultat en référentiel tournant ¦ Tester $\Omega = 0$ ¦ Tester $m = 0$ ¦ Tester $t = 0$ ¦ Tester $g = 0$ seulement ¦ On doit retrouver exactement le résultat du cours en référentiel galiléen.
+
+## physique mp 2 Optique, thermique, quantique, référentiels ¦ fm
+Un résultat de mécanique quantique : quel cas limite tester ? ¦ $\hbar\to0$, ou de grands nombres quantiques ¦ $m\to0$ ¦ $c\to+\infty$ ¦ $T\to0$, ou une masse très petite ¦ On doit retrouver la mécanique classique. Une énergie de confinement tend vers $0$ quand $\hbar\to0$.
+
+## physique mp Optique, thermique, quantique, référentiels ¦ co
+Une figure d'interférences : que mesurer en premier ? ¦ L'interfrange, sur plusieurs franges ¦ L'intensité au centre ¦ La taille de l'écran ¦ L'épaisseur d'une seule frange ¦ Mesurer $10$ interfranges divise l'incertitude par $10$. La forme des franges renseigne sur la géométrie.
+Un spectre avec des raies à des fréquences **bizarres** ¦ Vérifier $f_e$ et chercher un repliement ¦ Conclure que le signal est bruité ¦ Augmenter l'amplitude ¦ Changer d'unité ¦ On change $f_e$ : une raie repliée se déplace, une vraie raie ne bouge pas.
+
+## physique mp Champs et ondes ¦ co
+Une carte de lignes de champ : $\vec E$ ou $\vec B$ ? ¦ Les lignes partent de points, ou tournent en boucle ¦ Les lignes sont serrées, ou écartées ¦ Les lignes sont droites, ou courbes ¦ Les lignes sont serrées près des sources, ou écartées partout ¦ $\vec E$ statique part des charges et ne boucle pas. $\vec B$ boucle autour des courants et ne part de nulle part.
+
+## physique mp 2 Champs et ondes ¦ co
+Une relation de dispersion **tracée** $\omega(k)$ ¦ Droite par l'origine : vitesse de phase. Tangente : vitesse de groupe ¦ Pente à l'origine pour les deux vitesses ¦ Droite par l'origine : vitesse de groupe. Tangente : vitesse de phase ¦ Valeur en $k = 0$ seulement ¦ Une droite qui passe par $0$ : milieu non dispersif. $\omega(0)\neq0$ : il y a une fréquence de coupure.
+
+## physique mp Champs et ondes ¦ pi
+« Le flux de $\vec E$ est nul, donc $\vec E = \vec0$. » ¦ Faux : le champ peut entrer et ressortir ¦ Vrai pour toute surface fermée, par le théorème de Gauss ¦ Vrai pour une surface fermée ¦ Faux : le flux n'est jamais nul ¦ On peut conclure seulement si, par symétrie, $\vec E$ a la même norme partout sur la surface.
+« $\vec B = \dfrac{\vec u\wedge\vec E}c$ pour toute onde. » ¦ Seulement pour une onde plane **progressive** dans le vide ¦ Vrai pour toute onde dans le vide ¦ Vrai pour toute onde dont la fréquence est bien connue, plane ou non ¦ Vrai dans un conducteur ¦ Une onde stationnaire est plane, mais pas progressive : on revient à Maxwell-Faraday.
+
+## physique mp Optique, thermique, quantique, référentiels ¦ pi
+« Deux sources de même longueur d'onde donnent toujours des franges. » ¦ Faux : elles doivent être cohérentes ¦ Vrai ¦ Vrai si elles sont proches ¦ Faux : il faut deux longueurs d'onde ¦ En optique, on part d'une seule source divisée en deux.
+
+## physique mp 2 Optique, thermique, quantique, référentiels ¦ pi
+« En régime permanent, la température est uniforme. » ¦ Faux : elle ne dépend plus du **temps** ¦ Vrai ¦ Vrai dans un métal ¦ Faux : elle augmente toujours ¦ Permanent ne veut pas dire équilibre : le flux peut être non nul et constant.
+
+## chimie mpsi Réactions et solutions ¦ fm
+Une concentration trouvée est **négative** ou plus grande que le départ ¦ Reprendre le tableau d'avancement : signe de $\xi$, bornes ¦ Prendre la valeur absolue ¦ Prendre l'autre racine sans vérifier ¦ Arrondir à $0$ et continuer, car l'erreur est sûrement petite ¦ $\xi$ est entre $0$ et $\xi_{\max}$. Une équation du second degré a souvent une seule racine physique.
+Une approximation « $x$ négligeable devant $c$ » a été faite ¦ La vérifier à la fin avec la valeur trouvée ¦ La garder sans rien dire ¦ La garder : une approximation classique est toujours permise ¦ La justifier par l'expérience ¦ Critère usuel : un facteur $10$. Si ce n'est pas vrai, on résout l'équation complète.
+Un $\mathrm{pH}$ calculé de $9$ pour un acide dans l'eau ¦ Rejeter : un acide donne un $\mathrm{pH}\lt7$ ¦ Accepter, si l'acide est faible ¦ Diviser par $2$ ¦ Ajouter la contribution de l'eau et garder $9$ ¦ Le signe et le côté de $7$ se vérifient sans calcul (à $25\,°\mathrm C$).
+
+## chimie mpsi Réactions et solutions ¦ co
+Une courbe de titrage $\mathrm{pH} = f(V)$ ¦ Repérer le saut, puis la demi-équivalence ¦ Lire le $\mathrm{pH}$ final ¦ Lire le volume total versé et le $\mathrm{pH}$ final ¦ Calculer l'aire sous la courbe ¦ Le saut donne le volume équivalent. À la moitié de ce volume, on lit $\mathrm pK_a$ (acide faible).
+Un diagramme $E$-$\mathrm{pH}$ à remplir ¦ Classer par nombre d'oxydation, puis par acidité ¦ Placer les espèces au hasard, puis vérifier ¦ Calculer toutes les frontières d'abord ¦ Placer l'eau au milieu ¦ Plus oxydé : plus haut. Plus basique (plus de $\mathrm{HO^-}$) : plus à droite.
+Des mesures $[\mathrm A](t)$, on cherche l'ordre ¦ Tester $\ln[\mathrm A]$, puis $\dfrac1{[\mathrm A]}$, et chercher une droite ¦ Calculer la vitesse moyenne ¦ Lire les coefficients de l'équation de la réaction et les additionner ¦ Tracer $[\mathrm A]^2$ ¦ On compare les coefficients de corrélation, et surtout l'allure des écarts à la droite.
+
+## chimie mpsi 2 Réactions et solutions ¦ co
+Superposer deux diagrammes $E$-$\mathrm{pH}$ ¦ Chercher les domaines disjoints ¦ Additionner les potentiels ¦ Chercher les frontières parallèles ¦ Chercher les domaines communs pour trouver une réaction ¦ Domaines disjoints : les deux espèces réagissent. Domaine commun : elles peuvent exister ensemble.
+
+## chimie mp Thermochimie et électrochimie ¦ co
+Une courbe intensité-potentiel avec un **palier** ¦ Limite par diffusion : proportionnelle à la concentration ¦ Équilibre atteint ¦ Équilibre chimique atteint : le courant ne dépend plus des concentrations ¦ Oxydation du solvant ¦ Le palier vient de l'arrivée trop lente de l'espèce. L'oxydation du solvant donne un **mur**, pas un palier.
+Deux courbes intensité-potentiel sur le même graphe ¦ Chercher la valeur de $E$ où $i_a = -i_c$ ¦ Chercher le point où elles se croisent sur l'axe ¦ Additionner les potentiels ¦ Prendre le plus grand courant ¦ Corrosion : potentiel mixte. Pile ou électrolyse : même courant en valeur absolue aux deux électrodes.
+
+## chimie mpsi Réactions et solutions ¦ pi
+« $K^\circ$ est très grande, donc la réaction est rapide. » ¦ Faux : $K^\circ$ ne dit rien sur la vitesse ¦ Vrai ¦ Vrai : $K^\circ$ grande veut dire réaction très rapide ¦ Vrai pour un gaz ¦ Le diamant devrait devenir du graphite. Thermodynamique et cinétique sont deux questions différentes.
+« L'ordre se lit sur les coefficients de l'équation. » ¦ Faux, sauf pour un acte élémentaire ¦ Vrai ¦ Vrai si les coefficients sont entiers ¦ Faux : l'ordre vaut toujours $1$ ¦ L'ordre se trouve par l'expérience.
+
+## si mpsi Modéliser ¦ co
+Une réponse à un échelon à identifier ¦ Tangente à l'origine, valeur finale, dépassement ¦ Valeur à $1\ \mathrm s$ ¦ Durée de l'essai, puis comparaison avec l'amplitude de l'échelon ¦ Amplitude de l'échelon seulement ¦ Tangente non nulle : ordre $1$. Tangente nulle et dépassement : ordre $2$ avec $z\lt1$.
+Un schéma cinématique inconnu ¦ Compter les classes d'équivalence et nommer les liaisons ¦ Calculer les vitesses tout de suite ¦ Chercher le moteur et calculer sa puissance en premier ¦ Écrire la statique ¦ Un graphe des liaisons montre les boucles : c'est là qu'on écrit les fermetures.
+
+## si mpsi 2 Modéliser ¦ co
+Un Bode expérimental : trouver la fonction de transfert ¦ Pente à basse fréquence, cassures, puis phase ¦ Valeur à la fréquence la plus haute ¦ Valeur du gain à la fréquence la plus haute, puis à la plus basse ¦ Nombre de points de mesure ¦ La pente au départ donne la classe. Chaque cassure ajoute $\pm20\ \mathrm{dB/décade}$. La phase confirme.
+
+## si mp Asservissement et dynamique ¦ co
+Un Bode de boucle **ouverte** ¦ Lire $\omega$ à $0\ \mathrm{dB}$, puis la phase en ce point ¦ Lire le gain maximal, puis la pulsation où la phase vaut $-90°$ ¦ Lire la phase à $0\ \mathrm{rad\cdot s^{-1}}$ ¦ Lire la pente finale ¦ On obtient la marge de phase. À $-180°$, on lit la marge de gain.
+Un relevé de couple moteur en fonction du temps ¦ Lire le maximum et calculer la valeur efficace ¦ Lire la valeur finale ¦ Prendre la valeur moyenne seulement ¦ Lire la valeur finale et la multiplier par la durée de l'essai ¦ Le maximum compte pour le couple crête, la valeur efficace pour l'échauffement.
+
+## info mpsi Algorithmes ¦ al
+Un code inconnu : « que renvoie cette fonction ? » ¦ L'exécuter à la main sur un petit exemple ¦ Lire le nom de la fonction ¦ Compter les lignes ¦ Regarder seulement la dernière ligne ¦ On fait un tableau des variables, tour par tour, avec une liste de $3$ éléments. Puis on tente une phrase générale.
+Un code avec deux boucles : quelle complexité ? ¦ Regarder si elles sont imbriquées ou l'une après l'autre ¦ Répondre $O(n^2)$ dès qu'il y a deux boucles ¦ Compter les variables ¦ Compter les lignes du programme et multiplier par la taille de la liste ¦ L'une après l'autre : on additionne. Imbriquées : on multiplie, en regardant si la boucle intérieure dépend de l'autre.
+Un code qui marche, sauf pour **certaines** entrées ¦ Tester liste vide, un élément, doublons, extrêmes ¦ Tester une très grande liste au hasard ¦ Tester une très grande liste au hasard et regarder le temps ¦ Ajouter des `print` partout ¦ Les erreurs sont presque toujours aux bords : premier indice, dernier indice, division par zéro.
+Une ligne cachée coûte cher dans une boucle : laquelle ? ¦ `x in L`, `L.pop(0)`, `L[:]`, `max(L)` ¦ `x = x + 1` ¦ `L.append(x)`, `len(L)`, `L[i]`, `x = L[0]` ¦ `if x > 0:` ¦ Chacune coûte $O(n)$. Dans une boucle de $n$ tours, le total devient $O(n^2)$ sans qu'on le voie.
+
+## info mpsi 2 Algorithmes ¦ al
+Une fonction récursive : quelle complexité ? ¦ Écrire $C(n)$ avec $C(n-1)$ ou $C(n/2)$ ¦ Compter le nombre de `return` ¦ Répondre $O(\log n)$ ¦ Exécuter pour $n = 2$ ¦ $C(n) = C(n-1)+O(1)$ : $O(n)$. $2C(n-1)$ : exponentiel. $C(n/2)+O(1)$ : $O(\log n)$. $2C(n/2)+O(n)$ : $O(n\log n)$.
+Un code modifie une liste **pendant** qu'il la parcourt ¦ Le voir comme une erreur probable ¦ Le trouver normal ¦ Le trouver plus rapide ¦ Penser que Python l'interdit ¦ `for x in L: L.remove(x)` saute des éléments. On parcourt une copie, ou on construit une nouvelle liste.
+
+## info mpsi Algorithmes ¦ pi
+« `M = L` crée une copie de la liste. » ¦ Faux : deux noms pour la même liste ¦ Vrai ¦ Vrai pour une petite liste ¦ Faux : c'est une erreur Python ¦ `M = L[:]` copie. Pour une liste de listes, il faut copier chaque ligne.
+
+## info mpsi 2 Algorithmes ¦ pi
+« Le tri rapide est toujours en $O(n\log n)$. » ¦ Faux : $O(n^2)$ dans le pire cas ¦ Vrai ¦ Vrai si la liste est déjà triée ¦ Faux : il est en $O(n)$ ¦ Liste déjà triée avec le premier élément pour pivot : c'est justement un pire cas.
+
+## info mp Algorithmes avancés ¦ al
+Une requête SQL à **lire** ¦ Commencer par `FROM` et `JOIN`, puis `WHERE`, puis `GROUP BY` ¦ Commencer par `SELECT`, puis lire les lignes de haut en bas, dans l'ordre ¦ Commencer par `ORDER BY` ¦ Regarder seulement `SELECT` ¦ C'est l'ordre dans lequel la base travaille. `SELECT` vient presque à la fin.
+Un tableau de programmation dynamique à remplir ¦ Dire en français ce que veut dire une case ¦ Remplir avec des zéros et observer ¦ Écrire les boucles d'abord ¦ Chercher la dernière case ¦ Sans cette phrase, la relation est presque toujours fausse. Ensuite : cas de base, ordre, réponse finale.

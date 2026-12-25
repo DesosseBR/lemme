@@ -111,6 +111,7 @@ const stubs = L.EXERCISES.map(e => {
   o.nq = new Set(qs).size || e.steps.length; if (qs.length) o.qr = [qs[0], qs[qs.length - 1]];
   const r = [...new Set(e.steps.flatMap(s => s.rappels || []))].filter(k => L.RAPPELS[k]); if (r.length) o.raps = r;
   const l = links(e); if (l.length) o.ann = l;
+  if (e.subj !== "annales" && e.steps.length <= 10 && String(e.enonce).replace(/<[^>]+>/g, " ").length <= 1500) { const n = e.steps.filter(s => !/^(Conclusion|Conclure|Vérifications?)$/.test(s.t)).length; if (n) o.rx = n; } /* étapes jouables dans « Réflexe », sur de vrais exercices */
   o.f = need(e); o.lite = 1; return o;
 });
 /* Cartes de révision : content/cartes.txt donne content/cartes.js (chargé avec la première carte) et le nombre de cartes par chapitre. */
@@ -151,7 +152,8 @@ const lignes = (f, titre, ajoute) => {
   });
 };
 lignes("qcm.txt", (t, err) => { const [a, n] = t.split(" ¦ "), [s, y, i] = a.trim().split(" "), S = L.SUBJECTS.find(x => x.id === s), c = S && S.years[y] && S.years[y][+i]; if (!c || c.t !== n.trim()) err("chapitre inconnu ou titre différent"); return `${s}-${y}-${i}`; }, (k, q) => (QCM[k] = QCM[k] || []).push(q));
-lignes("reflexes.txt", (t, err) => { const m = t.match(/^(\w+) (mpsi|mp) (?:([23]) )?(\D.+)$/); if (!m) err("thème mal écrit"); let i = REFLEXES.findIndex(x => x.s === m[1] && x.y === m[2] && x.t === m[4]); if (i < 0) { if (m[3]) err("thème inconnu au niveau de base"); i = REFLEXES.push({ s: m[1], y: m[2], t: m[4], q: [] }) - 1; } return [i, +(m[3] || 1)]; }, ([k, n], q) => REFLEXES[k].q.push([...q, n]));
+const TYPES = new Set("eg in ex un pt eq en im li na so it ef re pa mo lq hy pi bl fm co al".split(" ")); /* types de question, voir RTY dans assets/app.js ; sans type : une information de l'énoncé */
+lignes("reflexes.txt", (l, err) => { const [t, ty] = l.split(" ¦ "), m = t.match(/^(\w+) (mpsi|mp) (?:([23]) )?(\D.+)$/); if (!m) err("thème mal écrit"); if (ty && !TYPES.has(ty)) err("type inconnu"); let i = REFLEXES.findIndex(x => x.s === m[1] && x.y === m[2] && x.t === m[4]); if (i < 0) { if (m[3] && !ty) err("thème inconnu au niveau de base"); i = REFLEXES.push({ s: m[1], y: m[2], t: m[4], q: [] }) - 1; } return [i, +(m[3] || 1), ty]; }, ([k, n, ty], q) => REFLEXES[k].q.push(ty ? [...q, n, ty] : [...q, n]));
 fs.writeFileSync(path.join(ROOT, "content/qcm.js"), `/* Généré par scripts/build-index.js à partir de content/qcm.txt. */\nLEMME.QCM = ${JSON.stringify(QCM)};\n`);
 fs.writeFileSync(path.join(ROOT, "content/reflexes.js"), `/* Généré par scripts/build-index.js à partir de content/reflexes.txt. */\nLEMME.REFLEXES = ${JSON.stringify(REFLEXES)};\n`);
 fs.writeFileSync(path.join(ROOT, "content/cartes.js"), `/* Généré par scripts/build-index.js à partir de content/cartes.txt. */\nLEMME.CARTES = ${JSON.stringify(CARTES)};\n`);
