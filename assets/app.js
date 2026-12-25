@@ -825,6 +825,13 @@ document.addEventListener("toggle", ev => {
   const [sj, y, i] = k.split("-"); g.innerHTML = byDiff(exOf(sj, y, +i)).map(exCard).join(""); typeset(g);
 }, true);
 
+/* Problèmes de maths longs (plusieurs parties), rangés par chapitre. */
+function problemesPage() {
+  const L = sid("maths").years[year] || [], pb = EXERCISES.filter(e => e.subj === "maths" && e.year === year && e.kind === "probleme");
+  const secs = L.map((c, i) => { const xs = pb.filter(e => e.chap === i).sort((a, b) => a.level - b.level); return xs.length ? `<section class="dom"><h2>${esc(c.t)}</h2><div class="exgrid">${xs.map(exCard).join("")}</div></section>` : ""; }).join("");
+  return phead({ crumb: [["Problèmes"]], title: "Problèmes", side: yearSeg() }) + `<div class="wrap layout">${secs || empty("Rien pour l'instant", ` Passe en ${year === "mpsi" ? "Spé" : "Sup"}.`)}</div>`;
+}
+
 let dmSel = 0;
 function dmPage() {
   if (!DM[dmSel]) dmSel = 0;
@@ -5043,6 +5050,7 @@ function render(keepScroll) {
   else if ((m = h.match(/^e-([a-z0-9-]+)$/))) { const al = (window.LEMME.ALIAS || {})[m[1]]; if (al) { location.replace("#e-" + al); return; } ex = EXERCISES.find(x => x.id === m[1]); html = exercisePage(m[1]); }
   else if (h === "exercices") html = exercisesPage(false);
   else if (h === "classiques") html = exercisesPage(true);
+  else if (h === "problemes") html = problemesPage();
   else if (h === "dm") html = dmPage();
   else if (h === "ds") html = dsPage();
   else if (h === "kholles") html = khollesPage();
@@ -5050,7 +5058,7 @@ function render(keepScroll) {
   else if (h === "oral") html = oralPage();
   else if (h === "tableau") html = dashPage();
   else html = notFound();
-  const sec = /^(s|c)-/.test(h) && !/^c-annales/.test(h) && !/^(s|c)-(xens|oraux|kholles)/.test(h) ? "cours" : /^(exercices|classiques|kholles|dm|ds|c-kholles)/.test(h) ? "exos" : /^(concours|oral|trouver|bq\/|banque|c-annales|commando|xens-chapitres|s-xens|c-xens|oraux|s-oraux|c-oraux)/.test(h) ? "conc" : h === "tableau" ? "tab" : "";
+  const sec = /^(s|c)-/.test(h) && !/^c-annales/.test(h) && !/^(s|c)-(xens|oraux|kholles)/.test(h) ? "cours" : /^(exercices|classiques|problemes|kholles|dm|ds|c-kholles)/.test(h) ? "exos" : /^(concours|oral|trouver|bq\/|banque|c-annales|commando|xens-chapitres|s-xens|c-xens|oraux|s-oraux|c-oraux)/.test(h) ? "conc" : h === "tableau" ? "tab" : "";
   $$("[data-sec]").forEach(x => x.classList.toggle("on", x.dataset.sec === sec));
   $$(".panel a").forEach(a => { if (a.getAttribute("href") === "#" + h) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   head.classList.remove("scrolled");
