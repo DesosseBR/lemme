@@ -385,7 +385,7 @@ function plusList(list) {
     return `<div class="pgroup"><div class="prow head"><span class="prt">${esc(f.sujet || f.title)}</span><span class="prm">${nq} questions</span></div>${parts.map(e => `<a class="prow sub${doneN(e.id) ? " done" : ""}" href="#e-${e.id}"><span class="prt">${esc(e.part)} · ${ttl(e)}</span><span class="prm">${qrange(e)}</span>${doneN(e.id) ? `<span class="dn">${ICHECK}</span>` : ""}${I.arrow}</a>`).join("")}</div>`;
   }).join("") + `</div>`;
 }
-function tabsHtml(list, cur) { if (!list.length) return ""; return `<div class="tabs" role="tablist">${list.map(t => `<button type="button" role="tab" data-tab="${t[0]}" aria-selected="${t[0] === cur}">${t[1]}${t[2] !== undefined ? `<span class="n">${t[2]}</span>` : ""}</button>`).join("")}</div>`; }
+function tabsHtml(list, cur) { if (!list.length) return ""; return `<div class="tabs" role="tablist">${list.map(t => `<button type="button" role="tab" data-tab="${t[0]}" aria-selected="${t[0] === cur}">${t[1]}</button>`).join("")}</div>`; }
 /* Précédent / suivant : deux grands boutons, aussi au clavier (← →) */
 const METH = () => window.LEMME.METHODES || {}, METH_T = new Set(window.LEMME.METH_T || []), METH_F = window.LEMME.METH_F || [];
 /* les rappels de cours utilisés dans les exercices d'un chapitre, sans doublon */
@@ -398,7 +398,8 @@ function pagerHtml(prev, next) {
 function empty(title, text) { return `<div class="empty"><b>${title}</b>${text}</div>`; }
 
 /* ---------- Pages ---------- */
-const nEx = n => n ? plural(n, "exercice") : "";
+/* À droite d'un chapitre : seulement ce qui est déjà fait, jamais le total. */
+const faits = d => d ? `${d} fait${d > 1 ? "s" : ""}` : "";
 const DOMS = ["Fondamentaux", "Algèbre", "Analyse", "Probabilités"];
 const byDom = list => { const g = {}; list.forEach((c, i) => { const k = domOf(c.t); (g[k] = g[k] || []).push({ c, i }); }); return DOMS.filter(k => g[k]).map(k => [k, g[k]]); };
 function home() {
@@ -454,7 +455,7 @@ function subjectPage(id) {
   const list = s.years[year];
   const classics = EXERCISES.filter(e => e.subj === id && e.year === year && e.classique).sort((a, b) => (b.kind === "probleme") - (a.kind === "probleme"));
   const tabs = tabsHtml([["chapitres", "Chapitres", list.length], ["classiques", "Classiques", classics.length]], subjTab);
-  const row = (c, i) => { const xs = exOf(id, year, i), n = xs.length, d = xs.filter(e => doneN(e.id)).length, r = c.r || PDFS.has(`resume-${id}-${year}-${pad(i + 1)}`) || PDFS.has(`cours-${id}-${year}-${pad(i + 1)}`); return chRow(`#c-${id}-${year}-${i}`, c.t, n ? (d ? `${d} sur ${n} faits` : nEx(n)) : r ? "Résumé" : "En préparation", !n && !r); };
+  const row = (c, i) => { const xs = exOf(id, year, i), n = xs.length, d = xs.filter(e => doneN(e.id)).length, r = c.r || PDFS.has(`resume-${id}-${year}-${pad(i + 1)}`) || PDFS.has(`cours-${id}-${year}-${pad(i + 1)}`); return chRow(`#c-${id}-${year}-${i}`, c.t, n ? faits(d) : r ? "" : "En préparation", !n && !r); };
   const body = subjTab === "classiques"
     ? (classics.length ? `<div class="exgrid">${classics.map(exCard).join("")}</div>` : empty("Bientôt", ` Les classiques de ${s.name.toLowerCase()} en ${YEARS[year]} sont en préparation.`))
     : id !== "maths" ? `<div class="chl">${list.map(row).join("")}</div>`
@@ -812,7 +813,7 @@ function exercisesPage(onlyClassics) {
   const s = sid(exFilter) || sid("maths"), list = EXERCISES.filter(e => e.year === year && e.subj === s.id && (!onlyClassics || e.classique)), f = byDiff(list);
   const chips = `<div class="segm big" role="group" aria-label="Matière">${VISIBLE.map(x => `<button type="button" data-f="${x.id}" aria-pressed="${s.id === x.id}">${x.short || x.name}</button>`).join("")}</div>`;
   const none = empty("Rien pour l'instant", ` Essaie une autre matière ou passe en ${year === "mpsi" ? "Spé" : "Sup"}.`);
-  const ch = (c, i) => { const xs = f.filter(e => e.chap === i); if (!xs.length) return ""; const k = `${s.id}-${year}-${i}`, d = xs.filter(e => doneN(e.id)).length, o = EXOPEN.has(k); return `<details class="exch" data-exch="${k}"${o ? " open" : ""}><summary><span class="tt">${esc(c.t)}</span><span class="rm">${d ? `${d} sur ${xs.length} faits` : nEx(xs.length)}</span></summary><div class="exgrid">${o ? xs.map(exCard).join("") : ""}</div></details>`; };
+  const ch = (c, i) => { const xs = f.filter(e => e.chap === i); if (!xs.length) return ""; const k = `${s.id}-${year}-${i}`, d = xs.filter(e => doneN(e.id)).length, o = EXOPEN.has(k); return `<details class="exch" data-exch="${k}"${o ? " open" : ""}><summary><span class="tt">${esc(c.t)}</span><span class="rm">${faits(d)}</span></summary><div class="exgrid">${o ? xs.map(exCard).join("") : ""}</div></details>`; };
   const L = s.years[year] || [];
   const groups = s.id === "maths" ? byDom(L).map(([k, l]) => { const h = l.map(({ c, i }) => ch(c, i)).join(""); return h ? `<section class="dom"><h2>${k}</h2>${h}</section>` : ""; }).join("") : `<section class="dom">${L.map(ch).join("")}</section>`;
   return phead({ crumb: [[onlyClassics ? "Classiques" : "Exercices corrigés"]], title: onlyClassics ? "Classiques" : "Exercices corrigés", side: yearSeg() })
@@ -861,7 +862,7 @@ function dsPage() {
 
 function khollesPage() {
   const s = sid("kholles"), list = (s && s.years[year]) || [];
-  return phead({ crumb: [["Khôlles"]], title: "Khôlles", side: yearSeg() }) + `<div class="wrap layout">${list.length ? `<div class="chl">${list.map((c, i) => { const n = exOf("kholles", year, i).length; return chRow(`#c-kholles-${year}-${i}`, c.t, n ? nEx(n) : "En préparation", !n); }).join("")}</div>` : empty("Bientôt", "")}</div>`;
+  return phead({ crumb: [["Khôlles"]], title: "Khôlles", side: yearSeg() }) + `<div class="wrap layout">${list.length ? `<div class="chl">${list.map((c, i) => { const n = exOf("kholles", year, i).length; return chRow(`#c-kholles-${year}-${i}`, c.t, n ? "" : "En préparation", !n); }).join("")}</div>` : empty("Bientôt", "")}</div>`;
 }
 
 const bslug = n => norm(n).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -882,13 +883,13 @@ function sujetPage(i) {
 }
 
 function oralPage() {
-  return phead({ crumb: [["Oraux"]], title: "Oraux" }) + `<div class="wrap layout"><div class="chl one">${chRow("#oraux-maths", "Mathématiques", nEx(EXERCISES.filter(e => e.subj === "oraux").length))}${["Physique", "Python", "TIPE"].map(t => `<div class="chr soon"><span class="tt">${t}</span><span class="rm">En préparation</span></div>`).join("")}</div></div>`;
+  return phead({ crumb: [["Oraux"]], title: "Oraux" }) + `<div class="wrap layout"><div class="chl one">${chRow("#oraux-maths", "Mathématiques", "")}${["Physique", "Python", "TIPE"].map(t => `<div class="chr soon"><span class="tt">${t}</span><span class="rm">En préparation</span></div>`).join("")}</div></div>`;
 }
 
 function orauxMathsPage() {
   const s = sid("oraux"), list = s.years.mp;
   return phead({ crumb: [["Oraux", "#oral"], ["Mathématiques"]], title: "Oraux de mathématiques" })
-  + `<div class="wrap layout"><div class="chl">${list.map((c, i) => { const n = exOf("oraux", "mp", i).length; return chRow(`#c-oraux-mp-${i}`, c.t, n ? nEx(n) : "En préparation", !n); }).join("")}</div></div>`;
+  + `<div class="wrap layout"><div class="chl">${list.map((c, i) => { const n = exOf("oraux", "mp", i).length; return chRow(`#c-oraux-mp-${i}`, c.t, n ? "" : "En préparation", !n); }).join("")}</div></div>`;
 }
 
 function xparts(s) {
@@ -899,7 +900,7 @@ function xparts(s) {
 /* X-ENS : un chapitre, puis ses parties */
 function commandoChaps() {
   const s = sid("xens");
-  return phead({ crumb: [["X-ENS"]], title: "Exercices X-ENS", meta: "Les exercices les plus durs du programme, corrigés sans sauter une étape.", side: `<a class="txl" href="#banque-x-ens">Les sujets X-ENS</a>` }) + `<div class="wrap layout">${xparts(s).map(g => `<section class="dom"><h2>${esc(g.name)}</h2><div class="chl">${g.items.map(({ c, i }) => { const n = exOf("xens", "mp", i).length; return chRow(`#c-xens-mp-${i}`, c.t, n ? nEx(n) : "En préparation", !n); }).join("")}</div></section>`).join("")}</div>`;
+  return phead({ crumb: [["X-ENS"]], title: "Exercices X-ENS", meta: "Les exercices les plus durs du programme, corrigés sans sauter une étape.", side: `<a class="txl" href="#banque-x-ens">Les sujets X-ENS</a>` }) + `<div class="wrap layout">${xparts(s).map(g => `<section class="dom"><h2>${esc(g.name)}</h2><div class="chl">${g.items.map(({ c, i }) => { const n = exOf("xens", "mp", i).length; return chRow(`#c-xens-mp-${i}`, c.t, n ? "" : "En préparation", !n); }).join("")}</div></section>`).join("")}</div>`;
 }
 
 function notFound() {
