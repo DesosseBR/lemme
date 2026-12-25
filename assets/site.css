@@ -1431,6 +1431,8 @@ body:has(.mfeuille) .wrap{max-width:1500px}
 .arb-p svg{width:20px;height:20px}
 .arb-p .jn{fill:#FFE04A}
 html.dk .arb-p .jn{fill:#8A7420}
+.arb-t h2{min-width:0}
+@media (max-width:520px){.arb-p{padding:9px 11px}.arb-p span{display:none}}
 .arb-p.seul{display:flex;margin:0 0 8px auto}
 .htree{--tr:color-mix(in srgb,var(--muted) 75%,transparent);margin:22px 0 34px;overflow-x:auto;padding:4px 0;font:400 16px/1.4 var(--f-read)}
 .htree > .hr{width:max-content}

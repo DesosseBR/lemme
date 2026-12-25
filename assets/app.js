@@ -2357,7 +2357,7 @@ function mtabCards(app) {
 /* Bouton « Imprimer » en haut à droite d'un arbre : l'arbre seul, sur une page A4, à la plus grande taille possible. */
 function boutonArbre(t) {
   const sec = t.closest(".ms") || t.parentNode, h = $("h2", sec), b = document.createElement("button");
-  b.type = "button"; b.className = "btn btn-ghost btn-sm arb-p"; b.innerHTML = `${IC.print}Imprimer`;
+  b.type = "button"; b.className = "btn btn-ghost btn-sm arb-p"; b.innerHTML = `${IC.print}<span>Imprimer</span>`; b.setAttribute("aria-label", "Imprimer l'arbre");
   if (h && $$(".htree, .lg", sec).length === 1) { const w = document.createElement("div"); w.className = "arb-t"; h.replaceWith(w); w.append(h, b); }
   else { b.classList.add("seul"); t.before(b); }
   b.addEventListener("click", () => {
