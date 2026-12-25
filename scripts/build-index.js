@@ -131,10 +131,42 @@ const STOP = new Set("le la les de des du un une et en au aux pour par sur dans 
 const words = s => [...new Set(norm(plain(s)).split(/[^a-z0-9]+/).filter(w => w.length > 2 && !STOP.has(w)))].join(" ");
 const search = {}; L.EXERCISES.forEach(e => { search[e.id] = words([e.title, ...e.steps.map(s => s.t), ...(e.steps.flatMap(s => s.rappels || []).map(rt)), plain(e.enonce).slice(0, 1500)].join(" ")); });
 fs.writeFileSync(path.join(ROOT, "content/search.js"), `/* Généré par scripts/build-index.js. */\nLEMME.SEARCH = ${JSON.stringify(search)};\n`);
+/* content/extraits.js : les premières lignes de chaque énoncé, affichées sous le titre dans les listes (chargé avec la première liste). */
+const VIDE = new Set("et ou de du des le la les un une en à a au aux par pour sur dans que qui on si tel telle où avec est sont soit alors puis donc notons note pose".split(" "));
+const vu = t => t.replace(/\\(?:mathbb|mathcal|mathrm|operatorname|text|left|right|displaystyle|big|Big|bigg|Bigg|frac)\b/g, "").replace(/\\(?:forall|in|subset|cup|cap|mapsto|to|times|leqslant|geqslant|leq|geq|le|ge|lt|gt|neq|equiv|quad|sum|prod|int|mid)\b/g, "xx").replace(/\\(?:Rightarrow|implies|iff|Longrightarrow|Leftrightarrow|Longleftrightarrow|dots|cdots|ldots)\b/g, "xxx").replace(/[=+<>-]/g, "xx").replace(/\\[a-zA-Z]+/g, "x").replace(/[{}\\^_\s]/g, "").length;
+function extrait(h, max = 125, large = 36) {
+  h = String(h || "").replace(/<(svg|figure|table|style|h\d)\b[\s\S]*?<\/\1>/g, " ").replace(/<span class="hp">[\s\S]*?<\/span>/g, "").replace(/<p class="pl-part">[\s\S]*?<\/p>/g, " ")
+    .replace(/<(p|div|span|i|em|br)\b[^>]*>\s*(?:<(?:b|i|em)>)?\s*Indications?\b[\s\S]*?(?:<\/(?:p|div|span)>|$)/g, " ").replace(/<b>\s*(?:Q\s?)?(?:\d+|[a-z]|[IVX]+)(?:[.)]\s*[a-z]?)*[.)]?\s*<\/b>\s*[.)]?/g, " ").replace(/<\/(?:p|li|div)>|<br\s*\/?>/g, "¶");
+  const T = h.split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$)/); let out = "", n = 0, fin = false;
+  for (const x of T) {
+    if (fin) break;
+    if (x[0] === "$") {
+      const D = x.startsWith("$$"); let t = x.replace(/^\$+|\$+$/g, "").trim().replace(/\\displaystyle\s*/g, "").replace(/\\d(frac|binom)/g, "\\$1").replace(/\\quad|\\qquad/g, "\\ ").replace(/(?:\\[ ,;]?|\s)+$/, ""), q = "";
+      if (D) t = t.replace(/\s*([.,;])\s*$/, (m, c) => { q = c; return ""; });
+      const tab = /\\begin|\\\\|&/.test(t), w = tab ? Math.max(...t.replace(/\\(?:begin|end)\{\w+\}(?:\{[^}]*\})?/g, "").split("\\\\").map(vu)) + 4 : vu(t);
+      if (w > large || n + w > max || (tab && (n > 60 || t.split("\\\\").length > 4))) { fin = true; break; }
+      t = t.replace(/</g, "\\lt ").replace(/>/g, "\\gt "); out += (D ? " " : "") + "$" + t + "$" + q + (D ? " " : ""); n += w;
+    } else {
+      const s = x.replace(/<[^>]+>/g, " ").replace(/\s+/g, " "), k = max - n;
+      if (s.length > k) { out += s.slice(0, Math.max(0, k)).replace(/\S*$/, ""); fin = true; } else { out += s; n += s.length; }
+    }
+  }
+  out = out.replace(/(?:\s*¶)+\s*/g, "¶").replace(/¶$/, "").replace(/([^.,:;?!¶])¶(?=\s*[\p{Lu}])/gu, "$1. ").replace(/¶/g, " ")
+    .replace(/(^|[.?:] )(?:\d+|[a-h])[.)] ?(?=[\p{Lu}])/gu, "$1").replace(/^\s*(?:Cadre|Notations)(?: pour tout le sujet)?\s*\.\s+/, "").replace(/\s+/g, " ").replace(/\s+([.,)])/g, "$1").trim();
+  if (!fin) return out;
+  /* on s'arrête à une fin de phrase si le début est déjà assez long, sinon après un mot qui a du sens */
+  const ph = [...out.replace(/\$[^$]*\$/g, m => "x".repeat(m.length)).matchAll(/[.?](?=\s|$)/g)].map(m => m.index + 1).pop();
+  if (ph && vu(out.slice(0, ph)) >= 60) { const d = out.slice(0, ph), c = d.replace(/([.?]) Soi(?:t|ent) \$[^$]*\$\.$/, "$1"); return vu(c) >= 55 ? c : d; }
+  for (let v = ""; v !== out;) { v = out; out = out.replace(/[\s,:;(.]+$/, "").replace(/(^|\s)([\p{L}']+)$/u, (m, a, w) => VIDE.has(w.toLowerCase()) || /'$/.test(w) ? a : m); }
+  return out ? out + " …" : "";
+}
+const EXT = { "o-25-25": "Donner le rang d'une matrice $5\\times5$ presque sans calcul, puis son noyau et son image." }; /* énoncé qui commence par une trop grande matrice */ L.EXERCISES.forEach(e => { if (e.subj !== "annales") { let x = extrait(e.enonce); if (vu(x) < 30) x = extrait(e.enonce, 135, 60) || x; if (x) EXT[e.id] = x.replace(/\$[^$]*\$[.,;)?]+/g, m => `<span class="nw">${m}</span>`); } });
+fs.writeFileSync(path.join(ROOT, "content/extraits.js"), `/* Généré par scripts/build-index.js. */\nLEMME.EXTRAITS = ${JSON.stringify(EXT)};\n`);
 let html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 html = html.replace(/(src|href)="((?:assets|content)\/[a-z0-9-]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"/g, (m, a, f) => `${a}="${f}?v=${hash(path.join(ROOT, f))}"`);
 html = html.replace(/data-search="[^"]*"/, `data-search="content/search.js?v=${hash(path.join(ROOT, "content/search.js"))}"`);
 html = html.replace(/data-usages="[^"]*"/, `data-usages="content/usages.js?v=${hash(path.join(ROOT, "content/usages.js"))}"`);
+html = html.replace(/data-extraits="[^"]*"/, `data-extraits="content/extraits.js?v=${hash(path.join(ROOT, "content/extraits.js"))}"`);
 fs.writeFileSync(path.join(ROOT, "index.html"), html);
 const dup = [...raps].filter(([, s]) => s.size > 1).length;
 console.log(`${Object.keys(L.NOTIONS).length} notions, ${Object.values(US).reduce((a, x) => a + x.length, 0)} utilisations ; ${stubs.length} exercices, index ${Math.round(out.length / 1024)} Ko, rappels définis deux fois : ${dup}`);

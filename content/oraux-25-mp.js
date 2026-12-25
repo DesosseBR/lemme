@@ -66,7 +66,7 @@ X(52, 13, 4, "30 min", "Solution périodique de y'' + y = f",
    ["Conclusion", R`Rassemble les deux sens.`, R`<div class="sbox">Une telle fonction $g$ existe si et seulement si $\displaystyle\int_0^{2\pi}f(t)\cos t\,\mathrm dt = \int_0^{2\pi}f(t)\sin t\,\mathrm dt = 0$.</div><p>Dans ce cas, toutes les solutions sont $2\pi$-périodiques. Sinon, aucune ne l'est.</p>`]],
   R`La question a l'air d'avoir une réponse « oui ou non ». La bonne réponse est une condition sur $f$.`, R`Solution périodique : étudier $g(t+T)-g(t)$, qui vérifie l'équation homogène.`),
 
-X(53, 0, 1, "5 min", "Quand f³ − af + a² Id = 0",
+X(53, 0, 1, "5 min", R`Quand $f^3-af+a^2\mathrm{Id} = 0$`,
   R`<p>Soit $\mathbb K$ un corps, $a\in\mathbb K^*$, $E$ un $\mathbb K$-espace vectoriel et $f\in\mathcal L(E)$ tel que $f^3-af+a^2\,\mathrm{Id}_E = 0$. Est-ce que $\ker f$ et $\operatorname{Im}f$ sont supplémentaires ?</p>`,
   [R`Le terme constant $a^2$ n'est pas nul.`], R`Remarquer que $f$ est inversible.`,
   [["f est bijective", R`Isole $a^2\,\mathrm{Id}_E$ et factorise par $f$.`, R`$$a^2\,\mathrm{Id}_E = af-f^3 = f\circ(a\,\mathrm{Id}_E-f^2).$$<p>On divise par $a^2\neq0$. Les polynômes en $f$ commutent, donc $f$ est bijective et :</p>$$f^{-1} = \frac1{a^2}\big(a\,\mathrm{Id}_E-f^2\big).$$`, ["o-b-poly-endo"]],

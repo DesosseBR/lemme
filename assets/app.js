@@ -90,7 +90,7 @@ const stt = t => esc(String(t).includes("$") ? t : MT(t) || t);
 const ICHECK = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 /* Difficulté sur 3 étoiles, par demi-étoiles : 1 → 1, 2 → 1,5, 3 → 2, 4 → 2,5, 5 → 3 */
 const lv3 = n => Math.max(1, Math.min(3, ((n || 3) + 1) / 2));
-const lvl = n => { const v = lv3(n); return `<span class="lvl" style="--v:${v}" role="img" aria-label="Difficulté ${String(v).replace(".", ",")} sur 3"></span>`; };
+const lvl = n => `<span class="lvl">${{ f: "Facile", m: "Moyen", d: "Difficile" }[dOf(n)]}</span>`;
 const DIFFS = [["", "Tout"], ["f", "Facile"], ["m", "Moyen"], ["d", "Difficile"]];
 const dOf = n => (n || 3) <= 2 ? "f" : (n || 3) === 3 ? "m" : "d";
 /* Le ruban : il descend du haut de la carte, porte les étoiles en noir, et sa couleur dit le niveau */
@@ -359,9 +359,16 @@ function crumbs(list) { return `<nav class="crumbs" aria-label="Fil d'Ariane"><a
 function phead({ crumb, title, meta = "", tabs = "", side = "" }) {
   return `<section class="phead"><div class="wrap">${crumbs(crumb)}<div class="ph-row"><h1>${title}</h1>${side}</div>${meta ? `<div class="meta">${meta}</div>` : ""}${tabs}</div></section>`;
 }
+/* Début de l'énoncé sous chaque titre : content/extraits.js est chargé avec la première liste. */
+let XT = window.LEMME.EXTRAITS || null, xtP = null;
+function extraits() {
+  if (XT || !$("[data-xt]")) return;
+  xtP = xtP || loadJs(document.body.dataset.extraits).then(() => { XT = window.LEMME.EXTRAITS || {}; }, () => { xtP = null; });
+  xtP.then(() => { const L = $$("[data-xt]"); if (!XT || !L.length) return; L.forEach(x => { x.innerHTML = XT[x.dataset.xt] || ""; x.removeAttribute("data-xt"); }); const P = new Set(L.map(x => x.closest(".exgrid"))); P.forEach(p => p && typeset(p)); });
+}
 function exCard(e) {
   const n = doneN(e.id);
-  return `<a class="excard${n ? " done" : ""}" href="#e-${e.id}"${e.concours ? ` data-cc="${e.concours}"` : ""}><b class="ttl">${ttl(e)}</b><span class="cf">${FAV.has(e.id) ? `<span class="fv" title="À revoir">${IBM}</span>` : ""}${n ? `<span class="dn">${ICHECK}Fait</span>` : ""}${lvl(e.level)}</span></a>`;
+  return `<a class="excard${n ? " done" : ""}" href="#e-${e.id}"${e.concours ? ` data-cc="${e.concours}"` : ""}><b class="ttl">${ttl(e)}</b><span class="cf">${FAV.has(e.id) ? `<span class="fv" title="À revoir">${IBM}</span>` : ""}${n ? `<span class="dn">${ICHECK}Fait</span>` : ""}${lvl(e.level)}</span>${XT ? `<span class="xt">${XT[e.id] || ""}</span>` : `<span class="xt" data-xt="${e.id}"></span>`}</a>`;
 }
 const FAV = (() => { try { return new Set(JSON.parse(localStorage.getItem("lemme-fav") || "[]")); } catch (_) { return new Set(); } })();
 const favSave = () => { try { localStorage.setItem("lemme-fav", JSON.stringify([...FAV])); } catch (_) {} };
@@ -406,30 +413,15 @@ function home() {
   const m = sid("maths"), suj = sujList().slice(0, 6);
   const L = DS.get("lemme-last", null), le = L && EXERCISES.find(x => x.id === L.id);
   return `
-  <section class="wrap ho">
-    <div class="ho-t">
-      <h1>Le corrigé que tu aurais voulu écrire</h1>
-      <p>Cours, exercices et sujets de concours pour la prépa scientifique. Chaque question est rédigée comme sur une copie, avec la raison de chaque étape.</p>
-      <div class="ctas"><a class="btn btn-navy" href="#concours">Ouvrir un sujet de concours</a>${le ? `<a class="txl" href="#e-${le.id}" data-resume="${le.id}">Reprendre « ${ttl(le)} »</a>` : `<a class="txl" href="#s-maths">Choisir un chapitre</a>`}</div>
-    </div>
-    <article class="sheet" aria-label="Exemple de corrigé">
-      <h2>$\\sqrt2$ est irrationnel</h2>
-      <div class="ln"><p class="mn">On annonce la méthode</p><p>Raisonnons par l'absurde : supposons $\\sqrt2=\\frac pq$, fraction irréductible.</p></div>
-      <div class="ln"><p class="mn">Le carré d'un impair est impair</p><p>Alors $p^2=2q^2$. Donc $p^2$ est pair, et $p$ aussi : on écrit $p=2k$.</p></div>
-      <div class="ln"><p class="mn">Même argument que pour $p$</p><p>D'où $4k^2=2q^2$, soit $q^2=2k^2$ : $q$ est pair à son tour.</p></div>
-      <div class="ln"><p class="mn">Contradiction nommée</p><p>$p$ et $q$ sont tous deux pairs : la fraction n'était pas irréductible.</p></div>
-      <div class="sbox">$\\sqrt2\\notin\\mathbb Q$</div>
-    </article>
-  </section>
-
-  <section class="band w"><div class="wrap ho-m">
+  <h1 class="sr-only">Lemme, cours et corrigés pour la prépa scientifique</h1>
+  <section class="band w ho1"><div class="wrap">${le ? `<p class="ho-r"><a class="txl" href="#e-${le.id}" data-resume="${le.id}">Reprendre « ${ttl(le)} »</a></p>` : ""}<div class="ho-m">
     <div class="ho-maths"><div class="rule"><h2><a href="#s-maths">Mathématiques</a></h2>${yearSeg()}</div>
       <div class="doms">${(g => [["Algèbre"], ["Analyse"], ["Fondamentaux", "Probabilités"]].map(col => `<div>${col.filter(k => g[k]).map(k => `<h3>${k}</h3><ul>${g[k].map(({ c, i }) => `<li><a href="#c-maths-${year}-${i}">${esc(c.t)}</a></li>`).join("")}</ul>`).join("")}</div>`).join(""))(Object.fromEntries(byDom(m.years[year])))}</div></div>
     <div class="ho-o"><h2>Les autres matières</h2><ul>${VISIBLE.filter(x => x.id !== "maths").map(x => `<li><a href="#s-${x.id}">${x.name}</a></li>`).join("")}</ul></div>
-  </div></section>
+  </div></div></section>
 
   <section class="band"><div class="wrap">
-    <div class="rule"><h2><a href="#concours">Sujets de concours</a></h2><a class="txl" href="#concours">Les ${ANN().length} sujets corrigés</a></div>
+    <div class="rule"><h2><a href="#concours">Sujets de concours</a></h2><a class="txl" href="#concours">Tous les sujets</a></div>
     <div class="rows">${suj.map(x => sujRow(x)).join("")}</div>
   </div></section>`;
 }
@@ -767,7 +759,7 @@ function exercisePage(eid) {
   if (year !== e.year && !s.hidden) setYear(e.year);
   const hasPdf = PDFS.has("enonce-" + e.id);
   const d = e.decode || { donnees: [], but: "", cles: {} };
-  const others = EXERCISES.filter(x => x.subj === e.subj && x.id !== e.id && x.year === e.year && x.chap === e.chap).slice(0, 3);
+  const others = EXERCISES.filter(x => x.subj === e.subj && x.id !== e.id && x.year === e.year && x.chap === e.chap).slice(0, 4);
   if (e.concours) lastConc = e.concours;
   const ann = e.subj === "annales";
   const [bt, bh] = ann ? [`${c.bank} ${c.annee}, ${c.epreuve}`, "#banque-" + bslug(c.bank)] : [c.t, `#c-${s.id}-${e.year}-${e.chap}`];
@@ -824,7 +816,7 @@ document.addEventListener("toggle", ev => {
   const k = d.dataset.exch; if (d.open) EXOPEN.add(k); else EXOPEN.delete(k);
   try { sessionStorage.setItem("lemme-exopen", JSON.stringify([...EXOPEN])); } catch (_) {}
   const g = $(".exgrid", d); if (!d.open || g.children.length) return;
-  const [sj, y, i] = k.split("-"); g.innerHTML = byDiff(exOf(sj, y, +i)).map(exCard).join(""); typeset(g);
+  const [sj, y, i] = k.split("-"); g.innerHTML = byDiff(exOf(sj, y, +i)).map(exCard).join(""); typeset(g); extraits();
 }, true);
 
 /* Problèmes de maths longs (plusieurs parties), rangés par chapitre. */
@@ -5073,7 +5065,7 @@ function render(keepScroll) {
   if (h === "tableau") wireDash();
   if ($(".tf", app)) wireTrouver();
   if (h === "accueil") wireHome();
-  lastTs = typeset(app);
+  lastTs = typeset(app); extraits();
   const back = fromEx && !keepScroll && app.querySelector(`:is(.excard, .sj)[href="#e-${fromEx}"]`);
   if (back) {
     back.classList.add("was");
