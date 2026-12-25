@@ -260,3 +260,9 @@ pb-laplace
 pb-poisson
 pb-kolmogorov
 pb-bernoulli
+pb-jordan
+pb-expmat
+pb-rollecomplexe
+pb-dalembert
+pb-quadrature
+pb-lebesgue
