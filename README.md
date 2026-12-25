@@ -14,6 +14,8 @@ content/index.js      Généré : fiches de tous les exercices (le texte complet
 content/search.js     Généré : mots de la recherche
 content/usages.txt    Notions de cours : sens et utilisations (à modifier à la main ; format expliqué en tête du fichier)
 content/usages.js     Généré depuis usages.txt, chargé au premier clic sur une notion
+content/cartes.txt    Cartes de révision, par chapitre (à modifier à la main ; format en tête du fichier)
+content/cartes.js     Généré depuis cartes.txt, chargé avec la première carte
 content/outils.js     Fonctions de figures partagées
 content/<matiere>.js  Chapitres, résumés, rappels, exercices, problèmes, DM, khôlles
 content/kholles-*.js  Exercices classiques de khôlle (sujet caché « kholles », visibles seulement page Khôlles)

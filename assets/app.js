@@ -416,7 +416,7 @@ function home() {
   const L = DS.get("lemme-last", null), le = L && EXERCISES.find(x => x.id === L.id);
   return `
   <h1 class="sr-only">Lemme, cours et corrigés pour la prépa scientifique</h1>
-  <section class="band w ho1"><div class="wrap">${le ? `<p class="ho-r"><a class="txl" href="#e-${le.id}" data-resume="${le.id}">Reprendre « ${ttl(le)} »</a></p>` : ""}<div class="ho-m">
+  <section class="band w ho1"><div class="wrap">${le ? `<p class="ho-r"><a class="txl" href="#e-${le.id}" data-resume="${le.id}">Reprendre « ${ttl(le)} »</a></p>` : ""}${(n => n ? `<p class="ho-r"><a class="txl" href="#cartes-jour">Réviser ${plural(n, "carte")} aujourd'hui</a></p>` : "")(ctNbDus())}<div class="ho-m">
     <div class="ho-maths"><div class="rule"><h2><a href="#s-maths">Mathématiques</a></h2>${yearSeg()}</div>
       <div class="doms">${(g => [["Algèbre"], ["Analyse"], ["Fondamentaux", "Probabilités"]].map(col => `<div>${col.filter(k => g[k]).map(k => `<h3>${k}</h3><ul>${g[k].map(({ c, i }) => `<li><a href="#c-maths-${year}-${i}">${esc(c.t)}</a></li>`).join("")}</ul>`).join("")}</div>`).join(""))(Object.fromEntries(byDom(m.years[year])))}</div></div>
     <div class="ho-o"><h2>Les autres matières</h2><ul>${VISIBLE.filter(x => x.id !== "maths").map(x => `<li><a href="#s-${x.id}">${x.name}</a></li>`).join("")}</ul></div>
@@ -477,11 +477,12 @@ function chapterPage(id, y, i) {
     if (id === "maths" && METH_T.has(c.t)) tabs.push(["methode", "Méthode"]);
     if (exs.length) tabs.push(["exercices", "Exercices", exs.length]);
     if (id === "xens") tabs.push(["plus", "Aller plus loin", new Set(plus.map(e => e.plus)).size]);
-    if (chapRappels(all).length > 1) tabs.push(["formulaire", "Formulaire"], ["cartes", "Cartes"]);
+    if (chapRappels(all).length > 1) tabs.push(["formulaire", "Formulaire"]);
+    if (CT_N[`${id}-${y}-${i}`]) tabs.push(["cartes", "Cartes"]);
     if (!chapTab || !tabs.find(t => t[0] === chapTab)) chapTab = PDFS.has(cs) ? "cours" : (PDFS.has(rs) ? "resume" : (exs.length ? "exercices" : plus.length ? "plus" : "resume"));
   }
   let body;
-  const want = missing(chapTab === "methode" ? METH_F : chapTab === "formulaire" || chapTab === "cartes" ? all.flatMap(e => e.f) : []);
+  const want = missing(chapTab === "methode" ? METH_F : chapTab === "formulaire" ? all.flatMap(e => e.f) : []);
   if (want.length) { const h0 = location.hash; body = `<p class="wait">Chargement</p>`; loadFiles(want).then(() => { if (location.hash === h0) render(true); }, () => { const w = $(".wait"); if (w) w.textContent = "Le chargement a échoué. Vérifie ta connexion, puis recharge la page."; }); }
   else if (oral) { const ce = exs.filter(e => e.concours === chapTab); body = ce.length ? exList(ce) : empty("Exercices en préparation", ` Les exercices ${CONC[chapTab] || ""} de ce chapitre arrivent bientôt.`); }
   else if (chapTab === "cours") body = `<div data-pdf="${cs}" data-title="Cours · ${esc(c.t)}"></div>`;
@@ -491,7 +492,7 @@ function chapterPage(id, y, i) {
   else if (chapTab === "plus") body = plusList(plus);
   else if (chapTab === "methode") { EXT = c.t; const mm = METH()[c.t], nv = (mm.match(/<nav class="msum">[\s\S]*?<\/nav>/) || [""])[0]; body = `<article class="panelbox methode"><div class="prose">${nv}${annotate(mm.replace(nv, ""), null)}</div></article>`; }
   else if (chapTab === "formulaire") body = `<div class="formulaire"><div class="fm-top"><button type="button" class="btn btn-ghost btn-sm" data-print>Imprimer</button></div>${chapRappels(all).map(k => `<section><h3>${esc(RAPPELS[k].t)}</h3><div class="body course">${aerate(RAPPELS[k].b, true)}</div></section>`).join("")}</div>`;
-  else if (chapTab === "cartes") { const ks = chapRappels(all); body = `<div class="flash" data-n="${ks.length}">${ks.map((k, j) => `<button type="button" class="fcard" data-j="${j}"${j ? " hidden" : ""} aria-label="Retourner la carte"><span class="ff">${esc(RAPPELS[k].t)}<small>Clique pour voir la réponse</small></span><span class="fb body course">${aerate(RAPPELS[k].b, true)}</span></button>`).join("")}<div class="fnav"><button type="button" class="btn btn-ghost" data-fl="-1">${I.left} Précédente</button><span class="fpos">1 / ${ks.length}</span><button type="button" class="btn btn-ghost" data-fl="1">Suivante ${I.arrow}</button></div></div>`; }
+  else if (chapTab === "cartes") body = cartesOnglet(`${id}-${y}-${i}`);
   else body = exs.length ? exList(exs) : empty("Exercices en préparation", "");
   const prev = list[i - 1], next = list[i + 1];
   const pager = pagerHtml(prev && [`#c-${id}-${y}-${i - 1}`, prev.t], next && [`#c-${id}-${y}-${i + 1}`, next.t]);
@@ -1813,9 +1814,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "/") { e.preventDefault(); openSearch(); return; }
   if (e.key === "f" || e.key === "F") { document.documentElement.classList.toggle("focus"); return; }
   if (exKey(e)) return;
-  const fl = $(".flash", app);
-  if (fl && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { e.preventDefault(); flashGo(fl, e.key === "ArrowRight" ? 1 : -1); return; }
-  if (fl && (e.key === " " || e.key === "Enter") && !t.closest("button")) { e.preventDefault(); const c = $(".fcard:not([hidden])", fl); if (c) c.classList.toggle("flip"); return; }
+  if (CS && seanceTouche(e)) return;
   if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
   /* on voit la touche : le bouton correspondant s'enfonce avant de changer de page */
   if (player) {
@@ -1828,12 +1827,6 @@ document.addEventListener("keydown", e => {
 });
 
 function openSearch() { sOpen(true); q.focus(); q.select(); }
-function flashGo(fl, d) {
-  const cs = $$(".fcard", fl), k = cs.findIndex(c => !c.hidden), j = Math.max(0, Math.min(cs.length - 1, k + d));
-  const b = $(`[data-fl="${d}"]`, fl); if (b) press(b);
-  cs.forEach((c, x) => { c.hidden = x !== j; c.classList.remove("flip"); });
-  $(".fpos", fl).textContent = `${j + 1} / ${cs.length}`;
-}
 function press(b) { b.classList.remove("kp"); void b.offsetWidth; b.classList.add("kp"); setTimeout(() => b.classList.remove("kp"), 260); }
 /* ---------- Labos de la Méthode « Matrices » ---------- */
 /* fractions exactes */
@@ -4861,7 +4854,7 @@ function dashPage() {
   const bankOpts = BANKS.filter(b => !b.fil).map(b => `<option${b.name === P.bank ? " selected" : ""}>${esc(b.name)}</option>`).join("");
   const stat = (v, l) => `<div class="dbs-i"><b>${v}</b><span>${l}</span></div>`;
 
-  return phead({ crumb: [["Mon suivi"]], title: "Mon suivi" }) + `<div class="wrap db">${heatHtml()}
+  return phead({ crumb: [["Mon suivi"]], title: "Mon suivi" }) + `<div class="wrap db">${heatHtml()}${ctSuivi()}
 ${M.done.length ? `
   <section class="db-sum">
     <div class="db-main">
@@ -4942,7 +4935,7 @@ function wireDash() {
   }
   dashSeen = true;
   const msg = $(".dmsg", host);
-  const KEYS = ["lemme-done", "lemme-log", "lemme-conf", "lemme-time", "lemme-days", "lemme-dash"];
+  const KEYS = ["lemme-done", "lemme-log", "lemme-conf", "lemme-time", "lemme-days", "lemme-dash", "lemme-cartes"];
   $("[data-dexport]", host).addEventListener("click", () => {
     const data = { app: "lemme", v: 1, date: new Date().toISOString() }; KEYS.forEach(k => data[k] = DS.get(k, null));
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" })); a.download = `lemme-progression-${dayKey()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -5017,6 +5010,209 @@ function wireTrouver() {
   paint();
 }
 
+/* ---------- Cartes de révision ----------
+   content/cartes.js : { "maths-mpsi-0": [[id, question, réponse], …] }.
+   La progression est gardée dans le navigateur (« lemme-cartes ») :
+   c[clé] = { d: jour où la carte revient, i: écart en jours, e: facilité, n: réponses, l: oublis, a: 1 si elle est à reprendre dans la séance, s: 1 si elle est retirée } ;
+   j[jour] = [réponses, bonnes réponses, nouvelles cartes] ; n = nouvelles cartes par jour. */
+const CT_N = window.LEMME.CARTES_N || {};
+let CT = null, ctP = null, ctMat = lsGet("lemme-ctmat", "maths");
+const cartes = () => CT ? Promise.resolve(CT) : (ctP = ctP || loadJs(document.body.dataset.cartes).then(() => CT = window.LEMME.CARTES, e => { ctP = null; throw e; }));
+const ctLit = () => { const s = DS.get("lemme-cartes", null) || {}; return { c: s.c || {}, j: s.j || {}, n: s.n || 10 }; };
+const ctEcrit = s => DS.set("lemme-cartes", s);
+/* le jour change à 4 h du matin : une séance tardive compte pour la veille */
+const ctJour = (t = Date.now()) => { const d = new Date(t - 4 * 36e5); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+const ctDe = k => k.slice(0, k.indexOf(":")), CT_MAX = 180;
+const ctChap = d => { const [s, y, i] = d.split("-"), S = sid(s); return S && S.years[y] && S.years[y][+i]; };
+const ctDu = (r, t) => r && !r.s && r.d <= t;
+/* g : 1 à revoir, 2 difficile, 3 bien, 4 facile */
+function ctSuite(r, g, k, t = ctJour()) {
+  const neuf = !r || !r.n, o = { d: t, i: r ? r.i : 0, e: r ? r.e : 2.5, n: (r ? r.n : 0) + 1, l: r ? r.l : 0 };
+  let h = 7; for (const c of k + o.n) h = (h * 31 + c.charCodeAt(0)) % 9973;
+  const dans = j => { j = Math.min(CT_MAX, Math.max(1, Math.round(j))); if (j > 6) j = Math.min(CT_MAX, j + Math.round(j * (h % 5 - 2) * .025)); o.i = j; o.d = t + j; return o; };
+  if (neuf) { if (g > 1) return dans([1, 2, 5][g - 2]); o.a = 1; return o; }
+  if (r.a) { if (g < 3) { o.a = 1; return o; } return dans(g === 3 ? Math.max(1, r.i) : Math.max(3, r.i * 1.5)); }
+  if (g === 1) { o.a = 1; o.l++; o.e = Math.max(1.3, r.e - .2); o.i = Math.max(1, Math.round(r.i * .3)); return o; }
+  const tard = Math.max(0, t - r.d), dur = Math.max(r.i + 1, r.i * 1.2), bien = Math.max(dur + 1, (r.i + tard / 2) * r.e);
+  if (g === 2) { o.e = Math.max(1.3, r.e - .15); return dans(dur); }
+  if (g === 3) return dans(bien);
+  o.e = Math.min(3, r.e + .15); return dans(Math.max(bien + 1, (r.i + tard) * r.e * 1.3));
+}
+const ctDelai = j => j < 1 ? "cette séance" : j < 31 ? `${j} jour${j > 1 ? "s" : ""}` : `${String(Math.round(j / 30.4 * 2) / 2).replace(".", ",")} mois`;
+const ctMel = l => { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+/* Cartes à faire aujourd'hui : dans un chapitre (d), ou dans tous les chapitres commencés */
+function ctAFaire(s, d) {
+  const t = ctJour(), dus = Object.keys(s.c).filter(k => (!d || ctDe(k) === d) && ctDu(s.c[k], t));
+  if (!CT) return { dus, neufs: [] };
+  const clefs = x => (CT[x] || []).map(c => x + ":" + c[0]), nv = x => clefs(x).filter(k => !s.c[k]);
+  if (d) return { dus: dus.filter(k => clefs(d).includes(k)), neufs: nv(d) };
+  const ouverts = Object.keys(CT).filter(x => clefs(x).some(k => s.c[k])), listes = ouverts.map(nv), neufs = [];
+  let reste = s.n - ((s.j[t] || [])[2] || 0);
+  for (let i = 0; reste > 0 && listes.some(l => l[i]); i++) for (const l of listes) if (l[i] && reste > 0) { neufs.push(l[i]); reste--; }
+  const ok = new Set(ouverts.flatMap(clefs));
+  return { dus: dus.filter(k => ok.has(k)), neufs };
+}
+/* Répartition d'un chapitre : sues (écart d'au moins 21 jours), en cours, nouvelles, retirées */
+function ctBilan(s, d) {
+  const b = { sues: 0, cours: 0, off: 0, dus: 0, tot: CT_N[d] || 0 }, t = ctJour();
+  for (const k in s.c) if (ctDe(k) === d) { const r = s.c[k]; if (r.s) b.off++; else { if (r.i >= 21 && !r.a) b.sues++; else b.cours++; if (r.d <= t) b.dus++; } }
+  b.neufs = Math.max(0, b.tot - b.sues - b.cours - b.off); return b;
+}
+const ctBarre = b => `<span class="ct-b" role="img" aria-label="${b.sues} sues, ${b.cours} en cours, sur ${b.tot}"><i style="width:${100 * b.sues / b.tot}%"></i><i class="c" style="width:${100 * b.cours / b.tot}%"></i></span>`;
+const ctAttente = (f, sel) => { const h0 = location.hash; cartes().then(() => { if (location.hash === h0) f(); }, () => { const w = $(sel + " .wait", app); if (w) w.textContent = "Le chargement a échoué. Vérifie ta connexion, puis recharge la page."; }); };
+
+/* ----- Page « Cartes » ----- */
+function cartesPage() {
+  return phead({ crumb: [["Cartes"]], title: "Cartes", meta: "Les formules et les notions de ton cours. Une carte sue revient de plus en plus tard, une carte oubliée revient vite.", side: yearSeg() })
+    + `<div class="wrap layout" data-ctp>${CT ? cartesCorps() : `<p class="wait">Chargement</p>`}</div>`;
+}
+function cartesCorps() {
+  const s = ctLit(), t = ctJour(), { dus, neufs } = ctAFaire(s), n = dus.length + neufs.length, debut = !Object.keys(s.c).length;
+  const J = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."], w = [...Array(7)].map((_, i) => i ? Object.values(s.c).filter(r => !r.s && r.d === t + i).length : dus.length), m = Math.max(...w, 1);
+  const jours = w.map((x, i) => `<li><span class="v">${x || ""}</span><span class="h" style="height:${Math.round(56 * x / m)}px"></span><span class="d">${i ? J[new Date((t + i) * 864e5).getUTCDay()] : "auj."}</span></li>`).join("");
+  const proch = Object.values(s.c).filter(r => !r.s && r.d > t).reduce((a, r) => Math.min(a, r.d), Infinity), np = Object.values(s.c).filter(r => !r.s && r.d === proch).length;
+  const tete = debut
+    ? `<section class="ct-j vide"><h2>Choisis un premier chapitre</h2><p>Lis la question, réponds de tête ou sur un brouillon, puis retourne la carte et dis si tu savais. Les cartes du chapitre entrent ensuite dans ta révision de chaque jour.</p></section>`
+    : `<section class="ct-j"><div><h2>${n ? `${plural(n, "carte")} à réviser aujourd'hui` : "Rien à réviser aujourd'hui"}</h2><p>${n ? (neufs.length ? `${dus.length ? `${dus.length} déjà vue${dus.length > 1 ? "s" : ""} et ` : ""}${plural(neufs.length, "nouvelle")}, dans les chapitres que tu as commencés.` : "Dans les chapitres que tu as commencés.") : proch < Infinity ? `Prochaine séance ${proch === t + 1 ? "demain" : `dans ${proch - t} jours`} : ${plural(np, "carte")}. Tu peux aussi commencer un autre chapitre.` : "Commence un autre chapitre."}</p>
+      <p class="ct-go">${n ? `<a class="btn btn-navy" href="#cartes-jour">Commencer la séance</a>` : ""}<label>Nouvelles cartes par jour <select data-ctn>${[5, 10, 15, 20, 30].map(v => `<option${v === s.n ? " selected" : ""}>${v}</option>`).join("")}</select></label></p></div>
+      <figure class="ct-7"><figcaption>Cartes à revoir cette semaine</figcaption><ol>${jours}</ol></figure></section>`;
+  const mats = VISIBLE.filter(x => Object.keys(CT_N).some(k => k.startsWith(x.id + "-"))), S = mats.find(x => x.id === ctMat) || mats[0], L = S.years[year] || [];
+  const row = (c, i) => { const d = `${S.id}-${year}-${i}`; if (!CT_N[d]) return ""; const b = ctBilan(s, d), vu = b.sues + b.cours; return `<div class="ct-r"><a class="tt" href="#c-${d}" data-ctab>${esc(c.t)}</a>${vu ? ctBarre(b) : ""}${!vu || b.dus || b.neufs ? `<a class="go" href="#cartes-${d}">${!vu ? "Commencer" : b.dus ? `Réviser ${plural(b.dus, "carte")}` : "Continuer"}</a>` : `<span class="go">À jour</span>`}</div>`; };
+  const sec = S.id === "maths" ? byDom(L).map(([k, l]) => { const h = l.map(({ c, i }) => row(c, i)).join(""); return h ? `<section class="dom"><h2>${k}</h2>${h}</section>` : ""; }).join("") : `<section class="dom">${L.map(row).join("")}</section>`;
+  return tete + `<div class="segm big" role="group" aria-label="Matière">${mats.map(x => `<button type="button" data-ctm="${x.id}" aria-pressed="${x === S}">${x.short || x.name}</button>`).join("")}</div><div class="ct-l">${sec}</div>`;
+}
+/* ----- Onglet « Cartes » d'un chapitre ----- */
+let ctCache = false;
+function cartesOnglet(d) {
+  if (!CT) return `<div data-cto="${d}"><p class="wait">Chargement</p></div>`;
+  const s = ctLit(), t = ctJour(), b = ctBilan(s, d), vu = b.sues + b.cours;
+  const etat = r => !r ? "Nouvelle" : r.s ? `Retirée <button type="button" class="lk" data-ctr>Remettre</button>` : r.d <= t ? "À réviser" : r.d === t + 1 ? "Demain" : `Dans ${ctDelai(r.d - t)}`;
+  const phrase = vu ? [b.sues && plural(b.sues, "carte") + " bien sue" + (b.sues > 1 ? "s" : ""), b.cours && `${b.cours} en cours`, b.neufs && plural(b.neufs, "nouvelle")].filter(Boolean).join(", ") + "." : "Toutes les formules et notions du chapitre à connaître par cœur.";
+  return `<div class="ct" data-cto="${d}"><div class="ct-t"><div><p>${phrase}</p>${vu ? ctBarre(b) : ""}</div><div class="ct-a">${!vu || b.dus || b.neufs ? `<a class="btn btn-navy" href="#cartes-${d}">${!vu ? "Commencer" : b.dus ? `Réviser ${plural(b.dus, "carte")}` : "Voir de nouvelles cartes"}</a>` : ""}<a class="btn btn-ghost" href="#cartes-libre-${d}">Tout revoir d'un coup</a></div></div>
+  <div class="ct-o"><button type="button" class="lk" data-ctcache aria-pressed="${ctCache}">${ctCache ? "Montrer les réponses" : "Cacher les réponses"}</button><button type="button" class="lk" data-ctprint>Imprimer</button>${vu ? `<button type="button" class="lk" data-ctzero>Recommencer à zéro</button>` : ""}</div>
+  <div class="cl${ctCache ? " cache" : ""}">${CT[d].map(([id, q, r]) => `<div class="cl-r" data-k="${d}:${id}"><div class="cl-q">${q}</div><div class="cl-a">${r}</div><div class="cl-e">${etat(s.c[d + ":" + id])}</div></div>`).join("")}</div></div>`;
+}
+/* ----- Séance ----- */
+let CS = null;
+function seancePage(libre, d) {
+  const c = d && ctChap(d);
+  if (d && (!c || !CT_N[d])) return notFound();
+  const but = d ? `#c-${d}` : "#cartes", nom = d ? c.t : "Révision du jour";
+  return `<section class="cs wrap" data-cs="${d || ""}"${libre ? " data-libre" : ""}><h1 class="sr-only">${esc(nom)}</h1><div class="cs-top"><a class="exback" href="${but}"${d ? " data-ctab" : ""}>${I.left}Quitter</a><span class="cs-nom">${esc(nom)}</span><span class="cs-n" aria-live="polite"></span></div><div class="cs-av"><i></i></div><div class="cs-c"><p class="wait">Chargement</p></div></section>`;
+}
+function seance(host, plus) {
+  const d = host.dataset.cs || null, libre = "libre" in host.dataset, s = ctLit();
+  let q;
+  if (libre) q = ctMel(CT[d].map(c => d + ":" + c[0]));
+  else {
+    const { dus, neufs } = ctAFaire(s, d), nv = d ? neufs.slice(0, plus || !dus.length ? s.n : Math.max(0, Math.min(s.n, s.n - ((s.j[ctJour()] || [])[2] || 0)))) : neufs;
+    q = ctMel(dus); const pas = Math.max(1, Math.floor((q.length + 1) / (nv.length + 1))); nv.forEach((k, i) => q.splice(Math.min(q.length, (i + 1) * pas + i), 0, k));
+  }
+  CS = { host, d, libre, q, tot: q.length, vu: new Set(), rate: new Set(), hist: [], ouvert: false, t0: Date.now() };
+  seanceCarte();
+}
+const ctCarte = k => { const d = ctDe(k), id = k.slice(d.length + 1); return (CT[d] || []).find(c => c[0] === id); };
+function seanceCarte() {
+  const { host, q, d, libre } = CS, z = $(".cs-c", host), k = q[0];
+  const reste = new Set(q).size; $(".cs-n", host).textContent = reste ? `${reste} restante${reste > 1 ? "s" : ""}` : ""; $(".cs-av i", host).style.transform = `scaleX(${CS.tot ? 1 - reste / CS.tot : 1})`;
+  CS.ouvert = false; CS.t0 = Date.now();
+  if (!k) return seanceFin();
+  const c = ctCarte(k), s = ctLit(), r = s.c[k], ch = d ? "" : `<p class="ca-ch">${esc(ctChap(ctDe(k)).t)}</p>`;
+  const bts = libre ? [[1, "À revoir", "cette séance"], [3, "Je savais", ""]] : [[1, "À revoir"], [2, "Difficile"], [3, "Bien"], [4, "Facile"]].map(([g, l]) => { const o = ctSuite(r, g, k); return [g, l, o.a ? "cette séance" : ctDelai(o.i)]; });
+  z.innerHTML = `<article class="carte" aria-live="polite">${ch}<div class="ca-q">${c[1]}</div>${c[3] ? `<p class="ca-f">Prends une feuille et écris la formule en entier avant de retourner la carte.</p>` : ""}<div class="ca-r" hidden>${c[2]}</div></article>
+    <div class="cs-b"><button type="button" class="btn btn-navy cs-v">Voir la réponse</button><div class="cs-g${libre ? " deux" : ""}" role="group" aria-label="Tu savais ?" hidden>${bts.map(([g, l, x], i) => `<button type="button" data-g="${g}"><b>${l}</b><span>${x}</span><kbd>${i + 1}</kbd></button>`).join("")}</div></div>
+    ${r && r.l >= 4 && !libre ? `<p class="cs-l">Tu as oublié cette carte ${r.l} fois. <a href="#c-${ctDe(k)}" data-ctres>Relis le résumé du chapitre</a></p>` : ""}
+    <p class="cs-p">${CS.hist.length ? `<button type="button" class="lk" data-csu>Annuler la dernière réponse</button>` : ""}${libre ? "" : `<button type="button" class="lk" data-css>Ne plus me montrer cette carte</button>`}<span class="cs-k">Espace : voir la réponse, puis 1 à ${bts.length}</span></p>`;
+  lastTs = typeset(z);
+  $(".carte", z).addEventListener("click", ev => { if (!getSelection().toString() && !ev.target.closest("a")) seanceMontre(); });
+  $(".cs-v", z).addEventListener("click", seanceMontre);
+  $$("[data-g]", z).forEach(b => b.addEventListener("click", () => seanceNote(+b.dataset.g)));
+  const u = $("[data-csu]", z); if (u) u.addEventListener("click", seanceAnnule);
+  const x = $("[data-css]", z); if (x) x.addEventListener("click", () => { const s = ctLit(), r = s.c[k]; CS.hist.push({ k, r, q: q.slice(), j: null, vu: new Set(CS.vu), rate: new Set(CS.rate) }); s.c[k] = Object.assign({ d: ctJour(), i: 0, e: 2.5, n: 0, l: 0 }, r, { s: 1 }); ctEcrit(s); CS.q = q.filter(y => y !== k); seanceCarte(); });
+  $(".cs-v", z).focus({ preventScroll: true });
+}
+function seanceMontre() {
+  if (!CS || CS.ouvert) return; CS.ouvert = true;
+  const z = $(".cs-c", CS.host), a = $(".ca-r", z); a.hidden = false; $(".cs-v", z).hidden = true; $(".cs-g", z).hidden = false; fitMath(a);
+  const b = $('[data-g="3"]', z); b.focus({ preventScroll: true });
+  const bas = $(".cs-b", z).getBoundingClientRect(); if (matchMedia("(min-width:761px)").matches && bas.bottom > innerHeight) scrollBy({ top: bas.bottom - innerHeight + 24, behavior: "smooth" });
+}
+function seanceNote(g) {
+  if (!CS || !CS.ouvert) return;
+  const k = CS.q[0], t = ctJour(), s = ctLit(), r = s.c[k], jj = s.j[t] || [0, 0, 0];
+  CS.hist.push({ k, r, q: CS.q.slice(), j: jj.slice(), vu: new Set(CS.vu), rate: new Set(CS.rate) });
+  if (g === 1 && !CS.vu.has(k)) CS.rate.add(k);
+  let encore = g === 1;
+  if (!CS.libre) {
+    const o = ctSuite(r, g, k, t); s.c[k] = o; encore = !!o.a;
+    s.j[t] = [jj[0] + 1, jj[1] + (g > 1 ? 1 : 0), jj[2] + (r && r.n ? 0 : 1)];
+    for (const x in s.j) if (+x < t - 400) delete s.j[x];
+    ctEcrit(s);
+  }
+  CS.vu.add(k);
+  const sec = Math.min(60, Math.round((Date.now() - CS.t0) / 1000)); if (sec > 1) { const days = DS.get("lemme-days", {}), dk = dayKey(); days[dk] = Math.round((days[dk] || 0) + sec); DS.set("lemme-days", days); }
+  CS.q.shift(); if (encore) CS.q.splice(Math.min(CS.q.length, 5), 0, k);
+  seanceCarte(); scrollTo(0, 0);
+}
+function seanceAnnule() {
+  const h = CS && CS.hist.pop(); if (!h) return;
+  if (!CS.libre) { const s = ctLit(); if (h.r) s.c[h.k] = h.r; else delete s.c[h.k]; if (h.j) s.j[ctJour()] = h.j; ctEcrit(s); }
+  CS.q = h.q; CS.vu = h.vu; CS.rate = h.rate; seanceCarte();
+}
+function seanceFin() {
+  const { host, d, libre, vu, rate } = CS, z = $(".cs-c", host), s = ctLit(), t = ctJour(), dem = Object.values(s.c).filter(r => !r.s && r.d === t + 1).length, nv = d && !libre ? ctBilan(s, d).neufs : 0, ok = vu.size - rate.size;
+  const retour = d ? `<a class="btn btn-ghost" href="#c-${d}" data-ctab>Retour au chapitre</a>` : `<a class="btn btn-ghost" href="#cartes">Retour aux cartes</a>`;
+  z.innerHTML = `<div class="cs-f"><h2>${vu.size ? "Séance finie" : "Rien à réviser pour l'instant"}</h2><p>${vu.size ? `${plural(vu.size, "carte")} vue${vu.size > 1 ? "s" : ""}, ${ok ? `${ok} sue${ok > 1 ? "s" : ""} du premier coup` : "aucune sue du premier coup"}.${libre ? " Cette révision ne change pas les dates de tes cartes." : ""}` : "Les cartes que tu connais reviendront au bon moment."}${!libre && dem ? ` Demain : ${plural(dem, "carte")} à réviser.` : ""}</p>
+    <p class="cs-fb">${nv ? `<button type="button" class="btn btn-navy" data-csplus>${plural(Math.min(nv, s.n), "nouvelle carte").replace(/^(\d+) nouvelle carte(s?)$/, "$1 nouvelle$2 carte$2")} de plus</button>` : ""}${libre && rate.size ? `<button type="button" class="btn btn-navy" data-csrate>Refaire ${rate.size > 1 ? `les ${rate.size} cartes ratées` : "la carte ratée"}</button>` : ""}${retour}${d ? `<a class="btn btn-ghost" href="#cartes">Toutes les cartes</a>` : ""}${CS.hist.length ? `<button type="button" class="lk" data-csu>Annuler la dernière réponse</button>` : ""}</p>
+    ${rate.size ? `<h3>À retravailler</h3><div class="cl">${[...rate].map(k => { const c = ctCarte(k); return `<div class="cl-r deux"><div class="cl-q">${c[1]}</div><div class="cl-a">${c[2]}</div></div>`; }).join("")}</div>` : ""}</div>`;
+  lastTs = typeset(z);
+  const p = $("[data-csplus]", z); if (p) p.addEventListener("click", () => seance(host, true));
+  const f = $("[data-csrate]", z); if (f) f.addEventListener("click", () => { const q = ctMel([...rate]); Object.assign(CS, { q, tot: q.length, vu: new Set(), rate: new Set(), hist: [] }); seanceCarte(); });
+  const u = $("[data-csu]", z); if (u) u.addEventListener("click", seanceAnnule);
+  const h = $("h2", z); h.tabIndex = -1; h.focus({ preventScroll: true });
+}
+function seanceTouche(e) {
+  const t = e.target;
+  if (e.key === " " || e.key === "Enter") { if (t.closest("button,a,select")) return false; e.preventDefault(); if (CS.q.length) CS.ouvert ? seanceNote(3) : seanceMontre(); return true; }
+  if (CS.ouvert && /^[1-4]$/.test(e.key)) { const b = $$("[data-g]", CS.host)[+e.key - 1]; if (b) { e.preventDefault(); b.click(); } return true; }
+  return false;
+}
+function wireCartes() {
+  CS = null;
+  const refait = () => { const y = scrollY; render(true); scrollTo(0, y); };
+  const p = $("[data-ctp]", app), o = $("[data-cto]", app), c = $("[data-cs]", app);
+  if (c) { if (CT) seance(c); else ctAttente(() => seance(c), "[data-cs]"); }
+  if (p) {
+    if (!CT) return ctAttente(refait, "[data-ctp]");
+    $$("[data-ctm]", p).forEach(b => b.addEventListener("click", () => { ctMat = b.dataset.ctm; lsSet("lemme-ctmat", ctMat); refait(); const n = $(`[data-ctm="${ctMat}"]`, app); if (n) n.focus({ preventScroll: true }); }));
+    const n = $("[data-ctn]", p); if (n) n.addEventListener("change", () => { const s = ctLit(); s.n = +n.value; ctEcrit(s); refait(); const m = $("[data-ctn]", app); if (m) m.focus({ preventScroll: true }); });
+  }
+  if (o) {
+    if (!CT) return ctAttente(refait, "[data-cto]");
+    const d = o.dataset.cto;
+    $("[data-ctcache]", o).addEventListener("click", ev => { ctCache = !ctCache; const b = ev.currentTarget; b.textContent = ctCache ? "Montrer les réponses" : "Cacher les réponses"; b.setAttribute("aria-pressed", ctCache); $(".cl", o).classList.toggle("cache", ctCache); $$(".cl-r.vu", o).forEach(x => x.classList.remove("vu")); });
+    $(".cl", o).addEventListener("click", ev => {
+      const l = ev.target.closest(".cl-r"); if (!l) return;
+      if (ev.target.closest("[data-ctr]")) { const s = ctLit(), r = s.c[l.dataset.k]; if (r) { if (r.n) delete r.s; else delete s.c[l.dataset.k]; ctEcrit(s); } return refait(); }
+      if (ctCache) l.classList.toggle("vu");
+    });
+    $("[data-ctprint]", o).addEventListener("click", () => print());
+    const z = $("[data-ctzero]", o); if (z) z.addEventListener("click", () => {
+      if (!z.dataset.sur) { z.dataset.sur = 1; z.textContent = "Effacer ta progression sur ce chapitre ? Clique encore pour confirmer"; setTimeout(() => { if (z.isConnected) { delete z.dataset.sur; z.textContent = "Recommencer à zéro"; } }, 5000); return; }
+      const s = ctLit(); for (const k in s.c) if (ctDe(k) === d) delete s.c[k]; ctEcrit(s); refait();
+    });
+  }
+}
+/* un lien vers un chapitre ouvre directement le bon onglet */
+document.addEventListener("click", e => { const a = e.target.closest("[data-ctab],[data-ctres]"); if (a) { tabMem[a.getAttribute("href").slice(1)] = "ctab" in a.dataset ? "cartes" : "resume"; chapTab = null; } }, true);
+/* nombre de cartes à revoir aujourd'hui, sans charger les cartes */
+const ctNbDus = () => { const s = ctLit(), t = ctJour(); return Object.keys(s.c).filter(k => CT_N[ctDe(k)] && ctDu(s.c[k], t)).length; };
+function ctSuivi() {
+  const s = ctLit(), L = Object.values(s.c).filter(r => !r.s && r.n); if (!L.length) return "";
+  const t = ctJour(), j = Object.entries(s.j).filter(([k]) => +k > t - 30).map(x => x[1]), a = j.reduce((x, y) => x + y[0], 0), b = j.reduce((x, y) => x + y[1], 0), sues = L.filter(r => r.i >= 21 && !r.a).length, n = ctNbDus();
+  return `<p class="ct-s"><b>Cartes</b> ${plural(L.length, "carte")} commencée${L.length > 1 ? "s" : ""}${sues ? `, dont ${sues} bien sue${sues > 1 ? "s" : ""}` : ""}${a >= 10 ? `. ${Math.round(100 * b / a)} % de bonnes réponses sur 30 jours` : ""}. <a class="txl" href="${n ? "#cartes-jour" : "#cartes"}">${n ? `Réviser ${plural(n, "carte")}` : "Voir les cartes"}</a></p>`;
+}
+
 /* ---------- Routeur ---------- */
 let lastRoute = "", dashSeen = false;
 const tabMem = (() => { try { return JSON.parse(sessionStorage.getItem("lemme-tabs") || "{}"); } catch (_) { return {}; } })();
@@ -5065,6 +5261,8 @@ function render(keepScroll) {
   else if ((m = h.match(/^e-([a-z0-9-]+)$/))) { const al = (window.LEMME.ALIAS || {})[m[1]]; if (al) { location.replace("#e-" + al); return; } ex = EXERCISES.find(x => x.id === m[1]); html = exercisePage(m[1]); }
   else if (h === "exercices") html = exercisesPage(false);
   else if (h === "classiques") html = exercisesPage(true);
+  else if (h === "cartes") html = cartesPage();
+  else if ((m = h.match(/^cartes-(libre-)?([a-z]+)(?:-(mpsi|mp)-(\d+))?$/)) && (m[3] || h === "cartes-jour")) html = seancePage(!!m[1], m[3] && `${m[2]}-${m[3]}-${+m[4]}`);
   else if (h === "problemes") html = problemesPage();
   else if (h === "dm") html = dmPage();
   else if (h === "ds") html = dsPage();
@@ -5073,7 +5271,7 @@ function render(keepScroll) {
   else if (h === "oral") html = oralPage();
   else if (h === "tableau") html = dashPage();
   else html = notFound();
-  const sec = /^(s|c)-/.test(h) && !/^c-annales/.test(h) && !/^(s|c)-(xens|oraux|kholles)/.test(h) ? "cours" : /^(exercices|classiques|problemes|kholles|dm|ds|c-kholles)/.test(h) ? "exos" : /^(concours|oral|trouver|bq\/|banque|c-annales|commando|xens-chapitres|s-xens|c-xens|oraux|s-oraux|c-oraux)/.test(h) ? "conc" : h === "tableau" ? "tab" : "";
+  const sec = /^(s|c)-/.test(h) && !/^c-annales/.test(h) && !/^(s|c)-(xens|oraux|kholles)/.test(h) ? "cours" : /^(exercices|classiques|problemes|kholles|dm|ds|c-kholles)/.test(h) ? "exos" : /^(concours|oral|trouver|bq\/|banque|c-annales|commando|xens-chapitres|s-xens|c-xens|oraux|s-oraux|c-oraux)/.test(h) ? "conc" : /^cartes/.test(h) ? "cartes" : h === "tableau" ? "tab" : "";
   $$("[data-sec]").forEach(x => x.classList.toggle("on", x.dataset.sec === sec));
   $$(".panel a").forEach(a => { if (a.getAttribute("href") === "#" + h) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   head.classList.remove("scrolled");
@@ -5082,7 +5280,7 @@ function render(keepScroll) {
   $$("img.fi", app).forEach(im => { if (im.complete && im.naturalWidth) im.classList.add("ld"); });
   closeMenus(); nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false");
   document.title = h === "accueil" ? "Lemme · Prépa scientifique" : (ex ? ex.title : (($("h1", app) || {}).textContent || "Lemme")) + " · Lemme";
-  wire(ex);
+  wire(ex); wireCartes();
   if (h === "tableau") wireDash();
   if ($(".tf", app)) wireTrouver();
   if (h === "accueil") wireHome();
@@ -5118,7 +5316,6 @@ function wire(ex) {
   $$(".htree, .methode .lg", app).forEach(boutonArbre);
   $$(".msum a, .btree a, .lg a, .htree a", app).forEach(a => a.addEventListener("click", ev => { const t = document.getElementById(a.getAttribute("href").slice(1)); if (t) { ev.preventDefault(); const mf = t.closest(".mfeuille"); if (mf && mf.montrer) mf.montrer(t); t.scrollIntoView({ behavior: "smooth", block: "start" }); if (a.closest(".btree, .lg, .htree")) backTo(a); } }));
   $$("[data-print]", app).forEach(b => b.addEventListener("click", () => print()));
-  $$(".flash", app).forEach(fl => { $$(".fcard", fl).forEach(c => c.addEventListener("click", () => c.classList.toggle("flip"))); $$("[data-fl]", fl).forEach(b => b.addEventListener("click", () => flashGo(fl, +b.dataset.fl))); });
   $$(".filters [data-dm]", app).forEach(b => b.addEventListener("click", () => { dmSel = +b.dataset.dm; route(true); }));
   $$("[data-pdf]:not([data-lazy])", app).forEach(mountPdf);
   $$(".sj-pdf", app).forEach(d => d.addEventListener("toggle", () => { const lz = d.open && $("[data-lazy]", d); if (lz) { lz.removeAttribute("data-lazy"); mountPdf(lz); } }));

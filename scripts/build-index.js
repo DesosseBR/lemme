@@ -113,6 +113,30 @@ const stubs = L.EXERCISES.map(e => {
   const l = links(e); if (l.length) o.ann = l;
   o.f = need(e); o.lite = 1; return o;
 });
+/* Cartes de révision : content/cartes.txt donne content/cartes.js (chargé avec la première carte) et le nombre de cartes par chapitre. */
+const CARTES = {};
+{
+  const h = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const txt = s => h(s).split(/(\$[^$]*\$|`[^`]*`)/).map(x => x[0] === "`" ? `<code>${x.slice(1, -1)}</code>` : x[0] === "$" ? x : x.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")).join("").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(\$[^$]*\$|<\/code>)([.,;:)]+)/g, (m, a, p) => a[0] === "$" ? `<span class="nw">${a}${p}</span>` : m).replace(/ ([:;?!])/g, "\u00a0$1");
+  let k = "", ids;
+  fs.readFileSync(path.join(ROOT, "content/cartes.txt"), "utf8").split("\n").forEach((l, i) => {
+    const err = m => { throw new Error(`cartes.txt ligne ${i + 1} : ${m}`); };
+    if (!l.trim() || /^# /.test(l)) return;
+    if (l.startsWith("## ")) {
+      const [a, t] = l.slice(3).split(" ¦ "), [s, y, n] = a.trim().split(" "), S = L.SUBJECTS.find(x => x.id === s), c = S && S.years[y] && S.years[y][+n];
+      if (!c || c.t !== t.trim()) err("chapitre inconnu ou titre différent");
+      k = `${s}-${y}-${n}`; if (CARTES[k]) err("chapitre en double"); CARTES[k] = []; ids = new Set(); return;
+    }
+    const c = l.split(" ¦ "); if (c.length !== 2) err(c.length + " champs");
+    if (c.some(x => x.split("$").length % 2 === 0 || x.split("`").length % 2 === 0) || /\$[^$]*[<>][^$]*\$/.test(l.replace(/`[^`]*`/g, ""))) err("fermer les $ et les `, écrire \\lt");
+    const id = crypto.createHash("sha1").update(c[0].trim()).digest("hex").slice(0, 7); if (ids.has(id)) err("question en double"); ids.add(id);
+    const r = c[1].replace(/`[^`]*`/g, x => x.replace(/ \/\/ /g, "\u0001")).split(" // ").map(x => x.replace(/\u0001/g, " // ")).map((x, j) => { x = x.trim(); return /^\$[^$]+\$$/.test(x) ? `<div class="cf">$$${h(x.slice(1, -1).replace(/^\\displaystyle\s*/, ""))}$$</div>` : `<p>${txt(x)}</p>`; }).join("");
+    /* longue formule à retenir : la carte propose de prendre une feuille */
+    const F = (c[1].match(/\$[^$]*\$/g) || []).map(x => x.slice(1, -1).replace(/\\(?:mathrm|mathcal|mathbb|operatorname|displaystyle|text|vec|overrightarrow|Big|big|quad|qquad|[,; !])/g, "").replace(/\\[a-zA-Z]+/g, "x").replace(/[{}^_\s]/g, "").length), feuille = Math.max(0, ...F) >= 24 || F.reduce((x, y) => x + y, 0) >= 44 || /\\begin/.test(c[1]);
+    CARTES[k].push(feuille ? [id, txt(c[0].trim()), r, 1] : [id, txt(c[0].trim()), r]);
+  });
+}
+fs.writeFileSync(path.join(ROOT, "content/cartes.js"), `/* Généré par scripts/build-index.js à partir de content/cartes.txt. */\nLEMME.CARTES = ${JSON.stringify(CARTES)};\n`);
 const mf = ORDER.filter(f => /LEMME\.(METHODES|EXMETH)\b/.test(SRC.get(f)));
 /* Oraux : un chapitre affiche tous les concours qui y ont au moins un exercice. */
 const OR = L.SUBJECTS.find(s => s.id === "oraux");
@@ -124,6 +148,7 @@ LEMME.lazy = true;
 LEMME.FILES = ${JSON.stringify(FILES.map(f => `${f}.js?v=${hash(C(f))}`))};
 LEMME.METH_T = ${JSON.stringify(Object.keys(L.METHODES || {}))};
 LEMME.METH_F = ${JSON.stringify(mf.map(f => FILES.indexOf(f)))};
+LEMME.CARTES_N = ${JSON.stringify(Object.fromEntries(Object.entries(CARTES).map(([k, v]) => [k, v.length])))};
 LEMME.EXERCISES = ${JSON.stringify(stubs)};
 `;
 fs.writeFileSync(path.join(ROOT, "content/index.js"), out);
@@ -166,6 +191,7 @@ let html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 html = html.replace(/(src|href)="((?:assets|content)\/[a-z0-9-]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"/g, (m, a, f) => `${a}="${f}?v=${hash(path.join(ROOT, f))}"`);
 html = html.replace(/data-search="[^"]*"/, `data-search="content/search.js?v=${hash(path.join(ROOT, "content/search.js"))}"`);
 html = html.replace(/data-usages="[^"]*"/, `data-usages="content/usages.js?v=${hash(path.join(ROOT, "content/usages.js"))}"`);
+html = html.replace(/data-cartes="[^"]*"/, `data-cartes="content/cartes.js?v=${hash(path.join(ROOT, "content/cartes.js"))}"`);
 html = html.replace(/data-extraits="[^"]*"/, `data-extraits="content/extraits.js?v=${hash(path.join(ROOT, "content/extraits.js"))}"`);
 fs.writeFileSync(path.join(ROOT, "index.html"), html);
 const dup = [...raps].filter(([, s]) => s.size > 1).length;
