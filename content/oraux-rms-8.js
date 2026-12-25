@@ -348,6 +348,15 @@ M(491, 2009, 12, 4, "30 min", "Une majoration de toutes les dérivées, et une a
    ["Q3 · Contre-exemple", R`Une petite fonction peut avoir une grande dérivée.`, R`<p>$h(x) = \dfrac{\sin(x^2)}{1+x}$ tend vers $0$ : l'axe des abscisses est asymptote. Mais $xh'(x) = \dfrac{2x^2\cos(x^2)}{1+x}-\dfrac{x\sin(x^2)}{(1+x)^2}$ n'est pas bornée : $p$ n'a pas de limite.</p>`]],
   R`Connaître la limite de $h(x)-(ax+b)$ ne donne rien sur $h'$.`, R`Expression $h(x)-xh'(x)$ : reconnaître la dérivée de $\dfrac{h(x)}x$.`),
 
+M(494, 2009, 8, 3, "20 min", R`L'intégrale de $\ln(\sin t)$`,
+  R`<p>Montrer que $I = \displaystyle\int_0^{\pi/2}\ln(\sin t)\,\mathrm dt$ existe, puis calculer sa valeur.</p>`,
+  R`On pose $J = \displaystyle\int_0^{\pi/2}\ln(\cos t)\,\mathrm dt$. $\sin t\cos t = \dfrac{\sin(2t)}2$.`, R`Calculer $I+J$ de deux façons.`,
+  [["L'intégrale existe", R`$\sin t\sim t$ en $0$. Que donne $\ln(\sin t)$ ?`, R`<p>La fonction est continue sur $\Big]0,\dfrac\pi2\Big]$. En $0$ : $\ln(\sin t) = \ln t+\ln\dfrac{\sin t}t\sim\ln t$. Or $\ln t$ est intégrable en $0$. Donc $I$ existe.</p>`, ["o-a-integ-comp"]],
+   ["J est égale à I", R`Pose $u = \dfrac\pi2-t$.`, R`<p>$\sin\Big(\dfrac\pi2-u\Big) = \cos u$. Donc $J$ existe et $J = I$.</p>`],
+   ["Ajouter les deux", R`$\ln(\sin t)+\ln(\cos t) = \ln(\sin2t)-\ln2$.`, R`<p>$2I = I+J = \displaystyle\int_0^{\pi/2}\ln(\sin2t)\,\mathrm dt-\frac\pi2\ln2$.</p><p>Avec $u = 2t$, l'intégrale qui reste vaut $\dfrac12\displaystyle\int_0^\pi\ln(\sin u)\,\mathrm du$. Comme $\sin(\pi-u) = \sin u$, l'intégrale sur $[0,\pi]$ est le double de celle sur $\Big[0,\dfrac\pi2\Big]$. On obtient donc $\dfrac12\cdot2I = I$.</p>`],
+   ["Conclure", R`Tu as une équation dont l'inconnue est $I$.`, R`<p>$2I = I-\dfrac\pi2\ln2$.</p><div class="sbox">$$I = -\frac\pi2\ln2\simeq-1{,}089.$$</div>`]],
+  R`Il faut montrer que $I$ existe avant d'écrire $2I = I-\dfrac\pi2\ln2$. Sinon, on ne peut pas soustraire $I$ des deux côtés.`, R`Intégrale avec $\sin$ et $\cos$ entre $0$ et $\dfrac\pi2$ : poser $u = \dfrac\pi2-t$, puis ajouter les deux intégrales.`),
+
 M(496, 2009, 7, 3, "30 min", R`La somme des $\frac1{n+n^2x}$`,
   R`<p>On pose $S(x) = \displaystyle\sum_{n=1}^{+\infty}\frac1{n+n^2x}$.</p><ol><li>Trouver le domaine de définition de $S$. Montrer que $S$ est continue et strictement décroissante sur $]0,+\infty[$.</li><li>Calculer $S\Big(\dfrac1k\Big)$ pour $k\in\mathbb N^*$. En déduire un équivalent de $S(x)$ en $0^+$.</li><li>Trouver un équivalent de $S(x)$ en $+\infty$.</li></ol>`,
   R`$\dfrac k{n(n+k)} = \dfrac1n-\dfrac1{n+k}$. $1+\dfrac12+\dots+\dfrac1k\sim\ln k$.`, R`Utiliser les valeurs $\dfrac1k$ et la monotonie.`,
