@@ -305,3 +305,5 @@ transition-derivation
 transition-probas
 transition-polynomes
 transition-arithmetique
+oraux-rms-1
+oraux-rms-2
