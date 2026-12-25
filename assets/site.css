@@ -1599,7 +1599,8 @@ body:has(.cs) footer.site{display:none}
 .rf-o{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:6px 20px;padding:8px 0;font:400 15px var(--f-display);color:var(--muted)}
 .rf-o .segm{border-bottom:0}
 .rf-o select{justify-self:start;max-width:100%;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);font:500 15px var(--f-display)}
-.rf-go{margin:22px 0 0}
+.rf-go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin:22px 0 0}
+.rf-go .d{font:400 15px/1.5 var(--f-display);color:var(--muted)}
 .rf-e{align-self:start;padding-left:28px;border-left:1.5px solid var(--rule);font:400 17px/1.6 var(--f-read)}
 .rf-e p{margin:0 0 10px}.rf-e > :last-child{margin-bottom:0}
 .rf-e b{font-size:28px}

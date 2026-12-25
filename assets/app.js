@@ -5234,8 +5234,9 @@ function qcmPage() {
     + `<div class="wrap layout" data-qcp><div class="segm big" role="group" aria-label="Matière">${mats.map(x => `<button type="button" data-qzm="${x.id}" aria-pressed="${x === S}">${x.short || x.name}</button>`).join("")}</div><p class="qz-mix"><a class="btn btn-navy" href="#qcm-mix-${S.id}-${year}">10 questions au hasard</a><span>${esc(S.short || S.name)}, ${YEARS[year]}, tous les chapitres</span></p><div class="ct-l">${sec}</div></div>`;
 }
 /* ----- Page « Réflexe » ----- */
-const refLit = () => { const s = DS.get("lemme-reflexe", null) || {}; return { r: s.r || {}, m: s.m || 0, o: Object.assign({ mat: "maths", an: year, th: "", t: 15, mode: "choix" }, s.o) }; };
-const refSu = x => !!x && x[3] >= 2, refTh = (R, o) => R.filter(x => x.s === o.mat && (o.an === "tout" || x.y === o.an));
+const refLit = () => { const s = DS.get("lemme-reflexe", null) || {}; return { r: s.r || {}, m: s.m || 0, o: Object.assign({ mat: "maths", an: year, th: "", t: 15, mode: "choix", n: 0 }, s.o) }; };
+const refSu = x => !!x && x[3] >= 2, refTh = (R, o) => R.filter(x => x.s === o.mat && (o.an === "tout" || x.y === o.an)).map(x => ({ ...x, q: x.q.filter(q => !+o.n || q[4] === +o.n) })).filter(x => x.q.length);
+const NIV = ["", "De base", "Difficile", "Concours"], refVite = q => q[4] > 1 ? 25 : 12;
 function reflexePage() {
   return phead({ crumb: [["Réflexe"]], title: "Réflexe", meta: "Tu vois une information dans un énoncé. À quoi tu penses tout de suite ?" }) + `<div class="wrap layout" data-rfp>${window.LEMME.REFLEXES ? reflexeCorps() : `<p class="wait">Chargement</p>`}</div>`;
 }
@@ -5243,9 +5244,9 @@ function reflexeCorps() {
   const R = window.LEMME.REFLEXES, s = refLit(), o = s.o, L = refTh(R, o), Q = L.flatMap(x => x.q), su = Q.filter(q => refSu(s.r[q[0]])).length, deja = Q.some(q => s.r[q[0]]);
   const mats = VISIBLE.filter(x => R.some(r => r.s === x.id));
   const ch = (nom, k, l) => `<div class="rf-o"><span>${nom}</span><div class="segm" role="group" aria-label="${nom}">${l.map(([v, t]) => `<button type="button" data-rfo="${k}" data-v="${v}" aria-pressed="${String(o[k]) === String(v)}">${t}</button>`).join("")}</div></div>`;
-  return `<section class="rf"><div class="rf-r">${ch("Matière", "mat", mats.map(x => [x.id, x.short || x.name]))}${ch("Année", "an", [["mpsi", "Sup"], ["mp", "Spé"], ["tout", "Les deux"]])}${ch("Réponse", "mode", [["choix", "Quatre propositions"], ["tete", "De tête"]])}${ch("Temps", "t", [[10, "10 s"], [15, "15 s"], [30, "30 s"], [0, "Sans limite"]])}
+  return `<section class="rf"><div class="rf-r">${ch("Matière", "mat", mats.map(x => [x.id, x.short || x.name]))}${ch("Année", "an", [["mpsi", "Sup"], ["mp", "Spé"], ["tout", "Les deux"]])}${ch("Niveau", "n", [[0, "Tous"], [1, NIV[1]], [2, NIV[2]], [3, NIV[3]]])}${ch("Réponse", "mode", [["choix", "Quatre propositions"], ["tete", "De tête"]])}${ch("Temps", "t", [[10, "10 s"], [15, "15 s"], [30, "30 s"], [0, "Sans limite"]])}
       <div class="rf-o"><label for="rf-th">Thème</label><select id="rf-th" data-rfth><option value="">Tout mélangé</option>${L.map(x => `<option${x.t === o.th ? " selected" : ""}>${esc(x.t)}</option>`).join("")}</select></div>
-      <p class="rf-go"><a class="btn btn-navy" href="#reflexe-jeu">Jouer 10 questions</a></p></div>
+      <p class="rf-go">${Q.length ? `<a class="btn btn-navy" href="#reflexe-jeu">Jouer${Q.length < 10 ? ` (${plural(Q.length, "question")})` : " 10 questions"}</a>` : `<span class="d">Pas encore de question de ce niveau ici. Choisis un autre niveau.</span>`}${+o.t && +o.n !== 1 ? `<span class="d">Le temps est doublé pour les questions difficiles et de concours.</span>` : ""}</p></div>
     <div class="rf-e">${deja ? `<p><b>${su}</b> réflexe${su > 1 ? "s" : ""} acquis sur ${Q.length}</p><span class="ct-b"><i style="width:${100 * su / Q.length}%"></i></span>${s.m > 1 ? `<p>Meilleure série : ${s.m} bonnes réponses d'affilée</p>` : ""}<p class="d">Un réflexe est acquis quand tu réponds juste deux fois de suite, assez vite.</p>` : `<p class="d">Dans un sujet difficile, chaque information est là pour une raison. Ce jeu t'entraîne à trouver tout de suite la bonne idée. Tes erreurs reviennent plus souvent que le reste.</p>`}</div></section>
     <h2 class="rf-h">Tous les réflexes</h2><div class="rf-l">${L.map(x => `<details data-rfd="${esc(x.s + x.y + x.t)}"><summary>${esc(x.t)}</summary><div class="cl"></div></details>`).join("")}</div>`;
 }
@@ -5261,12 +5262,14 @@ function qcmSeance(host, arg) {
 function tirage(l, poids, n) { l = l.map(x => [Math.random() ** (1 / poids(x)), x]).sort((a, b) => b[0] - a[0]).slice(0, n).map(x => x[1]); return ctMel(l); }
 function reflexeSeance(host) {
   const s = refLit(), o = s.o; let L = refTh(window.LEMME.REFLEXES, o); if (o.th && L.some(x => x.t === o.th)) L = L.filter(x => x.t === o.th);
-  const l = L.flatMap(x => x.q.map(q => ({ k: q[0], q, ch: x.t })));
+  const l = L.flatMap(x => x.q.map(q => ({ k: q[0], q, ch: x.t + (q[4] > 1 ? `, niveau ${NIV[q[4]].toLowerCase()}` : "") })));
+  if (!l.length) { location.replace("#reflexe"); return; }
   QZ = { host, type: "reflexe", items: tirage(l, x => { const r = s.r[x.k]; return !r ? 3 : r[3] === 0 ? 6 : refSu(r) ? 1 : 2.5; }, 10), i: 0, ok: 0, rate: [], t: +o.t, tete: o.mode === "tete", serie: 0, max: 0, temps: [], encore: () => reflexeSeance(host) }; qzMontre();
 }
 function qzMontre() {
-  qzStop(); const { host, items, i, type, tete, t } = QZ, z = $(".cs-c", host), x = items[i], rf = type === "reflexe";
+  qzStop(); const { host, items, i, type, tete } = QZ, z = $(".cs-c", host), x = items[i], rf = type === "reflexe";
   if (!x) return qzFin();
+  const t = QZ.t * (rf && x.q[4] > 1 ? 2 : 1);
   $(".cs-n", host).textContent = `${i + 1} sur ${items.length}`; $(".cs-av i", host).style.transform = `scaleX(${i / items.length})`;
   QZ.fini = false; QZ.vu = false; QZ.o = ctMel(x.q[2].map((h, j) => ({ h, ok: j === 0 })));
   z.innerHTML = `<article class="carte qz-c">${x.ch ? `<p class="ca-ch"${rf ? " hidden" : ""}>${esc(x.ch)}</p>` : ""}${rf ? `<p class="qz-l">Tu vois dans l'énoncé :</p>` : ""}<div class="ca-q">${x.q[1]}</div></article>
@@ -5308,7 +5311,7 @@ function qzNote(ok, sec) {
   const x = QZ.items[QZ.i]; QZ.fini = true; if (ok) QZ.ok++; else QZ.rate.push(x);
   if (QZ.type === "qcm") { const s = qcmLit(), r = s[x.k] || [0, 0, 0]; s[x.k] = [r[0] + 1, r[1] + (ok ? 1 : 0), ok ? 1 : 0]; DS.set("lemme-qcm", s); }
   else {
-    const s = refLit(), r = s.r[x.k] || [0, 0, 0, 0], vite = sec <= 12; QZ.serie = ok ? QZ.serie + 1 : 0; QZ.max = Math.max(QZ.max, QZ.serie); if (ok) QZ.temps.push(sec);
+    const s = refLit(), r = s.r[x.k] || [0, 0, 0, 0], vite = sec <= refVite(x.q); QZ.serie = ok ? QZ.serie + 1 : 0; QZ.max = Math.max(QZ.max, QZ.serie); if (ok) QZ.temps.push(sec);
     s.r[x.k] = [r[0] + 1, r[1] + (ok ? 1 : 0), Math.round(sec * 10) / 10, ok ? (vite ? r[3] + 1 : Math.max(1, r[3])) : 0]; s.m = Math.max(s.m, QZ.serie); DS.set("lemme-reflexe", s);
   }
   const n = Math.min(60, Math.round(sec)); if (n > 1) { const d = DS.get("lemme-days", {}), k = dayKey(); d[k] = Math.round((d[k] || 0) + n); DS.set("lemme-days", d); }
@@ -5317,7 +5320,7 @@ function qzFin() {
   const { host, items, ok, rate, type, temps, max, d } = QZ, z = $(".cs-c", host), rf = type === "reflexe", moy = rf && temps.length ? temps.reduce((a, b) => a + b, 0) / temps.length : 0;
   $(".cs-n", host).textContent = ""; $(".cs-av i", host).style.transform = "scaleX(1)";
   z.innerHTML = `<div class="cs-f"><h2>${ok} sur ${items.length}</h2><p>${rf ? `${moy ? `Tes bonnes réponses ont pris ${moy.toFixed(1).replace(".", ",")} s en moyenne.` : ""}${max > 1 ? ` Ta plus longue série : ${max}.` : ""}` : rate.length ? "Relis les explications des questions ratées, puis refais-les." : "Tout est juste."}</p>
-    <p class="cs-fb">${rate.length ? `<button type="button" class="btn btn-navy" data-qrate>Refaire ${rate.length > 1 ? `les ${rate.length} questions ratées` : "la question ratée"}</button>` : ""}<button type="button" class="btn ${rate.length ? "btn-ghost" : "btn-navy"}" data-qenc>${rf ? "Rejouer 10 questions" : d ? "Recommencer le QCM" : "10 autres questions"}</button><a class="btn btn-ghost" href="${rf ? "#reflexe" : "#qcm"}">${rf ? "Changer les réglages" : "Tous les QCM"}</a>${d ? `<a class="btn btn-ghost" href="#cartes-${d}">Réviser les cartes du chapitre</a>` : ""}</p>
+    <p class="cs-fb">${rate.length ? `<button type="button" class="btn btn-navy" data-qrate>Refaire ${rate.length > 1 ? `les ${rate.length} questions ratées` : "la question ratée"}</button>` : ""}<button type="button" class="btn ${rate.length ? "btn-ghost" : "btn-navy"}" data-qenc>${rf ? "Rejouer" : d ? "Recommencer le QCM" : "10 autres questions"}</button><a class="btn btn-ghost" href="${rf ? "#reflexe" : "#qcm"}">${rf ? "Changer les réglages" : "Tous les QCM"}</a>${d ? `<a class="btn btn-ghost" href="#cartes-${d}">Réviser les cartes du chapitre</a>` : ""}</p>
     ${rate.length ? `<h3>${rf ? "Réflexes à retravailler" : "Questions ratées"}</h3><div class="cl">${rate.map(x => `<div class="cl-r deux"><div class="cl-q">${x.q[1]}</div><div class="cl-a"><p><b>${x.q[2][0]}</b></p><p>${x.q[3]}</p></div></div>`).join("")}</div>` : ""}</div>`;
   lastTs = typeset(z);
   const a = $("[data-qrate]", z); if (a) a.addEventListener("click", () => { Object.assign(QZ, { items: ctMel(rate), i: 0, ok: 0, rate: [], serie: 0, max: 0, temps: [] }); qzMontre(); });
@@ -5341,10 +5344,10 @@ function wireJeux(h) {
   if (q) $$("[data-qzm]", q).forEach(b => b.addEventListener("click", () => { qzMat = b.dataset.qzm; lsSet("lemme-ctmat", qzMat); refait(); const n = $(`[data-qzm="${qzMat}"]`, app); if (n) n.focus({ preventScroll: true }); }));
   if (r) {
     if (!window.LEMME.REFLEXES) return qzPret(refLoad, "[data-rfp]", refait);
-    const met = (k, v) => { const s = refLit(); s.o[k] = v; if (k === "mat" || k === "an") s.o.th = ""; DS.set("lemme-reflexe", s); };
-    $$("[data-rfo]", r).forEach(b => b.addEventListener("click", () => { const k = b.dataset.rfo, v = b.dataset.v; met(k, k === "t" ? +v : v); refait(); const n = $(`[data-rfo="${k}"][data-v="${v}"]`, app); if (n) n.focus({ preventScroll: true }); }));
+    const met = (k, v) => { const s = refLit(); s.o[k] = v; if (k === "mat" || k === "an" || k === "n") s.o.th = ""; DS.set("lemme-reflexe", s); };
+    $$("[data-rfo]", r).forEach(b => b.addEventListener("click", () => { const k = b.dataset.rfo, v = b.dataset.v; met(k, k === "t" || k === "n" ? +v : v); refait(); const n = $(`[data-rfo="${k}"][data-v="${v}"]`, app); if (n) n.focus({ preventScroll: true }); }));
     $("[data-rfth]", r).addEventListener("change", ev => met("th", ev.target.value));
-    $$("[data-rfd]", r).forEach(x => x.addEventListener("toggle", () => { const l = $(".cl", x); if (!x.open || l.children.length) return; const T = window.LEMME.REFLEXES.find(y => y.s + y.y + y.t === x.dataset.rfd), s = refLit(); l.innerHTML = `<div class="cl-r cl-t"><div>Ce que tu vois</div><div>Ce que tu fais</div><div></div></div>` + T.q.map(q => `<div class="cl-r"><div class="cl-q">${q[1]}</div><div class="cl-a"><p><b>${q[2][0]}</b></p><p>${q[3]}</p></div><div class="cl-e">${refSu(s.r[q[0]]) ? "Acquis" : s.r[q[0]] && !s.r[q[0]][3] ? "À revoir" : ""}</div></div>`).join(""); typeset(l); }));
+    $$("[data-rfd]", r).forEach(x => x.addEventListener("toggle", () => { const l = $(".cl", x); if (!x.open || l.children.length) return; const s = refLit(), T = refTh(window.LEMME.REFLEXES, s.o).find(y => y.s + y.y + y.t === x.dataset.rfd); l.innerHTML = `<div class="cl-r cl-t"><div>Ce que tu vois</div><div>Ce que tu fais</div><div></div></div>` + T.q.map(q => `<div class="cl-r"><div class="cl-q">${q[1]}</div><div class="cl-a"><p><b>${q[2][0]}</b></p><p>${q[3]}</p></div><div class="cl-e">${q[4] > 1 ? `${NIV[q[4]]}<br>` : ""}${refSu(s.r[q[0]]) ? "Acquis" : s.r[q[0]] && !s.r[q[0]][3] ? "À revoir" : ""}</div></div>`).join(""); typeset(l); }));
   }
 }
 

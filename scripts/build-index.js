@@ -116,7 +116,7 @@ const stubs = L.EXERCISES.map(e => {
 /* Cartes de révision : content/cartes.txt donne content/cartes.js (chargé avec la première carte) et le nombre de cartes par chapitre. */
 const CARTES = {}, QCM = {}, REFLEXES = [];
 const h = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const txt = s => h(s).split(/(\$[^$]*\$|`[^`]*`)/).map(x => x[0] === "`" ? `<code>${x.slice(1, -1)}</code>` : x[0] === "$" ? x : x.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")).join("").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(\$[^$]*\$|<\/code>)([.,;:)]+)/g, (m, a, p) => a[0] === "$" ? `<span class="nw">${a}${p}</span>` : m).replace(/ ([:;?!])/g, "\u00a0$1");
+const txt = s => h(s).split(/(\$[^$]*\$|`[^`]*`)/).map(x => x[0] === "`" ? `<code>${x.slice(1, -1)}</code>` : x[0] === "$" ? x : x.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")).join("").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(\$[^$]*\$|<\/code>)([.,;:)]+)/g, (m, a, p) => a[0] === "$" ? `<span class="nw">${a}${p}</span>` : m).replace(/ ([:;?!])/g, "\u00a0$1").replace("(HP)", '<span class="hp">hors programme</span>');
 {
   let k = "", ids;
   fs.readFileSync(path.join(ROOT, "content/cartes.txt"), "utf8").split("\n").forEach((l, i) => {
@@ -151,7 +151,7 @@ const lignes = (f, titre, ajoute) => {
   });
 };
 lignes("qcm.txt", (t, err) => { const [a, n] = t.split(" ¦ "), [s, y, i] = a.trim().split(" "), S = L.SUBJECTS.find(x => x.id === s), c = S && S.years[y] && S.years[y][+i]; if (!c || c.t !== n.trim()) err("chapitre inconnu ou titre différent"); return `${s}-${y}-${i}`; }, (k, q) => (QCM[k] = QCM[k] || []).push(q));
-lignes("reflexes.txt", (t, err) => { const m = t.match(/^(\w+) (mpsi|mp) (.+)$/); if (!m) err("thème mal écrit"); REFLEXES.push({ s: m[1], y: m[2], t: m[3], q: [] }); return REFLEXES.length - 1; }, (k, q) => REFLEXES[k].q.push(q));
+lignes("reflexes.txt", (t, err) => { const m = t.match(/^(\w+) (mpsi|mp) (?:([23]) )?(\D.+)$/); if (!m) err("thème mal écrit"); let i = REFLEXES.findIndex(x => x.s === m[1] && x.y === m[2] && x.t === m[4]); if (i < 0) { if (m[3]) err("thème inconnu au niveau de base"); i = REFLEXES.push({ s: m[1], y: m[2], t: m[4], q: [] }) - 1; } return [i, +(m[3] || 1)]; }, ([k, n], q) => REFLEXES[k].q.push([...q, n]));
 fs.writeFileSync(path.join(ROOT, "content/qcm.js"), `/* Généré par scripts/build-index.js à partir de content/qcm.txt. */\nLEMME.QCM = ${JSON.stringify(QCM)};\n`);
 fs.writeFileSync(path.join(ROOT, "content/reflexes.js"), `/* Généré par scripts/build-index.js à partir de content/reflexes.txt. */\nLEMME.REFLEXES = ${JSON.stringify(REFLEXES)};\n`);
 fs.writeFileSync(path.join(ROOT, "content/cartes.js"), `/* Généré par scripts/build-index.js à partir de content/cartes.txt. */\nLEMME.CARTES = ${JSON.stringify(CARTES)};\n`);
