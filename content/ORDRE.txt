@@ -20,6 +20,9 @@ oraux-25-cx
 oraux-24-ccinp
 oraux-24-mt
 oraux-24-cx
+oraux-16-1
+oraux-16-2
+oraux-16-3
 kholles-mpsi
 kholles-mp
 kholles-mpsi-2
