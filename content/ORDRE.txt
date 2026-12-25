@@ -311,3 +311,5 @@ oraux-rms-3
 oraux-rms-4
 oraux-rms-5
 oraux-rms-6
+oraux-rms-7
+oraux-rms-8
