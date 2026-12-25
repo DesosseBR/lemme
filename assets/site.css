@@ -1640,3 +1640,7 @@ body:has(.cs) footer.site{display:none}
   .rf-e{padding-left:18px}
   .cl-r.cl-t{display:none}
 }
+
+/* Page Devoirs maison. */
+.dm-p{margin:12px 0 0;color:var(--muted);max-width:62ch}
+.dom .filters{margin-top:18px}

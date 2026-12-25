@@ -1,0 +1,188 @@
+/* Devoirs de Sup, analyse : démonstrations du cours, en questions guidées. Énoncés et corrigés écrits pour Lemme. */
+(() => {
+const R = String.raw;
+/* Énoncé : EN(introduction, [titre de partie, élément, …]…). Un élément est une question (texte) ou un contexte ({ c: texte, n: nombre de questions }). Numérotation continue. */
+const EN = (intro, ...parts) => { let n = 0; const all = [], out = [];
+  parts.forEach(([t, ...el]) => { const nb = el.filter(x => typeof x === "string").length, nums = Array.from({ length: nb }, (_, i) => n + i + 1); all.push(...nums); let k = 0;
+    if (t) out.push(`<p class="pl-part"><b>${t}</b></p>`);
+    el.forEach(x => { if (typeof x === "string") { k++; out.push(`<div data-q="${n + k}"><p><b>${n + k}.</b> ${x}</p></div>`); } else out.push(`<div data-c="${nums.slice(k, x.n ? k + x.n : nb).join(" ")}">${x.c}</div>`); }); n += nb; });
+  return `<div data-c="${all.join(" ")}">${intro}</div>` + out.join(""); };
+/* Devoir : démonstration d'un théorème du cours. steps : [question, titre, indice, rédaction]. */
+const DV = (id, year, chap, level, time, title, enonce, donnees, but, steps, piege, methode) => LEMME.exercises([{ id: "dv-" + id, subj: "maths", year, chap, kind: "devoir", level, time, title, qnav: true, side: true, enonce, decode: { donnees, but, cles: {} }, steps: steps.map(([q, t, h, b]) => ({ q: String(q), t, h: `<p>${h}</p>`, b, rappels: [] })), piege, methode }]);
+/* ===== Suites ===== */
+DV("suites", "mpsi", 6, 3, "1 h 30", "Limite monotone, suites adjacentes, Bolzano-Weierstrass",
+EN(R`<p>On admet la propriété de la borne supérieure : toute partie non vide et majorée de $\mathbb R$ a une borne supérieure. Le but est d'en déduire trois théorèmes sur les suites.</p>`,
+["Partie I. Le théorème de la limite monotone",
+ { c: R`<p>Soit $(u_n)$ une suite réelle croissante et majorée.</p>`, n: 3 },
+ R`Montrer que l'ensemble $A = \{u_n,\ n\in\mathbb N\}$ a une borne supérieure $\ell$.`,
+ R`Soit $\varepsilon\gt0$. Montrer qu'il existe $N\in\mathbb N$ tel que $\ell-\varepsilon\lt u_N$.`,
+ R`En déduire que $u_n\to\ell$.`,
+ R`Soit $(u_n)$ une suite croissante et <b>non</b> majorée. Montrer que $u_n\to+\infty$.`],
+["Partie II. Les suites adjacentes",
+ { c: R`<p>Soit $(a_n)$ une suite croissante et $(b_n)$ une suite décroissante, avec $b_n-a_n\to0$.</p>`, n: 3 },
+ R`Montrer que $(b_n-a_n)$ est décroissante. En déduire que $a_n\leqslant b_n$ pour tout $n$.`,
+ R`Montrer que $(a_n)$ et $(b_n)$ convergent.`,
+ R`Montrer qu'elles ont la même limite $\ell$, et que $a_n\leqslant\ell\leqslant b_n$ pour tout $n$.`],
+["Partie III. Le théorème de Bolzano-Weierstrass",
+ { c: R`<p>Soit $(u_n)$ une suite réelle bornée : il existe $a$ et $b$ avec $a\leqslant u_n\leqslant b$ pour tout $n$. On construit des segments $[a_k,b_k]$ par dichotomie.</p>` },
+ R`On pose $a_0 = a$ et $b_0 = b$. On suppose que $[a_k,b_k]$ contient $u_n$ pour une infinité d'indices $n$. Montrer que l'une des deux moitiés de $[a_k,b_k]$ a la même propriété. On note $[a_{k+1},b_{k+1}]$ cette moitié.`,
+ R`Montrer que $(a_k)$ et $(b_k)$ sont adjacentes. On note $\ell$ leur limite.`,
+ R`Construire une fonction $\varphi:\mathbb N\to\mathbb N$ strictement croissante telle que $u_{\varphi(k)}\in[a_k,b_k]$ pour tout $k$.`,
+ R`Conclure : toute suite réelle bornée a une suite extraite qui converge.`]),
+[R`La borne supérieure de $A$ est le plus petit des majorants de $A$.`], R`Démontrer les trois théorèmes de convergence qui servent dans toute l'analyse.`,
+[
+[1, "Existence de la borne supérieure", R`Vérifie les deux hypothèses de la propriété admise.`, R`<p>$A$ contient $u_0$ : elle n'est pas vide. La suite est majorée : $A$ est majorée. Donc $A$ a une borne supérieure $\ell$.</p>`],
+[2, "Un terme proche de la borne", R`$\ell$ est le <b>plus petit</b> majorant. Le nombre $\ell-\varepsilon$ est-il un majorant ?`, R`<p>$\ell-\varepsilon\lt\ell$, et $\ell$ est le plus petit majorant de $A$. Donc $\ell-\varepsilon$ n'est pas un majorant de $A$.</p><p>Il existe donc un élément de $A$ plus grand que $\ell-\varepsilon$. Cet élément s'écrit $u_N$ :</p><div class="sbox">$$\ell-\varepsilon\lt u_N.$$</div>`],
+[3, "Convergence", R`Utilise la croissance pour les rangs $n\geqslant N$.`, R`<p>Soit $n\geqslant N$. La suite est croissante, donc $u_n\geqslant u_N\gt\ell-\varepsilon$.</p><p>De plus, $\ell$ est un majorant, donc $u_n\leqslant\ell$. On a donc :</p>$$\forall n\geqslant N,\quad\ell-\varepsilon\lt u_n\leqslant\ell.$$<p>Alors $|u_n-\ell|\leqslant\varepsilon$ pour tout $n\geqslant N$. Ceci est vrai pour tout $\varepsilon\gt0$.</p><div class="sbox">Toute suite croissante et majorée converge vers $\ell = \sup\{u_n,\ n\in\mathbb N\}$.</div>`],
+[4, "Cas non majoré", R`Un réel $M$ n'est jamais un majorant.`, R`<p>Soit $M\in\mathbb R$. $M$ n'est pas un majorant de la suite : il existe $N$ tel que $u_N\gt M$.</p><p>La suite est croissante : pour tout $n\geqslant N$, $u_n\geqslant u_N\gt M$. C'est la définition de $u_n\to+\infty$.</p>`],
+[5, "Position des deux suites", R`Une suite décroissante qui tend vers $0$ est positive.`, R`<p>On pose $d_n = b_n-a_n$. Alors :</p>$$d_{n+1}-d_n = \underbrace{(b_{n+1}-b_n)}_{\leqslant0}-\underbrace{(a_{n+1}-a_n)}_{\geqslant0}\leqslant0.$$<p>$(d_n)$ est décroissante et tend vers $0$. Fixons $n$. Pour tout $p\geqslant n$, $d_n\geqslant d_p$. Quand $p\to+\infty$ : $d_n\geqslant0$.</p><div class="sbox">$$\forall n\in\mathbb N,\quad a_n\leqslant b_n.$$</div>`],
+[6, "Convergence des deux suites", R`Trouve un majorant de $(a_n)$ qui ne dépend pas de $n$.`, R`<p>$a_n\leqslant b_n\leqslant b_0$ : $(a_n)$ est croissante et majorée par $b_0$. Elle converge d'après la question 3.</p><p>$b_n\geqslant a_n\geqslant a_0$ : $(b_n)$ est décroissante et minorée. Donc $(-b_n)$ est croissante et majorée, et $(b_n)$ converge.</p>`],
+[7, "Même limite", R`Passe à la limite dans $b_n-a_n$.`, R`<p>On note $\ell$ la limite de $(a_n)$ et $\ell'$ celle de $(b_n)$. Alors $b_n-a_n\to\ell'-\ell$. Mais $b_n-a_n\to0$. Par unicité de la limite, $\ell = \ell'$.</p><p>$(a_n)$ croît vers $\ell$, donc $a_n\leqslant\ell$. $(b_n)$ décroît vers $\ell$, donc $b_n\geqslant\ell$.</p><div class="sbox">$$\forall n\in\mathbb N,\quad a_n\leqslant\ell\leqslant b_n.$$</div>`],
+[8, "Couper en deux", R`Une réunion de deux ensembles <b>finis</b> est finie.`, R`<p>Soit $m = \dfrac{a_k+b_k}2$. Tout $u_n$ de $[a_k,b_k]$ est dans $[a_k,m]$ ou dans $[m,b_k]$.</p><p>Si chaque moitié contenait $u_n$ pour un nombre fini d'indices seulement, $[a_k,b_k]$ aussi : c'est faux. Donc l'une des moitiés contient $u_n$ pour une infinité d'indices.</p><p>Au départ, $[a_0,b_0]$ contient tous les termes. La construction peut donc commencer, et elle ne s'arrête jamais.</p>`],
+[9, "Segments emboîtés", R`Calcule la longueur de $[a_k,b_k]$.`, R`<p>$[a_{k+1},b_{k+1}]\subset[a_k,b_k]$, donc $a_{k+1}\geqslant a_k$ et $b_{k+1}\leqslant b_k$.</p><p>La longueur est divisée par $2$ à chaque étape : $b_k-a_k = \dfrac{b-a}{2^k}\to0$. Les deux suites sont adjacentes.</p>`],
+[10, "Construction de l'extraite", R`Choisis $\varphi(k+1)$ après avoir choisi $\varphi(k)$.`, R`<p>On pose $\varphi(0) = 0$ : $u_0\in[a_0,b_0]$.</p><p>On suppose $\varphi(k)$ construit. Le segment $[a_{k+1},b_{k+1}]$ contient $u_n$ pour une <b>infinité</b> d'indices $n$. L'un d'eux est donc strictement plus grand que $\varphi(k)$. On le choisit pour $\varphi(k+1)$.</p><p>Alors $\varphi(k+1)\gt\varphi(k)$ et $u_{\varphi(k+1)}\in[a_{k+1},b_{k+1}]$.</p>`],
+[11, "Conclusion", R`Théorème d'encadrement.`, R`<p>Pour tout $k$, $a_k\leqslant u_{\varphi(k)}\leqslant b_k$. Les deux suites $(a_k)$ et $(b_k)$ tendent vers $\ell$. Par encadrement, $u_{\varphi(k)}\to\ell$.</p><div class="sbox">Toute suite réelle bornée a une suite extraite convergente.</div>`]
+],
+R`« Croissante et majorée par $M$ » ne veut pas dire « converge vers $M$ ». La limite est la borne supérieure, pas n'importe quel majorant.`, R`Pour utiliser une borne supérieure : tout nombre plus petit n'est plus un majorant, donc un élément le dépasse.`);
+
+/* ===== Continuité ===== */
+DV("continuite", "mpsi", 7, 3, "2 h", "Valeurs intermédiaires, bornes atteintes et théorème de Heine",
+EN(R`<p>Soit $a\lt b$ deux réels et $f:[a,b]\to\mathbb R$ une fonction <b>continue</b>. On démontre les trois grands théorèmes sur les fonctions continues sur un segment. On pourra utiliser les suites adjacentes et le théorème de Bolzano-Weierstrass.</p>`,
+["Partie I. Le théorème des valeurs intermédiaires",
+ { c: R`<p>On suppose $f(a)\leqslant0\leqslant f(b)$. On pose $a_0 = a$, $b_0 = b$. Pour $n\in\mathbb N$, on note $m_n = \dfrac{a_n+b_n}2$. Si $f(m_n)\leqslant0$, on pose $(a_{n+1},b_{n+1}) = (m_n,b_n)$. Sinon, on pose $(a_{n+1},b_{n+1}) = (a_n,m_n)$.</p>`, n: 3 },
+ R`Montrer que, pour tout $n$, $f(a_n)\leqslant0\leqslant f(b_n)$.`,
+ R`Montrer que $(a_n)$ et $(b_n)$ convergent vers un même réel $c\in[a,b]$.`,
+ R`Montrer que $f(c) = 0$.`,
+ R`Soit maintenant $f$ continue quelconque sur $[a,b]$ et $y$ un réel compris entre $f(a)$ et $f(b)$. Montrer qu'il existe $c\in[a,b]$ tel que $f(c) = y$.`],
+["Partie II. Le théorème des bornes atteintes",
+ R`On suppose que $f$ n'est pas majorée. Montrer qu'il existe une suite $(x_n)$ de $[a,b]$ telle que $f(x_n)\geqslant n$ pour tout $n$.`,
+ R`En déduire une contradiction. Conclure que $f$ est majorée.`,
+ R`On note $M = \sup\{f(x),\ x\in[a,b]\}$. Montrer qu'il existe une suite $(x_n)$ de $[a,b]$ telle que $f(x_n)\to M$, puis un réel $c\in[a,b]$ tel que $f(c) = M$.`,
+ R`En déduire que $f([a,b])$ est un segment.`],
+["Partie III. Le théorème de Heine",
+ { c: R`<p>On dit que $f$ est uniformément continue sur $[a,b]$ si : $\forall\varepsilon\gt0,\ \exists\eta\gt0,\ \forall x,y\in[a,b],\ |x-y|\leqslant\eta\Rightarrow|f(x)-f(y)|\leqslant\varepsilon$.</p>` },
+ R`Écrire la négation de cette phrase.`,
+ R`On suppose que $f$ n'est pas uniformément continue. Montrer qu'il existe $\varepsilon\gt0$ et deux suites $(x_n)$ et $(y_n)$ de $[a,b]$ telles que $|x_n-y_n|\leqslant\dfrac1{n+1}$ et $|f(x_n)-f(y_n)|\gt\varepsilon$ pour tout $n$.`,
+ R`En déduire une contradiction, et conclure.`]),
+[R`$f$ est continue sur un <b>segment</b> $[a,b]$.`], R`Comprendre à quoi sert chaque hypothèse : la continuité, et le segment.`,
+[
+[1, "Le signe aux bornes", R`Récurrence sur $n$.`, R`<p>Pour $n = 0$, c'est l'hypothèse. On suppose $f(a_n)\leqslant0\leqslant f(b_n)$.</p><ul><li>Si $f(m_n)\leqslant0$ : $a_{n+1} = m_n$ et $b_{n+1} = b_n$. Donc $f(a_{n+1})\leqslant0\leqslant f(b_{n+1})$.</li><li>Si $f(m_n)\gt0$ : $a_{n+1} = a_n$ et $b_{n+1} = m_n$. La conclusion est la même.</li></ul><p>La propriété est vraie pour tout $n$ par récurrence.</p>`],
+[2, "Suites adjacentes", R`La longueur de l'intervalle est divisée par $2$ à chaque étape.`, R`<p>$a_n\leqslant m_n\leqslant b_n$, donc $(a_n)$ est croissante et $(b_n)$ est décroissante. De plus, $b_n-a_n = \dfrac{b-a}{2^n}\to0$.</p><p>Les suites sont adjacentes : elles ont la même limite $c$. Comme $a\leqslant a_n\leqslant b$, à la limite $c\in[a,b]$.</p>`],
+[3, "Passage à la limite", R`La continuité permet d'écrire $f(a_n)\to f(c)$.`, R`<p>$f$ est continue en $c$ : $f(a_n)\to f(c)$ et $f(b_n)\to f(c)$.</p><p>$f(a_n)\leqslant0$ donne $f(c)\leqslant0$. $f(b_n)\geqslant0$ donne $f(c)\geqslant0$.</p><div class="sbox">$$f(c) = 0.$$</div>`],
+[4, "Cas général", R`Applique le résultat à $g = f-y$, ou à $-g$.`, R`<p>On pose $g(x) = f(x)-y$. $g$ est continue sur $[a,b]$.</p><ul><li>Si $f(a)\leqslant y\leqslant f(b)$ : $g(a)\leqslant0\leqslant g(b)$. La question 3 donne $c$ tel que $g(c) = 0$.</li><li>Si $f(b)\leqslant y\leqslant f(a)$ : on applique la question 3 à $-g$.</li></ul><div class="sbox">Si $f$ est continue sur $[a,b]$, tout réel compris entre $f(a)$ et $f(b)$ a un antécédent dans $[a,b]$.</div>`],
+[5, "Une suite qui rend f grande", R`Écris que $n$ n'est pas un majorant.`, R`<p>Soit $n\in\mathbb N$. $f$ n'est pas majorée, donc $n$ n'est pas un majorant de $f$. Il existe $x_n\in[a,b]$ tel que $f(x_n)\gt n$.</p>`],
+[6, "Contradiction", R`$(x_n)$ est bornée : extrais une suite convergente.`, R`<p>$(x_n)$ est à valeurs dans $[a,b]$ : elle est bornée. D'après Bolzano-Weierstrass, une extraite $(x_{\varphi(n)})$ converge vers un réel $c$. Comme $a\leqslant x_{\varphi(n)}\leqslant b$, on a $c\in[a,b]$.</p><p>$f$ est continue en $c$ : $f(x_{\varphi(n)})\to f(c)$. Mais $f(x_{\varphi(n)})\geqslant\varphi(n)\geqslant n$, donc $f(x_{\varphi(n)})\to+\infty$. C'est une contradiction.</p><p>Donc $f$ est majorée.</p>`],
+[7, "Le maximum est atteint", R`$M-\dfrac1{n+1}$ n'est pas un majorant.`, R`<p>Pour tout $n$, $M-\dfrac1{n+1}$ n'est pas un majorant de $f$. Il existe $x_n\in[a,b]$ tel que :</p>$$M-\frac1{n+1}\lt f(x_n)\leqslant M.$$<p>Donc $f(x_n)\to M$. On extrait une suite $(x_{\varphi(n)})$ qui converge vers $c\in[a,b]$. Par continuité, $f(x_{\varphi(n)})\to f(c)$. Et $f(x_{\varphi(n)})\to M$. Par unicité de la limite :</p><div class="sbox">$$f(c) = M.$$</div>`],
+[8, "L'image est un segment", R`Double inclusion.`, R`<p>On applique la question 7 à $-f$ : $f$ a aussi un minimum $m = f(d)$.</p><p><b>Première inclusion.</b> Pour tout $x$, $m\leqslant f(x)\leqslant M$. Donc $f([a,b])\subset[m,M]$.</p><p><b>Seconde inclusion.</b> Soit $y\in[m,M] = [f(d),f(c)]$. $f$ est continue sur le segment d'extrémités $c$ et $d$. La question 4 donne un antécédent de $y$. Donc $[m,M]\subset f([a,b])$.</p><div class="sbox">$$f([a,b]) = [m,M].$$</div>`],
+[9, "Négation", R`$\forall$ devient $\exists$, $\exists$ devient $\forall$, et on nie l'implication.`, R`<p>La négation de $P\Rightarrow Q$ est « $P$ et non $Q$ ». Donc :</p><div class="sbox">$$\exists\varepsilon\gt0,\ \forall\eta\gt0,\ \exists x,y\in[a,b],\ |x-y|\leqslant\eta\ \text{ et }\ |f(x)-f(y)|\gt\varepsilon.$$</div>`],
+[10, "Les deux suites", R`Choisis $\eta = \dfrac1{n+1}$.`, R`<p>On prend le $\varepsilon$ de la question 9. La phrase est vraie pour tout $\eta\gt0$. On choisit $\eta = \dfrac1{n+1}$. Il existe donc $x_n$ et $y_n$ dans $[a,b]$ avec $|x_n-y_n|\leqslant\dfrac1{n+1}$ et $|f(x_n)-f(y_n)|\gt\varepsilon$.</p>`],
+[11, "Conclusion", R`Extrais une suite convergente de $(x_n)$. Que fait $(y_n)$ avec la même extraction ?`, R`<p>$(x_n)$ est bornée. On extrait $x_{\varphi(n)}\to c\in[a,b]$. Alors :</p>$$|y_{\varphi(n)}-c|\leqslant|y_{\varphi(n)}-x_{\varphi(n)}|+|x_{\varphi(n)}-c|\to0.$$<p>Donc $y_{\varphi(n)}\to c$ aussi. $f$ est continue en $c$ : $f(x_{\varphi(n)})-f(y_{\varphi(n)})\to f(c)-f(c) = 0$.</p><p>C'est impossible, car $|f(x_{\varphi(n)})-f(y_{\varphi(n)})|\gt\varepsilon$ pour tout $n$.</p><div class="sbox">Toute fonction continue sur un segment est uniformément continue sur ce segment.</div>`]
+],
+R`Sur un intervalle qui n'est pas un segment, les parties II et III sont fausses. Exemple : $x\mapsto\dfrac1x$ sur $]0,1]$ n'est ni bornée ni uniformément continue.`, R`Continu sur un segment : prendre une suite, extraire avec Bolzano-Weierstrass, puis passer à la limite avec la continuité.`);
+
+/* ===== Dérivabilité ===== */
+DV("rolle", "mpsi", 8, 3, "1 h 30", "Rolle, accroissements finis et limite de la dérivée",
+EN(R`<p>Soit $a\lt b$ deux réels. On part du théorème des bornes atteintes, et on démontre les théorèmes qui relient une fonction à sa dérivée.</p>`,
+["Partie I. Le théorème de Rolle",
+ R`Soit $I$ un intervalle ouvert, $c\in I$ et $f:I\to\mathbb R$ dérivable en $c$. On suppose que $f$ a un maximum ou un minimum en $c$. Montrer que $f'(c) = 0$.`,
+ R`Soit $f$ continue sur $[a,b]$, dérivable sur $]a,b[$, avec $f(a) = f(b)$. Montrer qu'il existe $c\in\,]a,b[$ tel que $f'(c) = 0$.`],
+["Partie II. Les accroissements finis",
+ { c: R`<p>Soit $f$ continue sur $[a,b]$ et dérivable sur $]a,b[$.</p>`, n: 3 },
+ R`Trouver un réel $K$ tel que $g:x\mapsto f(x)-Kx$ vérifie $g(a) = g(b)$. En déduire qu'il existe $c\in\,]a,b[$ tel que $f(b)-f(a) = (b-a)f'(c)$.`,
+ R`On suppose $|f'|\leqslant M$ sur $]a,b[$. Montrer que $|f(x)-f(y)|\leqslant M|x-y|$ pour tous $x,y\in[a,b]$.`,
+ R`Montrer que $f$ est croissante sur $[a,b]$ si et seulement si $f'\geqslant0$ sur $]a,b[$.`,
+ R`Montrer que si $f'\gt0$ sur $]a,b[$, alors $f$ est strictement croissante sur $[a,b]$. La réciproque est-elle vraie ?`],
+["Partie III. Le théorème de la limite de la dérivée",
+ { c: R`<p>Soit $f$ continue sur $[a,b]$ et dérivable sur $]a,b]$. On suppose que $f'(x)\to\ell\in\mathbb R$ quand $x\to a$.</p>`, n: 2 },
+ R`Soit $x\in\,]a,b]$. Montrer qu'il existe $c_x\in\,]a,x[$ tel que $\dfrac{f(x)-f(a)}{x-a} = f'(c_x)$.`,
+ R`En déduire que $f$ est dérivable en $a$ et que $f'(a) = \ell$.`,
+ R`Application : on pose $f(x) = \mathrm e^{-1/x}$ pour $x\gt0$ et $f(0) = 0$. Montrer que $f$ est de classe $\mathcal C^1$ sur $\mathbb R_+$ et calculer $f'(0)$.`]),
+[R`Une fonction continue sur un segment atteint son maximum et son minimum.`], R`Relier le signe et la taille de $f'$ aux variations de $f$.`,
+[
+[1, "Extremum intérieur", R`Regarde le signe du taux d'accroissement à gauche, puis à droite de $c$.`, R`<p>On suppose que $f$ a un maximum en $c$ (pour un minimum, on remplace $f$ par $-f$). On étudie $T(x) = \dfrac{f(x)-f(c)}{x-c}$. Le numérateur est toujours négatif ou nul.</p><ul><li>Si $x\gt c$ : $T(x)\leqslant0$. À la limite, $f'(c)\leqslant0$.</li><li>Si $x\lt c$ : $T(x)\geqslant0$. À la limite, $f'(c)\geqslant0$.</li></ul><p>$I$ est ouvert, donc on peut s'approcher de $c$ des deux côtés.</p><div class="sbox">$$f'(c) = 0.$$</div>`],
+[2, "Théorème de Rolle", R`$f$ atteint ses bornes. Sépare le cas où $f$ est constante.`, R`<p>$f$ est continue sur le segment $[a,b]$ : elle atteint son maximum $M$ et son minimum $m$.</p><ul><li><b>Si $M = m$</b> : $f$ est constante. Alors $f'(c) = 0$ pour tout $c\in\,]a,b[$.</li><li><b>Si $M\neq m$</b> : l'une des deux valeurs est différente de $f(a) = f(b)$. Elle est donc atteinte en un point $c\in\,]a,b[$. La question 1 donne $f'(c) = 0$.</li></ul><div class="sbox">$$\exists c\in\,]a,b[,\quad f'(c) = 0.$$</div>`],
+[3, "Égalité des accroissements finis", R`Écris $g(a) = g(b)$ et trouve $K$.`, R`<p>$g(a) = g(b)\iff f(a)-Ka = f(b)-Kb\iff K = \dfrac{f(b)-f(a)}{b-a}$.</p><p>Avec ce $K$, $g$ est continue sur $[a,b]$, dérivable sur $]a,b[$ et $g(a) = g(b)$. Rolle donne $c\in\,]a,b[$ tel que $g'(c) = 0$. Or $g'(c) = f'(c)-K$, donc $f'(c) = K$.</p><div class="sbox">$$f(b)-f(a) = (b-a)f'(c).$$</div>`],
+[4, "Inégalité des accroissements finis", R`Applique la question 3 entre $x$ et $y$.`, R`<p>Si $x = y$, c'est évident. Sinon, on suppose $x\lt y$. $f$ est continue sur $[x,y]$ et dérivable sur $]x,y[$. Il existe $c\in\,]x,y[$ tel que $f(y)-f(x) = (y-x)f'(c)$. Donc :</p><div class="sbox">$$|f(y)-f(x)| = |y-x|\,|f'(c)|\leqslant M|y-x|.$$</div>`],
+[5, "Croissance et signe de la dérivée", R`Un sens : passage à la limite. L'autre : accroissements finis.`, R`<p><b>Sens direct.</b> On suppose $f$ croissante. Soit $c\in\,]a,b[$. Pour $x\neq c$, $f(x)-f(c)$ et $x-c$ ont le même signe. Donc $\dfrac{f(x)-f(c)}{x-c}\geqslant0$. À la limite, $f'(c)\geqslant0$.</p><p><b>Sens réciproque.</b> On suppose $f'\geqslant0$. Soit $x\lt y$ dans $[a,b]$. Il existe $c\in\,]x,y[$ tel que $f(y)-f(x) = (y-x)f'(c)\geqslant0$. Donc $f$ est croissante.</p>`],
+[6, "Stricte croissance", R`Même calcul avec $f'(c)\gt0$. Pour la réciproque, pense à $x^3$.`, R`<p>Soit $x\lt y$. Il existe $c\in\,]x,y[$ tel que $f(y)-f(x) = (y-x)f'(c)\gt0$. Donc $f$ est strictement croissante.</p><p>La réciproque est fausse. $x\mapsto x^3$ est strictement croissante sur $[-1,1]$, mais sa dérivée $3x^2$ est nulle en $0$.</p>`],
+[7, "Un point entre a et x", R`Accroissements finis sur $[a,x]$.`, R`<p>$f$ est continue sur $[a,x]$ et dérivable sur $]a,x[$. La question 3 donne $c_x\in\,]a,x[$ tel que $f(x)-f(a) = (x-a)f'(c_x)$. On divise par $x-a\gt0$.</p>`],
+[8, "Passage à la limite", R`Que fait $c_x$ quand $x\to a$ ?`, R`<p>$a\lt c_x\lt x$. Quand $x\to a$, l'encadrement donne $c_x\to a$. Comme $f'(t)\to\ell$ quand $t\to a$, on a par composition $f'(c_x)\to\ell$. Donc :</p>$$\frac{f(x)-f(a)}{x-a}\to\ell.$$<div class="sbox">$f$ est dérivable en $a$ et $f'(a) = \ell$.</div>`],
+[9, "Application", R`Pose $t = \dfrac1x$ pour calculer la limite de $f'(x)$.`, R`<p>Quand $x\to0^+$, $-\dfrac1x\to-\infty$, donc $f(x)\to0 = f(0)$ : $f$ est continue en $0$.</p><p>Pour $x\gt0$, $f'(x) = \dfrac1{x^2}\mathrm e^{-1/x}$. On pose $t = \dfrac1x\to+\infty$ : $f'(x) = t^2\mathrm e^{-t}\to0$ par croissances comparées.</p><p>D'après la question 8, $f$ est dérivable en $0$ et $f'(0) = 0$. De plus $f'(x)\to f'(0)$ : $f'$ est continue en $0$. Elle l'est aussi sur $]0,+\infty[$.</p><div class="sbox">$f$ est de classe $\mathcal C^1$ sur $\mathbb R_+$ et $f'(0) = 0$.</div>`]
+],
+R`Dans la partie III, la continuité de $f$ en $a$ est indispensable. Et si $f'$ n'a pas de limite en $a$, on ne peut pas conclure : $f$ peut quand même être dérivable en $a$.`, R`Pour passer d'une dérivée à une fonction : accroissements finis. Pour faire apparaître une dérivée nulle : Rolle avec une bonne fonction auxiliaire.`);
+
+/* ===== Intégration ===== */
+DV("integration", "mpsi", 18, 3, "2 h", "Théorème fondamental, Taylor avec reste intégral et sommes de Riemann",
+EN(R`<p>Soit $a\lt b$ deux réels. On utilise seulement les propriétés de base de l'intégrale d'une fonction continue sur un segment : linéarité, positivité, inégalité triangulaire et relation de Chasles.</p>`,
+["Partie I. Le théorème fondamental de l'analyse",
+ { c: R`<p>Soit $f:[a,b]\to\mathbb R$ continue. Pour $x\in[a,b]$, on pose $F(x) = \displaystyle\int_a^xf(t)\,\mathrm dt$.</p>`, n: 3 },
+ R`Soit $x_0\in[a,b]$ et $x\in[a,b]$, $x\neq x_0$. Montrer que $\dfrac{F(x)-F(x_0)}{x-x_0}-f(x_0) = \dfrac1{x-x_0}\displaystyle\int_{x_0}^x\big(f(t)-f(x_0)\big)\,\mathrm dt$.`,
+ R`En déduire que $F$ est dérivable sur $[a,b]$ et que $F' = f$.`,
+ R`Soit $G$ une primitive de $f$ sur $[a,b]$. Montrer que $\displaystyle\int_a^bf(t)\,\mathrm dt = G(b)-G(a)$.`,
+ R`Soit $f$ continue et <b>positive</b> sur $[a,b]$ avec $\displaystyle\int_a^bf = 0$. Montrer que $f = 0$.`],
+["Partie II. La formule de Taylor avec reste intégral",
+ { c: R`<p>Soit $n\in\mathbb N$ et $f$ de classe $\mathcal C^{n+1}$ sur $[a,b]$. On veut montrer :</p>$$f(b) = \sum_{k=0}^n\frac{(b-a)^k}{k!}f^{(k)}(a)+\int_a^b\frac{(b-t)^n}{n!}f^{(n+1)}(t)\,\mathrm dt.\qquad(T_n)$$` },
+ R`Montrer $(T_0)$.`,
+ R`Montrer par récurrence que $(T_n)$ est vraie pour tout $n$, si $f$ est assez régulière.`,
+ R`On suppose $|f^{(n+1)}|\leqslant M$ sur $[a,b]$. Montrer que $\Big|f(b)-\displaystyle\sum_{k=0}^n\frac{(b-a)^k}{k!}f^{(k)}(a)\Big|\leqslant M\frac{(b-a)^{n+1}}{(n+1)!}$.`,
+ R`Application : montrer que $\displaystyle\sum_{k=0}^n\frac1{k!}\to\mathrm e$.`],
+["Partie III. Les sommes de Riemann",
+ { c: R`<p>Soit $f$ de classe $\mathcal C^1$ sur $[a,b]$ et $n\geqslant1$. On pose $x_k = a+k\dfrac{b-a}n$ et $S_n = \dfrac{b-a}n\displaystyle\sum_{k=0}^{n-1}f(x_k)$.</p>`, n: 3 },
+ R`On note $M = \displaystyle\max_{[a,b]}|f'|$. Montrer que $\Big|\displaystyle\int_{x_k}^{x_{k+1}}f(t)\,\mathrm dt-\frac{b-a}nf(x_k)\Big|\leqslant\frac M2\Big(\frac{b-a}n\Big)^2$.`,
+ R`En déduire que $S_n\to\displaystyle\int_a^bf(t)\,\mathrm dt$, avec une majoration de l'erreur.`,
+ R`Application : trouver la limite de $\displaystyle\sum_{k=0}^{n-1}\frac1{n+k}$.`]),
+[R`Une fonction continue sur un segment est bornée et atteint ses bornes.`], R`Relier intégrale et primitive, puis en tirer deux outils de calcul.`,
+[
+[1, "Le taux d'accroissement de F", R`Chasles, puis $f(x_0) = \dfrac1{x-x_0}\displaystyle\int_{x_0}^xf(x_0)\,\mathrm dt$.`, R`<p>Chasles donne $F(x)-F(x_0) = \displaystyle\int_{x_0}^xf(t)\,\mathrm dt$.</p><p>De plus, $f(x_0)$ est une constante : $\displaystyle\int_{x_0}^xf(x_0)\,\mathrm dt = (x-x_0)f(x_0)$. On soustrait, et on divise par $x-x_0$ : c'est l'égalité demandée, par linéarité.</p>`],
+[2, "F est dérivable", R`Écris la continuité de $f$ en $x_0$ avec $\varepsilon$.`, R`<p>Soit $\varepsilon\gt0$. $f$ est continue en $x_0$ : il existe $\eta\gt0$ tel que $|f(t)-f(x_0)|\leqslant\varepsilon$ dès que $|t-x_0|\leqslant\eta$.</p><p>Soit $x$ avec $0\lt|x-x_0|\leqslant\eta$. Tous les $t$ entre $x_0$ et $x$ vérifient $|t-x_0|\leqslant\eta$. L'inégalité triangulaire donne :</p>$$\Big|\frac{F(x)-F(x_0)}{x-x_0}-f(x_0)\Big|\leqslant\frac1{|x-x_0|}\,|x-x_0|\,\varepsilon = \varepsilon.$$<p>Le taux d'accroissement tend donc vers $f(x_0)$.</p><div class="sbox">$$F'(x_0) = f(x_0).$$</div>`],
+[3, "Calculer avec une primitive", R`Deux primitives de $f$ sur un intervalle diffèrent d'une constante.`, R`<p>$F$ et $G$ ont la même dérivée $f$ sur l'intervalle $[a,b]$. Donc $G-F$ est constante. Alors $G(b)-G(a) = F(b)-F(a)$.</p><p>$F(a) = 0$ et $F(b) = \displaystyle\int_a^bf$. Donc :</p><div class="sbox">$$\int_a^bf(t)\,\mathrm dt = G(b)-G(a).$$</div>`],
+[4, "Fonction positive d'intégrale nulle", R`Quel est le sens de variation de $F$ ?`, R`<p>$F' = f\geqslant0$, donc $F$ est croissante sur $[a,b]$. Or $F(a) = 0$ et $F(b) = \displaystyle\int_a^bf = 0$. Pour tout $x$, $0 = F(a)\leqslant F(x)\leqslant F(b) = 0$.</p><p>$F$ est donc nulle sur $[a,b]$, et $f = F' = 0$.</p>`],
+[5, "Le rang 0", R`Que dit la question 3 pour $f'$ ?`, R`<p>$f$ est une primitive de la fonction continue $f'$. La question 3 donne $f(b)-f(a) = \displaystyle\int_a^bf'(t)\,\mathrm dt$. C'est $(T_0)$, car $\dfrac{(b-t)^0}{0!} = 1$.</p>`],
+[6, "Hérédité", R`Intègre par parties : dérive $f^{(n+1)}$ et intègre $\dfrac{(b-t)^n}{n!}$.`, R`<p>On suppose $(T_n)$ vraie et $f$ de classe $\mathcal C^{n+2}$. Une primitive de $t\mapsto\dfrac{(b-t)^n}{n!}$ est $t\mapsto-\dfrac{(b-t)^{n+1}}{(n+1)!}$. On intègre par parties :</p>$$\int_a^b\frac{(b-t)^n}{n!}f^{(n+1)}(t)\,\mathrm dt = \Big[-\frac{(b-t)^{n+1}}{(n+1)!}f^{(n+1)}(t)\Big]_a^b+\int_a^b\frac{(b-t)^{n+1}}{(n+1)!}f^{(n+2)}(t)\,\mathrm dt.$$<p>Le crochet est nul en $b$. En $a$, il donne $+\dfrac{(b-a)^{n+1}}{(n+1)!}f^{(n+1)}(a)$. C'est le terme suivant de la somme. On obtient $(T_{n+1})$.</p>`],
+[7, "Inégalité de Taylor-Lagrange", R`Majore l'intégrale : $b-t\geqslant0$ sur $[a,b]$.`, R`<p>L'écart est la valeur absolue du reste intégral. Sur $[a,b]$, $(b-t)^n\geqslant0$. Donc :</p>$$\Big|\int_a^b\frac{(b-t)^n}{n!}f^{(n+1)}(t)\,\mathrm dt\Big|\leqslant M\int_a^b\frac{(b-t)^n}{n!}\,\mathrm dt = M\frac{(b-a)^{n+1}}{(n+1)!}.$$`],
+[8, "Application à e", R`Prends $f = \exp$ sur $[0,1]$.`, R`<p>On prend $f = \exp$, $a = 0$, $b = 1$. Toutes les dérivées valent $1$ en $0$. Sur $[0,1]$, $|\exp|\leqslant\mathrm e$. La question 7 donne :</p>$$\Big|\mathrm e-\sum_{k=0}^n\frac1{k!}\Big|\leqslant\frac{\mathrm e}{(n+1)!}\to0.$$<div class="sbox">$$\sum_{k=0}^n\frac1{k!}\to\mathrm e.$$</div>`],
+[9, "Erreur sur un petit intervalle", R`$\Big|f(t)-f(x_k)\Big|\leqslant M(t-x_k)$ par accroissements finis.`, R`<p>La longueur de $[x_k,x_{k+1}]$ est $h = \dfrac{b-a}n$. Donc $hf(x_k) = \displaystyle\int_{x_k}^{x_{k+1}}f(x_k)\,\mathrm dt$.</p><p>L'inégalité des accroissements finis donne $|f(t)-f(x_k)|\leqslant M(t-x_k)$ pour $t\in[x_k,x_{k+1}]$. On intègre :</p>$$\Big|\int_{x_k}^{x_{k+1}}\big(f(t)-f(x_k)\big)\,\mathrm dt\Big|\leqslant M\int_{x_k}^{x_{k+1}}(t-x_k)\,\mathrm dt = \frac{Mh^2}2.$$`],
+[10, "Convergence", R`Additionne les $n$ inégalités.`, R`<p>Chasles : $\displaystyle\int_a^bf = \sum_{k=0}^{n-1}\int_{x_k}^{x_{k+1}}f$. On additionne les $n$ erreurs avec l'inégalité triangulaire :</p><div class="sbox">$$\Big|\int_a^bf(t)\,\mathrm dt-S_n\Big|\leqslant n\cdot\frac M2\cdot\frac{(b-a)^2}{n^2} = \frac{M(b-a)^2}{2n}\to0.$$</div>`],
+[11, "Application", R`Mets $\dfrac1n$ en facteur.`, R`<p>$\displaystyle\sum_{k=0}^{n-1}\frac1{n+k} = \frac1n\sum_{k=0}^{n-1}\frac1{1+\frac kn}$. C'est $S_n$ pour $f(x) = \dfrac1{1+x}$ sur $[0,1]$. $f$ est de classe $\mathcal C^1$.</p><div class="sbox">$$\sum_{k=0}^{n-1}\frac1{n+k}\to\int_0^1\frac{\mathrm dx}{1+x} = \ln2.$$</div>`]
+],
+R`Dans la question 4, il faut <b>les deux</b> hypothèses : $f$ continue et $f$ de signe constant. $x\mapsto x$ sur $[-1,1]$ a une intégrale nulle.`, R`Pour comparer une intégrale et une valeur : écrire la valeur comme l'intégrale d'une constante, puis majorer la différence sous l'intégrale.`);
+
+/* ===== Séries ===== */
+DV("series", "mpsi", 19, 3, "2 h", "Séries : comparaison, Riemann, séries alternées et convergence absolue",
+EN(R`<p>Pour une suite réelle $(u_n)$, on note $S_n = \displaystyle\sum_{k=0}^nu_k$. On dit que la série $\sum u_n$ converge si la suite $(S_n)$ a une limite finie. On démontre les critères du cours.</p>`,
+["Partie I. Séries à termes positifs",
+ R`Montrer que si $\sum u_n$ converge, alors $u_n\to0$.`,
+ R`On suppose $u_n\geqslant0$ pour tout $n$. Montrer que $\sum u_n$ converge si et seulement si $(S_n)$ est majorée.`,
+ R`On suppose $0\leqslant u_n\leqslant v_n$ pour tout $n$. Montrer que si $\sum v_n$ converge, alors $\sum u_n$ converge.`,
+ R`On suppose $u_n\sim v_n$ avec $v_n\gt0$ pour tout $n$. Montrer que $\sum u_n$ et $\sum v_n$ ont la même nature.`],
+["Partie II. Les séries de Riemann",
+ { c: R`<p>Soit $f:[1,+\infty[\,\to\mathbb R_+$ continue et décroissante.</p>`, n: 2 },
+ R`Montrer que, pour $k\geqslant2$, $\displaystyle\int_k^{k+1}f(t)\,\mathrm dt\leqslant f(k)\leqslant\int_{k-1}^kf(t)\,\mathrm dt$.`,
+ R`En déduire un encadrement de $\displaystyle\sum_{k=1}^nf(k)$ avec des intégrales.`,
+ R`Soit $\alpha\gt0$. Montrer que $\displaystyle\sum\frac1{n^\alpha}$ converge si et seulement si $\alpha\gt1$. Que se passe-t-il si $\alpha\leqslant0$ ?`],
+["Partie III. Les séries alternées",
+ { c: R`<p>Soit $(a_n)$ une suite décroissante qui tend vers $0$. On pose $S_n = \displaystyle\sum_{k=0}^n(-1)^ka_k$.</p>`, n: 2 },
+ R`Montrer que les suites $(S_{2n})$ et $(S_{2n+1})$ sont adjacentes. En déduire que la série $\sum(-1)^na_n$ converge.`,
+ R`On note $S$ sa somme. Montrer que $|S-S_n|\leqslant a_{n+1}$ pour tout $n$.`],
+["Partie IV. La convergence absolue",
+ { c: R`<p>Soit $(u_n)$ une suite réelle telle que $\sum|u_n|$ converge. On pose $u_n^+ = \max(u_n,0)$ et $u_n^- = \max(-u_n,0)$.</p>`, n: 2 },
+ R`Exprimer $u_n$ et $|u_n|$ avec $u_n^+$ et $u_n^-$. Montrer que $\sum u_n^+$ et $\sum u_n^-$ convergent.`,
+ R`Conclure que $\sum u_n$ converge, et que $\Big|\displaystyle\sum_{n=0}^{+\infty}u_n\Big|\leqslant\sum_{n=0}^{+\infty}|u_n|$.`,
+ R`La réciproque est-elle vraie ?`]),
+[R`$S_n-S_{n-1} = u_n$ pour $n\geqslant1$.`], R`Ramener chaque critère sur les séries à un théorème sur les suites.`,
+[
+[1, "Le terme général tend vers 0", R`$u_n = S_n-S_{n-1}$.`, R`<p>On note $S$ la limite de $(S_n)$. Pour $n\geqslant1$, $u_n = S_n-S_{n-1}$. Quand $n\to+\infty$ : $u_n\to S-S = 0$.</p>`],
+[2, "Sommes partielles majorées", R`Quel est le sens de variation de $(S_n)$ ?`, R`<p>$S_{n+1}-S_n = u_{n+1}\geqslant0$ : $(S_n)$ est croissante.</p><ul><li>Si elle est majorée, elle converge (limite monotone).</li><li>Si elle converge, elle est bornée, donc majorée.</li></ul>`],
+[3, "Comparaison", R`Majore les sommes partielles de $\sum u_n$.`, R`<p>On note $V$ la somme de $\sum v_n$. Pour tout $n$ :</p>$$\sum_{k=0}^nu_k\leqslant\sum_{k=0}^nv_k\leqslant V.$$<p>Les sommes partielles de $\sum u_n$ sont majorées par $V$, et $u_n\geqslant0$. D'après la question 2, $\sum u_n$ converge.</p>`],
+[4, "Équivalents", R`À partir d'un certain rang, $\dfrac{u_n}{v_n}$ est entre $\dfrac12$ et $2$.`, R`<p>$\dfrac{u_n}{v_n}\to1$. Il existe $N$ tel que, pour $n\geqslant N$ : $\dfrac12v_n\leqslant u_n\leqslant2v_n$.</p><ul><li>Si $\sum v_n$ converge, $\sum2v_n$ converge, donc $\sum u_n$ converge par comparaison.</li><li>Si $\sum u_n$ converge, $\sum2u_n$ converge. Or $v_n\leqslant2u_n$, donc $\sum v_n$ converge.</li></ul><p>Les premiers termes, en nombre fini, ne changent pas la nature d'une série.</p><div class="sbox">Deux séries à termes positifs équivalents ont la même nature.</div>`],
+[5, "Encadrer un terme", R`$f$ est décroissante : compare $f(t)$ et $f(k)$ sur $[k,k+1]$, puis sur $[k-1,k]$.`, R`<p>Sur $[k,k+1]$, $f(t)\leqslant f(k)$. On intègre sur un intervalle de longueur $1$ : $\displaystyle\int_k^{k+1}f\leqslant f(k)$.</p><p>Sur $[k-1,k]$, $f(t)\geqslant f(k)$. On intègre : $\displaystyle\int_{k-1}^kf\geqslant f(k)$.</p>`],
+[6, "Encadrer la somme", R`Additionne. L'inégalité de droite commence à $k = 2$.`, R`<p>L'inégalité de gauche est aussi vraie pour $k = 1$. On additionne pour $k$ de $1$ à $n$. Pour celle de droite, on additionne pour $k$ de $2$ à $n$, et on ajoute $f(1)$ :</p><div class="sbox">$$\int_1^{n+1}f(t)\,\mathrm dt\leqslant\sum_{k=1}^nf(k)\leqslant f(1)+\int_1^nf(t)\,\mathrm dt.$$</div>`],
+[7, "Séries de Riemann", R`Prends $f(t) = \dfrac1{t^\alpha}$. Traite $\alpha = 1$ à part.`, R`<p>$f(t) = \dfrac1{t^\alpha}$ est continue, positive et décroissante sur $[1,+\infty[$ car $\alpha\gt0$.</p><ul><li><b>Si $\alpha\gt1$</b> : $\displaystyle\int_1^n\frac{\mathrm dt}{t^\alpha} = \frac{1-n^{1-\alpha}}{\alpha-1}\leqslant\frac1{\alpha-1}$. Les sommes partielles sont majorées : la série converge.</li><li><b>Si $\alpha = 1$</b> : $\displaystyle\int_1^{n+1}\frac{\mathrm dt}t = \ln(n+1)\to+\infty$. La série diverge.</li><li><b>Si $0\lt\alpha\lt1$</b> : $\displaystyle\int_1^{n+1}\frac{\mathrm dt}{t^\alpha} = \frac{(n+1)^{1-\alpha}-1}{1-\alpha}\to+\infty$. La série diverge.</li></ul><p>Si $\alpha\leqslant0$, $\dfrac1{n^\alpha}\geqslant1$ ne tend pas vers $0$. La série diverge d'après la question 1.</p><div class="sbox">$$\sum\frac1{n^\alpha}\ \text{converge}\iff\alpha\gt1.$$</div>`],
+[8, "Critère des séries alternées", R`Calcule $S_{2n+2}-S_{2n}$ et $S_{2n+3}-S_{2n+1}$.`, R`<p>$S_{2n+2}-S_{2n} = -a_{2n+1}+a_{2n+2}\leqslant0$ : $(S_{2n})$ est décroissante.</p><p>$S_{2n+3}-S_{2n+1} = a_{2n+2}-a_{2n+3}\geqslant0$ : $(S_{2n+1})$ est croissante.</p><p>$S_{2n}-S_{2n+1} = a_{2n+1}\to0$. Les deux suites sont adjacentes : elles ont la même limite $S$.</p><p>Les rangs pairs et les rangs impairs couvrent tous les entiers. Donc $S_n\to S$ : la série converge.</p>`],
+[9, "Majorer le reste", R`$S$ est entre deux sommes partielles qui se suivent.`, R`<p>Pour des suites adjacentes, la limite est entre les deux. Donc $S_{2n+1}\leqslant S\leqslant S_{2n}$, et aussi $S_{2n+1}\leqslant S\leqslant S_{2n+2}$.</p><p>Dans tous les cas, $S$ est entre $S_n$ et $S_{n+1}$. Donc :</p><div class="sbox">$$|S-S_n|\leqslant|S_{n+1}-S_n| = a_{n+1}.$$</div>`],
+[10, "Partie positive, partie négative", R`Sépare les cas $u_n\geqslant0$ et $u_n\lt0$.`, R`<p>Si $u_n\geqslant0$ : $u_n^+ = u_n$ et $u_n^- = 0$. Si $u_n\lt0$ : $u_n^+ = 0$ et $u_n^- = -u_n$. Dans les deux cas :</p>$$u_n = u_n^+-u_n^-,\qquad|u_n| = u_n^++u_n^-.$$<p>Donc $0\leqslant u_n^+\leqslant|u_n|$ et $0\leqslant u_n^-\leqslant|u_n|$. Les deux séries convergent par comparaison.</p>`],
+[11, "Convergence absolue", R`Différence de deux séries convergentes.`, R`<p>$\sum u_n = \sum(u_n^+-u_n^-)$ est la différence de deux séries convergentes : elle converge.</p><p>Pour tout $N$, $\Big|\displaystyle\sum_{n=0}^Nu_n\Big|\leqslant\sum_{n=0}^N|u_n|$. On fait tendre $N$ vers $+\infty$ : c'est l'inégalité demandée.</p><div class="sbox">Une série absolument convergente est convergente.</div>`],
+[12, "La réciproque est fausse", R`Utilise la question 8 avec $a_n = \dfrac1{n+1}$.`, R`<p>On prend $u_n = \dfrac{(-1)^n}{n+1}$. La suite $\Big(\dfrac1{n+1}\Big)$ décroît vers $0$ : la série converge d'après la question 8.</p><p>Mais $\sum|u_n| = \sum\dfrac1{n+1}$ diverge (question 7, $\alpha = 1$). La réciproque est donc fausse.</p>`]
+],
+R`Le critère des équivalents demande un signe constant. Il est faux pour des séries de signe quelconque.`, R`Série à termes positifs : majorer les sommes partielles. Signe quelconque : passer par $|u_n|$, puis par le critère des séries alternées.`);
+})();

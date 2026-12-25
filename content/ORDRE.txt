@@ -274,3 +274,11 @@ pb-sylow
 pb-abeliens
 pb-automorphismes
 pb-hall
+devoirs-1
+devoirs-2
+devoirs-3
+devoirs-4
+devoirs-5
+devoirs-6
+exos-fractions
+exos-algebre-proba

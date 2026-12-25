@@ -766,7 +766,7 @@ function exercisePage(eid) {
   if (e.concours) lastConc = e.concours;
   const ann = e.subj === "annales";
   const [bt, bh] = ann ? [`${c.bank} ${c.annee}, ${c.epreuve}`, "#banque-" + bslug(c.bank)] : [c.t, `#c-${s.id}-${e.year}-${e.chap}`];
-  const kind = ann ? c.filiere : e.subj === "kholles" ? "Khôlle" : e.concours ? "Oral " + CONC[e.concours] + (e.annee ? " " + e.annee : "") : (pb ? "Problème" : "Exercice");
+  const kind = ann ? c.filiere : e.subj === "kholles" ? "Khôlle" : e.concours ? "Oral " + CONC[e.concours] + (e.annee ? " " + e.annee : "") : (pb ? "Problème" : e.kind === "devoir" ? "Devoir" : "Exercice");
   const pdf = ann && c.pdf ? [c.pdf, "Sujet en PDF"] : hasPdf ? ["enonce-" + e.id, "Énoncé en PDF"] : null, cpdf = PDFS.has("corrige-" + e.id);
   /* En haut : d'où l'on vient, le titre, les questions. Tout le reste est dans un seul menu. */
   const opts = `<details class="exopt"><summary>Options</summary><div class="exopt-p">
@@ -830,15 +830,18 @@ function problemesPage() {
 }
 
 let dmSel = 0;
+/* Devoirs maison (kind « devoir ») : problèmes de synthèse (dx-), démonstrations du cours (dv-), puis devoirs en PDF. */
 function dmPage() {
   if (!DM[dmSel]) dmSel = 0;
+  const dv = EXERCISES.filter(e => e.kind === "devoir" && e.year === year), sec = (t, p, xs) => xs.length ? `<section class="dom"><h2>${t}</h2><p class="dm-p">${p}</p><div class="exgrid">${xs.map(exCard).join("")}</div></section>` : "";
+  const secs = sec("Problèmes de synthèse", "Un seul fil conducteur, plusieurs chapitres mélangés.", dv.filter(e => e.id.startsWith("dx-")))
+    + sec("Démonstrations du cours", "Démontre toi-même les théorèmes du cours, question par question.", dv.filter(e => e.id.startsWith("dv-")).sort((a, b) => a.chap - b.chap));
   const d = DM[dmSel], s = d && sid(d.subj);
-  return phead({ crumb: [["Devoirs maison"]], title: "Devoirs maison" })
-  + `<div class="wrap layout"><div>
+  return phead({ crumb: [["Devoirs maison"]], title: "Devoirs maison", side: yearSeg() })
+  + `<div class="wrap layout">${secs}${d ? `<section class="dom"><h2>Devoirs en PDF</h2>
     <div class="filters" role="group" aria-label="Choisir un devoir">${DM.map((x, k) => `<button type="button" class="chip" data-dm="${k}" aria-pressed="${k === dmSel}">${esc(x.title)} · ${YEARS[x.year]}</button>`).join("")}</div>
-    ${d ? `<div data-pdf="dm-${d.subj}-${d.year}-${dmSel + 1}" data-title="${esc(d.title)} · ${s.name} ${YEARS[d.year]}"></div>
-    ${d.corrige ? `<div style="margin-top:20px"><a class="btn btn-navy" href="#e-${d.corrige}">Voir le corrigé pas à pas ${I.arrow}</a></div>` : ""}` : ""}
-  </div></div>`;
+    <div data-pdf="dm-${d.subj}-${d.year}-${dmSel + 1}" data-title="${esc(d.title)} · ${s.name} ${YEARS[d.year]}"></div>
+    ${d.corrige ? `<div style="margin-top:20px"><a class="btn btn-navy" href="#e-${d.corrige}">Voir le corrigé pas à pas ${I.arrow}</a></div>` : ""}</section>` : ""}</div>`;
 }
 
 function dsPage() {

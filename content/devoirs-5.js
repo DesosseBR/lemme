@@ -1,0 +1,188 @@
+/* Devoirs de synthèse de Sup : problèmes originaux écrits pour Lemme, chacun mélange plusieurs chapitres. */
+(() => {
+const R = String.raw;
+/* Énoncé : EN(introduction, [titre de partie, élément, …]…). Un élément est une question (texte) ou un contexte ({ c: texte, n: nombre de questions }). Numérotation continue. */
+const EN = (intro, ...parts) => { let n = 0; const all = [], out = [];
+  parts.forEach(([t, ...el]) => { const nb = el.filter(x => typeof x === "string").length, nums = Array.from({ length: nb }, (_, i) => n + i + 1); all.push(...nums); let k = 0;
+    if (t) out.push(`<p class="pl-part"><b>${t}</b></p>`);
+    el.forEach(x => { if (typeof x === "string") { k++; out.push(`<div data-q="${n + k}"><p><b>${n + k}.</b> ${x}</p></div>`); } else out.push(`<div data-c="${nums.slice(k, x.n ? k + x.n : nb).join(" ")}">${x.c}</div>`); }); n += nb; });
+  return `<div data-c="${all.join(" ")}">${intro}</div>` + out.join(""); };
+/* Devoir de synthèse : un problème original qui mélange plusieurs chapitres. steps : [question, titre, indice, rédaction]. */
+const DV = (id, year, chap, level, time, title, enonce, donnees, but, steps, piege, methode) => LEMME.exercises([{ id: "dx-" + id, subj: "maths", year, chap, kind: "devoir", level, time, title, qnav: true, side: true, enonce, decode: { donnees, but, cles: {} }, steps: steps.map(([q, t, h, b]) => ({ q: String(q), t, h: `<p>${h}</p>`, b, rappels: [] })), piege, methode }]);
+/* ===== Suites, polynômes, espaces vectoriels, matrices ===== */
+DV("suite-trois-facons", "mpsi", 16, 3, "2 h", "Une suite récurrente vue de quatre façons : polynôme, espace vectoriel, matrice, congruence",
+EN(R`<p>On étudie les suites réelles qui vérifient, pour tout $n\in\mathbb N$ :</p>$$u_{n+3} = 2u_{n+2}+u_{n+1}-2u_n.\qquad(\mathcal R)$$<p>On note $E$ l'ensemble de ces suites et $P = X^3-2X^2-X+2$.</p>`,
+["Partie I. Le polynôme",
+ R`Factoriser $P$ dans $\mathbb R[X]$.`,
+ R`Soit $n\in\mathbb N$. Montrer que le reste de la division euclidienne de $X^n$ par $P$ est $R_n = -\dfrac12(X+1)(X-2)+\dfrac{(-1)^n}6(X-1)(X-2)+\dfrac{2^n}3(X-1)(X+1)$.`],
+["Partie II. L'espace vectoriel",
+ R`Montrer que $E$ est un espace vectoriel et que $\varphi:E\to\mathbb R^3$, $u\mapsto(u_0,u_1,u_2)$ est un isomorphisme. En déduire $\dim E$.`,
+ R`Trouver les suites géométriques $(q^n)$, avec $q\neq0$, qui sont dans $E$. Montrer qu'elles forment une base de $E$.`,
+ R`Soit $s$ l'application qui à $u = (u_n)$ associe la suite $(u_{n+1})$. Montrer que $s$ est un automorphisme de $E$, et donner sa matrice dans la base de la question 4.`],
+["Partie III. La matrice",
+ { c: R`<p>On pose $A = \begin{pmatrix}0&1&0\\0&0&1\\-2&1&2\end{pmatrix}$ et $U_n = \begin{pmatrix}u_n\\u_{n+1}\\u_{n+2}\end{pmatrix}$ pour $u\in E$.</p>`, n: 3 },
+ R`Vérifier que $U_{n+1} = AU_n$. Montrer sans calculer $A^3$ que $P(A) = 0$.`,
+ R`Montrer que $A$ est inversible et exprimer $A^{-1}$ avec $I_3$, $A$ et $A^2$.`,
+ R`Exprimer $A^n$ avec $I_3$, $A$, $A^2$ et $n$.`],
+["Partie IV. Une suite particulière",
+ { c: R`<p>Soit $u\in E$ avec $u_0 = u_1 = 0$ et $u_2 = 1$.</p>` },
+ R`Calculer $u_n$ et donner un équivalent.`,
+ R`En déduire que $6$ divise $2^{n+1}+(-1)^n-3$ pour tout $n\in\mathbb N$. Retrouver ce résultat avec des congruences.`,
+ R`Montrer que $\displaystyle\sum\frac{u_n}{4^n}$ converge et calculer sa somme.`]),
+[R`$(\mathcal R)$ permet de calculer chaque terme à partir des trois précédents.`], R`Voir que quatre chapitres différents racontent la même chose.`,
+[
+[1, "Factorisation", R`$1$ est racine évidente. Essaie aussi $-1$ et $2$.`, R`<p>$P(1) = 1-2-1+2 = 0$, $P(-1) = -1-2+1+2 = 0$ et $P(2) = 8-8-2+2 = 0$. $P$ est unitaire de degré $3$ :</p><div class="sbox">$$P = (X-1)(X+1)(X-2).$$</div>`],
+[2, "Le reste de la division", R`$R_n$ est de degré $\leqslant2$. Quelles sont ses valeurs en $1$, $-1$ et $2$ ?`, R`<p>$X^n = PQ+R$ avec $\deg R\leqslant2$. Aux racines de $P$ : $R(1) = 1$, $R(-1) = (-1)^n$ et $R(2) = 2^n$.</p><p>Un polynôme de degré $\leqslant2$ est déterminé par ses valeurs en trois points. On vérifie $R_n$ :</p><ul><li>En $1$ : $-\dfrac12\times2\times(-1) = 1$. Les deux autres termes sont nuls.</li><li>En $-1$ : $\dfrac{(-1)^n}6\times(-2)\times(-3) = (-1)^n$.</li><li>En $2$ : $\dfrac{2^n}3\times1\times3 = 2^n$.</li></ul><p>Donc $R = R_n$.</p>`],
+[3, "Dimension de E", R`Une suite de $E$ est entièrement fixée par ses trois premiers termes.`, R`<p>$E$ contient la suite nulle. Si $u,v\in E$ et $\lambda\in\mathbb R$, $\lambda u+v$ vérifie aussi $(\mathcal R)$, car cette relation est linéaire. $E$ est un sous-espace vectoriel de $\mathbb R^{\mathbb N}$.</p><p>$\varphi$ est linéaire. Pour tout $(a,b,c)\in\mathbb R^3$, il existe une unique suite de $E$ avec $u_0 = a$, $u_1 = b$, $u_2 = c$ : la relation donne les termes suivants un par un. Donc $\varphi$ est bijective, et $\dim E = 3$.</p>`],
+[4, "Une base de E", R`Remplace $u_n$ par $q^n$.`, R`<p>$(q^n)\in E\iff q^{n+3} = 2q^{n+2}+q^{n+1}-2q^n$ pour tout $n$ $\iff P(q) = 0$, car $q\neq0$. Donc $q\in\{1,-1,2\}$.</p><p>On pose $a = (1)$, $b = ((-1)^n)$ et $c = (2^n)$. On suppose $\alpha a+\beta b+\gamma c = 0$. On divise le terme général par $2^n$ et on fait tendre $n$ vers $+\infty$ : $\gamma = 0$. Puis $n = 0$ et $n = 1$ : $\alpha+\beta = 0$ et $\alpha-\beta = 0$. Donc $\alpha = \beta = 0$.</p><p>La famille est libre, et elle a $3 = \dim E$ éléments. C'est une base de $E$.</p>`],
+[5, "Le décalage", R`Calcule l'image de chaque suite géométrique.`, R`<p>Si $u\in E$, la suite décalée vérifie aussi $(\mathcal R)$. $s$ est linéaire de $E$ dans $E$. $s(a) = a$, $s(b) = -b$ et $s(c) = 2c$. Dans la base $(a,b,c)$ :</p><div class="sbox">$$\operatorname{Mat}(s) = \begin{pmatrix}1&0&0\\0&-1&0\\0&0&2\end{pmatrix}.$$</div><p>Cette matrice est inversible, donc $s$ est un automorphisme.</p>`],
+[6, "Un polynôme annulateur", R`$U_n = A^nU_0$. Calcule $P(A)U_0$ pour un $U_0$ quelconque.`, R`<p>Les deux premières lignes de $AU_n$ donnent $u_{n+1}$ et $u_{n+2}$. La troisième donne $-2u_n+u_{n+1}+2u_{n+2} = u_{n+3}$. Donc $AU_n = U_{n+1}$.</p><p>Soit $V\in\mathbb R^3$. D'après la question 3, il existe $u\in E$ avec $U_0 = V$. Alors :</p>$$P(A)V = A^3U_0-2A^2U_0-AU_0+2U_0 = U_3-2U_2-U_1+2U_0.$$<p>Chaque coordonnée vaut $u_{k+3}-2u_{k+2}-u_{k+1}+2u_k = 0$. Donc $P(A)V = 0$ pour tout $V$, et $P(A) = 0$.</p>`],
+[7, "Inverse de A", R`Isole $I_3$ dans $P(A) = 0$.`, R`<p>$A^3-2A^2-A+2I_3 = 0$, donc $A\Big(-\dfrac12A^2+A+\dfrac12I_3\Big) = I_3$.</p><div class="sbox">$$A^{-1} = -\frac12A^2+A+\frac12I_3.$$</div>`],
+[8, "Puissances de A", R`Remplace $X$ par $A$ dans la division de la question 2.`, R`<p>$X^n = PQ+R_n$ et $P(A) = 0$, donc $A^n = R_n(A)$ :</p>$$A^n = -\frac12(A+I_3)(A-2I_3)+\frac{(-1)^n}6(A-I_3)(A-2I_3)+\frac{2^n}3(A-I_3)(A+I_3).$$<p>On développe et on range :</p><div class="sbox">$$A^n = \Big(1+\frac{(-1)^n}3-\frac{2^n}3\Big)I_3+\Big(\frac12-\frac{(-1)^n}2\Big)A+\Big(-\frac12+\frac{(-1)^n}6+\frac{2^n}3\Big)A^2.$$</div><p><b>Vérification.</b> Pour $n = 0$, on trouve $1$, $0$, $0$. Pour $n = 1$, on trouve $0$, $1$, $0$.</p>`],
+[9, "Calcul de la suite", R`$u_n = \alpha+\beta(-1)^n+\gamma2^n$. Trouve $\alpha,\beta,\gamma$.`, R`<p>D'après la question 4, $u_n = \alpha+\beta(-1)^n+\gamma2^n$. Les trois premiers termes donnent :</p>$$\alpha+\beta+\gamma = 0,\quad\alpha-\beta+2\gamma = 0,\quad\alpha+\beta+4\gamma = 1.$$<p>La troisième moins la première : $3\gamma = 1$. Puis $\alpha+\beta = -\dfrac13$ et $\alpha-\beta = -\dfrac23$. Donc $\alpha = -\dfrac12$ et $\beta = \dfrac16$.</p><div class="sbox">$$u_n = \frac{2^{n+1}+(-1)^n-3}6\sim\frac{2^n}3.$$</div>`],
+[10, "Divisibilité", R`Tous les $u_n$ sont entiers. Pour les congruences, travaille modulo $2$ puis modulo $3$.`, R`<p>$u_0,u_1,u_2$ sont entiers, et $(\mathcal R)$ a des coefficients entiers. Par récurrence, $u_n\in\mathbb Z$. Or $6u_n = 2^{n+1}+(-1)^n-3$. Donc $6$ divise ce nombre.</p><p><b>Avec des congruences.</b></p><ul><li>Modulo $2$ : $2^{n+1}\equiv0$, et $(-1)^n-3$ est pair.</li><li>Modulo $3$ : $2\equiv-1$, donc $2^{n+1}+(-1)^n\equiv(-1)^{n+1}+(-1)^n = 0$.</li></ul><p>$2$ et $3$ sont premiers entre eux : leur produit $6$ divise le nombre.</p>`],
+[11, "Une somme de série", R`Trois séries géométriques.`, R`<p>$\dfrac{u_n}{4^n} = -\dfrac12\Big(\dfrac14\Big)^n+\dfrac16\Big(-\dfrac14\Big)^n+\dfrac13\Big(\dfrac12\Big)^n$. Les trois séries géométriques convergent. Leur somme vaut :</p>$$-\frac12\cdot\frac43+\frac16\cdot\frac45+\frac13\cdot2 = -\frac23+\frac2{15}+\frac23.$$<div class="sbox">$$\sum_{n=0}^{+\infty}\frac{u_n}{4^n} = \frac2{15}.$$</div>`]
+],
+R`Dans la question 6, il faut montrer $P(A)V = 0$ pour <b>tous</b> les vecteurs $V$, pas pour un seul.`, R`Une récurrence linéaire : chercher les suites géométriques, puis compter la dimension.`);
+
+/* ===== Fractions rationnelles, complexes, séries ===== */
+DV("racines-unite", "mpsi", 12, 4, "2 h 30", R`De la fraction $\dfrac1{X^n-1}$ à la somme des $\dfrac1{k^2}$`,
+EN(R`<p>Soit $n\geqslant2$ un entier. Pour $k\in[\![0,n-1]\!]$, on pose $\omega_k = \mathrm e^{2\mathrm ik\pi/n}$.</p>`,
+["Partie I. Deux décompositions",
+ R`Décomposer $\dfrac1{X^n-1}$ en éléments simples dans $\mathbb C(X)$.`,
+ R`Montrer que $\displaystyle\sum_{k=0}^{n-1}\frac1{X-\omega_k} = \frac{nX^{n-1}}{X^n-1}$. En déduire $\displaystyle\sum_{k=0}^{n-1}\frac1{2-\omega_k}$.`],
+["Partie II. Au point 1",
+ { c: R`<p>On pose $Q = 1+X+X^2+\dots+X^{n-1}$.</p>`, n: 4 },
+ R`Montrer que $Q = \displaystyle\prod_{k=1}^{n-1}(X-\omega_k)$. En déduire que $\displaystyle\prod_{k=1}^{n-1}\sin\frac{k\pi}n = \frac n{2^{n-1}}$.`,
+ R`Calculer $Q(1)$, $Q'(1)$ et $Q''(1)$.`,
+ R`En déduire $\displaystyle\sum_{k=1}^{n-1}\frac1{1-\omega_k} = \frac{n-1}2$ et $\displaystyle\sum_{k=1}^{n-1}\frac1{(1-\omega_k)^2} = \frac{(n-1)(5-n)}{12}$.`,
+ R`Pour $x\in\,]0,\pi[$, on pose $c(x) = \dfrac{\cos x}{\sin x}$. Montrer que $\dfrac1{1-\omega_k} = \dfrac12+\dfrac{\mathrm i}2c\Big(\dfrac{k\pi}n\Big)$, puis que $\displaystyle\sum_{k=1}^{n-1}c\Big(\frac{k\pi}n\Big)^2 = \frac{(n-1)(n-2)}3$.`],
+["Partie III. Une série célèbre",
+ R`Montrer que, pour $x\in\,\Big]0,\dfrac\pi2\Big[$, $c(x)^2\leqslant\dfrac1{x^2}\leqslant1+c(x)^2$.`,
+ R`On prend $n = 2m+1$. Montrer que $\displaystyle\sum_{k=1}^mc\Big(\frac{k\pi}{2m+1}\Big)^2 = \frac{m(2m-1)}3$.`,
+ R`En déduire la somme de la série $\displaystyle\sum_{k\geqslant1}\frac1{k^2}$.`],
+["Partie IV. Une intégrale",
+ R`Décomposer $\dfrac1{1-X^4}$ dans $\mathbb R(X)$ et calculer $I = \displaystyle\int_0^{1/2}\frac{\mathrm dt}{1-t^4}$.`,
+ R`Montrer que $I = \displaystyle\sum_{k=0}^{+\infty}\frac1{(4k+1)2^{4k+1}}$.`]),
+[R`Les $\omega_k$ sont les $n$ racines simples de $X^n-1$.`], R`Partir d'une fraction rationnelle et arriver à $\dfrac{\pi^2}6$.`,
+[
+[1, "Pôles simples", R`Coefficient en $\omega_k$ : $\dfrac1{n\omega_k^{n-1}}$.`, R`<p>Les pôles sont les $\omega_k$, tous simples. La partie entière est nulle. Le coefficient de $\dfrac1{X-\omega_k}$ est $\dfrac1{B'(\omega_k)}$ avec $B = X^n-1$, c'est-à-dire $\dfrac1{n\omega_k^{n-1}}$. Or $\omega_k^n = 1$, donc $\omega_k^{n-1} = \dfrac1{\omega_k}$.</p><div class="sbox">$$\frac1{X^n-1} = \frac1n\sum_{k=0}^{n-1}\frac{\omega_k}{X-\omega_k}.$$</div>`],
+[2, "Dérivée logarithmique", R`Si $B = \prod(X-\omega_k)$, que vaut $\dfrac{B'}B$ ?`, R`<p>$B = X^n-1 = \displaystyle\prod_{k=0}^{n-1}(X-\omega_k)$. La dérivée d'un produit donne $\dfrac{B'}B = \displaystyle\sum_{k=0}^{n-1}\frac1{X-\omega_k}$. Et $B' = nX^{n-1}$.</p><p>$2$ n'est pas un pôle. On évalue :</p><div class="sbox">$$\sum_{k=0}^{n-1}\frac1{2-\omega_k} = \frac{n2^{n-1}}{2^n-1}.$$</div>`],
+[3, "Un produit de sinus", R`Évalue en $1$, puis prends le module. $|1-\mathrm e^{\mathrm i\theta}| = 2\Big|\sin\dfrac\theta2\Big|$.`, R`<p>$X^n-1 = (X-1)Q$, et $X^n-1 = (X-1)\displaystyle\prod_{k=1}^{n-1}(X-\omega_k)$. On simplifie par $X-1$ : c'est l'égalité demandée.</p><p>En $1$ : $n = \displaystyle\prod_{k=1}^{n-1}(1-\omega_k)$. Or $|1-\omega_k| = 2\sin\dfrac{k\pi}n$, car $0\lt\dfrac{k\pi}n\lt\pi$. On prend le module :</p>$$n = 2^{n-1}\prod_{k=1}^{n-1}\sin\frac{k\pi}n.$$`],
+[4, "Valeurs en 1", R`$Q'(1) = \sum j$ et $Q''(1) = \sum j(j-1)$.`, R`<p>$Q(1) = n$ et $Q'(1) = \displaystyle\sum_{j=0}^{n-1}j = \frac{n(n-1)}2$.</p><p>$Q''(1) = \displaystyle\sum_{j=0}^{n-1}j(j-1) = \frac{(n-1)n(2n-1)}6-\frac{n(n-1)}2 = \frac{n(n-1)(2n-4)}6$.</p><div class="sbox">$$Q(1) = n,\quad Q'(1) = \frac{n(n-1)}2,\quad Q''(1) = \frac{n(n-1)(n-2)}3.$$</div>`],
+[5, "Deux sommes", R`Dérive $\dfrac{Q'}Q = \displaystyle\sum\frac1{X-\omega_k}$.`, R`<p>$\dfrac{Q'}Q = \displaystyle\sum_{k=1}^{n-1}\frac1{X-\omega_k}$. En $1$ : la somme vaut $\dfrac{Q'(1)}{Q(1)} = \dfrac{n-1}2$.</p><p>On dérive : $\dfrac{QQ''-Q'^2}{Q^2} = -\displaystyle\sum_{k=1}^{n-1}\frac1{(X-\omega_k)^2}$. En $1$ :</p>$$\sum_{k=1}^{n-1}\frac1{(1-\omega_k)^2} = \frac{(n-1)^2}4-\frac{(n-1)(n-2)}3 = (n-1)\,\frac{3n-3-4n+8}{12} = \frac{(n-1)(5-n)}{12}.$$`],
+[6, "La cotangente", R`Mets $\mathrm e^{\mathrm ik\pi/n}$ en facteur dans $1-\omega_k$. Puis élève au carré.`, R`<p>On pose $x = \dfrac{k\pi}n$. $1-\mathrm e^{2\mathrm ix} = -2\mathrm i\sin x\,\mathrm e^{\mathrm ix}$. Donc :</p>$$\frac1{1-\omega_k} = \frac{\mathrm i\,\mathrm e^{-\mathrm ix}}{2\sin x} = \frac{\mathrm i\cos x+\sin x}{2\sin x} = \frac12+\frac{\mathrm i}2c(x).$$<p>On élève au carré : $\dfrac1{(1-\omega_k)^2} = \dfrac14-\dfrac14c(x)^2+\dfrac{\mathrm i}2c(x)$. On prend la partie réelle de la somme. Avec la question 5 :</p>$$\frac{n-1}4-\frac14\sum_{k=1}^{n-1}c\Big(\frac{k\pi}n\Big)^2 = \frac{(n-1)(5-n)}{12}.$$<p>Donc la somme cherchée vaut $(n-1)-\dfrac{(n-1)(5-n)}3 = (n-1)\,\dfrac{3-5+n}3$.</p><div class="sbox">$$\sum_{k=1}^{n-1}c\Big(\frac{k\pi}n\Big)^2 = \frac{(n-1)(n-2)}3.$$</div>`],
+[7, "Un encadrement", R`$\sin x\leqslant x\leqslant\tan x$.`, R`<p>Sur $\Big]0,\dfrac\pi2\Big[$, $0\lt\sin x\leqslant x\leqslant\tan x$. On passe aux inverses, puis au carré : $\dfrac1{\tan^2x}\leqslant\dfrac1{x^2}\leqslant\dfrac1{\sin^2x}$. Or $\dfrac1{\tan^2x} = c(x)^2$ et $\dfrac1{\sin^2x} = \dfrac{\cos^2x+\sin^2x}{\sin^2x} = c(x)^2+1$.</p>`],
+[8, "La moitié des termes", R`$c(\pi-x) = -c(x)$.`, R`<p>Avec $n = 2m+1$, la somme de la question 6 vaut $\dfrac{2m(2m-1)}3$. Or $c(\pi-x)^2 = c(x)^2$ : le terme d'indice $n-k$ est égal au terme d'indice $k$. Les $2m$ termes se regroupent deux par deux. On divise par $2$ : $\dfrac{m(2m-1)}3$.</p>`],
+[9, "La somme de la série", R`Écris l'encadrement en $x = \dfrac{k\pi}{2m+1}$ et additionne pour $k$ de $1$ à $m$.`, R`<p>Pour $k\in[\![1,m]\!]$, $\dfrac{k\pi}{2m+1}\in\Big]0,\dfrac\pi2\Big[$. On additionne les encadrements :</p>$$\frac{m(2m-1)}3\leqslant\frac{(2m+1)^2}{\pi^2}\sum_{k=1}^m\frac1{k^2}\leqslant m+\frac{m(2m-1)}3.$$<p>On multiplie par $\dfrac{\pi^2}{(2m+1)^2}$. Quand $m\to+\infty$, $\dfrac{m(2m-1)}{3(2m+1)^2}\to\dfrac16$ et $\dfrac m{(2m+1)^2}\to0$. Les deux bornes tendent vers $\dfrac{\pi^2}6$.</p><div class="sbox">$$\sum_{k=1}^{+\infty}\frac1{k^2} = \frac{\pi^2}6.$$</div>`],
+[10, "Une intégrale", R`$1-X^4 = (1-X^2)(1+X^2)$.`, R`<p>$\dfrac1{1-X^4} = \dfrac12\Big(\dfrac1{1-X^2}+\dfrac1{1+X^2}\Big)$ : on vérifie en réduisant au même dénominateur. Et $\dfrac1{1-X^2} = \dfrac12\Big(\dfrac1{1-X}+\dfrac1{1+X}\Big)$. Donc :</p>$$\frac1{1-X^4} = \frac14\cdot\frac1{1-X}+\frac14\cdot\frac1{1+X}+\frac12\cdot\frac1{1+X^2}.$$<p>Une primitive est $\dfrac14\ln\dfrac{1+t}{1-t}+\dfrac12\arctan t$. En $\dfrac12$, $\dfrac{1+t}{1-t} = 3$.</p><div class="sbox">$$I = \frac{\ln3}4+\frac12\arctan\frac12\simeq0{,}506.$$</div>`],
+[11, "Développement en série", R`Somme finie : $\displaystyle\sum_{k=0}^Nt^{4k} = \frac{1-t^{4N+4}}{1-t^4}$.`, R`<p>Pour $t\in\Big[0,\dfrac12\Big]$, $\dfrac1{1-t^4} = \displaystyle\sum_{k=0}^Nt^{4k}+\frac{t^{4N+4}}{1-t^4}$. On intègre :</p>$$I = \sum_{k=0}^N\frac1{(4k+1)2^{4k+1}}+\int_0^{1/2}\frac{t^{4N+4}}{1-t^4}\,\mathrm dt.$$<p>Sur l'intervalle, $\dfrac1{1-t^4}\leqslant\dfrac{16}{15}$ et $t^{4N+4}\leqslant\dfrac1{2^{4N+4}}$. La dernière intégrale tend donc vers $0$ quand $N\to+\infty$.</p>`]
+],
+R`Dans la partie II, on enlève $\omega_0 = 1$. Sinon la fraction a un pôle en $1$ et on ne peut pas évaluer.`, R`Une somme de $\dfrac1{a-\omega_k}$ : reconnaître $\dfrac{B'}B$ et évaluer en $a$.`);
+
+/* ===== Polynômes, arithmétique, trigonométrie, complexes ===== */
+DV("cosinus-rationnels", "mpsi", 11, 4, "2 h 30", "Quels cosinus sont rationnels ?",
+EN(R`<p>On cherche les angles $\theta$ tels que $\dfrac\theta\pi$ et $\cos\theta$ soient tous les deux rationnels.</p>`,
+["Partie I. Racines rationnelles",
+ R`Soit $P = a_nX^n+\dots+a_1X+a_0$ à coefficients entiers, avec $a_n\neq0$, $n\geqslant1$. Soit $\dfrac pq$ une racine de $P$, avec $p\wedge q = 1$. Montrer que $q\mid a_n$ et $p\mid a_0$.`,
+ R`En déduire que si $P$ est unitaire à coefficients entiers, ses racines rationnelles sont entières.`,
+ R`Trouver un polynôme unitaire à coefficients entiers dont $\sqrt2+\sqrt3$ est racine. Montrer que $\sqrt2+\sqrt3$ est irrationnel.`],
+["Partie II. Un exemple",
+ { c: R`<p>On pose $P = X^3-3X+1$.</p>`, n: 3 },
+ R`Montrer que $(2\cos\theta)^3-3(2\cos\theta) = 2\cos(3\theta)$. En déduire que $2\cos\dfrac{2\pi}9$ est racine de $P$, puis trouver les deux autres racines.`,
+ R`Montrer que $\cos\dfrac{2\pi}9$ est irrationnel.`,
+ R`Calculer la somme des carrés des trois racines et leur produit.`],
+["Partie III. Le cas général",
+ R`Montrer que, pour tout $n\in\mathbb N^*$, il existe un polynôme $C_n$ unitaire, à coefficients entiers, de degré $n$, tel que $C_n(2\cos\theta) = 2\cos(n\theta)$ pour tout $\theta\in\mathbb R$.`,
+ R`Soit $\theta$ tel que $\dfrac\theta\pi\in\mathbb Q$ et $\cos\theta\in\mathbb Q$. Montrer que $2\cos\theta\in\{-2,-1,0,1,2\}$.`,
+ R`Montrer que $\dfrac1\pi\arccos\dfrac13$ est irrationnel.`],
+["Partie IV. Un nombre complexe qui ne revient jamais",
+ { c: R`<p>On pose $z = \dfrac{3+4\mathrm i}5$.</p>` },
+ R`Montrer que $|z| = 1$ et que $z$ n'est pas une racine de l'unité.`,
+ R`Retrouver ce résultat avec l'arithmétique : montrer que, pour $n\geqslant1$, $(3+4\mathrm i)^n = a_n+\mathrm ib_n$ avec $a_n\equiv3\ [5]$ et $b_n\equiv4\ [5]$.`]),
+[R`Un rationnel s'écrit $\dfrac pq$ avec $p\in\mathbb Z$, $q\in\mathbb N^*$ et $p\wedge q = 1$.`], R`Mélanger divisibilité, polynômes et trigonométrie pour répondre à une question simple.`,
+[
+[1, "Numérateur et dénominateur", R`Multiplie $P\Big(\dfrac pq\Big) = 0$ par $q^n$, puis utilise le lemme de Gauss.`, R`<p>On multiplie par $q^n$ : $a_np^n+a_{n-1}p^{n-1}q+\dots+a_1pq^{n-1}+a_0q^n = 0$.</p><ul><li>Tous les termes sauf le premier sont divisibles par $q$. Donc $q\mid a_np^n$. Or $q\wedge p^n = 1$. Le lemme de Gauss donne $q\mid a_n$.</li><li>Tous les termes sauf le dernier sont divisibles par $p$. Donc $p\mid a_0q^n$, et $p\mid a_0$.</li></ul>`],
+[2, "Cas unitaire", R`$a_n = 1$.`, R`<p>Ici $a_n = 1$. Donc $q\mid1$, et $q = 1$. La racine $\dfrac pq = p$ est entière.</p>`],
+[3, "Un premier irrationnel", R`Élève $x = \sqrt2+\sqrt3$ au carré, isole $\sqrt6$, élève encore au carré.`, R`<p>$x^2 = 5+2\sqrt6$, donc $(x^2-5)^2 = 24$. $x$ est racine de $X^4-10X^2+1$, unitaire à coefficients entiers.</p><p>Si $x$ était rationnel, il serait entier (question 2) et diviserait $1$ (question 1) : $x = \pm1$. Or $x\gt2$. Donc $x$ est irrationnel.</p>`],
+[4, "Les trois racines", R`$\cos3\theta = 4\cos^3\theta-3\cos\theta$. Résous $\cos3\theta = -\dfrac12$.`, R`<p>On multiplie $\cos3\theta = 4\cos^3\theta-3\cos\theta$ par $2$ : $2\cos3\theta = (2\cos\theta)^3-3(2\cos\theta)$. Donc $P(2\cos\theta) = 2\cos3\theta+1$.</p><p>$P(2\cos\theta) = 0\iff\cos3\theta = -\dfrac12$. C'est vrai pour $\theta = \dfrac{2\pi}9$, $\dfrac{4\pi}9$ et $\dfrac{8\pi}9$. Ces trois angles sont dans $[0,\pi]$, où $\cos$ est injective. Les trois racines sont donc différentes. $P$ est de degré $3$, il n'y en a pas d'autre.</p><div class="sbox">$$2\cos\frac{2\pi}9,\qquad2\cos\frac{4\pi}9,\qquad2\cos\frac{8\pi}9.$$</div>`],
+[5, "Irrationalité", R`Quelles sont les racines rationnelles possibles de $P$ ?`, R`<p>Une racine rationnelle de $P$ serait un entier qui divise $1$ : $1$ ou $-1$. Or $P(1) = -1$ et $P(-1) = 3$. $P$ n'a pas de racine rationnelle. Donc $2\cos\dfrac{2\pi}9$ est irrationnel, et $\cos\dfrac{2\pi}9$ aussi.</p>`],
+[6, "Relations entre coefficients et racines", R`$\sum x_i^2 = \Big(\sum x_i\Big)^2-2\displaystyle\sum_{i\lt j}x_ix_j$.`, R`<p>$P = X^3+0X^2-3X+1$. Donc $x_1+x_2+x_3 = 0$, $x_1x_2+x_1x_3+x_2x_3 = -3$ et $x_1x_2x_3 = -1$.</p><div class="sbox">$$x_1^2+x_2^2+x_3^2 = 0-2\times(-3) = 6,\qquad x_1x_2x_3 = -1.$$</div>`],
+[7, "Les polynômes Cₙ", R`$\cos((n+1)\theta)+\cos((n-1)\theta) = 2\cos\theta\cos(n\theta)$.`, R`<p>On pose $C_1 = X$ et $C_2 = X^2-2$ : en effet $(2\cos\theta)^2-2 = 2(2\cos^2\theta-1) = 2\cos2\theta$. Pour $n\geqslant2$, on pose $C_{n+1} = XC_n-C_{n-1}$.</p><p>Récurrence double. Si $C_n$ et $C_{n-1}$ conviennent :</p>$$C_{n+1}(2\cos\theta) = 2\cos\theta\cdot2\cos(n\theta)-2\cos((n-1)\theta) = 2\cos((n+1)\theta).$$<p>$XC_n$ est unitaire de degré $n+1$, et $\deg C_{n-1} = n-1$. Donc $C_{n+1}$ est unitaire de degré $n+1$. Ses coefficients sont entiers.</p>`],
+[8, "La réponse", R`Il existe $n\geqslant1$ tel que $n\theta$ soit un multiple de $2\pi$.`, R`<p>On écrit $\theta = \dfrac{p\pi}q$ avec $q\in\mathbb N^*$. On prend $n = 2q$ : $n\theta = 2p\pi$ et $C_n(2\cos\theta) = 2\cos(2p\pi) = 2$.</p><p>$2\cos\theta$ est une racine rationnelle de $C_n-2$, qui est unitaire à coefficients entiers. D'après la question 2, $2\cos\theta$ est un entier. Il est entre $-2$ et $2$.</p><div class="sbox">$$\cos\theta\in\Big\{-1,-\frac12,0,\frac12,1\Big\}.$$</div>`],
+[9, "Un angle irrationnel", R`Raisonne par l'absurde.`, R`<p>On pose $\theta = \arccos\dfrac13$. Si $\dfrac\theta\pi$ était rationnel, comme $\cos\theta = \dfrac13$ est rationnel, la question 8 donnerait $\dfrac23\in\{-2,-1,0,1,2\}$. C'est faux.</p>`],
+[10, "Pas une racine de l'unité", R`Écris $z = \mathrm e^{\mathrm i\theta}$. Que vaut $\cos\theta$ ?`, R`<p>$|z| = \dfrac{\sqrt{9+16}}5 = 1$. On écrit $z = \mathrm e^{\mathrm i\theta}$ avec $\cos\theta = \dfrac35$.</p><p>Si $z^n = 1$ avec $n\geqslant1$, alors $n\theta = 2k\pi$ et $\dfrac\theta\pi$ est rationnel. La question 8 donne $\dfrac65\in\{-2,\dots,2\}$ : faux.</p>`],
+[11, "La preuve arithmétique", R`Récurrence. $(a+\mathrm ib)(3+4\mathrm i) = (3a-4b)+\mathrm i(4a+3b)$.`, R`<p>Pour $n = 1$, c'est vrai. On suppose $a_n\equiv3$ et $b_n\equiv4\ [5]$. Alors :</p>$$a_{n+1} = 3a_n-4b_n\equiv9-16 = -7\equiv3\ [5],\qquad b_{n+1} = 4a_n+3b_n\equiv12+12 = 24\equiv4\ [5].$$<p>Si $z^n = 1$, alors $(3+4\mathrm i)^n = 5^n$ et $b_n = 0$. Or $b_n\equiv4\ [5]$ : contradiction.</p>`]
+],
+R`Dans la question 1, il faut une fraction irréductible. Sinon le lemme de Gauss ne s'applique pas.`, R`Montrer qu'un nombre est irrationnel : trouver un polynôme unitaire à coefficients entiers dont il est racine.`);
+
+/* ===== Groupes, matrices, suites, congruences ===== */
+DV("groupe-affine", "mpsi", 10, 3, "2 h", "Le groupe des fonctions affines, les suites et un générateur de nombres pseudo-aléatoires",
+EN(R`<p>Pour $a\in\mathbb R^*$ et $b\in\mathbb R$, on pose $M(a,b) = \begin{pmatrix}a&b\\0&1\end{pmatrix}$. On note $G$ l'ensemble de ces matrices.</p>`,
+["Partie I. Le groupe",
+ R`Montrer que $G$ est un sous-groupe de $\mathrm{GL}_2(\mathbb R)$. Est-il commutatif ?`,
+ R`Soit $\mathcal A$ l'ensemble des fonctions $f_{a,b}:x\mapsto ax+b$ avec $a\neq0$. Montrer que $(\mathcal A,\circ)$ est un groupe isomorphe à $G$.`,
+ R`Montrer que $\delta:M(a,b)\mapsto a$ est un morphisme de groupes de $G$ dans $\mathbb R^*$. Donner son noyau et son image.`,
+ R`Trouver les matrices de $G$ qui commutent avec toutes les matrices de $G$.`],
+["Partie II. Puissances et suites",
+ R`Calculer $M(a,b)^n$ pour $n\in\mathbb N$.`,
+ R`Trouver tous les $M\in G$ pour lesquels il existe $n\geqslant1$ avec $M^n = I_2$.`,
+ R`Soit $(u_n)$ définie par $u_0\in\mathbb R$ et $u_{n+1} = au_n+b$. Retrouver avec la question 5 l'expression de $u_n$. Pour quelles valeurs de $a\in\mathbb R^*$ la suite converge-t-elle quel que soit $u_0$ ?`],
+["Partie III. Un générateur modulo m",
+ { c: R`<p>Soit $m\geqslant2$, et $a,b$ deux entiers. On définit $x_0\in[\![0,m-1]\!]$, et $x_{n+1}$ est le reste de la division de $ax_n+b$ par $m$. Les ordinateurs utilisent ce genre de suite pour imiter le hasard.</p>` },
+ R`Montrer que $(x_n)$ est périodique à partir d'un certain rang.`,
+ R`On suppose $a\wedge m = 1$. Montrer que $(x_n)$ est périodique dès le premier terme.`,
+ R`On prend $m = 7$, $a = 3$, $b = 1$ et $x_0 = 0$. Calculer les premiers termes, donner la période et calculer $x_{2026}$.`,
+ R`Dans cet exemple, trouver $c$ tel que $x_n-c\equiv3^n(x_0-c)\ [7]$. Expliquer la période, et dire ce qui se passe si $x_0 = 3$.`]),
+[R`$M(a,b)M(a',b') = M(aa',ab'+b)$.`], R`Relier un groupe de matrices, les suites arithmético-géométriques et les congruences.`,
+[
+[1, "Un sous-groupe", R`Vérifie : contient $I_2$, stable par produit et par inverse.`, R`<p>$\det M(a,b) = a\neq0$ : $G\subset\mathrm{GL}_2(\mathbb R)$. $I_2 = M(1,0)\in G$.</p><p>$M(a,b)M(a',b') = \begin{pmatrix}aa'&ab'+b\\0&1\end{pmatrix}\in G$ car $aa'\neq0$. On cherche l'inverse : $aa' = 1$ et $ab'+b = 0$, donc $M(a,b)^{-1} = M\Big(\dfrac1a,-\dfrac ba\Big)\in G$.</p><p>$G$ n'est pas commutatif : $M(2,0)M(1,1) = M(2,2)$ et $M(1,1)M(2,0) = M(2,1)$.</p>`],
+[2, "Un isomorphisme", R`Calcule $f_{a,b}\circ f_{a',b'}$.`, R`<p>$f_{a,b}(f_{a',b'}(x)) = a(a'x+b')+b = aa'x+(ab'+b)$. C'est la fonction associée à $M(a,b)M(a',b')$.</p><p>L'application $\Phi:M(a,b)\mapsto f_{a,b}$ est surjective. Elle est injective : $f_{a,b}(0) = b$ et $f_{a,b}(1)-f_{a,b}(0) = a$ redonnent $a$ et $b$. Et $\Phi(MM') = \Phi(M)\circ\Phi(M')$. Donc $(\mathcal A,\circ)$ est un groupe, isomorphe à $G$.</p>`],
+[3, "Noyau et image", R`$\delta(M) = \det M$.`, R`<p>$\delta(MM') = aa' = \delta(M)\delta(M')$. L'image est $\mathbb R^*$ tout entier : $\delta(M(a,0)) = a$. Le noyau est l'ensemble des $M(1,b)$, $b\in\mathbb R$ : ce sont les translations $x\mapsto x+b$.</p>`],
+[4, "Le centre", R`Teste avec $M(2,0)$ et $M(1,1)$.`, R`<p>Soit $M(a,b)$ qui commute avec tout $G$.</p><ul><li>Avec $M(2,0)$ : $M(a,b)M(2,0) = M(2a,b)$ et $M(2,0)M(a,b) = M(2a,2b)$. Donc $b = 2b$, et $b = 0$.</li><li>Avec $M(1,1)$ : $M(a,0)M(1,1) = M(a,a)$ et $M(1,1)M(a,0) = M(a,1)$. Donc $a = 1$.</li></ul><p>Seule $I_2$ convient.</p>`],
+[5, "Puissances", R`Calcule $M^2$ et $M^3$, puis fais une récurrence.`, R`<p>Par récurrence, $M(a,b)^n = M\big(a^n,b(1+a+\dots+a^{n-1})\big)$. En effet, $M(a,b)M(a^n,s) = M(a^{n+1},as+b)$, et $a(1+\dots+a^{n-1})+1 = 1+a+\dots+a^n$.</p><div class="sbox">$$M(a,b)^n = M\Big(a^n,b\,\frac{a^n-1}{a-1}\Big)\text{ si }a\neq1,\qquad M(1,b)^n = M(1,nb).$$</div>`],
+[6, "Éléments d'ordre fini", R`$a^n = 1$ avec $a$ réel.`, R`<p>$M(a,b)^n = I_2$ donne $a^n = 1$ avec $a$ réel : $a = 1$ ou $a = -1$.</p><ul><li>Si $a = 1$ : $nb = 0$, donc $b = 0$ et $M = I_2$.</li><li>Si $a = -1$ : $M(-1,b)^2 = M(1,-b+b) = I_2$. Toutes conviennent.</li></ul><p>Ce sont $I_2$ et les $M(-1,b)$. Les fonctions associées $x\mapsto b-x$ sont les symétries par rapport à $\dfrac b2$.</p>`],
+[7, "Suites arithmético-géométriques", R`$u_n = f_{a,b}^n(u_0)$, où $f^n$ est la composée $n$ fois.`, R`<p>$u_n$ est l'image de $u_0$ par $f_{a,b}$ composée $n$ fois. Par l'isomorphisme, cette composée correspond à $M(a,b)^n$. Donc, si $a\neq1$ :</p><div class="sbox">$$u_n = a^nu_0+b\,\frac{a^n-1}{a-1} = a^n(u_0-c)+c,\qquad c = \frac b{1-a}.$$</div><ul><li>Si $|a|\lt1$ : $u_n\to c$ pour tout $u_0$.</li><li>Si $|a|\gt1$ ou $a = -1$ : la suite diverge dès que $u_0\neq c$.</li><li>Si $a = 1$ : $u_n = u_0+nb$ converge seulement si $b = 0$. Alors elle est constante.</li></ul><p>La suite converge pour tout $u_0$ si $|a|\lt1$, ou si $a = 1$ et $b = 0$.</p>`],
+[8, "Périodique à partir d'un rang", R`Il n'y a que $m$ valeurs possibles.`, R`<p>Les $m+1$ termes $x_0,\dots,x_m$ sont dans $[\![0,m-1]\!]$, qui a $m$ éléments. Deux termes sont égaux : $x_i = x_j$ avec $i\lt j$. Chaque terme dépend seulement du précédent. Donc $x_{i+k} = x_{j+k}$ pour tout $k\in\mathbb N$. La suite est périodique de période $j-i$ à partir du rang $i$.</p>`],
+[9, "Périodique dès le début", R`Si $x_{i} = x_{j}$ avec $i\geqslant1$, montre que $x_{i-1} = x_{j-1}$.`, R`<p>On suppose $x_i = x_j$ avec $1\leqslant i\lt j$. Alors $ax_{i-1}+b\equiv ax_{j-1}+b\ [m]$, donc $m\mid a(x_{i-1}-x_{j-1})$. Comme $a\wedge m = 1$, le lemme de Gauss donne $m\mid x_{i-1}-x_{j-1}$. Ces deux nombres sont dans $[\![0,m-1]\!]$ : ils sont égaux.</p><p>On recule ainsi jusqu'à $x_0 = x_{j-i}$. La suite est périodique dès $x_0$.</p>`],
+[10, "Un exemple", R`$2026 = 6\times337+4$.`, R`<p>$x_0 = 0$, $x_1 = 1$, $x_2 = 4$, $x_3 = 13\equiv6$, $x_4 = 19\equiv5$, $x_5 = 16\equiv2$, $x_6 = 7\equiv0$. La période est $6$.</p><p>$2026 = 6\times337+4$, donc :</p><div class="sbox">$$x_{2026} = x_4 = 5.$$</div>`],
+[11, "Expliquer la période", R`Cherche $c$ avec $c\equiv3c+1\ [7]$.`, R`<p>On cherche $c$ avec $3c+1\equiv c$, c'est-à-dire $2c\equiv-1\equiv6\ [7]$. On prend $c = 3$. Alors $x_{n+1}-3\equiv3x_n+1-(3\times3+1) = 3(x_n-3)$. Par récurrence, $x_n-3\equiv3^n(x_0-3)\ [7]$.</p><p>Modulo $7$, les puissances de $3$ sont $1,3,2,6,4,5$, puis $1$. $x_0-3$ n'est pas divisible par $7$, donc $x_n = x_0\iff3^n\equiv1\iff6\mid n$. La période est $6$.</p><p>Si $x_0 = 3$, alors $x_n = 3$ pour tout $n$ : la suite est constante. C'est la seule valeur que la suite partie de $0$ ne prend jamais.</p>`]
+],
+R`Dans $\mathbb R$, on divise par $1-a$ pour trouver le point fixe. Modulo $m$, il faut un inverse de $1-a$, qui n'existe pas toujours.`, R`Une transformation $x\mapsto ax+b$ : chercher son point fixe $c$ et regarder $x-c$.`);
+
+/* ===== Applications linéaires, dénombrement, probabilités, séries ===== */
+DV("pascal", "mpsi", 16, 4, "2 h 30", "La matrice de Pascal, les dérangements et les surjections",
+EN(R`<p>Soit $n\in\mathbb N^*$ et $E = \mathbb R_n[X]$. On définit $T$ sur $E$ par $T(P) = P(X+1)$, et $\Delta = T-\mathrm{id}_E$.</p>`,
+["Partie I. La matrice de Pascal",
+ R`Montrer que $T$ est un automorphisme de $E$ et donner $T^{-1}$.`,
+ R`Écrire la matrice de $T$ dans la base $(1,X,\dots,X^n)$, puis celle de $T^{-1}$.`,
+ R`Soit $(a_k)$ et $(b_k)$ deux suites réelles telles que $a_j = \displaystyle\sum_{i=0}^j\binom jib_i$ pour tout $j$. Montrer que $b_j = \displaystyle\sum_{i=0}^j(-1)^{j-i}\binom jia_i$.`],
+["Partie II. L'opérateur de différence",
+ R`Soit $P\in E$ de degré $d\geqslant1$ et de coefficient dominant $\alpha$. Donner le degré et le coefficient dominant de $\Delta(P)$. En déduire $\operatorname{Ker}\Delta$ et $\operatorname{Im}\Delta$.`,
+ R`Montrer que $\Delta^{n+1} = 0$ et que $\Delta^n(X^n) = n!$.`,
+ R`Montrer que $\displaystyle\sum_{k=0}^n(-1)^{n-k}\binom nkk^d = \begin{cases}0&\text{si }d\lt n\\n!&\text{si }d = n\end{cases}$ (avec $0^0 = 1$).`],
+["Partie III. Les dérangements",
+ { c: R`<p>On note $d_n$ le nombre de permutations de $[\![1,n]\!]$ sans point fixe, avec $d_0 = 1$.</p>`, n: 3 },
+ R`Montrer que $n! = \displaystyle\sum_{k=0}^n\binom nkd_k$. En déduire $d_n = n!\displaystyle\sum_{k=0}^n\frac{(-1)^k}{k!}$.`,
+ R`$n$ personnes mélangent leurs manteaux et chacune en reprend un au hasard. Soit $p_n$ la probabilité que personne n'ait le sien. Montrer que $\Big|p_n-\dfrac1{\mathrm e}\Big|\leqslant\dfrac1{(n+1)!}$.`,
+ R`Montrer que, pour $n\geqslant2$, $d_n$ est l'entier le plus proche de $\dfrac{n!}{\mathrm e}$. Calculer $d_5$.`],
+["Partie IV. Les surjections",
+ { c: R`<p>Pour $m,p\geqslant1$, on note $s(m,p)$ le nombre de surjections de $[\![1,m]\!]$ sur $[\![1,p]\!]$, et $s(m,0) = 0$.</p>` },
+ R`Montrer que $p^m = \displaystyle\sum_{k=0}^p\binom pks(m,k)$. En déduire une formule pour $s(m,p)$.`,
+ R`On lance $6$ fois un dé équilibré. Calculer la probabilité d'obtenir les $6$ faces. Même question avec $7$ lancers.`]),
+[R`Formule du binôme : $(X+1)^j = \displaystyle\sum_{i=0}^j\binom jiX^i$.`], R`Inverser une seule matrice, puis s'en servir pour compter.`,
+[
+[1, "Un automorphisme", R`Quel est l'effet de $P\mapsto P(X-1)$ ?`, R`<p>$P(X+1)$ a le même degré que $P$ : $T$ va de $E$ dans $E$. $T$ est linéaire. On pose $S(P) = P(X-1)$. Alors $S\circ T = T\circ S = \mathrm{id}_E$. Donc $T$ est bijective et $T^{-1} = S$.</p>`],
+[2, "Les deux matrices", R`Développe $(X+1)^j$ et $(X-1)^j$.`, R`<p>$T(X^j) = \displaystyle\sum_{i=0}^j\binom jiX^i$ et $T^{-1}(X^j) = \displaystyle\sum_{i=0}^j\binom ji(-1)^{j-i}X^i$. On numérote lignes et colonnes de $0$ à $n$.</p><div class="sbox">Coefficient $(i,j)$ de $\operatorname{Mat}(T)$ : $\dbinom ji$. Coefficient $(i,j)$ de $\operatorname{Mat}(T^{-1})$ : $(-1)^{j-i}\dbinom ji$ (et $0$ si $i\gt j$).</div>`],
+[3, "Formule d'inversion", R`Écris l'hypothèse avec des vecteurs lignes.`, R`<p>Soit $j\in\mathbb N$. On prend $n\geqslant\max(j,1)$, et on pose $a = (a_0,\dots,a_n)$, $b = (b_0,\dots,b_n)$ (vecteurs lignes) et $M = \operatorname{Mat}(T)$. L'hypothèse dit $a = bM$. Donc $b = aM^{-1}$. La coordonnée $j$ donne :</p><div class="sbox">$$b_j = \sum_{i=0}^j(-1)^{j-i}\binom jia_i.$$</div>`],
+[4, "Degré de la différence", R`$(X+1)^d-X^d = dX^{d-1}+\dots$`, R`<p>$(X+1)^d-X^d$ a pour terme dominant $dX^{d-1}$. Les termes de $P$ de degré $\lt d$ donnent des degrés $\lt d-1$. Donc $\deg\Delta(P) = d-1$, de coefficient dominant $d\alpha$.</p><p>Si $\deg P\geqslant1$, $\Delta(P)\neq0$. Donc $\operatorname{Ker}\Delta = \mathbb R_0[X]$, de dimension $1$. Le théorème du rang donne $\operatorname{rg}\Delta = n$. Or $\operatorname{Im}\Delta\subset\mathbb R_{n-1}[X]$, qui est de dimension $n$. Donc $\operatorname{Im}\Delta = \mathbb R_{n-1}[X]$.</p>`],
+[5, "Nilpotence", R`Chaque application de $\Delta$ fait baisser le degré de $1$.`, R`<p>Le degré baisse de $1$ à chaque fois, et $\Delta$ annule les constantes. Un polynôme de degré $\leqslant n$ est annulé après $n+1$ applications : $\Delta^{n+1} = 0$.</p><p>En partant de $X^n$, le coefficient dominant est multiplié par $n$, puis $n-1$, et ainsi de suite jusqu'à $1$. Après $n$ étapes, il reste la constante $n!$.</p>`],
+[6, "Une somme alternée", R`Binôme avec $T$ et $\mathrm{id}$, puis évalue en $0$.`, R`<p>$T$ et $\mathrm{id}$ commutent : $\Delta^n = (T-\mathrm{id})^n = \displaystyle\sum_{k=0}^n\binom nk(-1)^{n-k}T^k$. Et $T^k(P) = P(X+k)$. On applique à $P = X^d$ et on évalue en $0$ :</p>$$\Delta^n(X^d)(0) = \sum_{k=0}^n(-1)^{n-k}\binom nkk^d.$$<p>Si $d\lt n$, $\Delta^n(X^d) = 0$. Si $d = n$, $\Delta^n(X^n) = n!$ (question 5).</p>`],
+[7, "Nombre de dérangements", R`Classe les permutations selon le nombre $k$ de points <b>non</b> fixes.`, R`<p>Une permutation avec exactement $k$ points non fixes : on choisit ces $k$ points ($\dbinom nk$ choix), puis un dérangement de ces points ($d_k$ choix). On additionne : $n! = \displaystyle\sum_{k=0}^n\binom nkd_k$.</p><p>La question 3 avec $a_k = k!$ et $b_k = d_k$ donne :</p>$$d_n = \sum_{i=0}^n(-1)^{n-i}\frac{n!}{i!(n-i)!}i! = n!\sum_{i=0}^n\frac{(-1)^{n-i}}{(n-i)!}.$$<p>On pose $k = n-i$.</p><div class="sbox">$$d_n = n!\sum_{k=0}^n\frac{(-1)^k}{k!}.$$</div>`],
+[8, "Les manteaux", R`$p_n = \dfrac{d_n}{n!}$. Pour l'erreur, pense aux séries alternées.`, R`<p>Les $n!$ répartitions sont équiprobables : $p_n = \dfrac{d_n}{n!} = \displaystyle\sum_{k=0}^n\frac{(-1)^k}{k!}$. C'est une somme partielle de la série de somme $\mathrm e^{-1}$. $\dfrac1{k!}$ est décroissante et tend vers $0$ : le théorème des séries alternées dit que l'erreur est plus petite que le premier terme négligé.</p><div class="sbox">$$\Big|p_n-\frac1{\mathrm e}\Big|\leqslant\frac1{(n+1)!}.$$</div>`],
+[9, "L'entier le plus proche", R`Multiplie l'inégalité par $n!$.`, R`<p>On multiplie par $n!$ : $\Big|d_n-\dfrac{n!}{\mathrm e}\Big|\leqslant\dfrac1{n+1}\leqslant\dfrac13\lt\dfrac12$ pour $n\geqslant2$. $d_n$ est un entier à moins de $\dfrac12$ de $\dfrac{n!}{\mathrm e}$ : c'est le plus proche.</p><p>$\dfrac{5!}{\mathrm e} = \dfrac{120}{\mathrm e}\simeq44{,}15$, donc $d_5 = 44$.</p>`],
+[10, "Nombre de surjections", R`Classe les applications de $[\![1,m]\!]$ dans $[\![1,p]\!]$ selon leur image.`, R`<p>Une application de $[\![1,m]\!]$ dans $[\![1,p]\!]$ est une surjection sur son image. On choisit l'image, à $k$ éléments ($\dbinom pk$ choix), puis une surjection sur cette image ($s(m,k)$ choix). On additionne : c'est l'égalité demandée. Elle est vraie aussi pour $p = 0$, car $0^m = 0 = s(m,0)$.</p><p>La question 3 avec $a_p = p^m$ et $b_p = s(m,p)$ donne :</p><div class="sbox">$$s(m,p) = \sum_{k=0}^p(-1)^{p-k}\binom pkk^m.$$</div>`],
+[11, "Obtenir les six faces", R`Une surjection de $[\![1,7]\!]$ sur $[\![1,6]\!]$ : une seule face sort deux fois.`, R`<p><b>$6$ lancers.</b> Il y a $6^6$ résultats équiprobables. Ceux qui conviennent sont les $s(6,6) = 6!$ bijections. La probabilité est $\dfrac{720}{46656}\simeq0{,}015$.</p><p><b>$7$ lancers.</b> Une face sort deux fois : $6$ choix. On choisit les deux lancers où elle sort : $\dbinom72 = 21$ choix. Les $5$ autres faces se rangent de $5! = 120$ façons. Donc $s(7,6) = 6\times21\times120 = 15120$. La probabilité est :</p><div class="sbox">$$\frac{15120}{6^7} = \frac{15120}{279936}\simeq0{,}054.$$</div>`]
+],
+R`La formule de la question 3 demande que l'hypothèse soit vraie pour <b>tous</b> les indices, pas seulement pour un $j$.`, R`Compter « exactement » : écrire d'abord le nombre total comme une somme, puis inverser.`);
+})();
