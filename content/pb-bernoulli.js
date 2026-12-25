@@ -7,7 +7,13 @@ const EN = (intro, ...parts) => { let n = 0; const all = [], out = [];
     if (t) out.push(`<p class="pl-part"><b>${t}</b></p>`);
     el.forEach(x => { if (typeof x === "string") { k++; out.push(`<div data-q="${n + k}"><p><b>${n + k}.</b> ${x}</p></div>`.replace(/<p>(?=\s*<\/p>)<\/p>/g, "")); } else out.push(`<div data-c="${nums.slice(k, x.n ? k + x.n : nb).join(" ")}">${x.c}</div>`); }); n += nb; });
   return `<div data-c="${all.join(" ")}">${intro}</div>` + out.join(""); };
-const PB = (id, chap, level, time, title, enonce, donnees, but, steps, piege, methode) => LEMME.exercises([{ id: "pb-" + id, subj: "maths", year: "mpsi", chap, kind: "probleme", level, time, title, qnav: true, side: true, enonce, decode: { donnees, but, cles: {} }, steps: steps.map(([q, t, h, b, rappels]) => ({ q: String(q), t, h: `<p>${h}</p>`, b, rappels: rappels || [] })), piege, methode }]);
+const PB = (id, chap, level, time, title, enonce, donnees, but, steps, piege, methode) => LEMME.exercises([{ id: "pb-" + id, subj: "maths", year: "mpsi", chap, kind: "probleme", level, time, title, qnav: true, side: true, enonce, decode: { donnees, but, cles: {} }, steps: steps.map(([q, t, h, b, rappels]) => ({ q: String(q), t, h: `<p>${h}</p>`, b, rappels: rappels || [], ...(typeof M2 !== "undefined" && M2[t] ? { m2: M2[t] } : {}) })), piege, methode }]);
+/* Deuxièmes méthodes : titre de l'étape → [idée, rédaction]. */
+const M2 = {
+"Une racine": ["avec le théorème de Rolle", R`<p>$B_{p+1}(1)-B_{p+1}(0) = (p+1)\displaystyle\int_0^1B_p(t)\,\mathrm dt = 0$, car $p\geqslant1$. Le théorème de Rolle donne $c\in\,]0,1[$ tel que $B_{p+1}'(c) = 0$. Or $B_{p+1}' = (p+1)B_p$, donc $B_p(c) = 0$.</p>`],
+"Symétrie des polynômes de Bernoulli": ["avec l'unicité de la question 2", R`<p>On pose $D_p(X) = (-1)^pB_p(1-X)$. On vérifie que la suite $(D_p)$ a les mêmes propriétés que $(B_p)$ :</p><ul><li>$D_0 = 1$ ;</li><li>pour $p\geqslant1$, $D_p'(X) = -(-1)^pB_p'(1-X) = (-1)^{p-1}p\,B_{p-1}(1-X) = p\,D_{p-1}(X)$ ;</li><li>$\displaystyle\int_0^1D_p(t)\,\mathrm dt = (-1)^p\int_0^1B_p(s)\,\mathrm ds = 0$, avec $s = 1-t$.</li></ul><p>Une seule suite a ces propriétés : $D_p = B_p$. On remplace $X$ par $\dfrac12-X$ :</p>$$B_p\Big(\frac12-X\Big) = (-1)^pB_p\Big(\frac12+X\Big).$$`],
+"Développement limité": ["retrouver les premiers termes avec $\\tan' = 1+\\tan^2$", R`<p>$\tan$ est impaire et $\tan x = x+o(x^2)$. Donc $\tan'(x) = 1+\tan^2x = 1+x^2+o(x^3)$. On intègre :</p>$$\tan x = x+\frac{x^3}3+o(x^4).$$<p>On recommence : $\tan^2x = x^2+\dfrac{2x^4}3+o(x^5)$, donc $\tan'(x) = 1+x^2+\dfrac{2x^4}3+o(x^5)$. On intègre :</p>$$\tan x = x+\frac{x^3}3+\frac{2x^5}{15}+o(x^6).$$<p>C'est plus rapide pour les premiers termes. La formule avec les $b_{2n}$ donne tous les termes.</p>`],
+};
 PB("bernoulli", 14, 4, "4 h", "Polynômes de Bernoulli et développement limité de la tangente",
 EN("",
 ["Partie I. Polynômes de Bernoulli",

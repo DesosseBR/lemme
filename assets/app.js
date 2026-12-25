@@ -572,6 +572,7 @@ function stepAids(e, st, i, veil) {
     ? `<div class="vue2" role="tablist" aria-label="Lecture du corrigé"><button type="button" role="tab" data-vue-b="tete" aria-selected="${v === "tete"}">Dans ma tête <kbd>T</kbd></button><button type="button" role="tab" data-vue-b="copie" aria-selected="${v === "copie"}">Ce que j'écris sur ma copie <kbd>C</kbd></button></div><div class="prose" data-vue="tete"${v === "tete" ? "" : " hidden"}>${tete}</div><div class="prose copie-v${UI.phrases ? " ph-on" : ""}" data-vue="copie"${v === "copie" ? "" : " hidden"}>${annotate(st.copie, e)}${UI.phrases ? `<button type="button" class="linkbtn phall" data-phall>Toutes les phrases types</button>` : ""}</div>`
     : `<div class="prose">${tete}</div>`;
   const hide = trouOn || veil;
+  if (st.m2) body += `<section class="m2"><h4>Deuxième méthode <span>${st.m2[0]}</span></h4><div class="prose">${annotate(st.m2[1], e)}</div></section>`;
   body += rapJury(e, i);
   body = hide ? `${trouOn ? "" : `<button type="button" class="btn btn-navy reveal" data-reveal>Voir le corrigé</button>`}<div class="veiled" hidden>${body}</div>` : body;
   return hint + trou + body;
@@ -791,7 +792,7 @@ function exercisePage(eid) {
     <div data-enpane="q" class="prose enonce" hidden></div>
     <div data-enpane="e"><div class="prose enonce en-full">${annotate(e.enonce, e)}</div><button type="button" class="lk en-more" hidden>Voir tout l'énoncé</button></div>
     ${guide ? `<div data-enpane="d" class="prose" hidden>${nDon ? `<h3>Ce que l'énoncé donne</h3><ul>${d.donnees.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}${d.but ? `<h3>Ce qu'on demande</h3><div>${d.but}</div>` : ""}</div>` : ""}</section>`;
-  const cor = `<section class="sheet pane-cor" aria-labelledby="h-cor"><h2 id="h-cor" class="sr-only">Corrigé</h2><div id="player" class="player"></div></section>`;
+  const cor = `<section class="sheet pane-cor${e.qnav && e.steps.some(x => String(x.q).length > 2) ? " lq" : ""}" aria-labelledby="h-cor"><h2 id="h-cor" class="sr-only">Corrigé</h2><div id="player" class="player"></div></section>`;
   const viz = [].concat(e.viz || []).map((v, k) => `<section class="panelbox" aria-labelledby="h-viz${k}"><h2 id="h-viz${k}" class="pane-h">${v.title || "Visualiser"}</h2><div id="viz${k ? k : ""}"></div></section>`).join("");
   const plab = q => (/^(Exercice|Partie|Problème|Question|Thème)/.test(q) ? "" : "Partie ") + q;
   let more;

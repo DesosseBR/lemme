@@ -7,7 +7,11 @@ const EN = (intro, ...parts) => { let n = 0; const all = [], out = [];
     if (t) out.push(`<p class="pl-part"><b>${t}</b></p>`);
     el.forEach(x => { if (typeof x === "string") { k++; out.push(`<div data-q="${n + k}"><p><b>${n + k}.</b> ${x}</p></div>`.replace(/<p>(?=\s*<\/p>)<\/p>/g, "")); } else out.push(`<div data-c="${nums.slice(k, x.n ? k + x.n : nb).join(" ")}">${x.c}</div>`); }); n += nb; });
   return `<div data-c="${all.join(" ")}">${intro}</div>` + out.join(""); };
-const PB = (id, chap, level, time, title, enonce, donnees, but, steps, piege, methode) => LEMME.exercises([{ id: "pb-" + id, subj: "maths", year: "mpsi", chap, kind: "probleme", level, time, title, qnav: true, side: true, enonce, decode: { donnees, but, cles: {} }, steps: steps.map(([q, t, h, b, rappels]) => ({ q: String(q), t, h: `<p>${h}</p>`, b, rappels: rappels || [] })), piege, methode }]);
+const PB = (id, chap, level, time, title, enonce, donnees, but, steps, piege, methode) => LEMME.exercises([{ id: "pb-" + id, subj: "maths", year: "mpsi", chap, kind: "probleme", level, time, title, qnav: true, side: true, enonce, decode: { donnees, but, cles: {} }, steps: steps.map(([q, t, h, b, rappels]) => ({ q: String(q), t, h: `<p>${h}</p>`, b, rappels: rappels || [], ...(typeof M2 !== "undefined" && M2[t] ? { m2: M2[t] } : {}) })), piege, methode }]);
+/* Deuxièmes méthodes : titre de l'étape → [idée, rédaction]. */
+const M2 = {
+"Rang de f³": ["trouver les deux rangs en même temps", R`<p>On pose $d_k = \operatorname{rg}(f^{k-1})-\operatorname{rg}(f^k)$. Le théorème du rang pour la restriction de $f$ à $\operatorname{Im}f^{k-1}$ donne $d_k = \dim(\operatorname{Ker}f\cap\operatorname{Im}f^{k-1})$. Les images sont emboîtées, donc $d_1\geqslant d_2\geqslant d_3\geqslant d_4$.</p><p>De plus, $d_1+d_2 = 4n-2n = 2n$ et $d_3+d_4 = 2n-0 = 2n$. Donc :</p>$$2n = d_1+d_2\geqslant2d_2\geqslant2d_3\geqslant d_3+d_4 = 2n.$$<p>Il y a égalité partout : les quatre nombres valent $n$. Donc $\operatorname{rg}f = 3n$ et $\operatorname{rg}(f^3) = n$.</p>`],
+};
 PB("jordan", 16, 3, "2 h", "Réduction d'un endomorphisme nilpotent : un cas particulier",
 EN("",
 ["Partie I. Le cas général",

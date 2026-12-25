@@ -7,7 +7,11 @@ const EN = (intro, ...parts) => { let n = 0; const all = [], out = [];
     if (t) out.push(`<p class="pl-part"><b>${t}</b></p>`);
     el.forEach(x => { if (typeof x === "string") { k++; out.push(`<div data-q="${n + k}"><p><b>${n + k}.</b> ${x}</p></div>`.replace(/<p>(?=\s*<\/p>)<\/p>/g, "")); } else out.push(`<div data-c="${nums.slice(k, x.n ? k + x.n : nb).join(" ")}">${x.c}</div>`); }); n += nb; });
   return `<div data-c="${all.join(" ")}">${intro}</div>` + out.join(""); };
-const PB = (id, chap, level, time, title, enonce, donnees, but, steps, piege, methode) => LEMME.exercises([{ id: "pb-" + id, subj: "maths", year: "mpsi", chap, kind: "probleme", level, time, title, qnav: true, side: true, enonce, decode: { donnees, but, cles: {} }, steps: steps.map(([q, t, h, b, rappels]) => ({ q: String(q), t, h: `<p>${h}</p>`, b, rappels: rappels || [] })), piege, methode }]);
+const PB = (id, chap, level, time, title, enonce, donnees, but, steps, piege, methode) => LEMME.exercises([{ id: "pb-" + id, subj: "maths", year: "mpsi", chap, kind: "probleme", level, time, title, qnav: true, side: true, enonce, decode: { donnees, but, cles: {} }, steps: steps.map(([q, t, h, b, rappels]) => ({ q: String(q), t, h: `<p>${h}</p>`, b, rappels: rappels || [], ...(typeof M2 !== "undefined" && M2[t] ? { m2: M2[t] } : {}) })), piege, methode }]);
+/* Deuxièmes méthodes : titre de l'étape → [idée, rédaction]. */
+const M2 = {
+"Un corps construit avec des classes": ["trouver l'inverse avec la dimension", R`<p>On note $d = \deg Q$. Par division euclidienne, chaque classe a un unique représentant de degré $\lt d$. $\mathbb K_1$ est donc un $\mathbb K$-espace vectoriel de dimension $d$.</p><p>Soit $\alpha = \varphi(A)\neq0$. L'application $m : \beta\mapsto\alpha\beta$ est linéaire de $\mathbb K_1$ dans $\mathbb K_1$. Si $\alpha\varphi(B) = 0$, $Q$ divise $AB$. $Q$ est irréductible et ne divise pas $A$, donc $Q$ divise $B$ : $\varphi(B) = 0$. $m$ est injective.</p><p>En dimension finie, $m$ est alors surjective. Il existe $\beta$ tel que $\alpha\beta = 1$.</p>`],
+};
 PB("dalembert", 11, 5, "5 h", "Deux preuves du théorème de d'Alembert-Gauss",
 EN(R`<p>On montre de deux façons que tout polynôme non constant de $\mathbb C[X]$ a une racine dans $\mathbb C$. Ce théorème ne doit donc pas être utilisé. On admet que, pour tout corps $\mathbb K$, tout polynôme non constant de $\mathbb K[X]$ s'écrit comme produit de polynômes irréductibles, de façon unique.</p>`,
 ["Partie I. Une preuve par l'analyse",

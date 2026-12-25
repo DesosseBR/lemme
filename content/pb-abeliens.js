@@ -7,7 +7,11 @@ const EN = (intro, ...parts) => { let n = 0; const all = [], out = [];
     if (t) out.push(`<p class="pl-part"><b>${t}</b></p>`);
     el.forEach(x => { if (typeof x === "string") { k++; out.push(`<div data-q="${n + k}"><p><b>${n + k}.</b> ${x}</p></div>`.replace(/<p>(?=\s*<\/p>)<\/p>/g, "")); } else out.push(`<div data-c="${nums.slice(k, x.n ? k + x.n : nb).join(" ")}">${x.c}</div>`); }); n += nb; });
   return `<div data-c="${all.join(" ")}">${intro}</div>` + out.join(""); };
-const PB = (id, chap, level, time, title, enonce, donnees, but, steps, piege, methode) => LEMME.exercises([{ id: "pb-" + id, subj: "maths", year: "mpsi", chap, kind: "probleme", level, time, title, qnav: true, side: true, enonce, decode: { donnees, but, cles: {} }, steps: steps.map(([q, t, h, b, rappels]) => ({ q: String(q), t, h: `<p>${h}</p>`, b, rappels: rappels || [] })), piege, methode }]);
+const PB = (id, chap, level, time, title, enonce, donnees, but, steps, piege, methode) => LEMME.exercises([{ id: "pb-" + id, subj: "maths", year: "mpsi", chap, kind: "probleme", level, time, title, qnav: true, side: true, enonce, decode: { donnees, but, cles: {} }, steps: steps.map(([q, t, h, b, rappels]) => ({ q: String(q), t, h: `<p>${h}</p>`, b, rappels: rappels || [], ...(typeof M2 !== "undefined" && M2[t] ? { m2: M2[t] } : {}) })), piege, methode }]);
+/* Deuxièmes méthodes : titre de l'étape → [idée, rédaction]. */
+const M2 = {
+"Le rang": ["avec l'algèbre linéaire", R`<p>Soient $(x_1,\dots,x_n)$ et $(y_1,\dots,y_{n'})$ deux bases de $G$. On suppose $n'\gt n$. Les coordonnées des $y_j$ dans la base $(x_i)$ sont $n'$ vecteurs de $\mathbb Q^n$ : ils sont liés sur $\mathbb Q$.</p><p>On multiplie cette relation par un dénominateur commun. On obtient $k_1y_1+\dots+k_{n'}y_{n'} = 0$, avec des entiers $k_j$ non tous nuls. C'est impossible, car $(y_j)$ est une base. Donc $n'\leqslant n$. On échange les rôles : $n = n'$.</p>`],
+};
 PB("abeliens", 10, 5, "5 h", "Structure des groupes abéliens de type fini",
 EN(R`<p>Tous les groupes sont commutatifs et notés additivement. Un groupe $G$ est <b>de type fini</b> s'il existe $x_1,\dots,x_n\in G$ tels que tout élément de $G$ s'écrive $k_1x_1+\dots+k_nx_n$, avec $k_i\in\mathbb Z$. On note $\langle x\rangle = \mathbb Zx$. On veut montrer que $G$ est alors isomorphe à $\mathbb Z^k\times\mathbb Z/d_1\mathbb Z\times\dots\times\mathbb Z/d_\ell\mathbb Z$, avec $d_\ell\mid d_{\ell-1}\mid\dots\mid d_1$ et $d_\ell\geqslant2$. <span class="hp">hors programme</span></p>`,
 ["Partie I. Sommes directes",

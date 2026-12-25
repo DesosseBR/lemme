@@ -7,7 +7,13 @@ const EN = (intro, ...parts) => { let n = 0; const all = [], out = [];
     if (t) out.push(`<p class="pl-part"><b>${t}</b></p>`);
     el.forEach(x => { if (typeof x === "string") { k++; out.push(`<div data-q="${n + k}"><p><b>${n + k}.</b> ${x}</p></div>`.replace(/<p>(?=\s*<\/p>)<\/p>/g, "")); } else out.push(`<div data-c="${nums.slice(k, x.n ? k + x.n : nb).join(" ")}">${x.c}</div>`); }); n += nb; });
   return `<div data-c="${all.join(" ")}">${intro}</div>` + out.join(""); };
-const PB = (id, chap, level, time, title, enonce, donnees, but, steps, piege, methode) => LEMME.exercises([{ id: "pb-" + id, subj: "maths", year: "mpsi", chap, kind: "probleme", level, time, title, qnav: true, side: true, enonce, decode: { donnees, but, cles: {} }, steps: steps.map(([q, t, h, b, rappels]) => ({ q: String(q), t, h: `<p>${h}</p>`, b, rappels: rappels || [] })), piege, methode }]);
+const PB = (id, chap, level, time, title, enonce, donnees, but, steps, piege, methode) => LEMME.exercises([{ id: "pb-" + id, subj: "maths", year: "mpsi", chap, kind: "probleme", level, time, title, qnav: true, side: true, enonce, decode: { donnees, but, cles: {} }, steps: steps.map(([q, t, h, b, rappels]) => ({ q: String(q), t, h: `<p>${h}</p>`, b, rappels: rappels || [], ...(typeof M2 !== "undefined" && M2[t] ? { m2: M2[t] } : {}) })), piege, methode }]);
+/* Deuxièmes méthodes : titre de l'étape → [idée, rédaction]. */
+const M2 = {
+"Inverse": ["avec $\\exp(A) = I_4+C$ et $C^4 = 0$", R`<p>On pose $C = \exp(A)-I_4 = A+\dfrac{A^2}2+\dfrac{A^3}6$. $C^4 = 0$, donc $(I_4+C)(I_4-C+C^2-C^3) = I_4-C^4 = I_4$. L'inverse est $I_4-C+C^2-C^3$.</p><p>On calcule $C^2 = A^2+A^3$ et $C^3 = A^3$. On remplace :</p>$$\exp(A)^{-1} = I_4-A+\frac{A^2}2-\frac{A^3}6 = \exp(-A).$$`],
+"Série géométrique": ["sans le pivot", R`<p>$A^4 = 0$. On développe et les termes se simplifient :</p>$$(I_4-A)(I_4+A+A^2+A^3) = I_4-A^4 = I_4.$$<p>Donc $I_4-A$ est inversible, d'inverse $I_4+A+A^2+A^3$.</p>`],
+"Série du logarithme": ["avec une somme géométrique", R`<p>Pour $t\neq-1$ : $\dfrac1{1+t} = \displaystyle\sum_{k=0}^{n-1}(-t)^k+\frac{(-t)^n}{1+t}$. On intègre entre $0$ et $x\in\,]-1,1[$ :</p>$$\ln(1+x) = \sum_{k=1}^n\frac{(-1)^{k-1}x^k}k+(-1)^n\int_0^x\frac{t^n}{1+t}\,\mathrm dt.$$<p>Entre $0$ et $x$, $1+t\geqslant1-|x|$. Le reste est donc majoré par $\dfrac{|x|^{n+1}}{(n+1)(1-|x|)}$, qui tend vers $0$.</p>`],
+};
 PB("expmat", 13, 4, "4 h", "Exponentielle et logarithme de matrices",
 EN(R`<p>Une suite $(A_n)$ de matrices de $\mathcal M_p(\mathbb R)$ converge vers $A$ si chaque coefficient de $A_n$ converge vers le coefficient de $A$ à la même place. Une série $\sum A_n$ converge si la suite de ses sommes partielles converge. Quand ces séries convergent, on pose : <span class="hp">hors programme</span></p>$$\exp(A) = \sum_{n=0}^{+\infty}\frac{A^n}{n!},\qquad\ln(A) = \sum_{n=1}^{+\infty}\frac{(-1)^{n+1}}n(A-I_p)^n.$$`,
 ["Partie I. Un premier exemple",

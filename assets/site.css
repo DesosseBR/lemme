@@ -1434,3 +1434,18 @@ html.dk .op .jn{fill:#8A7420}
 .rj-c ul{margin:0}
 .rj-c li{margin:0 0 9px;line-height:1.6}
 @media (max-width:860px){.rj-c{columns:1}}
+
+/* ---------- Page d'exercice : plus large, marge réduite quand elle est vide ---------- */
+body:has(.ex-layout) .wrap{max-width:1600px}
+@media (min-width:941px){.split{grid-template-columns:minmax(0,3.7fr) minmax(0,8.3fr)}}
+@media (min-width:941px) and (max-width:1100px){.split{grid-template-columns:minmax(0,4.4fr) minmax(0,7.6fr);gap:32px 28px}}
+.exhead h1{max-width:44em}
+@media (min-width:761px){.pane-cor{--mg:clamp(134px,10.6vw,152px)}.pane-cor:not(:has(.mn:not(.qno))){--mg:68px}.pane-cor.lq:not(:has(.mn:not(.qno))){--mg:112px}}
+.pane-cor .ln > .mn.qno{padding:0 14px 0 4px;white-space:nowrap}
+html.focus .split{max-width:1160px}
+/* Deuxième méthode : à la suite de la première, séparée par un filet */
+.m2{margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.m2 > h4{margin:0 0 18px;font:600 20px/1.4 var(--f-read)}
+.m2 > h4 > span{display:block;font-weight:400;font-size:17px;color:var(--muted)}
+.m2 > h4 > span::first-letter{text-transform:uppercase}
+@media (max-width:760px){.m2{margin-top:26px;padding-top:20px}}

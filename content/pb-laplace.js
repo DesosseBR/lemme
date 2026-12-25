@@ -7,7 +7,12 @@ const EN = (intro, ...parts) => { let n = 0; const all = [], out = [];
     if (t) out.push(`<p class="pl-part"><b>${t}</b></p>`);
     el.forEach(x => { if (typeof x === "string") { k++; out.push(`<div data-q="${n + k}"><p><b>${n + k}.</b> ${x}</p></div>`.replace(/<p>(?=\s*<\/p>)<\/p>/g, "")); } else out.push(`<div data-c="${nums.slice(k, x.n ? k + x.n : nb).join(" ")}">${x.c}</div>`); }); n += nb; });
   return `<div data-c="${all.join(" ")}">${intro}</div>` + out.join(""); };
-const PB = (id, chap, level, time, title, enonce, donnees, but, steps, piege, methode) => LEMME.exercises([{ id: "pb-" + id, subj: "maths", year: "mpsi", chap, kind: "probleme", level, time, title, qnav: true, side: true, enonce, decode: { donnees, but, cles: {} }, steps: steps.map(([q, t, h, b, rappels]) => ({ q: String(q), t, h: `<p>${h}</p>`, b, rappels: rappels || [] })), piege, methode }]);
+const PB = (id, chap, level, time, title, enonce, donnees, but, steps, piege, methode) => LEMME.exercises([{ id: "pb-" + id, subj: "maths", year: "mpsi", chap, kind: "probleme", level, time, title, qnav: true, side: true, enonce, decode: { donnees, but, cles: {} }, steps: steps.map(([q, t, h, b, rappels]) => ({ q: String(q), t, h: `<p>${h}</p>`, b, rappels: rappels || [], ...(typeof M2 !== "undefined" && M2[t] ? { m2: M2[t] } : {}) })), piege, methode }]);
+/* Deuxièmes méthodes : titre de l'étape → [idée, rédaction]. */
+const M2 = {
+"f est strictement plus petite que f(a)": ["par l'absurde", R`<p>On suppose $f(x) = f(a)$ pour un $x\in\,]a,b]$. $f$ est décroissante : pour $t\in[a,x]$, $f(a)\geqslant f(t)\geqslant f(x) = f(a)$. $f$ est donc constante sur $[a,x]$, et $f'(a) = 0$. C'est contraire à $f'(a)\lt0$.</p>`],
+"Développement de ln f": ["prolonger un quotient par continuité", R`<p>$\varphi$ est de classe $\mathcal C^3$, avec $\varphi(c) = \varphi'(c) = 0$ et $\varphi''(c) = -2k$. Taylor-Young à l'ordre $3$ en $c$ donne :</p>$$\varphi(x)+k(x-c)^2 = \frac{\varphi^{(3)}(c)}6(x-c)^3+o\big((x-c)^3\big).$$<p>Le quotient $\dfrac{\varphi(x)+k(x-c)^2}{(x-c)^3}$ a donc une limite finie en $c$. On le prolonge par continuité sur le segment $[a,b]$ : il est borné par un $M$. C'est l'inégalité demandée, sans la question 11.</p>`],
+};
 PB("laplace", 18, 4, "3 h", "Équivalent d'une intégrale de fⁿ : la méthode de Laplace",
 EN(R`<p>On cherche un équivalent de $\displaystyle\int_a^bg(t)f(t)^n\,\mathrm dt$ quand $n\to+\infty$. On va voir que seul compte ce qui se passe près du point où $f$ est maximale.</p>`,
 ["Partie I. Maximum en a, avec des hypothèses fortes",

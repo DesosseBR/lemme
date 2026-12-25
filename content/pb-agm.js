@@ -7,7 +7,13 @@ const EN = (intro, ...parts) => { let n = 0; const all = [], out = [];
     if (t) out.push(`<p class="pl-part"><b>${t}</b></p>`);
     el.forEach(x => { if (typeof x === "string") { k++; out.push(`<div data-q="${n + k}"><p><b>${n + k}.</b> ${x}</p></div>`.replace(/<p>(?=\s*<\/p>)<\/p>/g, "")); } else out.push(`<div data-c="${nums.slice(k, x.n ? k + x.n : nb).join(" ")}">${x.c}</div>`); }); n += nb; });
   return `<div data-c="${all.join(" ")}">${intro}</div>` + out.join(""); };
-const PB = (id, chap, level, time, title, enonce, donnees, but, steps, piege, methode) => LEMME.exercises([{ id: "pb-" + id, subj: "maths", year: "mpsi", chap, kind: "probleme", level, time, title, qnav: true, side: true, enonce, decode: { donnees, but, cles: {} }, steps: steps.map(([q, t, h, b, rappels]) => ({ q: String(q), t, h: `<p>${h}</p>`, b, rappels: rappels || [] })), piege, methode }]);
+const PB = (id, chap, level, time, title, enonce, donnees, but, steps, piege, methode) => LEMME.exercises([{ id: "pb-" + id, subj: "maths", year: "mpsi", chap, kind: "probleme", level, time, title, qnav: true, side: true, enonce, decode: { donnees, but, cles: {} }, steps: steps.map(([q, t, h, b, rappels]) => ({ q: String(q), t, h: `<p>${h}</p>`, b, rappels: rappels || [], ...(typeof M2 !== "undefined" && M2[t] ? { m2: M2[t] } : {}) })), piege, methode }]);
+/* Deuxièmes méthodes : titre de l'étape → [idée, rédaction]. */
+const M2 = {
+"Comparer les deux moyennes": ["utiliser la concavité de $\\ln$", R`<p>Si $a = 0$ ou $b = 0$, c'est clair. Sinon, $\ln$ est concave :</p>$$\ln\Big(\frac{a+b}2\Big)\geqslant\frac{\ln a+\ln b}2 = \ln\sqrt{ab}.$$<p>$\exp$ est croissante : $\dfrac{a+b}2\geqslant\sqrt{ab}$.</p>`],
+"Même limite": ["majorer la différence", R`<p>Pour $n\geqslant1$, $b_{n+1}\geqslant b_n$. Donc :</p>$$0\leqslant a_{n+1}-b_{n+1}\leqslant a_{n+1}-b_n = \frac{a_n-b_n}2.$$<p>Par récurrence, $0\leqslant a_n-b_n\leqslant\dfrac{a_1-b_1}{2^{n-1}}$. La différence tend vers $0$, donc $\alpha = \beta$.</p><p>Cette méthode donne en plus une majoration de l'écart.</p>`],
+"Un produit de cosinus": ["par récurrence", R`<p>Pour $n = 1$ : $\sin\alpha = 2\sin\dfrac\alpha2\cos\dfrac\alpha2$, donc $B_1 = \cos\dfrac\alpha2 = \dfrac{\sin\alpha}{2\sin(\alpha/2)}$.</p><p>On suppose la formule vraie au rang $n$. On remplace $\sin\dfrac\alpha{2^n}$ par $2\sin\dfrac\alpha{2^{n+1}}\cos\dfrac\alpha{2^{n+1}}$ :</p>$$B_{n+1} = \frac{\sin\alpha}{2^n\sin(\alpha/2^n)}\cos\frac\alpha{2^{n+1}} = \frac{\sin\alpha}{2^{n+1}\sin(\alpha/2^{n+1})}.$$`],
+};
 PB("agm", 18, 3, "2 h", "La moyenne arithmético-géométrique",
 EN(R`<p>Pour $a,b\geqslant0$, on note $m_a(a,b) = \dfrac{a+b}2$ leur moyenne arithmétique et $m_g(a,b) = \sqrt{ab}$ leur moyenne géométrique.</p>`,
 ["Question préliminaire", R`Montrer que $m_g(a,b)\leqslant m_a(a,b)$ pour tous $a,b\geqslant0$.`],
