@@ -266,3 +266,11 @@ pb-rollecomplexe
 pb-dalembert
 pb-quadrature
 pb-lebesgue
+pb-fermat
+pb-polya
+pb-fraccontinue
+pb-stables
+pb-sylow
+pb-abeliens
+pb-automorphismes
+pb-hall
