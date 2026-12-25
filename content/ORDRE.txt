@@ -293,3 +293,8 @@ exos-fractions
 exos-algebre-proba
 exos-fractions-algebre-2
 exos-proba-2
+transition-complexes-1
+transition-complexes-2
+transition-fonctions
+transition-integrales
+transition-series
