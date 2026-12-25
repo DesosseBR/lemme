@@ -1,0 +1,559 @@
+# QCM par chapitre. Construits par scripts/build-index.js dans content/qcm.js.
+# « ## matière année numéro ¦ titre du chapitre », puis une question par ligne :
+# question ¦ bonne réponse ¦ mauvaise ¦ mauvaise ¦ (mauvaise) ¦ explication. Les réponses sont mélangées à l'affichage.
+## maths mpsi 0 ¦ Logique et raisonnements
+La négation de « $\forall x\in\mathbb R,\ f(x)\gt0$ » est… ¦ $\exists x\in\mathbb R,\ f(x)\leqslant0$ ¦ $\forall x\in\mathbb R,\ f(x)\leqslant0$ ¦ $\exists x\in\mathbb R,\ f(x)\lt0$ ¦ $\forall x\in\mathbb R,\ f(x)\lt0$ ¦ On change $\forall$ en $\exists$, et on nie $f(x)\gt0$. Le contraire de $\gt$ est $\leqslant$, pas $\lt$.
+La contraposée de « s'il pleut, je prends un parapluie » est… ¦ Si je n'ai pas de parapluie, il ne pleut pas ¦ S'il ne pleut pas, je n'ai pas de parapluie ¦ Si j'ai un parapluie, il pleut ¦ Il pleut et je n'ai pas de parapluie ¦ La contraposée de $P\Rightarrow Q$ est non $Q\Rightarrow$ non $P$. La troisième phrase est la réciproque, et la quatrième est la négation.
+« $x\gt3$ » est, pour « $x\gt1$ », une condition… ¦ suffisante, pas nécessaire ¦ nécessaire, pas suffisante ¦ nécessaire et suffisante ¦ ni nécessaire ni suffisante ¦ $x\gt3\Rightarrow x\gt1$. Mais $x = 2$ vérifie $x\gt1$ sans vérifier $x\gt3$.
+On montre $P(0)$ et $P(n)\Rightarrow P(n+2)$. On peut conclure que $P(n)$ est vraie… ¦ pour tout $n$ pair ¦ pour tout $n\in\mathbb N$ ¦ pour tout $n$ impair ¦ seulement pour $n = 0$ ¦ On part de $0$ et on avance de $2$ en $2$. Pour avoir tous les entiers, il faut aussi $P(1)$.
+L'implication « $1 = 2\Rightarrow3 = 5$ » est… ¦ vraie ¦ fausse ¦ ni vraie ni fausse ¦ $P\Rightarrow Q$ est fausse seulement quand $P$ est vraie et $Q$ fausse. Ici $P$ est fausse, donc l'implication est vraie.
+« $\forall x\in\mathbb R,\exists y\in\mathbb R,\ y\gt x$ » et « $\exists y\in\mathbb R,\forall x\in\mathbb R,\ y\gt x$ » ¦ La première est vraie, la seconde est fausse ¦ Les deux sont vraies ¦ Les deux sont fausses ¦ La première est fausse, la seconde est vraie ¦ Dans la première, $y = x+1$ convient. Dans la seconde, le même $y$ devrait dépasser tous les réels.
+
+## maths mpsi 1 ¦ Ensembles et applications
+$f : \mathbb R\to\mathbb R,\ x\mapsto x^2$ est… ¦ ni injective ni surjective ¦ injective, pas surjective ¦ surjective, pas injective ¦ bijective ¦ $f(-1) = f(1)$, donc pas injective. $-1$ n'a pas d'antécédent, donc pas surjective.
+$g\circ f$ est injective. On est sûr que… ¦ $f$ est injective ¦ $g$ est injective ¦ $f$ est surjective ¦ $g$ est bijective ¦ Si $f(x) = f(x')$, alors $g(f(x)) = g(f(x'))$, donc $x = x'$. On ne sait rien sur $g$ en dehors de $f(E)$.
+$f(x) = x^2$ sur $\mathbb R$. Que vaut $f^{-1}([1,4])$ ? ¦ $[-2,-1]\cup[1,2]$ ¦ $[1,2]$ ¦ $[-2,2]$ ¦ $[1,16]$ ¦ C'est l'ensemble des $x$ avec $1\leqslant x^2\leqslant4$. Il ne faut pas oublier les $x$ négatifs.
+$A$ et $B$ deux parties de $E$. $f(A\cap B)$ est… ¦ inclus dans $f(A)\cap f(B)$ ¦ toujours égal à $f(A)\cap f(B)$ ¦ toujours vide ¦ égal à $f(A)\cup f(B)$ ¦ Il y a égalité si $f$ est injective. Contre-exemple : $f(x) = x^2$, $A = \{-1\}$, $B = \{1\}$.
+$E$ a $3$ éléments. Combien de parties a $E$ ? ¦ $8$ ¦ $3$ ¦ $6$ ¦ $9$ ¦ Il y en a $2^3 = 8$, avec l'ensemble vide et $E$ lui-même.
+La relation « $x\leqslant y$ » sur $\mathbb R$ est… ¦ une relation d'ordre ¦ une relation d'équivalence ¦ les deux à la fois ¦ ni l'une ni l'autre ¦ Elle est réflexive, antisymétrique et transitive. Elle n'est pas symétrique : $1\leqslant2$ mais pas $2\leqslant1$.
+
+## maths mpsi 2 ¦ Calcul algébrique
+$\displaystyle\sum_{k=2}^{10}3$ vaut… ¦ $27$ ¦ $24$ ¦ $30$ ¦ $3$ ¦ Il y a $10-2+1 = 9$ termes. Le nombre de termes de $\sum_{k=p}^n$ est $n-p+1$.
+$\displaystyle\sum_{k=1}^n2^k$ vaut… ¦ $2^{n+1}-2$ ¦ $2^{n+1}-1$ ¦ $2^n-1$ ¦ $2^{n+1}$ ¦ La somme à partir de $k = 0$ vaut $2^{n+1}-1$. On enlève le terme $2^0 = 1$.
+$\displaystyle\sum_{k=1}^na_kb_k$ est égal à $\Big(\displaystyle\sum_{k=1}^na_k\Big)\Big(\displaystyle\sum_{k=1}^nb_k\Big)$ ¦ faux en général ¦ toujours vrai ¦ vrai si les $a_k$ sont positifs ¦ Pour $n = 2$ avec des $1$ partout : à gauche $2$, à droite $4$. Le produit de sommes donne une somme **double**.
+$\displaystyle\binom{10}8$ vaut… ¦ $45$ ¦ $90$ ¦ $80$ ¦ $40\,320$ ¦ Par symétrie, c'est $\dbinom{10}2 = \dfrac{10\times9}2 = 45$.
+$\displaystyle\sum_{k=0}^n\binom nk2^k$ vaut… ¦ $3^n$ ¦ $2^n$ ¦ $4^n$ ¦ $2^{2n}$ ¦ C'est le binôme avec $a = 2$ et $b = 1$ : $(2+1)^n$.
+$\displaystyle\sum_{k=1}^n\Big(\frac1k-\frac1{k+1}\Big)$ vaut… ¦ $1-\dfrac1{n+1}$ ¦ $1-\dfrac1n$ ¦ $\dfrac1{n+1}$ ¦ $1$ ¦ Somme télescopique : il reste le premier terme moins le dernier.
+
+## maths mpsi 3 ¦ Nombres complexes
+Le module de $3-4i$ est… ¦ $5$ ¦ $-1$ ¦ $\sqrt7$ ¦ $25$ ¦ $\sqrt{3^2+4^2} = \sqrt{25} = 5$.
+$\dfrac1{1+i}$ vaut… ¦ $\dfrac{1-i}2$ ¦ $1-i$ ¦ $\dfrac{1+i}2$ ¦ $\dfrac12+i$ ¦ On multiplie en haut et en bas par le conjugué $1-i$ : le bas devient $1^2+1^2 = 2$.
+Combien $z^4 = 16$ a-t-elle de solutions dans $\mathbb C$ ? ¦ $4$ ¦ $1$ ¦ $2$ ¦ $16$ ¦ Ce sont $2$, $2i$, $-2$, $-2i$ : la racine $2$ multipliée par les racines quatrièmes de l'unité.
+$|z+z'| = |z|+|z'|$ est vrai… ¦ si $z$ et $z'$ ont le même argument ¦ toujours ¦ si $z$ et $z'$ sont conjugués ¦ si $z' = -z$ ¦ En général, on a seulement $\leqslant$. L'égalité demande $z' = \lambda z$ avec $\lambda\geqslant0$ (ou $z = 0$).
+$1+\mathrm e^{i\pi/3}$ a pour argument… ¦ $\dfrac\pi6$ ¦ $\dfrac\pi3$ ¦ $\dfrac{2\pi}3$ ¦ $0$ ¦ Par l'angle moitié : $1+\mathrm e^{i\theta} = 2\cos\dfrac\theta2\,\mathrm e^{i\theta/2}$, avec $\cos\dfrac\pi6\gt0$.
+$\mathrm e^z = 1$ dans $\mathbb C$ équivaut à… ¦ $z\in2i\pi\mathbb Z$ ¦ $z = 0$ ¦ $z\in2\pi\mathbb Z$ ¦ $z\in i\pi\mathbb Z$ ¦ L'exponentielle complexe a pour période $2i\pi$.
+
+## maths mpsi 4 ¦ Fonctions usuelles
+$\operatorname{Arcsin}\Big(\sin\dfrac{5\pi}6\Big)$ vaut… ¦ $\dfrac\pi6$ ¦ $\dfrac{5\pi}6$ ¦ $-\dfrac\pi6$ ¦ $\dfrac12$ ¦ $\operatorname{Arcsin}$ donne un angle de $\Big[-\dfrac\pi2,\dfrac\pi2\Big]$. On a $\sin\dfrac{5\pi}6 = \sin\dfrac\pi6$.
+La dérivée de $x\mapsto2^x$ est… ¦ $2^x\ln2$ ¦ $x2^{x-1}$ ¦ $2^x$ ¦ $\dfrac{2^x}{\ln2}$ ¦ $2^x = \mathrm e^{x\ln2}$. La formule $x2^{x-1}$ est pour une puissance avec un exposant constant.
+$\operatorname{ch}^2x-\operatorname{sh}^2x$ vaut… ¦ $1$ ¦ $0$ ¦ $\operatorname{ch}(2x)$ ¦ $-1$ ¦ $(\operatorname{ch}x-\operatorname{sh}x)(\operatorname{ch}x+\operatorname{sh}x) = \mathrm e^{-x}\mathrm e^x = 1$.
+La limite de $x\ln x$ en $0^+$ est… ¦ $0$ ¦ $-\infty$ ¦ $1$ ¦ elle n'existe pas ¦ Croissances comparées : la puissance l'emporte sur le logarithme.
+$\sqrt{x^2}$ est égal à… ¦ $|x|$ ¦ $x$ ¦ $-x$ ¦ $\pm x$ ¦ Une racine carrée est positive. Pour $x = -3$ : $\sqrt9 = 3 = |x|$.
+$\operatorname{Arctan}x+\operatorname{Arctan}\dfrac1x$ pour $x\lt0$ vaut… ¦ $-\dfrac\pi2$ ¦ $\dfrac\pi2$ ¦ $0$ ¦ $-\pi$ ¦ Pour $x = -1$ : $-\dfrac\pi4-\dfrac\pi4 = -\dfrac\pi2$. La fonction est constante sur $]-\infty,0[$.
+
+## maths mpsi 5 ¦ Primitives et équations différentielles linéaires
+Une primitive de $\dfrac{x}{x^2+1}$ est… ¦ $\dfrac12\ln(x^2+1)$ ¦ $\ln(x^2+1)$ ¦ $\operatorname{Arctan}x$ ¦ $x\operatorname{Arctan}x$ ¦ On reconnaît $\dfrac{u'}u$ avec $u = x^2+1$ et $u' = 2x$ : d'où le facteur $\dfrac12$.
+Les solutions de $y'+2y = 0$ sont… ¦ $\lambda\mathrm e^{-2x}$ ¦ $\lambda\mathrm e^{2x}$ ¦ $\mathrm e^{-2x}+\lambda$ ¦ $\lambda x\mathrm e^{-2x}$ ¦ $y' = -2y$ : attention au signe. Et la constante **multiplie** l'exponentielle.
+Les solutions réelles de $y''+4y = 0$ sont… ¦ $\lambda\cos2x+\mu\sin2x$ ¦ $\lambda\mathrm e^{2x}+\mu\mathrm e^{-2x}$ ¦ $(\lambda x+\mu)\mathrm e^{2x}$ ¦ $\lambda\cos4x+\mu\sin4x$ ¦ $r^2+4 = 0$ donne $r = \pm2i$.
+$\displaystyle\int_0^1x\,\mathrm e^x\,\mathrm dx$ vaut… ¦ $1$ ¦ $\mathrm e$ ¦ $\mathrm e-1$ ¦ $\dfrac{\mathrm e}2$ ¦ Par parties : $[x\mathrm e^x]_0^1-\displaystyle\int_0^1\mathrm e^x\,\mathrm dx = \mathrm e-(\mathrm e-1) = 1$.
+Pour $y''-y = \mathrm e^x$, on cherche une solution particulière de la forme… ¦ $ax\,\mathrm e^x$ ¦ $a\,\mathrm e^x$ ¦ $ax^2\,\mathrm e^x$ ¦ $a$ ¦ $1$ est racine simple de $r^2-1$. Donc $a\mathrm e^x$ est déjà solution homogène : on multiplie par $x$.
+Dans le changement de variable $x = t^2$, avec $t\geqslant0$, $\mathrm dx$ devient… ¦ $2t\,\mathrm dt$ ¦ $\mathrm dt$ ¦ $t^2\,\mathrm dt$ ¦ $\dfrac{\mathrm dt}{2t}$ ¦ $\mathrm dx = \varphi'(t)\,\mathrm dt$ avec $\varphi(t) = t^2$. Il faut aussi changer les bornes.
+
+## maths mpsi 6 ¦ Nombres réels et suites numériques
+Une suite bornée… ¦ a une suite extraite qui converge ¦ converge toujours ¦ est monotone à partir d'un rang ¦ a une limite infinie ¦ C'est Bolzano-Weierstrass. La suite $(-1)^n$ est bornée et ne converge pas.
+$u_{n+1}-u_n\to0$. Alors $(u_n)$… ¦ peut diverger ¦ converge toujours ¦ est bornée ¦ tend vers $0$ ¦ Contre-exemple : $u_n = \sqrt n$. On a $\sqrt{n+1}-\sqrt n\to0$ et $u_n\to+\infty$.
+$u_n\lt v_n$ pour tout $n$, $u_n\to\ell$ et $v_n\to\ell'$. Alors… ¦ $\ell\leqslant\ell'$ ¦ $\ell\lt\ell'$ ¦ $\ell = \ell'$ ¦ $\ell\gt\ell'$ ¦ Le passage à la limite rend les inégalités larges. Exemple : $0\lt\dfrac1n$, et les deux limites valent $0$.
+$\sup\,[0,1[$ vaut… ¦ $1$ ¦ $0{,}99$ ¦ il n'existe pas ¦ $0$ ¦ $1$ est le plus petit majorant. Il n'est pas dans l'ensemble : ce n'est pas un maximum.
+$u_{n+1} = \dfrac12u_n+3$. Si $(u_n)$ converge, sa limite est… ¦ $6$ ¦ $3$ ¦ $0$ ¦ $\dfrac32$ ¦ $\ell = \dfrac\ell2+3$ donne $\ell = 6$.
+La limite de $(-1)^n\,\dfrac1n$ est… ¦ $0$ ¦ elle n'existe pas ¦ $1$ ¦ $-1$ ¦ $|u_n| = \dfrac1n\to0$. Le signe change, mais la suite se rapproche de $0$.
+
+## maths mpsi 7 ¦ Limites et continuité
+$f$ est continue sur $]0,1]$. Alors $f$… ¦ peut être non bornée ¦ est toujours bornée ¦ atteint son maximum ¦ est uniformément continue ¦ L'intervalle n'est pas un segment. Contre-exemple : $f(x) = \dfrac1x$.
+Le théorème des valeurs intermédiaires demande que $f$ soit… ¦ continue sur un intervalle ¦ dérivable sur un segment ¦ monotone sur un intervalle ¦ bornée sur un segment ¦ Il faut les deux : continuité et intervalle. Pour l'unicité, on ajoute strictement monotone.
+$\displaystyle\lim_{x\to0}\sin\frac1x$… ¦ n'existe pas ¦ vaut $0$ ¦ vaut $1$ ¦ vaut $+\infty$ ¦ Avec $x_n = \dfrac1{n\pi}$ on trouve $0$. Avec $y_n = \dfrac1{2n\pi+\pi/2}$ on trouve $1$.
+$\displaystyle\lim_{x\to0}x\sin\frac1x$… ¦ vaut $0$ ¦ n'existe pas ¦ vaut $1$ ¦ vaut $+\infty$ ¦ $\Big|x\sin\dfrac1x\Big|\leqslant|x|\to0$ : gendarmes.
+L'image de l'intervalle ouvert $]0,2\pi[$ par $\sin$ est… ¦ $[-1,1]$ ¦ $]-1,1[$ ¦ $]0,1[$ ¦ $[0,1]$ ¦ L'image d'un intervalle est un intervalle, mais un intervalle ouvert peut donner un segment.
+$x\mapsto x^2$ sur $\mathbb R$ est… ¦ continue, pas uniformément continue ¦ uniformément continue ¦ lipschitzienne ¦ bornée ¦ $\Big(n+\dfrac1n\Big)^2-n^2\to2$ alors que l'écart $\dfrac1n\to0$. Sur un segment, le théorème de Heine s'applique.
+
+## maths mpsi 8 ¦ Dérivabilité
+$f'(a) = 0$. Alors $f$… ¦ n'a pas forcément d'extremum en $a$ ¦ a un maximum en $a$ ¦ a un minimum en $a$ ¦ est constante près de $a$ ¦ $x\mapsto x^3$ en $0$ : dérivée nulle, sans extremum. $f'$ doit changer de signe.
+$x\mapsto|x|$ en $0$ est… ¦ continue, pas dérivable ¦ dérivable, pas continue ¦ continue et dérivable ¦ ni l'un ni l'autre ¦ Le taux d'accroissement vaut $1$ à droite et $-1$ à gauche.
+La dérivée de $x\mapsto\sin(x^2)$ est… ¦ $2x\cos(x^2)$ ¦ $\cos(x^2)$ ¦ $2x\cos x$ ¦ $\cos(2x)$ ¦ $(g\circ f)' = f'\times(g'\circ f)$, avec $f(x) = x^2$.
+Rolle s'applique à $f$ sur $[a,b]$ si $f$ est… ¦ continue sur $[a,b]$, dérivable sur $]a,b[$, $f(a) = f(b)$ ¦ dérivable sur $]a,b[$ et $f(a) = f(b)$, sans autre condition ¦ continue sur $[a,b]$ et $f(a) = f(b)$, sans autre condition ¦ de classe $\mathcal C^1$ sur $]a,b[$, sans condition sur $f(a)$ ¦ Les trois hypothèses servent. Sans la continuité en $a$ et $b$, le résultat peut être faux.
+$f' = 0$ sur $]0,1[\,\cup\,]2,3[$. Alors $f$ est… ¦ constante sur chaque intervalle ¦ constante sur toute la réunion ¦ nulle ¦ affine non constante ¦ L'ensemble n'est pas un intervalle : les deux constantes peuvent être différentes.
+$f$ est convexe et dérivable sur $\mathbb R$. Sa courbe est… ¦ au-dessus de ses tangentes ¦ en dessous de ses tangentes ¦ au-dessus de ses cordes ¦ toujours croissante ¦ Exemple : $x^2$. Les cordes sont au-dessus, les tangentes en dessous.
+
+## maths mpsi 9 ¦ Arithmétique dans ℤ
+$4\mid ab$. On peut conclure que… ¦ rien de sûr sur $a$ ou $b$ seuls ¦ $4\mid a$ ou $4\mid b$ ¦ $4\mid a$ et $4\mid b$ ¦ $a$ et $b$ sont pairs ¦ Exemple : $a = b = 2$, ou $a = 1$ et $b = 4$. La règle « divise l'un ou l'autre » est pour un nombre **premier**.
+Le reste de $-7$ dans la division par $3$ est… ¦ $2$ ¦ $-1$ ¦ $1$ ¦ $-2$ ¦ $-7 = 3\times(-3)+2$. Le reste est toujours positif ou nul.
+$6x\equiv6y\ [9]$ entraîne… ¦ $x\equiv y\ [3]$ ¦ $x\equiv y\ [9]$ ¦ $x = y$ ¦ rien du tout ¦ $9\mid6(x-y)$ équivaut à $3\mid2(x-y)$, donc $3\mid x-y$. On ne peut pas simplifier par $6$ modulo $9$.
+Le nombre de diviseurs positifs de $12 = 2^2\times3$ est… ¦ $6$ ¦ $4$ ¦ $3$ ¦ $12$ ¦ $(2+1)(1+1) = 6$ : $1,2,3,4,6,12$.
+$au+bv = 2$ avec $u,v\in\mathbb Z$. Alors… ¦ $a\wedge b$ vaut $1$ ou $2$ ¦ $a\wedge b = 2$ ¦ $a\wedge b = 1$ ¦ $a$ et $b$ sont pairs ¦ $a\wedge b$ divise $2$, c'est tout. L'équivalence de Bézout est pour $1$.
+$2^{10}$ modulo $11$ vaut… ¦ $1$ ¦ $2$ ¦ $10$ ¦ $0$ ¦ Petit théorème de Fermat : $11$ est premier et ne divise pas $2$.
+
+## maths mpsi 10 ¦ Structures algébriques usuelles
+$(\mathbb N,+)$ est un groupe ? ¦ Non : $1$ n'a pas de symétrique ¦ Oui : la loi est associative avec un neutre ¦ Non : la loi n'est pas associative ¦ Oui : il est commutatif ¦ Il faudrait $-1\in\mathbb N$.
+Le noyau d'un morphisme de groupes $f : G\to G'$ est… ¦ un sous-groupe de $G$ ¦ un sous-groupe de $G'$ ¦ toujours réduit au neutre ¦ l'ensemble des images ¦ $\operatorname{Ker}f = \{x\in G\mid f(x) = e'\}$. Il est réduit à $e$ seulement si $f$ est injectif.
+Dans un anneau, $ab = 0$ entraîne $a = 0$ ou $b = 0$… ¦ seulement si l'anneau est intègre ¦ toujours ¦ seulement si l'anneau est fini ¦ jamais ¦ Dans $\mathcal M_2(\mathbb R)$, un produit nul peut avoir deux facteurs non nuls.
+$2\mathbb Z$ est… ¦ un sous-groupe de $(\mathbb Z,+)$, pas un sous-anneau ¦ un sous-anneau de $\mathbb Z$, pas un sous-groupe ¦ un sous-corps de $\mathbb Q$ ¦ ni un sous-groupe, ni un sous-anneau ¦ Un sous-anneau doit contenir $1$, et $1\notin2\mathbb Z$.
+$(xy)^2 = x^2y^2$ dans un groupe est vrai… ¦ si $x$ et $y$ commutent ¦ toujours ¦ jamais ¦ si $x$ est d'ordre $3$ ¦ $(xy)^2 = xyxy$. En simplifiant, l'égalité équivaut à $yx = xy$.
+L'union de deux sous-groupes de $G$ est… ¦ rarement un sous-groupe ¦ toujours un sous-groupe ¦ toujours égale à $G$ ¦ toujours vide ¦ Exemple : $2\mathbb Z\cup3\mathbb Z$ contient $2$ et $3$, mais pas $5$. L'intersection, elle, marche toujours.
+
+## maths mpsi 11 ¦ Polynômes
+$P$ de degré $3$ et $Q$ de degré $3$. Le degré de $P+Q$ est… ¦ au plus $3$ ¦ $3$ exactement ¦ $6$ ¦ $9$ ¦ Les termes dominants peuvent se simplifier : $X^3+(1-X^3) = 1$.
+Le reste de la division de $X^{100}$ par $X-1$ est… ¦ $1$ ¦ $0$ ¦ $X$ ¦ $100$ ¦ Le reste par $X-a$ est $P(a)$ : ici $1^{100} = 1$.
+$X^4+1$ dans $\mathbb R[X]$ est… ¦ réductible, sans racine réelle ¦ irréductible, car sans racine réelle ¦ scindé ¦ divisible par $X-1$ ¦ Dans $\mathbb R[X]$, les irréductibles sont de degré $1$ ou $2$ : $X^4+1 = PQ$ avec $P = X^2+\sqrt2X+1$ et $Q = X^2-\sqrt2X+1$.
+$P(a) = P'(a) = 0$ et $P''(a)\neq0$. La multiplicité de $a$ est… ¦ $2$ ¦ $1$ ¦ $3$ ¦ $0$ ¦ C'est l'ordre de la première dérivée non nulle en $a$.
+Le produit des racines de $2X^3-X+6$, avec multiplicité, dans $\mathbb C$, est… ¦ $-3$ ¦ $3$ ¦ $6$ ¦ $\dfrac12$ ¦ $(-1)^3\dfrac{a_0}{a_3} = -\dfrac62 = -3$.
+$P\in\mathbb R[X]$ de degré impair… ¦ a au moins une racine réelle ¦ a au moins trois racines réelles ¦ n'a que des racines simples ¦ est irréductible ¦ Ses limites en $\pm\infty$ sont de signes contraires, et $P$ est continu.
+
+## maths mpsi 12 ¦ Fractions rationnelles
+Avant de décomposer $\dfrac{X^3}{X^2-1}$, il faut… ¦ faire la division euclidienne ¦ dériver le dénominateur ¦ simplifier par $X^2$ ¦ calculer un discriminant ¦ Le degré du haut est $\geqslant$ celui du bas : il y a une partie entière, ici $X$.
+Le coefficient de $\dfrac1{X-1}$ dans $\dfrac{X}{(X-1)(X+1)}$ est… ¦ $\dfrac12$ ¦ $1$ ¦ $-\dfrac12$ ¦ $2$ ¦ On multiplie par $X-1$, puis on évalue en $1$ : $\dfrac1{1+1}$.
+Pour un pôle double $a$, la décomposition contient… ¦ $\dfrac{c_1}{X-a}+\dfrac{c_2}{(X-a)^2}$ ¦ $\dfrac c{(X-a)^2}$ seulement ¦ $\dfrac{2c}{X-a}$ ¦ $\dfrac{c_1}{X-a}+\dfrac{c_2}{X-a}$ ¦ Il faut tous les exposants de $1$ à la multiplicité.
+Dans $\mathbb R(X)$, le terme associé à $X^2+1$ est… ¦ $\dfrac{aX+b}{X^2+1}$ ¦ $\dfrac a{X^2+1}$ ¦ $\dfrac{a}{X+1}+\dfrac b{X-1}$ ¦ $\dfrac{aX^2+b}{X^2+1}$ ¦ Le facteur est irréductible de degré $2$ : le haut est de degré au plus $1$.
+
+## maths mpsi 13 ¦ Matrices et systèmes linéaires
+$A$ et $B$ carrées de taille $n$. $(A+B)(A-B)$ vaut… ¦ $A^2-AB+BA-B^2$ ¦ $A^2-B^2$ ¦ $A^2+B^2$ ¦ $A^2-2AB-B^2$ ¦ C'est $A^2-B^2$ seulement si $A$ et $B$ commutent.
+$A$ est de taille $2\times3$ et $B$ de taille $3\times4$. $AB$ est de taille… ¦ $2\times4$ ¦ $3\times3$ ¦ $4\times2$ ¦ le produit n'existe pas ¦ Les $3$ du milieu doivent être égaux, puis ils disparaissent.
+$A,B$ inversibles. $A+B$ est… ¦ pas toujours inversible ¦ toujours inversible ¦ jamais inversible ¦ d'inverse $A^{-1}+B^{-1}$ ¦ Exemple : $B = -A$ donne la matrice nulle.
+$\operatorname{tr}(ABC)$ est toujours égal à… ¦ $\operatorname{tr}(BCA)$ ¦ $\operatorname{tr}(ACB)$ ¦ $\operatorname{tr}(A)\operatorname{tr}(BC)$ ¦ $\operatorname{tr}(CBA)$ ¦ On peut faire tourner les facteurs, pas les échanger librement.
+$A^2 = 0$ entraîne… ¦ $A$ n'est pas inversible ¦ $A = 0$ ¦ $A = -A$ ¦ $A$ est symétrique ¦ Si $A$ était inversible, on aurait $A = 0$, absurde. Et $\begin{pmatrix}0&1\\0&0\end{pmatrix}$ est non nulle, de carré nul.
+Un système linéaire de $3$ équations à $5$ inconnues… ¦ a zéro ou une infinité de solutions (réelles) ¦ a toujours une solution unique ¦ a toujours une infinité de solutions ¦ n'a jamais de solution ¦ S'il est compatible, il reste au moins $2$ inconnues libres. Mais il peut être incompatible.
+
+## maths mpsi 14 ¦ Analyse asymptotique
+$\mathrm e^x-1-x$ en $0$ est équivalent à… ¦ $\dfrac{x^2}2$ ¦ $0$ ¦ $x$ ¦ $x^2$ ¦ On développe à l'ordre 2. Un équivalent n'est jamais $0$, sauf pour une fonction nulle près du point.
+$u_n\sim v_n$. On a toujours… ¦ $u_n^2\sim v_n^2$ ¦ $\mathrm e^{u_n}\sim\mathrm e^{v_n}$ ¦ $u_n-v_n\to0$ ¦ $u_n+1\sim v_n+1$ ¦ Produits et puissances fixes marchent. Avec $u_n = n^2+n$ et $v_n = n^2$, l'écart tend vers $+\infty$.
+Le développement limité de $\dfrac1{1+x}$ à l'ordre 2 en $0$ est… ¦ $1-x+x^2+o(x^2)$ ¦ $1+x+x^2+o(x^2)$ ¦ $1-x-x^2+o(x^2)$ ¦ $1-x+\dfrac{x^2}2+o(x^2)$ ¦ On remplace $x$ par $-x$ dans $\dfrac1{1-x}$.
+$\ln(1+x)$ en $0$, à l'ordre 2 : ¦ $x-\dfrac{x^2}2+o(x^2)$ ¦ $x+\dfrac{x^2}2+o(x^2)$ ¦ $1+x-\dfrac{x^2}2+o(x^2)$ ¦ $x-x^2+o(x^2)$ ¦ C'est la primitive nulle en $0$ de $\dfrac1{1+x} = 1-x+o(x)$.
+$\displaystyle\lim_{x\to0}\frac{\sin x-x}{x^3}$ vaut… ¦ $-\dfrac16$ ¦ $0$ ¦ $\dfrac16$ ¦ $1$ ¦ $\sin x = x-\dfrac{x^3}6+o(x^3)$. L'équivalent $\sin x\sim x$ ne suffit pas ici.
+$n^{1/n}$ tend vers… ¦ $1$ ¦ $0$ ¦ $+\infty$ ¦ $\mathrm e$ ¦ $n^{1/n} = \mathrm e^{\frac{\ln n}n}$ et $\dfrac{\ln n}n\to0$.
+
+## maths mpsi 15 ¦ Espaces vectoriels et dimension finie
+Trois vecteurs de $\mathbb R^2$ forment une famille… ¦ toujours liée ¦ toujours libre ¦ toujours génératrice ¦ qui est une base ¦ En dimension $2$, une famille libre a au plus $2$ vecteurs. Elle n'est pas forcément génératrice.
+La dimension de $\mathbb R_3[X]$ est… ¦ $4$ ¦ $3$ ¦ $6$ ¦ infinie ¦ La base est $(1,X,X^2,X^3)$ : $n+1$ vecteurs.
+$F$ et $G$ deux plans différents de $\mathbb R^3$. $F\cap G$ est… ¦ une droite ¦ $\{0\}$ ¦ un plan ¦ vide ¦ Grassmann : $\dim(F\cap G) = 2+2-3 = 1$, car $F+G = \mathbb R^3$. Une intersection de sous-espaces contient toujours $0$.
+$F\cap G = \{0\}$. Alors $F$ et $G$ sont… ¦ en somme directe ¦ toujours supplémentaires dans $E$ ¦ orthogonaux ¦ de même dimension ¦ Pour être supplémentaires, il faut aussi $F+G = E$.
+$\{(x,y)\in\mathbb R^2\mid xy = 0\}$ est… ¦ pas un sous-espace vectoriel ¦ un sous-espace de dimension $1$ ¦ un sous-espace de dimension $2$ ¦ réduit à $\{0\}$ ¦ $(1,0)$ et $(0,1)$ y sont, mais pas leur somme $(1,1)$.
+Une droite et un plan de $\mathbb R^3$ (vectoriels) sont supplémentaires… ¦ si la droite n'est pas dans le plan ¦ toujours ¦ si la droite est orthogonale au plan, seulement ¦ jamais ¦ L'intersection est alors nulle et $1+2 = 3$. L'orthogonalité n'est pas nécessaire.
+
+## maths mpsi 16 ¦ Applications linéaires
+$u : \mathbb R^5\to\mathbb R^3$ linéaire et surjective. $\dim\operatorname{Ker}u$ vaut… ¦ $2$ ¦ $3$ ¦ $5$ ¦ $0$ ¦ Théorème du rang : $5 = \dim\operatorname{Ker}u+3$.
+$u : \mathbb R^3\to\mathbb R^2$ linéaire peut être… ¦ surjective, jamais injective ¦ injective, jamais surjective ¦ bijective ¦ ni injective, ni surjective, jamais ¦ $\operatorname{rg}u\leqslant2$, donc $\dim\operatorname{Ker}u\geqslant1$.
+$p$ est un projecteur. Alors… ¦ $\operatorname{Im}p = \operatorname{Ker}(p-\mathrm{id})$ ¦ $\operatorname{Im}p = \operatorname{Ker}p$ ¦ $p$ est bijectif ¦ $p\circ p = \mathrm{id}$ ¦ $y = p(x)$ donne $p(y) = p(p(x)) = p(x) = y$. $p\circ p = \mathrm{id}$, c'est une symétrie.
+Un endomorphisme **injectif** de $\mathbb R[X]$ est… ¦ pas forcément surjectif ¦ toujours surjectif ¦ toujours l'identité ¦ toujours de rang fini ¦ $\mathbb R[X]$ est de dimension infinie. Exemple : $P\mapsto XP$ est injectif, et $1$ n'est pas atteint.
+Deux matrices de même trace et même déterminant sont… ¦ pas forcément semblables ¦ toujours semblables ¦ toujours égales ¦ toujours inversibles ¦ $I_2$ et $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ ont la même trace et le même déterminant. Mais seule $I_2$ est semblable à $I_2$.
+La matrice de passage $P$ de $\mathcal B$ à $\mathcal B'$ contient… ¦ les vecteurs de $\mathcal B'$ écrits dans $\mathcal B$ ¦ les vecteurs de $\mathcal B$ écrits dans $\mathcal B'$ ¦ les images de $\mathcal B$ par $u$ ¦ les produits scalaires des vecteurs ¦ En colonnes. Donc $X = PX'$ : l'**ancien** en fonction du nouveau.
+
+## maths mpsi 17 ¦ Groupe symétrique et déterminants
+$A\in\mathcal M_3(\mathbb R)$ avec $\det A = 2$. $\det(2A)$ vaut… ¦ $16$ ¦ $4$ ¦ $8$ ¦ $6$ ¦ On sort $2$ de chaque ligne : $2^3\times2 = 16$.
+$\det(A+B)$ vaut $\det A+\det B$… ¦ faux en général ¦ toujours ¦ si $A$ et $B$ commutent ¦ si $A$ et $B$ sont inversibles ¦ $\det(I_2+I_2) = 4$ et $\det I_2+\det I_2 = 2$.
+On échange deux colonnes d'une matrice. Son déterminant… ¦ change de signe ¦ ne change pas ¦ devient nul ¦ est multiplié par $2$ ¦ Le déterminant est alterné. Donc deux colonnes égales donnent $0$.
+La signature d'un cycle de longueur $4$ est… ¦ $-1$ ¦ $1$ ¦ $4$ ¦ $0$ ¦ $(-1)^{4-1} = -1$. Un cycle de longueur paire est impair.
+$L_1\leftarrow2L_1+L_2$. Le déterminant est… ¦ multiplié par $2$ ¦ inchangé ¦ multiplié par $3$ ¦ divisé par $2$ ¦ Ajouter $L_2$ ne change rien, mais multiplier $L_1$ par $2$ multiplie le déterminant par $2$.
+$\det(A) = 0$ équivaut à… ¦ les colonnes de $A$ sont liées ¦ $A = 0$ ¦ une colonne de $A$ est nulle ¦ $A$ est nilpotente ¦ $\det A\neq0$ équivaut à colonnes libres, c'est-à-dire $A$ inversible.
+
+## maths mpsi 18 ¦ Intégration
+$\displaystyle\int_{-1}^1x^3\cos x\,\mathrm dx$ vaut… ¦ $0$ ¦ $2\displaystyle\int_0^1x^3\cos x\,\mathrm dx$ ¦ $1$ ¦ $2$ ¦ La fonction est impaire et l'intervalle est symétrique.
+$\displaystyle\int_0^1f = 0$ avec $f$ continue. Alors… ¦ $f$ s'annule au moins une fois ¦ $f = 0$ ¦ $f\geqslant0$ ¦ $f$ est impaire ¦ $f$ n'a pas de signe imposé. Si elle ne s'annulait pas, elle garderait un signe strict et l'intégrale ne serait pas nulle.
+$\displaystyle\lim_n\frac1n\sum_{k=1}^n\Big(\frac kn\Big)^2$ vaut… ¦ $\dfrac13$ ¦ $0$ ¦ $\dfrac12$ ¦ $1$ ¦ Somme de Riemann de $x^2$ sur $[0,1]$.
+La dérivée de $x\mapsto\displaystyle\int_0^{x^2}\mathrm e^{t^2}\,\mathrm dt$ est… ¦ $2x\,\mathrm e^{x^4}$ ¦ $\mathrm e^{x^4}$ ¦ $2x\,\mathrm e^{x^2}$ ¦ $\mathrm e^{x^2}$ ¦ $F(x^2)$ se dérive en $2xF'(x^2)$, avec $F'(t) = \mathrm e^{t^2}$.
+$\Big|\displaystyle\int_a^bf\Big|\leqslant\int_a^b|f|$ demande… ¦ $a\leqslant b$ ¦ $f\geqslant0$ ¦ $f$ dérivable ¦ $a = 0$ ¦ Si $a\gt b$, le membre de droite est négatif.
+Taylor avec reste intégral est une formule… ¦ globale, vraie sur tout l'intervalle ¦ locale, vraie seulement près de $a$ ¦ valable seulement pour les polynômes ¦ valable seulement si $a = 0$ ¦ Taylor-Young est locale (avec un $o$). Le reste intégral est une égalité exacte.
+
+## maths mpsi 19 ¦ Séries numériques
+$u_n\to0$. La série $\sum u_n$… ¦ peut converger ou diverger ¦ converge ¦ diverge ¦ a pour somme $0$ ¦ $\sum\dfrac1n$ diverge, $\sum\dfrac1{n^2}$ converge.
+$\displaystyle\sum_{n=1}^{+\infty}\frac1{2^n}$ vaut… ¦ $1$ ¦ $2$ ¦ $\dfrac12$ ¦ $+\infty$ ¦ La somme à partir de $0$ vaut $2$. On enlève le premier terme $1$.
+$\displaystyle\sum\frac{(-1)^n}{\sqrt n}$… ¦ converge, mais pas absolument ¦ converge absolument ¦ diverge ¦ a des termes qui ne tendent pas vers $0$ ¦ Séries alternées : $\dfrac1{\sqrt n}$ décroît vers $0$. Mais $\sum\dfrac1{\sqrt n}$ diverge.
+$\displaystyle\sum\frac1{n\sqrt n}$… ¦ converge ¦ diverge ¦ converge, mais pas absolument ¦ dépend de $n$ ¦ C'est Riemann avec $\alpha = \dfrac32\gt1$.
+$u_n\sim v_n$ et $\sum v_n$ converge. Alors $\sum u_n$ converge… ¦ si $v_n$ garde un signe constant ¦ toujours ¦ jamais ¦ si $u_n\lt v_n$ ¦ Sans signe constant, c'est faux : $\dfrac{(-1)^n}{\sqrt n}$ et $\dfrac{(-1)^n}{\sqrt n}+\dfrac1n$ sont équivalents, de natures différentes.
+$\sum u_n$ et $\sum v_n$ divergent. $\sum(u_n+v_n)$… ¦ peut converger ¦ diverge toujours ¦ converge toujours ¦ a pour somme $+\infty$ ¦ Exemple : $v_n = -u_n$. Si l'une converge et l'autre diverge, là, la somme diverge.
+
+## maths mpsi 20 ¦ Dénombrement
+Un code de $4$ chiffres (de $0$ à $9$). Nombre de codes : ¦ $10^4$ ¦ $4^{10}$ ¦ $\dbinom{10}4$ ¦ $10\times9\times8\times7$ ¦ L'ordre compte et on peut répéter : ce sont des listes.
+Choisir $3$ délégués parmi $30$ élèves : ¦ $\dbinom{30}3$ ¦ $30^3$ ¦ $30\times29\times28$ ¦ $3^{30}$ ¦ Pas d'ordre et pas de répétition. Avec trois postes différents, ce serait $30\times29\times28$.
+Nombre d'anagrammes de « MAMAN » : ¦ $30$ ¦ $120$ ¦ $60$ ¦ $20$ ¦ $\dfrac{5!}{2!\,2!} = 30$ : deux M et deux A.
+Nombre d'applications d'un ensemble à $3$ éléments vers un ensemble à $5$ éléments : ¦ $5^3$ ¦ $3^5$ ¦ $15$ ¦ $60$ ¦ Chacun des $3$ éléments a $5$ images possibles. $60$, c'est le nombre d'injections.
+On note $|A|$ le cardinal de $A$. $|A\cup B| = |A|+|B|$… ¦ si $A$ et $B$ sont disjoints ¦ toujours ¦ si $A\subset B$ ¦ si $A$ et $B$ ont le même cardinal ¦ Sinon, on compte deux fois les éléments communs.
+
+## maths mpsi 21 ¦ Probabilités sur un univers fini
+$A$ et $B$ sont incompatibles, avec $P(A)\gt0$ et $P(B)\gt0$. Alors $A$ et $B$ sont… ¦ non indépendants ¦ indépendants ¦ contraires ¦ de probabilité $\dfrac12$ ¦ $P(A\cap B) = 0\neq P(A)P(B)$. Ne pas confondre incompatibles et indépendants.
+On lance $2$ dés. La probabilité d'avoir au moins un $6$ est… ¦ $\dfrac{11}{36}$ ¦ $\dfrac13$ ¦ $\dfrac1{36}$ ¦ $\dfrac16$ ¦ $1-\Big(\dfrac56\Big)^2 = \dfrac{11}{36}$. Ajouter $\dfrac16+\dfrac16$ compte deux fois le double six.
+$V(3X-2)$ vaut… ¦ $9V(X)$ ¦ $3V(X)$ ¦ $9V(X)-2$ ¦ $3V(X)-2$ ¦ La constante ne change pas la variance, et le facteur $3$ sort au carré.
+$X\sim\mathcal B(10;0{,}3)$. $E(X)$ et $V(X)$ valent… ¦ $3$ et $2{,}1$ ¦ $3$ et $0{,}21$ ¦ $0{,}3$ et $2{,}1$ ¦ $7$ et $2{,}1$ ¦ $np = 3$ et $np(1-p) = 3\times0{,}7 = 2{,}1$.
+$E(XY) = E(X)E(Y)$ est vrai… ¦ si $X$ et $Y$ sont indépendantes ¦ toujours ¦ seulement si $X = Y$ ¦ si $X$ et $Y$ ont la même loi ¦ La réciproque est fausse : l'égalité veut seulement dire que la covariance est nulle.
+$E(X^2)$ et $E(X)^2$ : ¦ $E(X^2)\geqslant E(X)^2$ ¦ $E(X^2) = E(X)^2$ ¦ $E(X^2)\leqslant E(X)^2$ ¦ on ne peut pas comparer ¦ Leur différence est la variance, qui est positive ou nulle.
+
+## maths mpsi 22 ¦ Espaces préhilbertiens réels
+$|\langle x,y\rangle| = \|x\|\,\|y\|$ équivaut à… ¦ $x$ et $y$ sont colinéaires ¦ $x$ et $y$ sont orthogonaux ¦ $x = y$ ¦ $\|x\| = \|y\|$ ¦ C'est le cas d'égalité de Cauchy-Schwarz.
+$\langle f,g\rangle = \displaystyle\int_0^1fg$ sur $\mathcal C([0,1],\mathbb R)$. Pour montrer $\langle f,f\rangle = 0\Rightarrow f = 0$, on utilise… ¦ $f^2$ est continue et positive ¦ $f$ est dérivable ¦ $f$ est bornée ¦ $f$ est un polynôme ¦ Une fonction continue, positive et d'intégrale nulle est nulle.
+$F$ de dimension finie dans $E$. $(F^\perp)^\perp$ vaut… ¦ $F$ ¦ $E$ ¦ $F^\perp$ ¦ $\{0\}$ ¦ C'est vrai car $F$ est de dimension finie. En général, on a seulement $F\subset(F^\perp)^\perp$.
+$d(x,F)^2$ vaut… ¦ $\|x\|^2-\|p_F(x)\|^2$ ¦ $\|x\|^2+\|p_F(x)\|^2$ ¦ $\|p_F(x)\|^2$ ¦ $(\|x\|-\|p_F(x)\|)^2$ ¦ Pythagore : $x = p_F(x)+(x-p_F(x))$ avec deux vecteurs orthogonaux.
+Une famille orthogonale est libre… ¦ si aucun vecteur n'est nul ¦ toujours ¦ seulement si elle est orthonormée ¦ seulement en dimension $2$ ¦ Le vecteur nul est orthogonal à tout, et rend la famille liée.
+
+## maths mpsi 23 ¦ Fonctions de deux variables
+$f(x,y) = x^2y$. $\dfrac{\partial f}{\partial x}(x,y)$ vaut… ¦ $2xy$ ¦ $x^2$ ¦ $2xy+x^2$ ¦ $2x$ ¦ On dérive par rapport à $x$, et $y$ est une constante.
+Le point $(0,0)$ de $f(x,y) = x^2-y^2$ est… ¦ un point critique sans extremum ¦ un minimum ¦ un maximum ¦ un point non critique ¦ Le gradient est nul. Mais $f(t,0)\gt0$ et $f(0,t)\lt0$ : point selle.
+Le gradient de $f$ en un point est… ¦ orthogonal à la ligne de niveau ¦ tangent à la ligne de niveau ¦ toujours nul ¦ parallèle à l'axe $x$ ¦ Il pointe vers la plus forte augmentation de $f$.
+$g(t) = f(t,t^2)$ avec $f$ de classe $\mathcal C^1$. $g'(t)$ vaut… ¦ $\dfrac{\partial f}{\partial x}(t,t^2)+2t\dfrac{\partial f}{\partial y}(t,t^2)$ ¦ $\dfrac{\partial f}{\partial x}(t,t^2)+\dfrac{\partial f}{\partial y}(t,t^2)$ ¦ $\dfrac{\partial f}{\partial x}(t,t^2)\times2t$ ¦ $\dfrac{\partial f}{\partial y}(1,2t)$ ¦ Règle de la chaîne avec $x(t) = t$ et $y(t) = t^2$.
+
+## maths mp 0 ¦ Compléments d'algèbre
+Dans $\mathbb Z/12\mathbb Z$, $\overline5$ est inversible ? ¦ Oui, car $5\wedge12 = 1$ ¦ Non, car $12$ n'est pas premier ¦ Oui, car $5$ est premier ¦ Non, car $5$ est impair ¦ $\overline5\times\overline5 = \overline{25} = \overline1$. Le critère est $k\wedge n = 1$ ($3$ est premier et $\overline3$ n'est pas inversible).
+$\varphi(8)$ vaut… ¦ $4$ ¦ $7$ ¦ $8$ ¦ $3$ ¦ $\varphi(2^3) = 2^3-2^2 = 4$ : les entiers $1,3,5,7$.
+Un groupe a $15$ éléments. L'ordre d'un élément peut être… ¦ $5$ ¦ $2$ ¦ $4$ ¦ $10$ ¦ L'ordre divise le cardinal : $1$, $3$, $5$ ou $15$.
+$\mathbb Z/4\mathbb Z$ et $\mathbb Z/2\mathbb Z\times\mathbb Z/2\mathbb Z$ sont… ¦ non isomorphes ¦ isomorphes ¦ égaux ¦ tous les deux des corps ¦ Le premier a un élément d'ordre $4$, le second non. Le théorème chinois demande des entiers premiers entre eux.
+L'idéal $4\mathbb Z+6\mathbb Z$ est… ¦ $2\mathbb Z$ ¦ $10\mathbb Z$ ¦ $12\mathbb Z$ ¦ $24\mathbb Z$ ¦ La somme donne le pgcd. L'intersection $4\mathbb Z\cap6\mathbb Z = 12\mathbb Z$ donne le ppcm.
+
+## maths mp 1 ¦ Réduction des endomorphismes
+$\begin{pmatrix}1&1\\0&1\end{pmatrix}$ est… ¦ trigonalisable, pas diagonalisable ¦ diagonalisable ¦ ni l'un ni l'autre ¦ nilpotente ¦ La seule valeur propre est $1$. Si elle était diagonalisable, elle serait égale à $I_2$.
+$A\in\mathcal M_3(\mathbb R)$ a les valeurs propres $1$, $2$, $3$. Alors $A$ est… ¦ diagonalisable ¦ pas forcément diagonalisable ¦ symétrique ¦ non inversible ¦ Trois valeurs propres distinctes en dimension $3$ : chaque sous-espace propre est une droite.
+$A^2 = A$. Les valeurs propres de $A$ sont… ¦ dans $\{0,1\}$ ¦ égales à $0$ et $1$, toujours les deux ¦ dans $\{-1,1\}$ ¦ toutes égales à $1$ ¦ Elles sont racines de $X^2-X$. Mais une racine n'est pas toujours valeur propre : $A = I$ n'a que $1$.
+$\chi_A = (X-1)^2(X-2)$ et $\dim E_1(A) = 1$. Alors $A$ est… ¦ non diagonalisable ¦ diagonalisable ¦ non trigonalisable ¦ égale à $I_3$ ¦ Il faudrait $\dim E_1 = 2$, la multiplicité de $1$.
+$A$ est nilpotente de taille $n$. $\chi_A$ vaut… ¦ $X^n$ ¦ $X^n-1$ ¦ $(X-1)^n$ ¦ $0$ ¦ $0$ est la seule valeur propre complexe.
+$A$ a pour polynôme annulateur $X^2+1$ et $A\in\mathcal M_n(\mathbb R)$. Alors… ¦ $n$ est pair ¦ $n$ est impair ¦ $A$ a une valeur propre réelle ¦ $A$ est symétrique ¦ $A^2 = -I$ donne $\det(A)^2 = (-1)^n$, positif : $n$ est pair.
+
+## maths mp 2 ¦ Topologie des espaces vectoriels normés
+$]0,1]$ dans $\mathbb R$ est… ¦ ni ouvert ni fermé ¦ ouvert ¦ fermé ¦ ouvert et fermé ¦ $\dfrac1n\to0\notin\,]0,1]$ : pas fermé. Aucune boule autour de $1$ n'est incluse : pas ouvert.
+En dimension **infinie**, une partie fermée et bornée est… ¦ pas forcément compacte ¦ toujours compacte ¦ toujours vide ¦ toujours ouverte ¦ L'équivalence est vraie en dimension finie seulement.
+L'image d'un fermé par une application continue est… ¦ pas forcément fermée ¦ toujours fermée ¦ toujours ouverte ¦ toujours compacte ¦ $\operatorname{Arctan}(\mathbb R) = \Big]-\dfrac\pi2,\dfrac\pi2\Big[$. C'est l'image **réciproque** d'un fermé qui est fermée.
+Une réunion infinie de fermés est… ¦ pas forcément fermée ¦ toujours fermée ¦ toujours ouverte ¦ toujours bornée ¦ $\displaystyle\bigcup_n\Big[\frac1n,1\Big] = \,]0,1]$.
+$\mathrm{GL}_n(\mathbb R)$ est… ¦ ouvert et dense ¦ fermé ¦ compact ¦ borné ¦ C'est $\det^{-1}(\mathbb R^*)$. Et $A+\dfrac1kI$ est inversible pour $k$ grand.
+$\mathrm{GL}_n(\mathbb R)$ est connexe par arcs ? ¦ Non : $\det$ change de signe ¦ Oui : c'est un ouvert ¦ Oui : il est dense ¦ Non : il est fermé ¦ L'image par $\det$ serait un intervalle, mais c'est $\mathbb R^*$. En revanche, $\mathrm{GL}_n(\mathbb C)$ est connexe par arcs.
+
+## maths mp 3 ¦ Séries et familles sommables
+La règle de d'Alembert avec une limite égale à $1$… ¦ ne permet pas de conclure ¦ donne la convergence ¦ donne la divergence ¦ donne une somme égale à $1$ ¦ $\sum\dfrac1n$ et $\sum\dfrac1{n^2}$ ont toutes les deux un quotient qui tend vers $1$.
+Le produit de Cauchy de deux séries converge vers le produit des sommes… ¦ si elles convergent absolument ¦ toujours ¦ si une des sommes est nulle ¦ jamais ¦ L'hypothèse classique du cours : convergence absolue des deux séries.
+$u_{i,j}\geqslant0$. $\displaystyle\sum_i\sum_ju_{i,j} = \sum_j\sum_iu_{i,j}$ est vrai… ¦ toujours, dans $[0,+\infty]$ ¦ seulement si les sommes sont finies ¦ seulement si $u_{i,j} = u_{j,i}$ ¦ jamais ¦ Pour des termes positifs, on peut toujours échanger. Pour des signes quelconques, on vérifie d'abord avec les $|u_{i,j}|$.
+$\displaystyle\sum_{k=1}^n\frac1{\sqrt k}$ est équivalent à… ¦ $2\sqrt n$ ¦ $\sqrt n$ ¦ $\dfrac1{\sqrt n}$ ¦ $\ln n$ ¦ Comparaison avec $\displaystyle\int_1^n\frac{\mathrm dt}{\sqrt t} = 2\sqrt n-2$.
+
+## maths mp 4 ¦ Suites et séries de fonctions
+$f_n(x) = x^n$ sur $[0,1]$ converge… ¦ simplement, pas uniformément ¦ uniformément ¦ normalement ¦ vers une fonction continue ¦ La limite vaut $0$ sur $[0,1[$ et $1$ en $1$ : elle n'est pas continue.
+La convergence normale de $\sum f_n$ entraîne… ¦ la convergence uniforme ¦ la dérivabilité de la somme ¦ que la somme est nulle ¦ que les $f_n$ sont continues ¦ Normale $\Rightarrow$ uniforme $\Rightarrow$ simple. Pour dériver, il faut regarder $\sum f_n'$.
+Pour dériver $\sum f_n$ terme à terme, on demande la convergence uniforme de… ¦ $\sum f_n'$ sur tout segment ¦ $\sum f_n$ sur tout segment ¦ $\sum f_n^2$ sur $I$ ¦ $\sum|f_n|$ en un point ¦ Et la convergence **simple** de $\sum f_n$, avec des $f_n$ de classe $\mathcal C^1$.
+$f_n\to f$ uniformément sur $\mathbb R$, avec des $f_n$ intégrables. Alors $\displaystyle\int_{\mathbb R}f_n\to\int_{\mathbb R}f$… ¦ faux en général ¦ toujours vrai ¦ vrai si les $f_n$ sont continues ¦ vrai si $f = 0$ ¦ Exemple : $f_n = \dfrac1n$ sur $[0,n]$, et $0$ ailleurs (à lisser). La norme tend vers $0$ mais l'intégrale vaut $1$.
+Convergence uniforme sur tout segment de $\mathbb R$ et convergence uniforme sur $\mathbb R$ : ¦ la seconde est plus forte ¦ c'est la même chose ¦ la première est plus forte ¦ elles n'ont aucun lien ¦ $\sum\dfrac{x^n}{n!}$ converge uniformément sur tout segment, mais pas sur $\mathbb R$.
+
+## maths mp 5 ¦ Séries entières
+Le rayon de convergence de $\sum n!\,z^n$ est… ¦ $0$ ¦ $+\infty$ ¦ $1$ ¦ $\mathrm e$ ¦ Le quotient $(n+1)|z|\to+\infty$ pour $z\neq0$.
+Le rayon de convergence de $\sum2^nz^{2n}$ est… ¦ $\dfrac1{\sqrt2}$ ¦ $\dfrac12$ ¦ $2$ ¦ $\sqrt2$ ¦ La série est géométrique de raison $2z^2$ : il faut $|z|^2\lt\dfrac12$.
+Au bord $|z| = R$, la série entière… ¦ peut converger ou diverger ¦ converge toujours ¦ diverge toujours ¦ converge absolument ¦ $\sum z^n$, $\sum\dfrac{z^n}n$ et $\sum\dfrac{z^n}{n^2}$ ont $R = 1$ et des comportements différents au bord.
+$\displaystyle\sum_{n=1}^{+\infty}\frac{x^n}n$ pour $|x|\lt1$ vaut… ¦ $-\ln(1-x)$ ¦ $\ln(1-x)$ ¦ $\ln(1+x)$ ¦ $\dfrac1{1-x}$ ¦ On intègre $\displaystyle\sum x^{n-1} = \frac1{1-x}$ entre $0$ et $x$.
+$f(x) = \displaystyle\sum a_nx^n$ sur $]-R,R[$. $f''(0)$ vaut… ¦ $2a_2$ ¦ $a_2$ ¦ $\dfrac{a_2}2$ ¦ $a_1$ ¦ $a_n = \dfrac{f^{(n)}(0)}{n!}$, donc $f''(0) = 2!\,a_2$.
+
+## maths mp 6 ¦ Intégration sur un intervalle quelconque
+$\displaystyle\int_0^{+\infty}\frac{\mathrm dt}{\sqrt t}$… ¦ diverge à cause de $+\infty$ ¦ diverge à cause de $0$ ¦ converge ¦ diverge à cause des deux bornes ¦ En $0$ : $\alpha = \dfrac12\lt1$, convergence. En $+\infty$ : $\dfrac12\leqslant1$, divergence.
+$\displaystyle\int_0^{+\infty}\frac{\sin t}t\,\mathrm dt$… ¦ converge, sans intégrabilité ¦ converge absolument ¦ diverge ¦ vaut $0$ ¦ La fonction $\dfrac{|\sin t|}t$ n'est pas intégrable en $+\infty$. L'intégrale converge par parties.
+Dans la convergence dominée, la fonction $\varphi$ doit être… ¦ intégrable et indépendante de $n$ ¦ intégrable et dépendre de $n$ ¦ bornée ¦ continue et positive seulement ¦ $|f_n(t)|\leqslant\varphi(t)$ pour tout $n$ et tout $t$.
+$\displaystyle\lim_n\int_0^{+\infty}\frac{\mathrm e^{-t}}{1+\frac tn}\,\mathrm dt$ vaut… ¦ $1$ ¦ $0$ ¦ $+\infty$ ¦ $\dfrac12$ ¦ Domination par $\mathrm e^{-t}$. La limite est $\displaystyle\int_0^{+\infty}\mathrm e^{-t}\,\mathrm dt = 1$.
+$\Gamma(4)$ vaut… ¦ $6$ ¦ $24$ ¦ $4$ ¦ $3$ ¦ $\Gamma(n+1) = n!$, donc $\Gamma(4) = 3!$.
+$f$ est positive, continue et intégrable sur $[0,+\infty[$. Alors… ¦ $f$ ne tend pas forcément vers $0$ ¦ $f(t)\to0$ en $+\infty$ ¦ $f$ est bornée ¦ $f$ est décroissante ¦ On peut mettre des pics de plus en plus fins autour de chaque entier.
+
+## maths mp 7 ¦ Espaces préhilbertiens et euclidiens
+$A\in\mathcal M_n(\mathbb R)$ symétrique. Ses valeurs propres sont… ¦ toutes réelles ¦ toutes positives ¦ toutes distinctes ¦ de module $1$ ¦ C'est le théorème spectral. Elles sont positives seulement si $A\in\mathcal S_n^+$.
+$A$ est orthogonale. $\|AX\|$ vaut… ¦ $\|X\|$ ¦ $1$ ¦ $\|A\|\,\|X\|$ ¦ $0$ ¦ $\|AX\|^2 = X^\top A^\top AX = X^\top X$.
+$A\in\mathcal S_n(\mathbb R)$ a tous ses coefficients positifs. Alors $A$ est positive ($A\in\mathcal S_n^+$) ? ¦ Non, pas forcément ¦ Oui, toujours ¦ Oui, si $n = 2$ ¦ Non, jamais ¦ $\begin{pmatrix}1&2\\2&1\end{pmatrix}$ a pour valeurs propres $3$ et $-1$.
+Un projecteur est orthogonal si et seulement si… ¦ il est autoadjoint ¦ il est bijectif ¦ son déterminant vaut $1$ ¦ sa matrice est orthogonale ¦ $p^* = p$. Attention : la matrice d'un projecteur orthogonal n'est pas une matrice orthogonale (sauf $I_n$).
+$\operatorname{Ker}(A^\top A)$ est égal à… ¦ $\operatorname{Ker}A$ ¦ $\operatorname{Ker}A^\top$ ¦ $\operatorname{Im}A$ ¦ $\{0\}$ ¦ Si $A^\top AX = 0$, alors $\|AX\|^2 = X^\top A^\top AX = 0$.
+Une rotation de $\mathbb R^3$ a pour trace $0$. Son angle est… ¦ $\pm\dfrac{2\pi}3$ ¦ $\pm\dfrac\pi2$ ¦ $\pm\dfrac\pi3$ ¦ $\pi$ ¦ $1+2\cos\theta = 0$ donne $\cos\theta = -\dfrac12$.
+
+## maths mp 8 ¦ Fonctions vectorielles et arcs paramétrés
+$\|f(t)\|$ est constante, avec $f$ dérivable. Alors… ¦ $f'(t)\perp f(t)$ ¦ $f'(t) = 0$ ¦ $f'(t)$ est colinéaire à $f(t)$ ¦ $f$ est constante ¦ On dérive $\langle f,f\rangle$ : $2\langle f,f'\rangle = 0$. Exemple : un point qui tourne sur un cercle.
+La longueur de $t\mapsto(\cos t,\sin t)$ sur $[0,\pi]$ est… ¦ $\pi$ ¦ $2\pi$ ¦ $2$ ¦ $1$ ¦ $\|M'(t)\| = 1$ : on intègre $1$ sur $[0,\pi]$.
+$f : [a,b]\to\mathbb C$ dérivable avec $f(a) = f(b)$. Il existe $c$ avec $f'(c) = 0$ ? ¦ Non, pas forcément ¦ Oui, c'est Rolle ¦ Oui, si $f$ est continue ¦ Non, jamais ¦ $t\mapsto\mathrm e^{it}$ sur $[0,2\pi]$ : sa dérivée a pour module $1$.
+
+## maths mp 9 ¦ Équations différentielles linéaires
+$\mathrm e^{A+B} = \mathrm e^A\mathrm e^B$… ¦ est vrai si $AB = BA$ ¦ est toujours vrai ¦ est vrai si $A$ et $B$ sont inversibles ¦ n'est jamais vrai ¦ Il faut que les matrices commutent.
+$A = \begin{pmatrix}0&1\\0&0\end{pmatrix}$. $\mathrm e^{tA}$ vaut… ¦ $\begin{pmatrix}1&t\\0&1\end{pmatrix}$ ¦ $\begin{pmatrix}1&\mathrm e^t\\0&1\end{pmatrix}$ ¦ $\begin{pmatrix}0&t\\0&0\end{pmatrix}$ ¦ $\begin{pmatrix}\mathrm e^t&t\\0&\mathrm e^t\end{pmatrix}$ ¦ $A^2 = 0$, donc $\mathrm e^{tA} = I+tA$. On ne prend pas l'exponentielle de chaque coefficient.
+L'ensemble des solutions de $y''+a(t)y'+b(t)y = 0$ ($a,b$ continues) est… ¦ un espace vectoriel de dimension $2$ ¦ un espace vectoriel de dimension $1$ ¦ un espace affine sans le vecteur nul ¦ un ensemble fini ¦ Une solution est déterminée par $(y(t_0),y'(t_0))$.
+$W$ est le wronskien de deux solutions de cette équation. $W(t_0) = 0$ entraîne… ¦ $W = 0$ partout ¦ $W$ change de signe ¦ les deux solutions sont nulles ¦ $t_0$ est un extremum de $W$ ¦ $W' = -aW$, donc $W$ est nul partout ou nulle part.
+
+## maths mp 10 ¦ Calcul différentiel
+$f$ a des dérivées partielles en $a$. Alors $f$ est différentiable en $a$… ¦ pas forcément ¦ toujours ¦ si $f(a) = 0$ ¦ jamais ¦ Il suffit que les dérivées partielles soient **continues** autour de $a$.
+$f : \mathbb R^n\to\mathbb R$ est linéaire. $\mathrm df(a)$ vaut… ¦ $f$ ¦ $f(a)$ ¦ $0$ ¦ $\mathrm{id}$ ¦ $f(a+h) = f(a)+f(h)$ : la partie linéaire en $h$ est $f$.
+Point critique $a$ avec $\det H_f(a)\lt0$, en deux variables : ¦ pas d'extremum ¦ minimum local ¦ maximum local ¦ on ne peut pas conclure ¦ Les deux valeurs propres de la hessienne sont de signes contraires : point selle.
+$f$ a un minimum sur le disque fermé, atteint **au bord**. En ce point, le gradient… ¦ n'est pas forcément nul ¦ est toujours nul ¦ n'existe pas ¦ est tangent au bord ¦ La condition « gradient nul » est pour un point **intérieur**.
+La différentielle de $M\mapsto M^2$ en $A$ est… ¦ $H\mapsto AH+HA$ ¦ $H\mapsto2AH$ ¦ $H\mapsto H^2$ ¦ $H\mapsto2A$ ¦ $(A+H)^2 = A^2+AH+HA+H^2$ et $H^2 = o(\|H\|)$. $A$ et $H$ ne commutent pas en général.
+
+## maths mp 11 ¦ Fonctions convexes
+$f$ convexe sur $\mathbb R$. $f\Big(\dfrac{x+y}2\Big)$ est… ¦ $\leqslant\dfrac{f(x)+f(y)}2$ ¦ $\geqslant\dfrac{f(x)+f(y)}2$ ¦ $=\dfrac{f(x)+f(y)}2$ ¦ $\leqslant f(x)$ ¦ L'image de la moyenne est plus petite que la moyenne des images.
+$\ln$ est concave. On en déduit, pour $a,b\gt0$ : ¦ $\sqrt{ab}\leqslant\dfrac{a+b}2$ ¦ $\sqrt{ab}\geqslant\dfrac{a+b}2$ ¦ $\ln(a+b) = \ln a\ln b$ ¦ $\ln(ab)\leqslant0$ ¦ $\dfrac{\ln a+\ln b}2\leqslant\ln\dfrac{a+b}2$, puis on prend l'exponentielle.
+Une fonction convexe sur $\mathbb R$ et majorée est… ¦ constante ¦ croissante ¦ impossible ¦ nulle ¦ Si elle n'était pas constante, une pente non nulle la ferait tendre vers $+\infty$ d'un côté.
+
+## maths mp 12 ¦ Probabilités et variables aléatoires discrètes
+$X\sim\mathcal G(p)$. $P(X\gt3)$ vaut… ¦ $(1-p)^3$ ¦ $(1-p)^4$ ¦ $p(1-p)^3$ ¦ $1-p^3$ ¦ Il faut trois échecs au départ.
+$X\sim\mathcal P(2)$. $P(X = 0)$ vaut… ¦ $\mathrm e^{-2}$ ¦ $0$ ¦ $2\mathrm e^{-2}$ ¦ $\dfrac12$ ¦ $\mathrm e^{-\lambda}\dfrac{\lambda^0}{0!}$.
+$\operatorname{Cov}(X,Y) = 0$. Alors $X$ et $Y$ sont… ¦ pas forcément indépendantes ¦ indépendantes ¦ égales ¦ constantes ¦ $X$ uniforme sur $\{-1,0,1\}$ et $Y = X^2$ : covariance nulle, mais $Y$ dépend de $X$.
+$G_X(1)$ vaut… ¦ $1$ ¦ $0$ ¦ $E(X)$ ¦ $V(X)$ ¦ C'est la somme de toutes les probabilités. $E(X) = G_X'(1)$.
+Un événement de probabilité $0$ est… ¦ pas forcément impossible ¦ toujours vide ¦ toujours certain ¦ égal à son contraire ¦ Lancer une pièce une infinité de fois et n'avoir que des piles : probabilité $0$, mais l'événement n'est pas vide.
+
+## physique mpsi 0 ¦ Signaux et ondes
+Une onde passe de l'air à l'eau. Ce qui ne change pas, c'est… ¦ la fréquence ¦ la longueur d'onde ¦ la vitesse ¦ l'amplitude ¦ La fréquence est imposée par la source. La vitesse change, donc $\lambda = \dfrac cf$ change aussi.
+Deux ondes en phase de même intensité $I_0$. L'intensité totale vaut… ¦ $4I_0$ ¦ $2I_0$ ¦ $I_0$ ¦ $0$ ¦ Les **amplitudes** s'ajoutent. L'intensité varie comme le carré de l'amplitude : $2^2 = 4$.
+Dans les trous d'Young, on double la distance entre les trous. L'interfrange est… ¦ divisé par $2$ ¦ multiplié par $2$ ¦ inchangé ¦ divisé par $4$ ¦ $i = \dfrac{\lambda D}a$.
+Une corde de longueur $L$ fixée aux deux bouts. La plus grande longueur d'onde possible est… ¦ $2L$ ¦ $L$ ¦ $\dfrac L2$ ¦ $4L$ ¦ $L = n\dfrac\lambda2$ avec $n = 1$.
+
+## physique mpsi 1 ¦ Optique géométrique
+Un rayon passe de l'air ($n = 1$) au verre ($n = 1{,}5$). Il… ¦ se rapproche de la normale ¦ s'éloigne de la normale ¦ n'est jamais dévié ¦ subit une réflexion totale ¦ $\sin i_2 = \dfrac{\sin i_1}{1{,}5}\lt\sin i_1$. La réflexion totale demande un indice plus petit de l'autre côté.
+Un objet est au foyer objet $F$ d'une lentille convergente. Son image est… ¦ à l'infini ¦ au foyer image ¦ au centre $O$ ¦ de même taille ¦ Les rayons issus de $F$ sortent parallèles à l'axe.
+Un objet réel est placé à $2f'$ devant une lentille convergente. Le grandissement vaut… ¦ $-1$ ¦ $1$ ¦ $-2$ ¦ $\dfrac12$ ¦ $\overline{OA} = -2f'$ donne $\overline{OA'} = 2f'$. L'image est renversée et de même taille.
+On veut projeter l'image d'un objet sur un écran avec une lentille $f' = 10\ \mathrm{cm}$. La distance objet-écran doit être au moins… ¦ $40\ \mathrm{cm}$ ¦ $10\ \mathrm{cm}$ ¦ $20\ \mathrm{cm}$ ¦ $30\ \mathrm{cm}$ ¦ Condition $D\geqslant4f'$.
+
+## physique mpsi 2 ¦ Circuits électriques
+Juste après la fermeture de l'interrupteur, un condensateur déchargé se comporte comme… ¦ un fil ¦ un interrupteur ouvert ¦ une résistance infinie ¦ une bobine ¦ $u_C(0^+) = u_C(0^-) = 0$ : tension nulle, comme un fil.
+Dans un circuit RC, après un temps $\tau$, la charge a atteint environ… ¦ $63\,\%$ de la valeur finale ¦ $50\,\%$ de la valeur finale ¦ $95\,\%$ de la valeur finale ¦ $100\,\%$ de la valeur finale ¦ $1-\mathrm e^{-1}\simeq0{,}63$. On atteint $95\,\%$ vers $3\tau$.
+Deux résistances de $10\ \Omega$ en parallèle sont équivalentes à… ¦ $5\ \Omega$ ¦ $20\ \Omega$ ¦ $10\ \Omega$ ¦ $100\ \Omega$ ¦ $\dfrac{R_1R_2}{R_1+R_2} = \dfrac{100}{20}$.
+On double $R$ dans un circuit RL. La constante de temps est… ¦ divisée par $2$ ¦ multipliée par $2$ ¦ inchangée ¦ multipliée par $4$ ¦ $\tau = \dfrac LR$. C'est l'inverse pour $\tau = RC$.
+
+## physique mpsi 3 ¦ Oscillateurs
+La période d'un masse-ressort quand on quadruple la masse est… ¦ multipliée par $2$ ¦ multipliée par $4$ ¦ divisée par $2$ ¦ inchangée ¦ $T_0 = 2\pi\sqrt{\dfrac mk}$.
+Un oscillateur a $Q = 0{,}2$. Son régime libre est… ¦ apériodique ¦ pseudo-périodique ¦ critique ¦ sinusoïdal ¦ $Q\lt\dfrac12$ : l'amortissement est fort, sans oscillation.
+Dans un RLC série, on augmente $R$. Le facteur de qualité… ¦ diminue ¦ augmente ¦ ne change pas ¦ devient infini ¦ $Q = \dfrac1R\sqrt{\dfrac LC}$ : plus de résistance, plus d'amortissement.
+
+## physique mpsi 4 ¦ Filtrage linéaire
+Un filtre a un gain de $-20\ \mathrm{dB}$. L'amplitude est… ¦ divisée par $10$ ¦ divisée par $20$ ¦ divisée par $100$ ¦ multipliée par $20$ ¦ $20\log|H| = -20$ donne $|H| = 10^{-1}$.
+À haute fréquence, une bobine se comporte comme… ¦ un interrupteur ouvert ¦ un fil ¦ un condensateur déchargé ¦ une source de tension ¦ $|Z_L| = L\omega\to+\infty$.
+On prend la sortie aux bornes de $C$ dans un circuit RC série. Le filtre est… ¦ un passe-bas ¦ un passe-haut ¦ un passe-bande ¦ un coupe-bande ¦ À haute fréquence, $C$ est un fil : la tension de sortie est nulle.
+Un filtre passe-bas d'ordre 1, bien au-delà de sa coupure, a une pente de… ¦ $-20\ \mathrm{dB/décade}$ ¦ $+20\ \mathrm{dB/décade}$ ¦ $-40\ \mathrm{dB/décade}$ ¦ $0\ \mathrm{dB/décade}$ ¦ Le gain est divisé par $10$ quand la fréquence est multipliée par $10$.
+
+## physique mpsi 5 ¦ Dynamique du point
+Un mouvement circulaire **uniforme** a une accélération… ¦ dirigée vers le centre ¦ nulle ¦ tangente au cercle ¦ dirigée vers l'extérieur ¦ La norme de la vitesse est constante, mais sa direction change : $a = \dfrac{v^2}R$.
+Un livre est posé, immobile, sur une table horizontale sans autre force. La force de frottement vaut… ¦ $0$ ¦ $fN$ ¦ $mg$ ¦ $fmg$ ¦ Rien ne tend à le faire glisser. $T = fN$ seulement à la limite du glissement ou pendant le glissement.
+Une bille lâchée dans le vide, sans vitesse. Sa vitesse après $2$ secondes ($g\simeq10\ \mathrm{m\cdot s^{-2}}$) est… ¦ $20\ \mathrm{m\cdot s^{-1}}$, quelle que soit sa masse ¦ $20\ \mathrm{m\cdot s^{-1}}$, seulement si elle est lourde ¦ $40\ \mathrm{m\cdot s^{-1}}$, quelle que soit sa masse ¦ $5\ \mathrm{m\cdot s^{-1}}$, quelle que soit sa masse ¦ $v = gt$. Dans le vide, la masse disparaît de l'équation.
+L'accélération en coordonnées polaires a pour composante radiale… ¦ $\ddot r-r\dot\theta^2$ ¦ $\ddot r$ ¦ $\ddot r+r\dot\theta^2$ ¦ $r\ddot\theta+2\dot r\dot\theta$ ¦ Le vecteur $\vec u_r$ tourne aussi : d'où le terme $-r\dot\theta^2$.
+
+## physique mpsi 6 ¦ Énergétique du point
+Un point $x_0$ où $E_p$ est **maximale** est… ¦ un équilibre instable ¦ un équilibre stable ¦ un point sans équilibre ¦ un point où la vitesse est nulle ¦ La dérivée est nulle : équilibre. Mais un petit écart l'éloigne encore.
+Une pierre glisse sans frottement d'une hauteur $h$, départ au repos. Sa vitesse en bas dépend… ¦ de $h$ seulement (et de $g$) ¦ de $h$ et de la masse ¦ de la forme de la pente ¦ de la durée de la descente ¦ $\dfrac12mv^2 = mgh$ donne $v = \sqrt{2gh}$.
+Le travail d'une force de frottement fluide est… ¦ toujours négatif ou nul ¦ toujours positif ¦ nul ¦ conservatif ¦ Elle est opposée à la vitesse : $\vec F\cdot\vec v\leqslant0$. L'énergie mécanique diminue.
+
+## physique mpsi 7 ¦ Mouvement dans un champ de force centrale
+Une planète est plus rapide… ¦ quand elle est proche du Soleil ¦ quand elle est loin du Soleil ¦ toujours pareil ¦ quand son année finit ¦ Loi des aires : $r^2\dot\theta$ est constant.
+Un satellite passe sur une orbite circulaire plus haute. Sa vitesse… ¦ diminue ¦ augmente ¦ ne change pas ¦ double ¦ $v = \sqrt{\dfrac{GM}r}$. Son énergie mécanique, elle, augmente.
+Une énergie mécanique **négative** (avec $E_p\to0$ à l'infini) correspond à une trajectoire… ¦ elliptique, liée ¦ hyperbolique, libre ¦ parabolique, libre ¦ impossible ¦ $E_m = -\dfrac{GMm}{2a}$ : le corps ne peut pas partir à l'infini.
+
+## physique mpsi 8 ¦ Solide en rotation autour d'un axe fixe
+Une patineuse tourne et rapproche ses bras. Sa vitesse de rotation… ¦ augmente ¦ diminue ¦ ne change pas ¦ s'annule ¦ Le moment cinétique $J\omega$ est conservé, et $J$ diminue.
+Deux cylindres ont même masse et même rayon : un plein, un creux. Le moment d'inertie le plus grand est celui… ¦ du creux ¦ du plein ¦ ils sont égaux ¦ on ne peut pas savoir ¦ Dans le creux, toute la masse est loin de l'axe : $mR^2$ contre $\dfrac12mR^2$.
+Une force dont la droite d'action coupe l'axe de rotation a un moment par rapport à cet axe… ¦ nul ¦ maximal ¦ égal à $Fr$ ¦ négatif ¦ Le bras de levier est nul.
+
+## physique mpsi 9 ¦ Particules chargées
+Une particule chargée entre dans un champ $\vec B$ uniforme. L'énergie cinétique… ¦ ne change pas ¦ augmente ¦ diminue ¦ dépend du signe de la charge ¦ La force $q\vec v\wedge\vec B$ est perpendiculaire à $\vec v$ : puissance nulle.
+Dans un cyclotron, la vitesse double. Le rayon de la trajectoire… ¦ double ¦ est divisé par $2$ ¦ ne change pas ¦ est multiplié par $4$ ¦ $R = \dfrac{mv}{|q|B}$. La période de rotation, elle, ne change pas.
+Un électron est lâché sans vitesse dans un champ $\vec E$ uniforme. Il part… ¦ dans le sens opposé à $\vec E$ ¦ dans le sens de $\vec E$ ¦ perpendiculairement à $\vec E$ ¦ il reste immobile ¦ $\vec F = -e\vec E$ : sa charge est négative.
+
+## physique mpsi 10 ¦ Thermodynamique
+Une transformation adiabatique est une transformation… ¦ sans transfert thermique ¦ à température constante ¦ à entropie constante, toujours ¦ sans travail ¦ $Q = 0$. La température peut changer : une compression adiabatique chauffe un gaz.
+On utilise $PV^\gamma = \text{constante}$ si le gaz est parfait et la transformation… ¦ adiabatique réversible ¦ isotherme réversible ¦ adiabatique, réversible ou non ¦ isobare réversible ¦ Pour une détente adiabatique brutale, la loi de Laplace est fausse.
+L'entropie d'un système fermé peut-elle diminuer ? ¦ Oui, s'il cède de la chaleur ¦ Non, jamais ¦ Oui, s'il est isolé ¦ Non, sauf si $T = 0$ ¦ $S_{\text{créée}}\geqslant0$, mais $S_{\text{éch}}$ peut être négative. Pour un système isolé, l'entropie ne diminue pas.
+Un moteur ditherme entre $600\ \mathrm K$ et $300\ \mathrm K$. Son rendement est au plus… ¦ $50\,\%$ ¦ $100\,\%$ ¦ $200\,\%$ ¦ $25\,\%$ ¦ Carnot : $1-\dfrac{T_f}{T_c} = 1-\dfrac{300}{600}$. Les températures sont en kelvins.
+Pour un gaz parfait, $\Delta U$ dépend… ¦ de la température seulement ¦ de la pression seulement ¦ du volume et de la pression ¦ du chemin suivi ¦ $\Delta U = C_V\Delta T$, même si le volume change.
+
+## physique mpsi 11 ¦ Statique des fluides
+La pression au fond d'un récipient d'eau dépend… ¦ de la hauteur d'eau ¦ de la forme du récipient ¦ de la masse totale d'eau ¦ de la surface du fond ¦ $P = P_0+\rho gh$.
+Un glaçon flotte dans un verre d'eau. Quand il fond, le niveau… ¦ ne change pas ¦ monte ¦ descend ¦ dépend de la taille du glaçon ¦ Archimède : le glaçon déplace exactement le volume d'eau qu'il donne en fondant.
+Un objet coule. La poussée d'Archimède est… ¦ plus petite que son poids ¦ nulle ¦ plus grande que son poids ¦ égale à son poids ¦ Elle existe toujours, mais elle ne compense pas le poids.
+
+## physique mpsi 12 ¦ Champ magnétique et forces de Laplace
+Une spire dans $\vec B$ uniforme : la résultante des forces de Laplace est… ¦ nulle ¦ $i\ell B$ ¦ dirigée selon $\vec B$ ¦ dirigée selon $\vec m$ ¦ Sur un circuit fermé dans un champ uniforme, il reste seulement un couple $\vec m\wedge\vec B$.
+On double le nombre de spires par mètre d'un long solénoïde. Le champ dedans est… ¦ doublé ¦ quadruplé ¦ inchangé ¦ divisé par $2$ ¦ $B = \mu_0ni$.
+
+## physique mpsi 13 ¦ Induction
+Un aimant immobile est posé dans une bobine immobile. La force électromotrice induite est… ¦ nulle ¦ maximale ¦ constante non nulle ¦ sinusoïdale ¦ Il faut une **variation** du flux : $e = -\dfrac{\mathrm d\Phi}{\mathrm dt}$.
+On approche un aimant d'une bobine fermée. La force que la bobine exerce sur l'aimant… ¦ s'oppose à son approche ¦ l'attire ¦ est nulle ¦ le fait tourner ¦ Loi de Lenz : l'effet s'oppose à la cause.
+L'intensité dans une bobine idéale ne peut pas… ¦ varier par un saut ¦ être constante ¦ changer de signe ¦ s'annuler ¦ $u = L\dfrac{\mathrm di}{\mathrm dt}$ : un saut demanderait une tension infinie.
+
+## physique mpsi 14 ¦ Introduction à la physique quantique
+On augmente l'**intensité** d'une lumière dont la fréquence est trop basse pour l'effet photoélectrique. On obtient… ¦ aucun électron ¦ plus d'électrons ¦ des électrons plus rapides ¦ des électrons plus lents ¦ Chaque photon a une énergie $h\nu$ trop petite. En avoir plus ne change rien.
+La longueur d'onde de de Broglie d'une particule, quand sa vitesse double (non relativiste)… ¦ est divisée par $2$ ¦ double ¦ ne change pas ¦ est divisée par $4$ ¦ $\lambda = \dfrac h{mv}$.
+Dans un puits infini, l'énergie la plus basse est… ¦ strictement positive ¦ nulle ¦ négative ¦ infinie ¦ $E_1 = \dfrac{h^2}{8mL^2}$. Une énergie nulle serait contraire à l'inégalité de Heisenberg.
+
+## physique mp 0 ¦ Mécanique en référentiel non galiléen
+La force de Coriolis sur un objet **immobile** dans le référentiel tournant est… ¦ nulle ¦ maximale ¦ dirigée vers l'axe ¦ égale au poids ¦ $-2m\vec\Omega\wedge\vec v_r$ avec $\vec v_r = \vec0$.
+Les forces d'inertie sont… ¦ absentes dans un référentiel galiléen ¦ présentes dans tous les référentiels ¦ des forces d'interaction entre deux corps ¦ toujours verticales ¦ Elles viennent du mouvement du référentiel, pas d'un autre corps.
+Dans un ascenseur qui accélère vers le haut, le poids apparent est… ¦ plus grand ¦ plus petit ¦ inchangé ¦ nul ¦ La force d'inertie $-m\vec a_e$ est dirigée vers le bas : $m(g+a_e)$.
+
+## physique mp 1 ¦ Traitement du signal
+Un signal à $700\ \mathrm{Hz}$ est échantillonné à $1000\ \mathrm{Hz}$. On voit une fréquence de… ¦ $300\ \mathrm{Hz}$ ¦ $700\ \mathrm{Hz}$ ¦ $1700\ \mathrm{Hz}$ ¦ $500\ \mathrm{Hz}$ ¦ $700\gt\dfrac{f_e}2$ : repliement à $|700-1000|$.
+Pour mieux séparer deux fréquences proches dans un spectre, il faut… ¦ augmenter la durée d'acquisition ¦ augmenter seulement la fréquence d'échantillonnage ¦ diminuer la durée d'acquisition ¦ ajouter un filtre passe-haut ¦ $\Delta f = \dfrac1{T_a}$.
+Un créneau symétrique passe dans un passe-bas de coupure très **basse** devant sa fréquence. La sortie ressemble à… ¦ un triangle de faible amplitude ¦ un créneau identique ¦ un créneau plus grand ¦ une impulsion ¦ Le filtre intègre : l'intégrale d'un créneau est un triangle.
+
+## physique mp 2 ¦ Optique ondulatoire
+Dans un Michelson en lame d'air, on voit… ¦ des anneaux ¦ des franges parallèles à l'arête ¦ une seule tache ¦ un arc-en-ciel ¦ $\delta = 2e\cos i$ dépend seulement de l'angle. En coin d'air, on voit des franges parallèles à l'arête.
+On déplace un miroir du Michelson de $\dfrac{\lambda_0}2$. La différence de marche change de… ¦ $\lambda_0$ ¦ $\dfrac{\lambda_0}2$ ¦ $\dfrac{\lambda_0}4$ ¦ $2\lambda_0$ ¦ La lumière fait l'aller **et** le retour.
+Deux lampes différentes, de même couleur, éclairent un écran. On voit… ¦ aucune frange ¦ des franges contrastées ¦ des anneaux ¦ une zone noire au centre ¦ Deux sources différentes sont incohérentes : les intensités s'ajoutent.
+
+## physique mp 3 ¦ Électrostatique
+Le flux de $\vec E$ à travers une surface fermée sans charge à l'intérieur est… ¦ nul, même si $\vec E\neq\vec0$ ¦ nul, donc $\vec E = \vec0$ ¦ positif ¦ infini ¦ Ce qui entre ressort. Un flux nul ne veut pas dire un champ nul.
+À l'extérieur d'une boule chargée uniformément, le champ est celui… ¦ d'une charge ponctuelle au centre ¦ d'un plan infini ¦ d'un fil infini ¦ d'un champ nul ¦ Gauss avec une sphère de rayon $r\gt R$.
+On éloigne les plaques d'un condensateur plan isolé (charge fixe). La tension… ¦ augmente ¦ diminue ¦ ne change pas ¦ s'annule ¦ $C = \dfrac{\varepsilon_0S}e$ diminue et $U = \dfrac QC$.
+
+## physique mp 4 ¦ Magnétostatique
+$\vec B$ d'un fil infini est… ¦ orthoradial : il tourne autour du fil ¦ radial : il part du fil ¦ parallèle au fil ¦ uniforme ¦ Le plan qui contient le fil est un plan de symétrie, donc $\vec B$ lui est perpendiculaire.
+$\operatorname{div}\vec B = 0$ veut dire que… ¦ le flux de $\vec B$ à travers une surface fermée est nul ¦ $\vec B$ est uniforme ¦ $\vec B$ dérive d'un potentiel scalaire ¦ $\vec B$ est nul loin des courants ¦ Il n'y a pas de « charge magnétique ».
+
+## physique mp 5 ¦ Équations de Maxwell et ondes électromagnétiques
+Dans une onde plane progressive dans le vide, $\vec E$ et $\vec B$ sont… ¦ perpendiculaires et en phase ¦ parallèles et en phase ¦ perpendiculaires et en quadrature ¦ parallèles et opposés ¦ $\vec B = \dfrac{\vec u\wedge\vec E}c$ à chaque instant.
+Une onde de pulsation $\omega\lt\omega_p$ arrive sur un plasma. Elle est… ¦ réfléchie ¦ transmise sans perte ¦ accélérée ¦ absorbée entièrement ¦ $k$ est imaginaire : onde évanescente dans le plasma, sans énergie transportée en moyenne.
+On augmente la fréquence. L'épaisseur de peau d'un métal… ¦ diminue ¦ augmente ¦ ne change pas ¦ devient infinie ¦ $\delta = \sqrt{\dfrac2{\mu_0\gamma\omega}}$.
+Le terme $\mu_0\varepsilon_0\dfrac{\partial\vec E}{\partial t}$ dans Maxwell-Ampère… ¦ permet la propagation dans le vide ¦ est toujours négligeable ¦ existe seulement dans les métaux ¦ vient de la loi d'Ohm ¦ Sans lui, pas d'équation d'onde, et la conservation de la charge serait fausse.
+
+## physique mp 6 ¦ Thermodynamique des systèmes ouverts et diffusion
+On double l'épaisseur d'un mur. Le flux thermique, à températures fixées, est… ¦ divisé par $2$ ¦ multiplié par $2$ ¦ divisé par $4$ ¦ inchangé ¦ $R_{th} = \dfrac e{\lambda S}$ double.
+La détente d'un gaz **parfait** dans un tuyau poreux calorifugé (écoulement lent, stationnaire)… ¦ garde sa température ¦ le refroidit beaucoup ¦ le chauffe beaucoup ¦ est réversible ¦ $\Delta h = 0$ et, pour un gaz parfait, $h$ dépend seulement de $T$.
+Un objet deux fois plus grand met, pour cuire à cœur par diffusion, un temps… ¦ $4$ fois plus long ¦ $2$ fois plus long ¦ $8$ fois plus long ¦ identique ¦ $\tau\simeq\dfrac{L^2}D$.
+
+## physique mp 7 ¦ Physique quantique
+Dans un puits infini, on divise la largeur par $2$. Les énergies sont… ¦ multipliées par $4$ ¦ multipliées par $2$ ¦ divisées par $4$ ¦ inchangées ¦ $E_n\propto\dfrac1{a^2}$ : plus on confine, plus l'énergie monte.
+Une particule d'énergie $E\lt V_0$ arrive sur une barrière de largeur finie. Elle… ¦ peut passer, avec une faible probabilité ¦ ne passe jamais ¦ passe toujours ¦ perd de l'énergie en passant ¦ Effet tunnel : la fonction d'onde n'est pas nulle dans la barrière. L'énergie reste $E$.
+Dans un état stationnaire, $|\psi(x,t)|^2$… ¦ ne dépend pas du temps ¦ oscille à la pulsation $\dfrac E\hbar$ ¦ est uniforme en $x$ ¦ est nul ¦ La phase $\mathrm e^{-iEt/\hbar}$ a pour module $1$.
+
+## physique mp 8 ¦ Thermodynamique statistique
+Quand $T\to+\infty$, un système à deux niveaux non dégénérés a… ¦ autant de particules dans chaque niveau ¦ toutes les particules en haut ¦ toutes les particules en bas ¦ une énergie infinie ¦ Les deux facteurs de Boltzmann tendent vers $1$.
+L'énergie moyenne d'un oscillateur harmonique classique à une dimension est… ¦ $k_BT$ ¦ $\dfrac12k_BT$ ¦ $\dfrac32k_BT$ ¦ $3k_BT$ ¦ Deux termes quadratiques : cinétique et potentiel.
+
+## chimie mpsi 0 ¦ Transformation de la matière
+Pour une réaction donnée, $K^\circ$ dépend… ¦ de la température seulement ¦ des concentrations de départ ¦ de la pression ¦ du catalyseur ¦ Les concentrations changent $Q_r$, pas $K^\circ$.
+$Q_r = 10$ et $K^\circ = 1000$. La réaction évolue… ¦ dans le sens direct ¦ dans le sens indirect ¦ elle est à l'équilibre ¦ on ne peut pas savoir ¦ $Q_r\lt K^\circ$ : $Q_r$ doit augmenter.
+Un solide présent dans le milieu a une activité de… ¦ $1$ ¦ $0$ ¦ sa concentration ¦ sa masse ¦ S'il a disparu, l'équilibre n'existe plus et la relation avec $K^\circ$ ne s'applique pas.
+
+## chimie mpsi 1 ¦ Cinétique chimique
+Un catalyseur… ¦ accélère sans changer l'état final ¦ augmente la constante d'équilibre ¦ augmente l'énergie d'activation ¦ est consommé par la réaction ¦ Il propose un autre chemin, avec une énergie d'activation plus basse.
+Réaction d'ordre 1. Après $3$ temps de demi-réaction, il reste… ¦ $\dfrac18$ du réactif ¦ $\dfrac13$ du réactif ¦ $\dfrac16$ du réactif ¦ plus rien ¦ On divise par $2$ trois fois.
+$[\mathrm A]$ est divisé par $2$ et la vitesse est divisée par $4$. L'ordre par rapport à $\mathrm A$ est… ¦ $2$ ¦ $1$ ¦ $4$ ¦ $\dfrac12$ ¦ $\Big(\dfrac12\Big)^\alpha = \dfrac14$.
+
+## chimie mpsi 2 ¦ Architecture de la matière
+La géométrie de $\mathrm{H_2O}$ est… ¦ coudée ¦ linéaire ¦ triangulaire plane ¦ tétraédrique ¦ $\mathrm{AX_2E_2}$ : les deux doublets non liants repoussent les liaisons.
+$\mathrm{CO_2}$ est une molécule… ¦ apolaire, avec des liaisons polaires ¦ polaire ¦ apolaire, avec des liaisons apolaires ¦ coudée ¦ Elle est linéaire : les deux moments dipolaires se compensent.
+Dans une ligne du tableau périodique, de gauche à droite, le rayon atomique… ¦ diminue ¦ augmente ¦ ne change pas ¦ double ¦ La charge du noyau augmente, et les électrons sont plus attirés.
+L'eau bout à une température élevée pour sa taille à cause… ¦ des liaisons hydrogène ¦ des liaisons covalentes ¦ de sa masse molaire ¦ des liaisons ioniques ¦ Il faut les casser pour passer à l'état gazeux.
+
+## chimie mpsi 3 ¦ Solides cristallins
+Un atome au **sommet** d'une maille cubique compte pour… ¦ $\dfrac18$ ¦ $\dfrac12$ ¦ $\dfrac14$ ¦ $1$ ¦ Il est partagé entre $8$ mailles. Au centre d'une face : $\dfrac12$. Au milieu d'une arête : $\dfrac14$.
+Dans une maille CFC, les atomes se touchent… ¦ sur la diagonale d'une face ¦ sur l'arête ¦ sur la diagonale du cube ¦ nulle part ¦ $a\sqrt2 = 4r$.
+
+## chimie mpsi 4 ¦ Réactions acide-base
+Solution d'acide fort à $10^{-2}\ \mathrm{mol\cdot L^{-1}}$. Son $\mathrm{pH}$ est… ¦ $2$ ¦ $12$ ¦ $0{,}01$ ¦ $1$ ¦ L'acide est entièrement dissocié : $\mathrm{pH} = -\log10^{-2}$.
+$\mathrm pK_a = 4{,}8$ et $\mathrm{pH} = 7{,}8$. Le rapport $\dfrac{[\mathrm A^-]}{[\mathrm{HA}]}$ vaut… ¦ $10^3$ ¦ $10^{-3}$ ¦ $3$ ¦ $1$ ¦ $\mathrm{pH}-\mathrm pK_a = 3$ : la base domine largement.
+À la demi-équivalence du titrage d'un acide faible par une base forte… ¦ $\mathrm{pH} = \mathrm pK_a$ ¦ $\mathrm{pH} = 7$ ¦ $\mathrm{pH} = \dfrac{\mathrm pK_a}2$ ¦ tout l'acide a réagi ¦ Il reste autant de $\mathrm{HA}$ que de $\mathrm A^-$.
+
+## chimie mpsi 5 ¦ Précipitation et complexation
+On ajoute du sel $\mathrm{NaCl}$ à une solution saturée de $\mathrm{AgCl}$. La solubilité de $\mathrm{AgCl}$… ¦ diminue ¦ augmente ¦ ne change pas ¦ devient infinie ¦ Effet d'ion commun : $[\mathrm{Cl^-}]$ augmente, donc $[\mathrm{Ag^+}]$ diminue.
+$Q_r\lt K_s$. Alors… ¦ il n'y a pas de précipité ¦ il y a un précipité ¦ la solution est saturée ¦ $K_s$ change ¦ La solution peut encore dissoudre du solide.
+
+## chimie mpsi 6 ¦ Oxydoréduction
+Dans une pile, l'oxydation a lieu… ¦ à l'anode ¦ à la cathode ¦ dans le pont salin ¦ aux deux électrodes ¦ Anode = oxydation, toujours. Cathode = réduction.
+Le nombre d'oxydation de $\mathrm{Mn}$ dans $\mathrm{MnO_4^-}$ est… ¦ $+\mathrm{VII}$ ¦ $+\mathrm{VIII}$ ¦ $-\mathrm I$ ¦ $+\mathrm{IV}$ ¦ $x+4\times(-2) = -1$ donne $x = 7$.
+La réaction spontanée (états standard) a lieu entre… ¦ l'oxydant de plus haut $E^\circ$ et le réducteur de plus bas $E^\circ$ ¦ l'oxydant de plus bas $E^\circ$ et le réducteur de plus haut $E^\circ$ ¦ les deux oxydants, quel que soit leur $E^\circ$ ¦ les deux réducteurs, quel que soit leur $E^\circ$ ¦ $K^\circ\gt1$ si $E^\circ_{\text{Ox}}\gt E^\circ_{\text{Red}}$.
+
+## chimie mpsi 7 ¦ Diagrammes potentiel-pH
+Une frontière **verticale** sépare deux espèces qui ont… ¦ le même nombre d'oxydation ¦ des nombres d'oxydation différents ¦ la même charge ¦ le même domaine ¦ C'est une réaction acide-base ou de précipitation, sans électrons.
+Un métal dont le domaine est **en dessous** de celui de l'eau, sans partie commune… ¦ est oxydé par l'eau ¦ est stable dans l'eau ¦ oxyde l'eau ¦ se dépose sur le verre ¦ Domaines disjoints : le métal (réducteur) réagit avec l'eau (oxydant).
+
+## chimie mp 0 ¦ Thermodynamique de la transformation chimique
+$\Delta_rH^\circ\lt0$ et $\Delta_rS^\circ\lt0$. La réaction est favorisée ($K^\circ\gt1$)… ¦ à basse température ¦ à haute température ¦ à toute température ¦ à aucune température ¦ $\Delta_rG^\circ = \Delta_rH^\circ-T\Delta_rS^\circ$ est négatif quand $T$ est petite.
+$\Delta_rG\gt0$ à $T$ et $P$ fixées. Le système évolue… ¦ dans le sens indirect ¦ dans le sens direct ¦ il est à l'équilibre ¦ en explosant ¦ $\Delta_rG\,\mathrm d\xi\leqslant0$, donc $\mathrm d\xi\leqslant0$.
+$\mathrm{N_2}(g)+3\mathrm{H_2}(g) = 2\mathrm{NH_3}(g)$. Le signe de $\Delta_rS^\circ$ est… ¦ négatif ¦ positif ¦ nul ¦ impossible à prévoir ¦ On passe de $4$ moles de gaz à $2$ : le désordre diminue.
+
+## chimie mp 1 ¦ Optimisation d'un procédé
+$\mathrm{N_2}(g)+3\mathrm{H_2}(g) = 2\mathrm{NH_3}(g)$ est exothermique. Pour plus d'ammoniac à l'équilibre… ¦ basse température, haute pression ¦ haute température, haute pression ¦ basse température, basse pression ¦ haute température, basse pression ¦ En pratique, on chauffe quand même un peu, pour la vitesse.
+On augmente la pression à $T$ fixée. $K^\circ$… ¦ ne change pas ¦ augmente ¦ diminue ¦ devient nulle ¦ $K^\circ$ dépend seulement de $T$. C'est $Q_r$ qui change.
+
+## chimie mp 2 ¦ Électrochimie
+Dans une électrolyse, le courant est imposé et la réaction est… ¦ forcée, dans le sens non spontané ¦ spontanée ¦ toujours à l'équilibre ¦ acide-base ¦ Un générateur donne l'énergie. Dans une pile, c'est le contraire.
+Un palier sur une courbe intensité-potentiel vient de… ¦ la diffusion de l'espèce, trop lente ¦ la résistance des fils ¦ la température trop basse ¦ la lumière ¦ La hauteur du palier est proportionnelle à la concentration.
+
+## chimie mp 3 ¦ Corrosion
+On protège une coque en acier avec des blocs de zinc parce que le zinc… ¦ est plus réducteur que le fer ¦ est moins réducteur que le fer ¦ ne s'oxyde jamais ¦ est plus lourd que le fer ¦ Il est oxydé à la place du fer : anode sacrificielle.
+Sous une goutte d'eau salée, le fer est attaqué surtout… ¦ au centre, moins aéré ¦ au bord, plus aéré ¦ partout pareil ¦ hors de la goutte ¦ Aération différentielle : la zone la moins riche en $\mathrm{O_2}$ est l'anode.
+
+## si mpsi 0 ¦ Analyse des systèmes
+Le moteur électrique, dans la chaîne de puissance, a pour fonction… ¦ convertir ¦ moduler ¦ transmettre ¦ acquérir ¦ Il convertit l'énergie électrique en énergie mécanique. Le hacheur module, le réducteur transmet.
+Un capteur fait partie de… ¦ la chaîne d'information ¦ la chaîne de puissance ¦ l'effecteur ¦ l'énergie d'entrée ¦ Il assure la fonction « acquérir ».
+
+## si mpsi 1 ¦ Modélisation des systèmes asservis
+Chaîne directe $A$ et retour unitaire. La fonction de transfert en boucle fermée est… ¦ $\dfrac A{1+A}$ ¦ $\dfrac1{1+A}$ ¦ $1+A$ ¦ $\dfrac A{1-A}$ ¦ Formule de Black avec $B = 1$.
+$F(p) = \dfrac1{p(p+2)}$. La limite de $f(t)$ en $+\infty$ est… ¦ $\dfrac12$ ¦ $0$ ¦ $2$ ¦ $+\infty$ ¦ $\displaystyle\lim_{p\to0}pF(p) = \dfrac1{0+2}$.
+Dans $H(p) = \dfrac{5}{p(1+2p)}$, la classe est… ¦ $1$ ¦ $2$ ¦ $0$ ¦ $5$ ¦ Un seul facteur $p$ au dénominateur, donc un intégrateur. L'ordre, lui, vaut $2$.
+
+## si mpsi 2 ¦ Réponses temporelles
+Un premier ordre a $\tau = 2\ \mathrm s$. Son temps de réponse à $5\,\%$ est… ¦ $6\ \mathrm s$ ¦ $2\ \mathrm s$ ¦ $10\ \mathrm s$ ¦ $0{,}1\ \mathrm s$ ¦ $t_{5\%} = 3\tau$.
+Un second ordre a $z = 0{,}3$. Sa réponse à un échelon… ¦ dépasse la valeur finale ¦ n'a pas de dépassement ¦ est instable ¦ est celle d'un premier ordre ¦ $z\lt1$ : oscillations amorties. Stable, car $z\gt0$.
+À l'origine, la réponse d'un second ordre à un échelon a une tangente… ¦ horizontale ¦ verticale ¦ de pente $\dfrac K\tau$ ¦ de pente négative ¦ C'est ce qui la distingue d'un premier ordre.
+
+## si mpsi 3 ¦ Réponses fréquentielles
+Le gain vaut $40\ \mathrm{dB}$. Le rapport des amplitudes est… ¦ $100$ ¦ $40$ ¦ $20$ ¦ $10\,000$ ¦ $10^{40/20} = 10^2$.
+La phase d'un intégrateur est… ¦ $-90°$ à toute pulsation ¦ $0°$ à toute pulsation ¦ $-180°$ à haute pulsation ¦ $+90°$ à toute pulsation ¦ $\dfrac1{j\omega}$ a pour argument $-\dfrac\pi2$.
+
+## si mpsi 4 ¦ Cinématique du solide
+Une liaison glissière a… ¦ $1$ degré de liberté ¦ $2$ degrés de liberté ¦ $3$ degrés de liberté ¦ $0$ degré de liberté ¦ Une translation, et aucune rotation.
+Le pivot glissant et la liaison hélicoïdale diffèrent par… ¦ l'indépendance des deux mouvements ¦ leur axe ¦ le nombre de solides ¦ le frottement ¦ Pivot glissant : 2 mobilités indépendantes. Hélicoïdale : translation liée à la rotation, donc 1 mobilité.
+Une roue roule sans glisser sur le sol. La vitesse du point de contact (de la roue par rapport au sol) est… ¦ nulle ¦ égale à celle du centre ¦ double de celle du centre ¦ égale à $\omega$ ¦ Définition du roulement sans glissement. Le point le plus haut va deux fois plus vite que le centre.
+
+## si mpsi 5 ¦ Lois entrée-sortie
+Un engrenage extérieur : la roue menante a $20$ dents, la menée $60$. La menée tourne… ¦ $3$ fois moins vite, en sens contraire ¦ $3$ fois plus vite, en sens contraire ¦ $3$ fois moins vite, dans le même sens ¦ à la même vitesse ¦ $\dfrac{\omega_s}{\omega_e} = -\dfrac{20}{60}$.
+Une fermeture géométrique dans le plan donne… ¦ $2$ équations de longueurs, et une relation d'angles ¦ $6$ équations de longueurs ¦ $1$ équation d'énergie ¦ $3$ équations de forces ¦ On projette la somme des vecteurs sur deux directions.
+
+## si mpsi 6 ¦ Statique du solide
+Un solide en équilibre sous deux forces. Ces deux forces sont… ¦ opposées, de même droite d'action ¦ égales et parallèles ¦ perpendiculaires ¦ forcément nulles ¦ La somme est nulle, et le moment aussi : même droite d'action.
+Une liaison pivot parfaite d'axe $x$ ne transmet pas… ¦ de moment autour de $x$ ¦ de force selon $x$ ¦ de moment autour de $y$ ¦ de force selon $y$ ¦ La rotation autour de $x$ est libre.
+
+## si mpsi 7 ¦ Systèmes à événements discrets
+Le nombre $13$ s'écrit en binaire… ¦ $1101$ ¦ $1011$ ¦ $1110$ ¦ $10011$ ¦ $13 = 8+4+1$.
+$\overline{a\cdot b}$ est égal à… ¦ $\overline a+\overline b$ ¦ $\overline a\cdot\overline b$ ¦ $a+b$ ¦ $\overline{a+b}$ ¦ De Morgan : « pas les deux » veut dire « l'un des deux manque ».
+
+## si mp 0 ¦ Stabilité des systèmes asservis
+Un système a pour pôles $-1$ et $+2$. Il est… ¦ instable ¦ stable ¦ stable mais lent ¦ à la limite de stabilité ¦ Un seul pôle à partie réelle positive suffit pour l'instabilité.
+On lit la marge de phase à la pulsation où… ¦ le gain vaut $0\ \mathrm{dB}$ ¦ la phase vaut $0°$ ¦ la phase vaut $-180°$ ¦ le gain est maximal ¦ Sur la boucle ouverte. La marge de gain, elle, se lit quand la phase vaut $-180°$.
+
+## si mp 1 ¦ Précision et correction
+Pour annuler l'erreur statique à un échelon, on ajoute… ¦ une action intégrale ¦ une action dérivée ¦ un filtre passe-bas ¦ un gain plus petit ¦ La boucle ouverte devient de classe $1$ (le système doit rester stable).
+Un correcteur proportionnel trop fort risque surtout… ¦ de rendre le système instable ¦ de rendre le système trop lent ¦ d'augmenter l'erreur statique ¦ de supprimer le capteur ¦ Le gain de boucle monte et les marges diminuent.
+
+## si mp 2 ¦ Dynamique du solide
+Le moment d'inertie d'un solide autour d'un axe est le plus petit quand l'axe… ¦ passe par $G$ (à direction fixée) ¦ est loin de $G$ ¦ est vertical ¦ touche le bord ¦ Huygens : $J = J_G+md^2$, minimal pour $d = 0$.
+$\vec\delta_A = \dfrac{\mathrm d\vec\sigma_A}{\mathrm dt}$ est vrai si $A$ est… ¦ fixe, ou égal à $G$ ¦ n'importe quel point ¦ sur le bord du solide ¦ de vitesse maximale ¦ Sinon, il y a un terme en plus : $\vec V(A)\wedge m\vec V(G)$.
+
+## si mp 3 ¦ Approche énergétique
+Le théorème de l'énergie cinétique fait apparaître les actions… ¦ extérieures **et** intérieures ¦ extérieures seulement ¦ intérieures seulement ¦ de contact seulement ¦ La puissance intérieure est nulle seulement si les liaisons sont parfaites (et sans moteur ni ressort interne).
+Un réducteur divise la vitesse par $10$. L'inertie $J$ de la charge, vue du moteur, vaut… ¦ $\dfrac J{100}$ ¦ $\dfrac J{10}$ ¦ $10J$ ¦ $100J$ ¦ $\dfrac12J\omega_c^2 = \dfrac12\dfrac J{100}\omega_m^2$.
+
+## info mpsi 0 ¦ Bases de la programmation en Python
+`L = [1, 2, 3]`, puis `M = L`, puis `M.append(4)`. `L` vaut… ¦ `[1, 2, 3, 4]` ¦ `[1, 2, 3]` ¦ `[4]` ¦ une erreur ¦ `M` et `L` désignent la même liste. Pour une copie : `M = L[:]`.
+`range(2, 7)` contient… ¦ `2, 3, 4, 5, 6` ¦ `2, 3, 4, 5, 6, 7` ¦ `3, 4, 5, 6` ¦ `0, 1, ..., 7` ¦ La borne de fin est exclue.
+`7 // 2` et `7 % 2` valent… ¦ `3` et `1` ¦ `3.5` et `1` ¦ `1` et `3` ¦ `4` et `0` ¦ $7 = 2\times3+1$.
+Une fonction sans `return` renvoie… ¦ `None` ¦ `0` ¦ la dernière valeur affichée ¦ une erreur ¦ `print` affiche, mais ne renvoie rien.
+
+## info mpsi 1 ¦ Représentation des nombres
+Sur $8$ bits en complément à deux, le plus grand entier est… ¦ $127$ ¦ $255$ ¦ $128$ ¦ $256$ ¦ $2^{8-1}-1$. Le plus petit est $-128$.
+$-1$ sur $8$ bits en complément à deux s'écrit… ¦ $11111111$ ¦ $10000001$ ¦ $00000001$ ¦ $10000000$ ¦ On inverse $00000001$ : $11111110$, puis on ajoute $1$.
+`0.1 + 0.2 == 0.3` renvoie… ¦ `False` ¦ `True` ¦ une erreur ¦ `None` ¦ Les flottants sont arrondis. On compare avec une tolérance.
+
+## info mpsi 2 ¦ Preuves et complexité
+Deux boucles **l'une après l'autre**, de $n$ tours chacune, coûtent… ¦ $O(n)$ ¦ $O(n^2)$ ¦ $O(\log n)$ ¦ $O(2^n)$ ¦ $n+n = 2n$. C'est $O(n^2)$ quand elles sont imbriquées.
+Un variant sert à prouver… ¦ la terminaison ¦ la correction ¦ la complexité ¦ l'absence d'erreur ¦ L'invariant sert à la correction.
+
+## info mpsi 3 ¦ Recherche dichotomique
+Une liste triée de $1000$ éléments. La dichotomie fait au plus environ… ¦ $10$ comparaisons ¦ $500$ comparaisons ¦ $1000$ comparaisons ¦ $100$ comparaisons ¦ $2^{10} = 1024$.
+Sur une liste **non** triée, la recherche dichotomique… ¦ peut donner un résultat faux ¦ marche, mais plus lentement ¦ marche toujours ¦ trie la liste ¦ On jette une moitié qui peut contenir l'élément.
+
+## info mpsi 4 ¦ Récursivité
+Une fonction récursive sans cas de base… ¦ s'appelle sans fin, puis donne une erreur ¦ renvoie `0` ¦ renvoie `None` ¦ devient une boucle `for` ¦ La pile d'appels se remplit.
+L'exponentiation rapide calcule $x^{1000}$ avec environ… ¦ $15$ multiplications ¦ $1000$ multiplications ¦ $500$ multiplications ¦ $2$ multiplications ¦ $O(\log n)$ : on divise l'exposant par $2$ à chaque étape.
+
+## info mpsi 5 ¦ Algorithmes de tri
+Sur une liste **déjà triée**, le tri par insertion coûte… ¦ $O(n)$ ¦ $O(n^2)$ ¦ $O(n\log n)$ ¦ $O(1)$ ¦ Chaque élément est déjà à sa place : une comparaison suffit.
+Dans le pire des cas, le tri rapide coûte… ¦ $O(n^2)$ ¦ $O(n\log n)$ ¦ $O(n)$ ¦ $O(2^n)$ ¦ Par exemple, une liste déjà triée avec le premier élément comme pivot.
+Le tri fusion dans le pire des cas coûte… ¦ $O(n\log n)$ ¦ $O(n^2)$ ¦ $O(n)$ ¦ $O(\log n)$ ¦ $\log_2n$ niveaux, et $O(n)$ par niveau.
+
+## info mpsi 6 ¦ Graphes
+Dijkstra peut donner un résultat faux si… ¦ un poids est négatif ¦ le graphe est orienté ¦ deux poids sont égaux ¦ le graphe a un cycle ¦ Un sommet déjà traité pourrait encore s'améliorer.
+Le parcours en largeur utilise… ¦ une file ¦ une pile ¦ un tri ¦ une matrice inverse ¦ Premier arrivé, premier traité : on avance par distance croissante.
+
+## info mpsi 7 ¦ Dictionnaires
+Dans un dictionnaire, on peut prendre comme clé… ¦ un tuple `(1, 2)` ¦ une liste `[1, 2]` ¦ un dictionnaire `{}` ¦ n'importe quel objet ¦ La clé doit être non modifiable.
+`d = {'a': 1}`. `d['b']` donne… ¦ une erreur `KeyError` ¦ `None` ¦ `0` ¦ la clé `'b'` créée ¦ `d.get('b', 0)` renvoie $0$ sans erreur.
+
+## info mp 0 ¦ Programmation dynamique
+Un algorithme glouton pour rendre la monnaie est… ¦ optimal ou non, selon les pièces ¦ toujours optimal ¦ jamais optimal ¦ toujours plus lent ¦ Pièces $1,3,4$ pour rendre $6$ : le glouton donne $4+1+1$, mais $3+3$ est mieux.
+La mémoïsation de Fibonacci fait passer le coût… ¦ d'exponentiel à linéaire ¦ de linéaire à constant ¦ de quadratique à linéaire ¦ de linéaire à exponentiel ¦ Chaque valeur est calculée une seule fois.
+
+## info mp 1 ¦ Bases de données
+On veut les classes dont la moyenne dépasse $12$. On écrit… ¦ `HAVING AVG(note) > 12` ¦ `WHERE AVG(note) > 12` ¦ `ORDER BY AVG(note) > 12` ¦ `DISTINCT note > 12` ¦ On filtre des groupes, après `GROUP BY classe`.
+Une clé primaire est… ¦ unique pour chaque ligne ¦ la même pour toutes les lignes ¦ toujours un entier ¦ toujours la première colonne ¦ Elle identifie une seule ligne. Elle peut être formée de plusieurs attributs.
+
+## info mp 2 ¦ Algorithmes pour l'intelligence artificielle
+Avec $k = 1$, l'algorithme des $k$ plus proches voisins… ¦ est sensible aux exemples faux ou bruités ¦ est toujours le meilleur choix ¦ donne la classe la plus fréquente de tous ¦ ne regarde aucun exemple ¦ Un seul voisin mal étiqueté suffit à se tromper.
+Dans min-max, au tour de l'adversaire, on prend… ¦ le minimum des notes ¦ le maximum des notes ¦ la moyenne des notes ¦ une note au hasard ¦ On suppose que l'adversaire joue au mieux pour lui.
+
+## info mp 3 ¦ Graphes : compléments
+A* avec une heuristique qui dépasse la vraie distance… ¦ peut rater le plus court chemin ¦ donne toujours le plus court chemin ¦ ne termine jamais ¦ devient Dijkstra ¦ Il faut une heuristique admissible : jamais plus grande que la vraie distance.

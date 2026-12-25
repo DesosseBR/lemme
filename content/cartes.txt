@@ -293,16 +293,16 @@ Calculer $A^n$ quand $A = \lambda I+N$ avec $N$ nilpotente ¦ Formule du binôme
 $f = o(g)$ en $a$ ($g$ non nulle près de $a$) ¦ $\frac{f(x)}{g(x)}\to0$
 $f\sim g$ en $a$ ¦ $\frac{f(x)}{g(x)}\to1$ // ou $f = g+o(g)$
 Ce qu'on n'a **pas** le droit de faire avec des équivalents ¦ Les additionner, ou composer par une fonction ($\exp$ par exemple).
-$\mathrm e^x$ en $0$ ¦ $1+x+\frac{x^2}2+\dots+\frac{x^n}{n!}+o(x^n)$
-$\ln(1+x)$ en $0$ ¦ $x-\frac{x^2}2+\frac{x^3}3-\dots+(-1)^{n-1}\frac{x^n}n+o(x^n)$
-$\cos x$ en $0$ ¦ $1-\frac{x^2}2+\frac{x^4}{24}-\dots+(-1)^n\frac{x^{2n}}{(2n)!}+o(x^{2n+1})$
-$\sin x$ en $0$ ¦ $x-\frac{x^3}6+\frac{x^5}{120}-\dots+(-1)^n\frac{x^{2n+1}}{(2n+1)!}+o(x^{2n+2})$
-$\operatorname{ch}x$ et $\operatorname{sh}x$ en $0$ ¦ Comme $\cos$ et $\sin$, mais avec seulement des signes $+$.
-$\dfrac1{1-x}$ en $0$ ¦ $1+x+x^2+\dots+x^n+o(x^n)$
-$(1+x)^\alpha$ en $0$ ¦ $1+\alpha x+\frac{\alpha(\alpha-1)}2x^2+\dots+\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n+o(x^n)$
-$\sqrt{1+x}$ en $0$ à l'ordre 2 ¦ $1+\frac x2-\frac{x^2}8+o(x^2)$
-$\tan x$ en $0$ à l'ordre 3 ¦ $x+\frac{x^3}3+o(x^3)$
-$\operatorname{Arctan}x$ en $0$ ¦ $x-\frac{x^3}3+\frac{x^5}5-\dots+(-1)^n\frac{x^{2n+1}}{2n+1}+o(x^{2n+2})$
+Développement limité en $0$ de $\mathrm e^x$ ¦ $1+x+\frac{x^2}2+\dots+\frac{x^n}{n!}+o(x^n)$
+Développement limité en $0$ de $\ln(1+x)$ ¦ $x-\frac{x^2}2+\frac{x^3}3-\dots+(-1)^{n-1}\frac{x^n}n+o(x^n)$
+Développement limité en $0$ de $\cos x$ ¦ $1-\frac{x^2}2+\frac{x^4}{24}-\dots+(-1)^n\frac{x^{2n}}{(2n)!}+o(x^{2n+1})$
+Développement limité en $0$ de $\sin x$ ¦ $x-\frac{x^3}6+\frac{x^5}{120}-\dots+(-1)^n\frac{x^{2n+1}}{(2n+1)!}+o(x^{2n+2})$
+Développement limité en $0$ de $\operatorname{ch}x$ et $\operatorname{sh}x$ ¦ Comme $\cos$ et $\sin$, mais avec seulement des signes $+$.
+Développement limité en $0$ de $\dfrac1{1-x}$ ¦ $1+x+x^2+\dots+x^n+o(x^n)$
+Développement limité en $0$ de $(1+x)^\alpha$ ¦ $1+\alpha x+\frac{\alpha(\alpha-1)}2x^2+\dots+\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n+o(x^n)$
+Développement limité en $0$ de $\sqrt{1+x}$ à l'ordre 2 ¦ $1+\frac x2-\frac{x^2}8+o(x^2)$
+Développement limité en $0$ de $\tan x$ à l'ordre 3 ¦ $x+\frac{x^3}3+o(x^3)$
+Développement limité en $0$ de $\operatorname{Arctan}x$ ¦ $x-\frac{x^3}3+\frac{x^5}5-\dots+(-1)^n\frac{x^{2n+1}}{2n+1}+o(x^{2n+2})$
 Équivalents en $0$ : $\sin x$, $1-\cos x$, $\ln(1+x)$, $\mathrm e^x-1$ ¦ $x$, $\dfrac{x^2}2$, $x$, $x$
 Équivalent en $0$ de $(1+x)^\alpha-1$ ($\alpha\neq0$) ¦ $\alpha x$
 Formule de Taylor-Young en $a$ ($f$ de classe $\mathcal C^n$) ¦ $f(x) = \sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k+o\big((x-a)^n\big)$

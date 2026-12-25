@@ -16,6 +16,8 @@ content/usages.txt    Notions de cours : sens et utilisations (à modifier à la
 content/usages.js     Généré depuis usages.txt, chargé au premier clic sur une notion
 content/cartes.txt    Cartes de révision, par chapitre (à modifier à la main ; format en tête du fichier)
 content/cartes.js     Généré depuis cartes.txt, chargé avec la première carte
+content/qcm.txt       QCM par chapitre (donne content/qcm.js)
+content/reflexes.txt  Questions du jeu « Réflexe », par thème (donne content/reflexes.js)
 content/outils.js     Fonctions de figures partagées
 content/<matiere>.js  Chapitres, résumés, rappels, exercices, problèmes, DM, khôlles
 content/kholles-*.js  Exercices classiques de khôlle (sujet caché « kholles », visibles seulement page Khôlles)

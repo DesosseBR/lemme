@@ -114,10 +114,10 @@ const stubs = L.EXERCISES.map(e => {
   o.f = need(e); o.lite = 1; return o;
 });
 /* Cartes de révision : content/cartes.txt donne content/cartes.js (chargé avec la première carte) et le nombre de cartes par chapitre. */
-const CARTES = {};
+const CARTES = {}, QCM = {}, REFLEXES = [];
+const h = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const txt = s => h(s).split(/(\$[^$]*\$|`[^`]*`)/).map(x => x[0] === "`" ? `<code>${x.slice(1, -1)}</code>` : x[0] === "$" ? x : x.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")).join("").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(\$[^$]*\$|<\/code>)([.,;:)]+)/g, (m, a, p) => a[0] === "$" ? `<span class="nw">${a}${p}</span>` : m).replace(/ ([:;?!])/g, "\u00a0$1");
 {
-  const h = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const txt = s => h(s).split(/(\$[^$]*\$|`[^`]*`)/).map(x => x[0] === "`" ? `<code>${x.slice(1, -1)}</code>` : x[0] === "$" ? x : x.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")).join("").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(\$[^$]*\$|<\/code>)([.,;:)]+)/g, (m, a, p) => a[0] === "$" ? `<span class="nw">${a}${p}</span>` : m).replace(/ ([:;?!])/g, "\u00a0$1");
   let k = "", ids;
   fs.readFileSync(path.join(ROOT, "content/cartes.txt"), "utf8").split("\n").forEach((l, i) => {
     const err = m => { throw new Error(`cartes.txt ligne ${i + 1} : ${m}`); };
@@ -136,6 +136,24 @@ const CARTES = {};
     CARTES[k].push(feuille ? [id, txt(c[0].trim()), r, 1] : [id, txt(c[0].trim()), r]);
   });
 }
+/* QCM par chapitre et réflexes par thème : même écriture que les cartes */
+const lignes = (f, titre, ajoute) => {
+  let k = null, ids = new Set();
+  fs.readFileSync(path.join(ROOT, "content", f), "utf8").split("\n").forEach((l, i) => {
+    const err = m => { throw new Error(`${f} ligne ${i + 1} : ${m}`); };
+    if (!l.trim() || /^# /.test(l)) return;
+    if (l.startsWith("## ")) { k = titre(l.slice(3).trim(), err); return; }
+    const c = l.split(" ¦ ").map(x => x.trim()); if (c.length < 5 || c.length > 6) err(c.length + " champs");
+    if (c.some(x => x.split("$").length % 2 === 0 || x.split("`").length % 2 === 0) || /\$[^$]*[<>][^$]*\$/.test(l.replace(/`[^`]*`/g, ""))) err("fermer les $ et les `, écrire \\lt");
+    if (new Set(c.slice(1, -1)).size !== c.length - 2) err("deux réponses identiques");
+    const id = crypto.createHash("sha1").update(c[0]).digest("hex").slice(0, 7); if (ids.has(id)) err("question en double"); ids.add(id);
+    ajoute(k, [id, txt(c[0]), c.slice(1, -1).map(txt), txt(c[c.length - 1])]);
+  });
+};
+lignes("qcm.txt", (t, err) => { const [a, n] = t.split(" ¦ "), [s, y, i] = a.trim().split(" "), S = L.SUBJECTS.find(x => x.id === s), c = S && S.years[y] && S.years[y][+i]; if (!c || c.t !== n.trim()) err("chapitre inconnu ou titre différent"); return `${s}-${y}-${i}`; }, (k, q) => (QCM[k] = QCM[k] || []).push(q));
+lignes("reflexes.txt", (t, err) => { const m = t.match(/^(\w+) (mpsi|mp) (.+)$/); if (!m) err("thème mal écrit"); REFLEXES.push({ s: m[1], y: m[2], t: m[3], q: [] }); return REFLEXES.length - 1; }, (k, q) => REFLEXES[k].q.push(q));
+fs.writeFileSync(path.join(ROOT, "content/qcm.js"), `/* Généré par scripts/build-index.js à partir de content/qcm.txt. */\nLEMME.QCM = ${JSON.stringify(QCM)};\n`);
+fs.writeFileSync(path.join(ROOT, "content/reflexes.js"), `/* Généré par scripts/build-index.js à partir de content/reflexes.txt. */\nLEMME.REFLEXES = ${JSON.stringify(REFLEXES)};\n`);
 fs.writeFileSync(path.join(ROOT, "content/cartes.js"), `/* Généré par scripts/build-index.js à partir de content/cartes.txt. */\nLEMME.CARTES = ${JSON.stringify(CARTES)};\n`);
 const mf = ORDER.filter(f => /LEMME\.(METHODES|EXMETH)\b/.test(SRC.get(f)));
 /* Oraux : un chapitre affiche tous les concours qui y ont au moins un exercice. */
@@ -148,6 +166,7 @@ LEMME.lazy = true;
 LEMME.FILES = ${JSON.stringify(FILES.map(f => `${f}.js?v=${hash(C(f))}`))};
 LEMME.METH_T = ${JSON.stringify(Object.keys(L.METHODES || {}))};
 LEMME.METH_F = ${JSON.stringify(mf.map(f => FILES.indexOf(f)))};
+LEMME.QCM_N = ${JSON.stringify(Object.fromEntries(Object.entries(QCM).map(([k, v]) => [k, v.length])))};
 LEMME.CARTES_N = ${JSON.stringify(Object.fromEntries(Object.entries(CARTES).map(([k, v]) => [k, v.length])))};
 LEMME.EXERCISES = ${JSON.stringify(stubs)};
 `;
@@ -191,7 +210,7 @@ let html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 html = html.replace(/(src|href)="((?:assets|content)\/[a-z0-9-]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"/g, (m, a, f) => `${a}="${f}?v=${hash(path.join(ROOT, f))}"`);
 html = html.replace(/data-search="[^"]*"/, `data-search="content/search.js?v=${hash(path.join(ROOT, "content/search.js"))}"`);
 html = html.replace(/data-usages="[^"]*"/, `data-usages="content/usages.js?v=${hash(path.join(ROOT, "content/usages.js"))}"`);
-html = html.replace(/data-cartes="[^"]*"/, `data-cartes="content/cartes.js?v=${hash(path.join(ROOT, "content/cartes.js"))}"`);
+for (const f of ["cartes", "qcm", "reflexes"]) html = html.replace(new RegExp(`data-${f}="[^"]*"`), `data-${f}="content/${f}.js?v=${hash(path.join(ROOT, `content/${f}.js`))}"`);
 html = html.replace(/data-extraits="[^"]*"/, `data-extraits="content/extraits.js?v=${hash(path.join(ROOT, "content/extraits.js"))}"`);
 fs.writeFileSync(path.join(ROOT, "index.html"), html);
 const dup = [...raps].filter(([, s]) => s.size > 1).length;
