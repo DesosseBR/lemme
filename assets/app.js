@@ -403,7 +403,7 @@ const faits = d => d ? `${d} fait${d > 1 ? "s" : ""}` : "";
 const DOMS = ["Fondamentaux", "Algèbre", "Analyse", "Probabilités"];
 const byDom = list => { const g = {}; list.forEach((c, i) => { const k = domOf(c.t); (g[k] = g[k] || []).push({ c, i }); }); return DOMS.filter(k => g[k]).map(k => [k, g[k]]); };
 function home() {
-  const m = sid("maths"), nm = EXERCISES.filter(e => e.subj === "maths").length, suj = sujList().slice(0, 6);
+  const m = sid("maths"), suj = sujList().slice(0, 6);
   const L = DS.get("lemme-last", null), le = L && EXERCISES.find(x => x.id === L.id);
   return `
   <section class="wrap ho">
@@ -423,7 +423,7 @@ function home() {
   </section>
 
   <section class="band w"><div class="wrap ho-m">
-    <div class="ho-maths"><div class="rule"><h2><a href="#s-maths">Mathématiques</a></h2><span>${nm} exercices corrigés</span>${yearSeg()}</div>
+    <div class="ho-maths"><div class="rule"><h2><a href="#s-maths">Mathématiques</a></h2>${yearSeg()}</div>
       <div class="doms">${(g => [["Algèbre"], ["Analyse"], ["Fondamentaux", "Probabilités"]].map(col => `<div>${col.filter(k => g[k]).map(k => `<h3>${k}</h3><ul>${g[k].map(({ c, i }) => `<li><a href="#c-maths-${year}-${i}">${esc(c.t)}</a></li>`).join("")}</ul>`).join("")}</div>`).join(""))(Object.fromEntries(byDom(m.years[year])))}</div></div>
     <div class="ho-o"><h2>Les autres matières</h2><ul>${VISIBLE.filter(x => x.id !== "maths").map(x => `<li><a href="#s-${x.id}">${x.name}</a></li>`).join("")}</ul></div>
   </div></section>
