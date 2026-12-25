@@ -229,6 +229,9 @@ prehilbert2
 prehilbert3
 prehilbert4
 prehilbert5
+prehilbert6
+equations-differentielles
+structures-spe
 topo3
 topo4
 topo5
