@@ -1,7 +1,7 @@
 /* Topologie des espaces vectoriels normés (Spé) : normes, boules, ouverts, fermés, matrices, espaces complets. */
 (() => {
 const R = String.raw;
-const ET = ([t, h, b, rappels]) => { const m = t.match(/^Q(\d+)((?: et Q\d+)*) ?([^·]*)· (.*)$/); return { ...(m ? { q: m[1] } : {}), ...(m && m[2] ? { ql: m[1] + m[2].replace(/ et Q/g, "-") } : {}), t: m ? m[4] : t, h: `<p>${h}</p>`, b, rappels: rappels || [] }; };
+const ET = ([t, h, b, rappels]) => { const m = t.match(/^Q(\d+)((?: et Q\d+)*) ?([^·]*)· (.*)$/); return { ...(m ? { q: m[1] } : {}), ...(m && m[2] ? { ql: m[1] + m[2].replace(/ et Q/g, "-") } : {}), t: m ? m[4] : t, h: `<p>${h}</p>`, b: !/\?$/.test(h) && (/^(Soit|Pose|Fixe|Suppose|Supposons|Prends|Choisis|Note|On (pose|prend|note|suppose|fixe)) /.test(h) && !b.includes((h.match(/\$([^$]+)\$/) || [])[1]) || /^(<[^>]+>)*(Donc|Alors|Ainsi|Cette|Ce|Ces|Cela|Elles?|Ils?|C'est|D'où|On obtient) /.test(b)) ? `<p>${h}</p>${b}` : b, rappels: rappels || [] }; };
 const M = (n, level, time, title, enonce, donnees, but, steps, piege, methode) => ({ id: "topo-" + n, subj: "maths", year: "mp", chap: 2, level, time, title, enonce, decode: { donnees: [donnees], but, cles: {} }, steps: steps.map(ET), piege, methode });
 /* sphère unité d'une norme N du plan, dessinée en coordonnées polaires ; s = pixels par unité */
 const SPHERE = (N, s, w, h, pts, cap, alt) => { const cx = w / 2, cy = h / 2, p = []; for (let i = 0; i <= 240; i++) { const a = i * Math.PI / 120, r = 1 / N(Math.cos(a), Math.sin(a)); p.push((cx + s * r * Math.cos(a)).toFixed(1) + "," + (cy - s * r * Math.sin(a)).toFixed(1)); }

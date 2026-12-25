@@ -1,7 +1,7 @@
 /* Espaces préhilbertiens (Spé) : produits scalaires, projections, polynômes orthogonaux (suite). */
 (() => {
 const R = String.raw;
-const ET = ([t, h, b, rappels]) => { const m = t.match(/^Q(\d+)((?: et Q\d+)*) ?([^·]*)· (.*)$/); return { ...(m ? { q: m[1] } : {}), ...(m && m[2] ? { ql: m[1] + m[2].replace(/ et Q/g, "-") } : {}), t: m ? m[4] : t, h: `<p>${h}</p>`, b, rappels: rappels || [] }; };
+const ET = ([t, h, b, rappels]) => { const m = t.match(/^Q(\d+)((?: et Q\d+)*) ?([^·]*)· (.*)$/); return { ...(m ? { q: m[1] } : {}), ...(m && m[2] ? { ql: m[1] + m[2].replace(/ et Q/g, "-") } : {}), t: m ? m[4] : t, h: `<p>${h}</p>`, b: `<p>${h}</p>${b}`, rappels: rappels || [] }; };
 const M = (n, level, time, title, enonce, donnees, but, steps, piege, methode) => ({ id: "pre-" + n, subj: "maths", year: "mp", chap: 7, level, time, title, qnav: /<ol/.test(enonce), side: true, enonce, decode: { donnees: [donnees], but, cles: {} }, steps: steps.map(ET), piege, methode });
 LEMME.exercises([
 M(69, 1, "15 min", "Trois produits scalaires à vérifier", R`<p>Montrer que l'on définit un produit scalaire :</p><ol><li>sur $\mathbb R_n[X]$, avec $(P|Q) = \displaystyle\sum_{k=0}^nP^{(k)}(0)\,Q^{(k)}(0)$ ;</li><li>sur $\mathcal C([0,1],\mathbb R)$, avec $(f|g) = \displaystyle\int_0^1f(t)g(t)(1-t^2)\,\mathrm dt$ ;</li><li>sur $\mathbb R[X]$, avec $(P|Q) = \displaystyle\int_{-\infty}^{+\infty}\mathrm e^{-t^2}P(t)Q(t)\,\mathrm dt$.</li></ol>`,

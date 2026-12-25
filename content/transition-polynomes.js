@@ -2,7 +2,7 @@
 (() => {
 const R = String.raw;
 /* « Q2 a · Titre » : question 2, titre « a. Titre ». Sans liste de questions, on numérote les étapes. */
-const ET = ([t, h, b, rappels]) => { const m = t.match(/^Q(\d+)((?: et Q\d+)*) ?([^·]*)· (.*)$/); return { ...(m ? { q: m[1] } : {}), ...(m && m[2] ? { ql: m[1] + m[2].replace(/ et Q/g, "-") } : {}), t: m ? m[4] : t, h: `<p>${h}</p>`, b, rappels: rappels || [] }; };
+const ET = ([t, h, b, rappels]) => { const m = t.match(/^Q(\d+)((?: et Q\d+)*) ?([^·]*)· (.*)$/); return { ...(m ? { q: m[1] } : {}), ...(m && m[2] ? { ql: m[1] + m[2].replace(/ et Q/g, "-") } : {}), t: m ? m[4] : t, h: `<p>${h}</p>`, b: !/\?$/.test(h) && (/^(Soit|Pose|Fixe|Suppose|Supposons|Prends|Choisis|Note|On (pose|prend|note|suppose|fixe)) /.test(h) && !b.includes((h.match(/\$([^$]+)\$/) || [])[1]) || /^(<[^>]+>)*(Donc|Alors|Ainsi|Cette|Ce|Ces|Cela|Elles?|Ils?|C'est|D'où|On obtient) /.test(b)) ? `<p>${h}</p>${b}` : b, rappels: rappels || [] }; };
 const T = (n, chap, level, time, title, enonce, donnees, but, steps, piege, methode) => ({ id: "tr-" + n, subj: "maths", year: "mpsi", chap, level, time, title, qnav: /<ol/.test(enonce), side: true, enonce, decode: { donnees: [donnees], but, cles: {} }, steps: steps.map(ET), piege, methode });
 LEMME.exercises([
 T(412, 11, 3, "25 min", "Deux symétries qui imposent une forme",

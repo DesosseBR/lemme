@@ -1,7 +1,7 @@
 /* Intégrales à paramètre (Spé), suite. */
 (() => {
 const R = String.raw;
-const ET = ([t, h, b, rappels]) => { const m = t.match(/^Q(\d+)((?: et Q\d+)*) ?([^·]*)· (.*)$/); return { ...(m ? { q: m[1] } : {}), ...(m && m[2] ? { ql: m[1] + m[2].replace(/ et Q/g, "-") } : {}), t: m ? m[4] : t, h: `<p>${h}</p>`, b, rappels: rappels || [] }; };
+const ET = ([t, h, b, rappels]) => { const m = t.match(/^Q(\d+)((?: et Q\d+)*) ?([^·]*)· (.*)$/); return { ...(m ? { q: m[1] } : {}), ...(m && m[2] ? { ql: m[1] + m[2].replace(/ et Q/g, "-") } : {}), t: m ? m[4] : t, h: `<p>${h}</p>`, b: `<p>${h}</p>${b}`, rappels: rappels || [] }; };
 const M = (n, level, time, title, enonce, donnees, but, steps, piege, methode) => ({ id: "ipar-" + n, subj: "maths", year: "mp", chap: 6, level, time, title, qnav: /<ol/.test(enonce), side: true, enonce, decode: { donnees: [donnees], but, cles: {} }, steps: steps.map(ET), piege, methode });
 LEMME.exercises([
 M(113, 2, "25 min", "L'intégrale de Gauss avec une intégrale à paramètre", R`<p>Pour $x\geqslant0$, on pose $f(x) = \displaystyle\int_0^1\frac{\mathrm e^{-x^2(1+t^2)}}{1+t^2}\,\mathrm dt$ et $g(x) = \displaystyle\int_0^x\mathrm e^{-t^2}\,\mathrm dt$.</p><ol><li>Montrer que $f$ et $g$ sont de classe $\mathcal C^1$ et calculer leurs dérivées.</li><li>Montrer que $f+g^2$ est constante et trouver cette constante.</li><li>Montrer que $0\leqslant f(x)\leqslant\mathrm e^{-x^2}$.</li><li>En déduire que $\displaystyle\int_0^{+\infty}\mathrm e^{-t^2}\,\mathrm dt = \dfrac{\sqrt\pi}2$.</li></ol>`,

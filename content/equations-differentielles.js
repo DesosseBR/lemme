@@ -1,7 +1,7 @@
 /* Équations différentielles linéaires (Spé). */
 (() => {
 const R = String.raw;
-const ET = ([t, h, b, rappels]) => { const m = t.match(/^Q(\d+)((?: et Q\d+)*) ?([^·]*)· (.*)$/); return { ...(m ? { q: m[1] } : {}), ...(m && m[2] ? { ql: m[1] + m[2].replace(/ et Q/g, "-") } : {}), t: m ? m[4] : t, h: `<p>${h}</p>`, b, rappels: rappels || [] }; };
+const ET = ([t, h, b, rappels]) => { const m = t.match(/^Q(\d+)((?: et Q\d+)*) ?([^·]*)· (.*)$/); return { ...(m ? { q: m[1] } : {}), ...(m && m[2] ? { ql: m[1] + m[2].replace(/ et Q/g, "-") } : {}), t: m ? m[4] : t, h: `<p>${h}</p>`, b: `<p>${h}</p>${b}`, rappels: rappels || [] }; };
 const M = (n, level, time, title, enonce, donnees, but, steps, piege, methode) => ({ id: "eqd-" + n, subj: "maths", year: "mp", chap: 9, level, time, title, qnav: /<ol/.test(enonce), side: true, enonce, decode: { donnees: [donnees], but, cles: {} }, steps: steps.map(ET), piege, methode });
 LEMME.exercises([
 M(1, 1, "40 min", "Six équations du premier ordre", R`<p>Résoudre chaque équation sur un intervalle où le coefficient de $y'$ ne s'annule pas.</p><ol><li>$y'+y = \sin t$</li><li>$\cos(t)\,y'+\sin(t)\,y = t$</li><li>$y'-\cos(t)\,y = \sin(2t)$</li><li>$2t\,y'+y = 1+t$</li><li>$y'-2y = \sin(2t)\,\mathrm e^t$</li><li>$(1-t)\,y'+y = t$</li></ol>`,

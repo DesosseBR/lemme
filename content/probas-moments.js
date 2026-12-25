@@ -1,7 +1,7 @@
 /* Probabilités (Spé) : espérance, variance, fonctions génératrices, inégalités. */
 (() => {
 const R = String.raw;
-const ET = ([t, h, b, rappels]) => { const m = t.match(/^Q(\d+)((?: et Q\d+)*) ?([^·]*)· (.*)$/); return { ...(m ? { q: m[1] } : {}), ...(m && m[2] ? { ql: m[1] + m[2].replace(/ et Q/g, "-") } : {}), t: m ? m[4] : t, h: `<p>${h}</p>`, b, rappels: rappels || [] }; };
+const ET = ([t, h, b, rappels]) => { const m = t.match(/^Q(\d+)((?: et Q\d+)*) ?([^·]*)· (.*)$/); return { ...(m ? { q: m[1] } : {}), ...(m && m[2] ? { ql: m[1] + m[2].replace(/ et Q/g, "-") } : {}), t: m ? m[4] : t, h: `<p>${h}</p>`, b: `<p>${h}</p>${b}`, rappels: rappels || [] }; };
 const M = (n, level, time, title, enonce, donnees, but, steps, piege, methode) => ({ id: "pmo-" + n, subj: "maths", year: "mp", chap: 12, level, time, title, qnav: /<ol/.test(enonce), side: true, enonce, decode: { donnees: [donnees], but, cles: {} }, steps: steps.map(ET), piege, methode });
 LEMME.exercises([
 M(1, 1, "10 min", R`L'espérance de $\dfrac1{X+1}$ pour une loi binomiale`, R`<p>Soit $n\in\mathbb N^*$, $p\in\,]0,1[$ et $X$ de loi $\mathcal B(n,p)$. Calculer $E\Big(\dfrac1{X+1}\Big)$.</p>`,

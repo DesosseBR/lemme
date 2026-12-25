@@ -235,6 +235,9 @@ structures-spe
 series-entieres
 integrales-parametre-2
 probas-moments
+normes-suites
+determinants-2
+reduction-polynomes
 topo3
 topo4
 topo5

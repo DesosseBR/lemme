@@ -2,7 +2,7 @@
 (() => {
 const R = String.raw;
 /* « Q2 a · Titre » : question 2, titre « a. Titre ». Sans liste de questions, on numérote les étapes. */
-const ET = ([t, h, b, rappels]) => { const m = t.match(/^Q(\d+)((?: et Q\d+)*) ?([^·]*)· (.*)$/); return { ...(m ? { q: m[1] } : {}), ...(m && m[2] ? { ql: m[1] + m[2].replace(/ et Q/g, "-") } : {}), t: m ? (m[3].trim() ? m[3].trim().replace(/^([a-h]) (et|à) (?=[a-h]$)/, "$1) $2 ") + ") " : "") + m[4] : t, h: `<p>${h}</p>`, b, rappels: rappels || [] }; };
+const ET = ([t, h, b, rappels]) => { const m = t.match(/^Q(\d+)((?: et Q\d+)*) ?([^·]*)· (.*)$/); return { ...(m ? { q: m[1] } : {}), ...(m && m[2] ? { ql: m[1] + m[2].replace(/ et Q/g, "-") } : {}), t: m ? (m[3].trim() ? m[3].trim().replace(/^([a-h]) (et|à) (?=[a-h]$)/, "$1) $2 ") + ") " : "") + m[4] : t, h: `<p>${h}</p>`, b: !/\?$/.test(h) && (/^(Soit|Pose|Fixe|Suppose|Supposons|Prends|Choisis|Note|On (pose|prend|note|suppose|fixe)) /.test(h) && !b.includes((h.match(/\$([^$]+)\$/) || [])[1]) || /^(<[^>]+>)*(Donc|Alors|Ainsi|Cette|Ce|Ces|Cela|Elles?|Ils?|C'est|D'où|On obtient) /.test(b)) ? `<p>${h}</p>${b}` : b, rappels: rappels || [] }; };
 /* « avec ordinateur » : seconde épreuve */
 const C2 = new Set([354, 367, 368, 381, 382, 384, 392, 397, 400, 407, 408, 411, 418, 419, 424, 457, 458, 489, 496, 509, 511]);
 const M = (n, annee, chap, level, time, title, enonce, donnees, but, steps, piege, methode) => ({ id: "o-rms-" + n, subj: "oraux", year: "mp", chap, concours: C2.has(n) ? "c2" : "c1", annee, level, time, title, qnav: /<ol/.test(enonce), side: true, enonce, decode: { donnees: [donnees], but, cles: {} }, steps: steps.map(ET), piege, methode });

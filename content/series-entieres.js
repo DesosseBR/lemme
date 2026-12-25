@@ -1,7 +1,7 @@
 /* Séries entières (Spé) : rayons, sommes, bord, développements, intégration terme à terme. */
 (() => {
 const R = String.raw;
-const ET = ([t, h, b, rappels]) => { const m = t.match(/^Q(\d+)((?: et Q\d+)*) ?([^·]*)· (.*)$/); return { ...(m ? { q: m[1] } : {}), ...(m && m[2] ? { ql: m[1] + m[2].replace(/ et Q/g, "-") } : {}), t: m ? m[4] : t, h: `<p>${h}</p>`, b, rappels: rappels || [] }; };
+const ET = ([t, h, b, rappels]) => { const m = t.match(/^Q(\d+)((?: et Q\d+)*) ?([^·]*)· (.*)$/); return { ...(m ? { q: m[1] } : {}), ...(m && m[2] ? { ql: m[1] + m[2].replace(/ et Q/g, "-") } : {}), t: m ? m[4] : t, h: `<p>${h}</p>`, b: `<p>${h}</p>${b}`, rappels: rappels || [] }; };
 const M = (n, level, time, title, enonce, donnees, but, steps, piege, methode) => ({ id: "sen-" + n, subj: "maths", year: "mp", chap: 5, level, time, title, qnav: /<ol/.test(enonce), side: true, enonce, decode: { donnees: [donnees], but, cles: {} }, steps: steps.map(ET), piege, methode });
 LEMME.exercises([
 M(1, 1, "30 min", "Neuf rayons de convergence", R`<p>Trouver le rayon de convergence de $\sum a_nx^n$ dans chaque cas.</p><ol><li>$a_n = \dfrac1{\sqrt n}$ ; $a_n = \operatorname{ch}(n)$ ; $a_n = \dfrac{n^n}{n!}$.</li><li>$a_n = \mathrm e^{(n+1)^2}-\mathrm e^{(n-1)^2}$ ; $a_n = \ln(n!)$ ; $a_n = \arccos\Big(1-\dfrac1{n^2}\Big)$.</li><li>$a_n = \cos(n)$ ; $a_n = \dfrac{\sin(n\alpha)}{3^n}$ avec $\alpha\in\mathbb R$.</li><li>$a_n = \displaystyle\int_0^1(1+t^2)^n\,\mathrm dt$.</li></ol>`,
