@@ -27,7 +27,9 @@ LEMME.subject({
       { ...C("Équations différentielles", "Équations linéaires scalaires et systèmes, wronskien"), cc: CC4 },
       { ...C("Fonctions de plusieurs variables", "Différentielle, dérivées partielles, extremums"), cc: ["ccinp", "mt", "mp"] },
       { ...C("Probabilités", "Espaces probabilisés, conditionnement, indépendance"), cc: ["ccinp", "mt", "mp"] },
-      { ...C("Variables aléatoires", "Lois discrètes, espérance, variance, fonctions génératrices, inégalités"), cc: CC4 }
+      { ...C("Variables aléatoires", "Lois discrètes, espérance, variance, fonctions génératrices, inégalités"), cc: CC4 },
+      { ...C("Séries de Fourier (hors programme)", "Coefficients de Fourier, convergence, formule de Parseval, calculs de sommes. Hors programme de maths : les théorèmes utiles sont rappelés dans chaque exercice"), cc: [] },
+      { ...C("Intégrales doubles (hors programme)", "Calcul par tranches et en coordonnées polaires. Hors programme de maths : les théorèmes utiles sont rappelés dans chaque exercice"), cc: [] }
     ]
   }
 });

@@ -181,6 +181,7 @@ fs.writeFileSync(path.join(ROOT, "content/search.js"), `/* Généré par scripts
 const VIDE = new Set("et ou de du des le la les un une en à a au aux par pour sur dans que qui on si tel telle où avec est sont soit alors puis donc notons note pose".split(" "));
 const vu = t => t.replace(/\\(?:mathbb|mathcal|mathrm|operatorname|text|left|right|displaystyle|big|Big|bigg|Bigg|frac)\b/g, "").replace(/\\(?:forall|in|subset|cup|cap|mapsto|to|times|leqslant|geqslant|leq|geq|le|ge|lt|gt|neq|equiv|quad|sum|prod|int|mid)\b/g, "xx").replace(/\\(?:Rightarrow|implies|iff|Longrightarrow|Leftrightarrow|Longleftrightarrow|dots|cdots|ldots)\b/g, "xxx").replace(/[=+<>-]/g, "xx").replace(/\\[a-zA-Z]+/g, "x").replace(/[{}\\^_\s]/g, "").length;
 function extrait(h, max = 125, large = 36) {
+  h = h.replace(/^<p><span class="hp">hors programme<\/span>[\s\S]*?<\/p>/, ""); /* la mention est déjà dans le titre du chapitre */
   h = String(h || "").replace(/<(svg|figure|table|style|h\d)\b[\s\S]*?<\/\1>/g, " ").replace(/<span class="hp">[\s\S]*?<\/span>/g, "").replace(/<p class="pl-part">[\s\S]*?<\/p>/g, " ")
     .replace(/<(p|div|span|i|em|br)\b[^>]*>\s*(?:<(?:b|i|em)>)?\s*Indications?\b[\s\S]*?(?:<\/(?:p|div|span)>|$)/g, " ").replace(/<b>\s*(?:Q\s?)?(?:\d+|[a-z]|[IVX]+)(?:[.)]\s*[a-z]?)*[.)]?\s*<\/b>\s*[.)]?/g, " ").replace(/<\/(?:p|li|div)>|<br\s*\/?>/g, "¶");
   const T = h.split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$)/); let out = "", n = 0, fin = false;
