@@ -1,0 +1,142 @@
+/* Du lycée à la prépa : inégalités et trinômes. Énoncés reformulés, corrigés rédigés pour Lemme. */
+(() => {
+const R = String.raw;
+/* « Q2 a · Titre » : question 2, titre « a. Titre ». Sans liste de questions, on numérote les étapes. */
+const ET = ([t, h, b, rappels]) => { const m = t.match(/^Q(\d+)((?: et Q\d+)*) ?([^·]*)· (.*)$/); return { ...(m ? { q: m[1] } : {}), ...(m && m[2] ? { ql: m[1] + m[2].replace(/ et Q/g, "-") } : {}), t: m ? m[4] : t, h: `<p>${h}</p>`, b, rappels: rappels || [] }; };
+const T = (n, chap, level, time, title, enonce, donnees, but, steps, piege, methode) => ({ id: "tr-" + n, subj: "maths", year: "mpsi", chap, level, time, title, qnav: /<ol/.test(enonce), side: true, enonce, decode: { donnees: [donnees], but, cles: {} }, steps: steps.map(ET), piege, methode });
+LEMME.exercises([
+T(56, 2, 2, "20 min", "Trois inégalités à démontrer par factorisation",
+  R`<ol><li>Soit $a,b\in\mathbb R$ et $a',b',m,n\gt0$ avec $\dfrac a{a'}\gt\dfrac b{b'}$. Montrer que $\dfrac b{b'}\lt\dfrac{ma+nb}{ma'+nb'}\lt\dfrac a{a'}$.</li><li>Soit $x,y\in\,]-1,1[$. Montrer que $\dfrac{x+y}{1+xy}\in\,]-1,1[$.</li><li>Soit $a,b,c\in\,]0,1]$. En développant $(ab-1)(bc-1)(ca-1)$, montrer que $a+b+c+\dfrac1{abc}\geqslant\dfrac1a+\dfrac1b+\dfrac1c+abc$.</li></ol>`,
+  R`Pour comparer deux nombres, étudier le signe de leur différence.`, R`Calculer des différences et les factoriser.`,
+  [["Q1 · Une moyenne avec des poids", R`$ab'-a'b\gt0$.`, R`<p>$\dfrac{ma+nb}{ma'+nb'}-\dfrac b{b'} = \dfrac{m(ab'-a'b)}{b'(ma'+nb')}\gt0$ et $\dfrac a{a'}-\dfrac{ma+nb}{ma'+nb'} = \dfrac{n(ab'-a'b)}{a'(ma'+nb')}\gt0$.</p>`],
+   ["Q2 · Deux différences", R`Calcule $1-z$ et $1+z$.`, R`<p>$xy\gt-1$, donc $1+xy\gt0$. Avec $z = \dfrac{x+y}{1+xy}$ : $1-z = \dfrac{(1-x)(1-y)}{1+xy}\gt0$ et $1+z = \dfrac{(1+x)(1+y)}{1+xy}\gt0$.</p>`],
+   ["Q3 · Un signe évident", R`Trois facteurs $\leqslant0$.`, R`<p>$ab,bc,ca\leqslant1$, donc le produit est $\leqslant0$. On développe : $(abc)^2-abc(a+b+c)+(ab+bc+ca)-1\leqslant0$. On divise par $abc\gt0$ : $abc-(a+b+c)+\dfrac1c+\dfrac1a+\dfrac1b-\dfrac1{abc}\leqslant0$.</p>`]],
+  R`Avant de multiplier ou de diviser une inégalité, vérifie le signe.`, R`Montrer $A\lt B$ : factoriser $B-A$.`),
+
+T(59, 1, 2, "20 min", "Quels ensembles décrivent ces expressions ?",
+  R`<p>Trouver l'ensemble décrit par :</p><ol><li>$x^2$ et $x^3$ quand $x$ décrit $[-2,+\infty[$ ; $\dfrac1x$ quand $x$ décrit $]-4,5]\setminus\{0\}$ ;</li><li>$x+y$, $xy$ et $\dfrac xy$ quand $x$ décrit $[-2,+\infty[$ et $y$ décrit $[2,+\infty[$.</li></ol>`,
+  R`Trouver un ensemble qui contient toutes les valeurs, puis vérifier que chacune est atteinte.`, R`Utiliser les variations, puis donner des exemples.`,
+  [["Q1 · Une variable", R`$x\mapsto x^2$ n'est pas monotone sur $[-2,+\infty[$. Pour $\dfrac1x$, sépare les signes.`, R`<p>$x^2$ : $[0,+\infty[$. $x^3$ (croissante et continue) : $[-8,+\infty[$. $\dfrac1x$ : $\Big]-\infty,-\dfrac14\Big[$ pour $x\in\,]-4,0[$, et $\Big[\dfrac15,+\infty\Big[$ pour $x\in\,]0,5]$.</p>`],
+   ["Q2 · Deux variables", R`Fixe une variable à une bonne valeur et fais varier l'autre.`, R`<p>$x+y\geqslant0$, et avec $y = 2$ on atteint tout $[0,+\infty[$.</p><p>$xy$ : avec $y = 2$, on atteint $[-4,+\infty[$ ; avec $x = -2$, on atteint $]-\infty,-4]$. L'ensemble est $\mathbb R$.</p><p>$\dfrac xy$ : si $x\geqslant0$, il est $\geqslant0$ ; sinon, $\dfrac xy\geqslant\dfrac{-2}2 = -1$. Avec $y = 2$, on atteint tout $[-1,+\infty[$.</p>`]],
+  R`Avec $x\geqslant-2$ et $y\geqslant2$, on ne peut pas écrire $xy\geqslant-4$ : multiplier des inégalités demande des nombres $\geqslant0$.`, R`Ensemble décrit : une inclusion par des inégalités, l'autre par des exemples.`),
+
+T(61, 6, 2, "20 min", "Valeurs absolues et racines carrées",
+  R`<ol><li>Montrer que $|x+y|\leqslant|x|+|y|$ pour $x,y\in\mathbb R$, avec égalité si et seulement si $xy\geqslant0$.</li><li>Résoudre dans $\mathbb R$ : $\sqrt{x^2}+\sqrt{(x-1)^2} = 1$.</li><li>Soit $a,b\geqslant0$. Montrer que $|\sqrt a-\sqrt b|\leqslant\sqrt{|a-b|}$.</li></ol>`,
+  R`$\sqrt{x^2} = |x|$.`, R`Comparer des carrés de nombres $\geqslant0$.`,
+  [["Q1 · Au carré", R`$(|x|+|y|)^2-(x+y)^2 = 2(|xy|-xy)$.`, R`<p>Cette différence est $\geqslant0$, et nulle si et seulement si $|xy| = xy$, c'est-à-dire $xy\geqslant0$. Les deux nombres $|x+y|$ et $|x|+|y|$ sont $\geqslant0$ : on compare leurs carrés.</p>`],
+   ["Q2 · Un cas d'égalité", R`$1 = |x+(1-x)|$.`, R`<p>L'équation est $|x|+|1-x| = |x+(1-x)|$. Par la question 1, elle équivaut à $x(1-x)\geqslant0$ : les solutions sont les $x\in[0,1]$.</p>`, ["racine-carre"]],
+   ["Q3 · Supposer a ≥ b", R`$(\sqrt a-\sqrt b)^2\leqslant(\sqrt a-\sqrt b)(\sqrt a+\sqrt b)$.`, R`<p>On peut supposer $a\geqslant b$. $0\leqslant\sqrt a-\sqrt b\leqslant\sqrt a+\sqrt b$, donc $(\sqrt a-\sqrt b)^2\leqslant a-b$. On prend la racine.</p>`]],
+  R`$\sqrt{x^2} = x$ est faux si $x\lt0$.`, R`Inégalité entre nombres $\geqslant0$ : comparer les carrés.`),
+
+T(64, 2, 2, "10 min", R`Majorer $\frac{a^n-1}{a-1}$`,
+  R`<p>Soit $n\in\mathbb N^*$ et $a\gt1$. Montrer que $n\leqslant\dfrac{a^n-1}{a-1}\leqslant na^{n-1}$.</p>`,
+  R`$\dfrac{a^n-1}{a-1} = 1+a+\dots+a^{n-1}$.`, R`Encadrer chaque terme de la somme.`,
+  [["Encadrer", R`$1\leqslant a^k\leqslant a^{n-1}$ pour $0\leqslant k\leqslant n-1$.`, R`<p>On additionne $n$ inégalités : $n\leqslant\displaystyle\sum_{k=0}^{n-1}a^k\leqslant na^{n-1}$.</p>`, ["ca-geo"]]],
+  R`Pour $0\lt a\lt1$, les inégalités sont inversées.`, R`$\dfrac{a^n-1}{a-1}$ : penser à la somme géométrique.`),
+
+T(66, 6, 3, "10 min", "À partir de quand la somme dépasse-t-elle 2022 ?",
+  R`<p>Trouver le plus petit $n\in\mathbb N^*$ tel que $\displaystyle\sum_{k=1}^n\frac1{\sqrt k+\sqrt{k+1}}\geqslant2022$.</p>`,
+  R`Quantité conjuguée : $(\sqrt{k+1}-\sqrt k)(\sqrt{k+1}+\sqrt k) = 1$.`, R`Télescoper.`,
+  [["Simplifier", R`$\dfrac1{\sqrt k+\sqrt{k+1}} = \sqrt{k+1}-\sqrt k$.`, R`<p>La somme vaut $\sqrt{n+1}-1$. La condition est $\sqrt{n+1}\geqslant2023$, donc $n\geqslant2023^2-1$.</p><div class="sbox">$n = 2023^2-1 = 4\,092\,528$</div>`, ["quantite-conjuguee", "ca-telesc"]]],
+  R`La somme tend vers $+\infty$, mais très lentement.`, R`Fraction avec deux racines au dénominateur : quantité conjuguée.`),
+
+T(67, 9, 3, "15 min", R`Résoudre $\frac1x+\frac1y+\frac1z = 1$ dans $\mathbb N^*$`,
+  R`<p>Trouver les triplets $(x,y,z)$ d'entiers $\geqslant1$ avec $x\leqslant y\leqslant z$ et $\dfrac1x+\dfrac1y+\dfrac1z = 1$.</p>`,
+  R`$\dfrac1x$ est le plus grand des trois termes : $\dfrac3x\geqslant1$.`, R`Montrer que $x$ est petit, puis que $y$ est petit.`,
+  [["Valeurs de x", R`$x\leqslant3$ et $x\neq1$.`, R`<p>$1\leqslant\dfrac3x$, donc $x\leqslant3$. $x = 1$ est impossible, car $\dfrac1y+\dfrac1z\gt0$. Donc $x\in\{2,3\}$.</p>`],
+   ["Valeurs de y et z", R`$\dfrac1y+\dfrac1z\leqslant\dfrac2y$.`, R`<p>$x = 3$ : $\dfrac1y+\dfrac1z = \dfrac23\leqslant\dfrac2y$, donc $y\leqslant3$ : $y = z = 3$. $x = 2$ : $\dfrac12\leqslant\dfrac2y$, donc $y\leqslant4$, et $\dfrac1y\lt\dfrac12$, donc $y\geqslant3$. $y = 3$ donne $z = 6$, $y = 4$ donne $z = 4$.</p><div class="sbox">$(3,3,3)$, $(2,4,4)$, $(2,3,6)$</div>`]],
+  R`Sans la condition $x\leqslant y\leqslant z$, il faut aussi compter toutes les permutations.`, R`Équation avec des inverses d'entiers : ranger les inconnues et borner la plus petite.`),
+
+T(69, 4, 4, "25 min", "La somme des distances à 2022 points",
+  R`<p>Pour $x\in\mathbb R$, soit $f(x) = \displaystyle\sum_{k=1}^{2022}|x-k|$. Étudier les variations de $f$ et calculer son minimum.</p>`,
+  R`Sur $]m,m+1[$, $|x-k| = x-k$ si $k\leqslant m$, et $k-x$ si $k\geqslant m+1$.`, R`Calculer la pente de $f$ sur chaque intervalle.`,
+  [["Les pentes", R`Compte les $+1$ et les $-1$.`, R`<p>$f$ est continue. Sur $[m,m+1]$, avec $0\leqslant m\leqslant2022$ (et les intervalles infinis aux deux bouts), la pente est $m-(2022-m) = 2m-2022$. Elle est $\lt0$ si $m\lt1011$, nulle si $m = 1011$, $\gt0$ si $m\gt1011$.</p><p>$f$ est strictement décroissante sur $]-\infty,1011]$, constante sur $[1011,1012]$, strictement croissante sur $[1012,+\infty[$.</p>`],
+   ["Le minimum", R`Regroupe $k$ et $2023-k$.`, R`<p>Pour $x\in[1011,1012]$ et $1\leqslant k\leqslant1011$ : $|x-k|+|x-(2023-k)| = 2023-2k$. Donc le minimum est $\displaystyle\sum_{k=1}^{1011}(2023-2k) = 1011\times2023-1011\times1012 = 1011^2$.</p><div class="sbox">Minimum : $1011^2 = 1\,022\,121$</div>`]],
+  R`Le minimum n'est pas atteint en un seul point : il l'est sur tout le segment $[1011,1012]$.`, R`Somme de valeurs absolues : fonction affine par morceaux, regarder les pentes.`),
+
+T(70, 6, 3, "20 min", "Trois propriétés de la partie entière",
+  R`<ol><li>Montrer que $\lfloor2x\rfloor-2\lfloor x\rfloor\in\{0,1\}$ pour $x\in\mathbb R$.</li><li>Montrer que $\lfloor2x\rfloor+\lfloor2y\rfloor-\lfloor x+y\rfloor-\lfloor x\rfloor-\lfloor y\rfloor\in\{0,1\}$ pour $x,y\in\mathbb R$.</li><li>Pour $n\in\mathbb N$, calculer $\big\lfloor(\sqrt{n+1}+\sqrt n)^2\big\rfloor$.</li></ol>`,
+  R`$x = \lfloor x\rfloor+t$ avec $0\leqslant t\lt1$, et $\lfloor m+t\rfloor = m+\lfloor t\rfloor$ pour $m\in\mathbb Z$.`, R`Se ramener à des nombres de $[0,1[$.`,
+  [["Q1 · Un nombre de [0, 1[", R`L'expression vaut $\lfloor2t\rfloor$.`, R`<p>$\lfloor2x\rfloor = 2\lfloor x\rfloor+\lfloor2t\rfloor$ et $0\leqslant2t\lt2$ : $\lfloor2t\rfloor\in\{0,1\}$.</p>`, ["re-ent"]],
+   ["Q2 · Deux nombres de [0, 1[", R`Avec $t,s$ les parties décimales, l'expression vaut $\lfloor2t\rfloor+\lfloor2s\rfloor-\lfloor t+s\rfloor$.`, R`<p>Si $t,s\lt\dfrac12$ : $0+0-0 = 0$. Si $t,s\geqslant\dfrac12$ : $1+1-1 = 1$. Si un seul est $\geqslant\dfrac12$ : $1-\lfloor t+s\rfloor$, avec $\lfloor t+s\rfloor\in\{0,1\}$. Dans tous les cas, le résultat est $0$ ou $1$.</p>`],
+   ["Q3 · Encadrer une racine", R`$2n+1+2\sqrt{n^2+n}$, et $n^2\leqslant n^2+n\lt\Big(n+\dfrac12\Big)^2$.`, R`<p>$2n\leqslant2\sqrt{n^2+n}\lt2n+1$. Le nombre est dans $[4n+1,4n+2[$ : sa partie entière est $4n+1$.</p>`]],
+  R`$\lfloor x+y\rfloor$ n'est pas $\lfloor x\rfloor+\lfloor y\rfloor$ en général.`, R`Partie entière : écrire $x = \lfloor x\rfloor+t$ et travailler avec $t$.`),
+
+T(73, 6, 2, "30 min", "Des inéquations avec valeurs absolues et racines",
+  R`<p>Résoudre dans $\mathbb R$ :</p><ol><li>$|x+3|\geqslant4$ et $|2x-4|\leqslant|x-1|$ ;</li><li>$x+1\lt\sqrt{x+4}$ et $\sqrt{x^2+5x+4}\leqslant2x-1$ ;</li><li>$|x^2-5x+6|\leqslant x^2-4x+3$ et $x^2-5x+6\leqslant|x^2-4x+3|$ ;</li><li>$(x^2-3)(1-\sqrt x)(|x|-6)|4x+3|\gt0$.</li></ol>`,
+  R`On peut élever au carré une inégalité entre nombres $\geqslant0$. $x^2-5x+6 = (x-2)(x-3)$ et $x^2-4x+3 = (x-1)(x-3)$.`, R`Distinguer les signes avant d'élever au carré.`,
+  [["Q1 · Valeurs absolues", R`$(2x-4)^2\leqslant(x-1)^2$.`, R`<p>$x\leqslant-7$ ou $x\geqslant1$. Puis $(2x-4-x+1)(2x-4+x-1) = (x-3)(3x-5)\leqslant0$ : $x\in\Big[\dfrac53,3\Big]$.</p>`],
+   ["Q2 · Racines", R`Regarde d'abord le signe du membre sans racine.`, R`<p>Il faut $x\geqslant-4$. Si $x\lt-1$, le membre de gauche est $\lt0$ : vrai. Si $x\geqslant-1$ : $(x+1)^2\lt x+4\iff x^2+x-3\lt0$. Solutions : $\Big[-4,\dfrac{\sqrt{13}-1}2\Big[$.</p><p>Il faut $2x-1\geqslant0$. Alors $x^2+5x+4\leqslant(2x-1)^2\iff x^2-3x-1\geqslant0$. Solutions : $\Big[\dfrac{3+\sqrt{13}}2,+\infty\Big[$.</p>`],
+   ["Q3 · Simplifier par |x − 3|", R`Sépare $x\geqslant3$ et $x\lt3$.`, R`<p>Première : si $x\geqslant3$, $(x-3)(x-2)\leqslant(x-3)(x-1)$ est vrai. Si $x\lt3$, il faut $x\leqslant1$ pour que le membre de droite soit $\geqslant0$, puis $2-x\leqslant1-x$ : faux. Solutions : $[3,+\infty[$.</p><p>Seconde : si $x\geqslant2$, c'est vrai ($x\in[2,3]$ : membre de gauche $\leqslant0$ ; $x\geqslant3$ : comme avant). Si $x\lt2$ : $2-x\leqslant|x-1|$, donc $x\geqslant\dfrac32$. Solutions : $\Big[\dfrac32,+\infty\Big[$.</p>`],
+   ["Q4 · Tableau de signes", R`Il faut $x\geqslant0$.`, R`<p>Pour $x\geqslant0$, les changements de signe sont en $1$, $\sqrt3$ et $6$. Sur $[0,1[$ : $(-)(+)(-)$, donc $+$. On alterne ensuite. Solutions : $[0,1[\,\cup\,]\sqrt3,6[$.</p>`]],
+  R`Élever au carré sans regarder les signes fait perdre des solutions ou en ajoute de fausses.`, R`Inéquation avec une racine : condition d'existence, signe de l'autre membre, puis carré.`),
+
+T(77, 4, 2, "20 min", "Trouver le signe d'une fonction",
+  R`<p>Étudier le signe, selon $x$, de :</p><ol><li>$f(x) = \sqrt{x-1}-\sqrt{2x-3}$ ;</li><li>$g(x) = \sqrt{|x-1|}-\sqrt{|2x-3|}$ ;</li><li>$h(x) = \ln(x+3)+\ln(x+2)-2\ln(x+11)$.</li></ol>`,
+  R`$\sqrt{\ }$ et $\ln$ sont strictement croissantes : comparer ce qu'il y a dedans.`, R`Trouver le domaine, puis comparer.`,
+  [["Q1 · Deux racines", R`Domaine : $x\geqslant\dfrac32$.`, R`<p>$f(x)$ a le signe de $(x-1)-(2x-3) = 2-x$ : $f\gt0$ sur $\Big[\dfrac32,2\Big[$, $f(2) = 0$, $f\lt0$ sur $]2,+\infty[$.</p>`],
+   ["Q2 · Avec des valeurs absolues", R`Compare les carrés de $|x-1|$ et $|2x-3|$.`, R`<p>$(x-1)^2-(2x-3)^2 = (2-x)(3x-4)$ : $g\gt0$ sur $\Big]\dfrac43,2\Big[$, $g = 0$ en $\dfrac43$ et $2$, $g\lt0$ ailleurs.</p>`],
+   ["Q3 · Logarithmes", R`Domaine : $x\gt-2$. Compare $(x+3)(x+2)$ et $(x+11)^2$.`, R`<p>$(x^2+5x+6)-(x^2+22x+121) = -17x-115$. Pour $x\gt-2$, c'est $\lt-81\lt0$ : $h\lt0$ partout.</p>`]],
+  R`Dans la question 3, on ne peut écrire $\ln((x+3)(x+2))$ que si les deux facteurs sont $\gt0$.`, R`Signe d'une différence $\varphi(a)-\varphi(b)$ avec $\varphi$ croissante : c'est le signe de $a-b$.`),
+
+T(76, 6, 2, "10 min", "Un écart entre deux racines consécutives",
+  R`<p>Trouver les $n\in\mathbb N$ tels que $\sqrt{n+1}-\sqrt n\leqslant\dfrac1{10}$.</p>`,
+  R`$\sqrt{n+1}-\sqrt n = \dfrac1{\sqrt{n+1}+\sqrt n}$.`, R`Se ramener à une somme de racines.`,
+  [["Quantité conjuguée", R`La condition est $\sqrt{n+1}+\sqrt n\geqslant10$. Teste $n = 24$ et $n = 25$.`, R`<p>$\sqrt{n+1}+\sqrt n$ croît avec $n$. Pour $n = 24$ : $5+\sqrt{24}\lt10$. Pour $n = 25$ : $\sqrt{26}+5\gt10$.</p><div class="sbox">Les solutions sont les $n\geqslant25$.</div>`, ["quantite-conjuguee"]]],
+  R`Élever directement au carré donne des calculs plus longs.`, R`Différence de racines : quantité conjuguée.`),
+
+T(78, 2, 3, "20 min", "Des inégalités à partir de deux nombres",
+  R`<p>Soit $a,b,c\geqslant0$. On utilise $x+y\geqslant2\sqrt{xy}$ pour $x,y\geqslant0$.</p><ol><li>Montrer que $(a+b)(b+c)(c+a)\geqslant8abc$.</li><li>En déduire que $(a+b+c)(ab+bc+ca)\geqslant9abc$.</li><li>Montrer que, parmi les rectangles de demi-périmètre $p$, l'aire est au plus $\dfrac{p^2}4$. Quand y a-t-il égalité ?</li><li>On suppose $a,b,c\in[0,1]$. Montrer que l'un au moins des nombres $a(1-b)$, $b(1-c)$, $c(1-a)$ est $\leqslant\dfrac14$.</li></ol>`,
+  R`$x+y-2\sqrt{xy} = (\sqrt x-\sqrt y)^2$, nul si et seulement si $x = y$.`, R`Multiplier des inégalités entre nombres $\geqslant0$.`,
+  [["Q1 et Q2 · Trois facteurs", R`Développe $(a+b)(b+c)(c+a)$ et compare à $(a+b+c)(ab+bc+ca)$.`, R`<p>$(a+b)(b+c)(c+a)\geqslant8\sqrt{ab}\sqrt{bc}\sqrt{ca} = 8abc$.</p><p>En développant : $(a+b+c)(ab+bc+ca) = (a+b)(b+c)(c+a)+abc\geqslant9abc$.</p>`, ["k-amgm"]],
+   ["Q3 · Rectangles", R`Côtés $x$ et $y$ avec $x+y = p$.`, R`<p>$\sqrt{xy}\leqslant\dfrac p2$, donc $xy\leqslant\dfrac{p^2}4$, avec égalité si et seulement si $x = y$ : c'est le carré.</p>`],
+   ["Q4 · Regarder le produit", R`Pour $t\in[0,1]$, $t(1-t)\leqslant\dfrac14$.`, R`<p>Le produit des trois nombres est $a(1-a)\,b(1-b)\,c(1-c)\leqslant\dfrac1{64}$. Si les trois étaient $\gt\dfrac14$, leur produit serait $\gt\dfrac1{64}$ : contradiction.</p>`]],
+  R`On ne peut multiplier des inégalités membre à membre que si tout est $\geqslant0$.`, R`Montrer que l'un de plusieurs nombres est petit : étudier leur produit ou leur somme.`),
+
+T(81, 6, 3, "30 min", "Trois moyennes, et une suite qui les mélange",
+  R`<p>Soit $x,y\gt0$, $m = \dfrac{x+y}2$, $g = \sqrt{xy}$ et $h = \dfrac{2xy}{x+y}$.</p><ol><li>Montrer que $h\leqslant g\leqslant m$. Étudier les cas d'égalité.</li><li>Soit $a_0,b_0\gt0$, $a_{n+1} = \dfrac{a_n+b_n}2$ et $b_{n+1} = \sqrt{a_nb_n}$. Pour $n\geqslant1$, comparer $a_n$ et $b_n$, puis étudier la monotonie des deux suites.</li><li>Montrer qu'elles convergent vers la même limite.</li></ol>`,
+  R`$hm = g^2$.`, R`Comparer les moyennes, puis utiliser la limite monotone.`,
+  [["Q1 · Comparer", R`$m-g = \dfrac{(\sqrt x-\sqrt y)^2}2$.`, R`<p>$m\geqslant g$, avec égalité si et seulement si $x = y$. $h = \dfrac{g^2}m = g\cdot\dfrac gm\leqslant g$, avec le même cas d'égalité.</p>`, ["k-amgm"]],
+   ["Q2 · Monotonie", R`Pour $n\geqslant1$, $b_n\leqslant a_n$.`, R`<p>La question 1 donne $b_n\leqslant a_n$ pour $n\geqslant1$. Donc $a_{n+1} = \dfrac{a_n+b_n}2\leqslant a_n$ et $b_{n+1} = \sqrt{a_nb_n}\geqslant b_n$ : à partir du rang $1$, $(a_n)$ décroît et $(b_n)$ croît.</p>`],
+   ["Q3 · Même limite", R`$b_1\leqslant b_n\leqslant a_n\leqslant a_1$.`, R`<p>$(a_n)_{n\geqslant1}$ est décroissante et minorée par $b_1$, $(b_n)_{n\geqslant1}$ est croissante et majorée par $a_1$ : elles convergent vers $\alpha$ et $\beta$. On passe à la limite dans $a_{n+1} = \dfrac{a_n+b_n}2$ : $\alpha = \dfrac{\alpha+\beta}2$, donc $\alpha = \beta$.</p>`, ["limite-monotone"]]],
+  R`$a_0$ et $b_0$ ne sont pas forcément dans le bon ordre : les comparaisons commencent au rang $1$.`, R`Deux suites liées : montrer que l'une croît, l'autre décroît, et que l'une est au-dessus de l'autre.`),
+
+T(83, 11, 2, "25 min", "Des trinômes avec un paramètre",
+  R`<ol><li>Pour $m\in\mathbb R$, trouver le nombre de racines réelles de $x^2+mx+1$, puis son signe selon $x$.</li><li>Trouver les $m\in\mathbb R$ tels que $(m+1)x^2-2(m-1)x+3m+6\leqslant0$ pour tout $x\in\mathbb R$.</li><li>Soit $a\neq0$ et $x_1,x_2$ les racines de $ax^2+bx+c$. Exprimer $x_1^2+x_2^2$ et $(x_1-x_2)^2$ avec $a,b,c$.</li><li>Soit $u,v\in\mathbb R$. À quelle condition $x^4+ux^2+v = 0$ a-t-elle quatre racines réelles distinctes ?</li></ol>`,
+  R`$x_1+x_2 = -\dfrac ba$ et $x_1x_2 = \dfrac ca$.`, R`Utiliser le discriminant, la somme et le produit.`,
+  [["Q1 · Discriminant", R`$\Delta = m^2-4$.`, R`<p>Si $|m|\gt2$ : deux racines $\dfrac{-m\pm\sqrt{m^2-4}}2$, et le trinôme est $\lt0$ entre elles, $\gt0$ à l'extérieur. Si $|m| = 2$ : une racine double $-\dfrac m2$, et il est $\gt0$ ailleurs. Si $|m|\lt2$ : pas de racine, il est toujours $\gt0$.</p>`],
+   ["Q2 · Toujours négatif", R`Coefficient de $x^2$ $\lt0$ et discriminant $\leqslant0$. Traite $m = -1$ à part.`, R`<p>Si $m = -1$ : $4x+3$ n'est pas toujours $\leqslant0$. Sinon, il faut $m\lt-1$ et $(m-1)^2-(m+1)(3m+6)\leqslant0$, c'est-à-dire $2m^2+11m+5\geqslant0$, soit $m\leqslant-5$ ou $m\geqslant-\dfrac12$. Conclusion : $m\leqslant-5$.</p>`],
+   ["Q3 · Somme et produit", R`$x_1^2+x_2^2 = (x_1+x_2)^2-2x_1x_2$.`, R`<p>$x_1^2+x_2^2 = \dfrac{b^2-2ac}{a^2}$ et $(x_1-x_2)^2 = (x_1+x_2)^2-4x_1x_2 = \dfrac{b^2-4ac}{a^2}$.</p>`, ["k-viete2"]],
+   ["Q4 · Changer d'inconnue", R`Pose $t = x^2$.`, R`<p>Il faut que $t^2+ut+v$ ait deux racines distinctes, toutes les deux $\gt0$. C'est $u^2-4v\gt0$, produit $v\gt0$ et somme $-u\gt0$.</p><div class="sbox">$u\lt0$, $v\gt0$ et $u^2\gt4v$</div>`]],
+  R`Quand le coefficient de $x^2$ dépend de $m$, vérifie s'il peut être nul.`, R`Signe d'un trinôme pour tout $x$ : coefficient dominant et discriminant.`),
+
+T(84, 4, 2, "20 min", "Des équations avec un logarithme ou une suite géométrique",
+  R`<ol><li>Résoudre dans $\mathbb R$ : $\ln(x+1)+\ln(x+5) = \ln96$.</li><li>Résoudre dans $\mathbb R$ : $\ln|x+1|+\ln|x+5| = \ln96$.</li><li>Soit $(u_n)$ une suite géométrique de raison $q\gt0$ avec $u_0+u_1 = \dfrac{13}2$ et $u_0u_2 = \dfrac{25}4$. Trouver $u_0$ et $q$.</li></ol>`,
+  R`$\ln a+\ln b = \ln(ab)$ pour $a,b\gt0$. $u_0u_2 = u_1^2$.`, R`Trouver le domaine avant de transformer.`,
+  [["Q1 · Domaine x > −1", R`$(x+1)(x+5) = 96$.`, R`<p>Pour $x\gt-1$ : $x^2+6x-91 = 0$, donc $x = 7$ ou $x = -13$. Seul $7$ est dans le domaine.</p>`],
+   ["Q2 · Avec des valeurs absolues", R`$|(x+1)(x+5)| = 96$.`, R`<p>Pour $x\notin\{-1,-5\}$ : $(x+1)(x+5) = 96$ donne $7$ et $-13$. $(x+1)(x+5) = -96$ donne $x^2+6x+101 = 0$, sans racine réelle. Solutions : $7$ et $-13$.</p>`],
+   ["Q3 · Suite géométrique", R`$u_1^2 = \dfrac{25}4$. Quel est le signe de $u_1$ ?`, R`<p>$q\gt0$ : $u_0$ et $u_1$ ont le même signe, et leur somme est $\gt0$. Donc $u_1 = \dfrac52$, $u_0 = 4$ et $q = \dfrac58$.</p>`]],
+  R`Les deux premières équations n'ont pas les mêmes solutions : le domaine n'est pas le même.`, R`Équation avec $\ln$ : écrire d'abord les conditions d'existence.`),
+
+T(86, 11, 3, "20 min", R`Combien de solutions a $x^3-x = a^3-a$ ?`,
+  R`<p>Soit $a\in\mathbb R$. Trouver, selon $a$, le nombre de réels $x$ tels que $x^3-x = a^3-a$.</p>`,
+  R`$x = a$ est solution : factoriser par $x-a$.`, R`Étudier le trinôme qui reste.`,
+  [["Factoriser", R`$x^3-a^3 = (x-a)(x^2+ax+a^2)$.`, R`<p>L'équation est $(x-a)(x^2+ax+a^2-1) = 0$. Le trinôme a pour discriminant $4-3a^2$.</p>`],
+   ["Compter", R`Attention : $a$ peut être racine du trinôme. Quand $3a^2 = 1$.`, R`<ul><li>$|a|\gt\dfrac2{\sqrt3}$ : une solution.</li><li>$|a| = \dfrac2{\sqrt3}$ : le trinôme a une racine double $-\dfrac a2\neq a$ : deux solutions.</li><li>$|a|\lt\dfrac2{\sqrt3}$ : le trinôme a deux racines. L'une est $a$ si et seulement si $3a^2-1 = 0$. Donc deux solutions si $|a| = \dfrac1{\sqrt3}$, et trois sinon.</li></ul>`]],
+  R`Oublier que $a$ peut aussi annuler le trinôme donne un mauvais compte.`, R`Équation $f(x) = f(a)$ : factoriser par $x-a$.`),
+
+T(92, 3, 4, "20 min", "La puissance d'un point par rapport à un cercle",
+  R`<p>Soit $\Gamma$ le cercle de centre $O$ et de rayon $R$, et $A$ un point du plan. Une droite $\Delta$ qui passe par $A$ coupe $\Gamma$ en $M_1$ et $M_2$ (éventuellement confondus).</p><ol><li>Soit $\vec u$ un vecteur de norme $1$ qui dirige $\Delta$. Montrer que $\|\overrightarrow{OA}+t\vec u\|^2 = R^2$ est une équation du second degré en $t$ et donner ses coefficients.</li><li>Montrer que $\overrightarrow{AM_1}\cdot\overrightarrow{AM_2}$ ne dépend pas de $\Delta$.</li></ol>`,
+  R`Le point $M$ avec $\overrightarrow{AM} = t\vec u$ est sur $\Gamma$ si et seulement si $OM^2 = R^2$.`, R`Utiliser le produit des racines.`,
+  [["Q1 · Développer", R`$\|\vec a+\vec b\|^2 = \|\vec a\|^2+2\vec a\cdot\vec b+\|\vec b\|^2$.`, R`<p>$t^2+2(\overrightarrow{OA}\cdot\vec u)t+OA^2-R^2 = 0$.</p>`],
+   ["Q2 · Produit des racines", R`$\overrightarrow{AM_i} = t_i\vec u$.`, R`<p>$t_1,t_2$ sont les racines, donc $\overrightarrow{AM_1}\cdot\overrightarrow{AM_2} = t_1t_2 = OA^2-R^2$, qui ne dépend que de $A$.</p>`, ["k-viete2"]]],
+  R`Le résultat est négatif si $A$ est à l'intérieur du cercle : les deux vecteurs sont alors opposés en direction.`, R`Intersection d'une droite et d'un cercle : équation du second degré, puis somme et produit.`),
+
+T(94, 2, 2, "10 min", R`Majorer une somme quand la somme des carrés vaut 1`,
+  R`<p>Soit $n\in\mathbb N^*$ et $x_1,\dots,x_n$ des réels avec $\displaystyle\sum_{i=1}^nx_i^2 = 1$. Montrer que $\Big|\displaystyle\sum_{i=1}^nx_i\Big|\leqslant\sqrt n$. Quand y a-t-il égalité ?</p>`,
+  R`Inégalité de Cauchy-Schwarz : $\Big(\displaystyle\sum a_ib_i\Big)^2\leqslant\sum a_i^2\sum b_i^2$, avec égalité si et seulement si $(a_i)$ et $(b_i)$ sont proportionnelles.`, R`Bien choisir les $b_i$.`,
+  [["Cauchy-Schwarz", R`Écris $x_i = x_i\times1$.`, R`<p>$\Big(\displaystyle\sum_{i=1}^nx_i\times1\Big)^2\leqslant\sum_{i=1}^nx_i^2\sum_{i=1}^n1 = n$. On prend la racine.</p>`, ["k-cs-somme"]],
+   ["Égalité", R`Les $x_i$ sont proportionnels à $1$.`, R`<p>Il y a égalité si et seulement si tous les $x_i$ sont égaux. Avec $nx^2 = 1$ : tous égaux à $\dfrac1{\sqrt n}$, ou tous égaux à $-\dfrac1{\sqrt n}$.</p>`]],
+  R`Majorer chaque $x_i$ par $1$ donne seulement $n$, ce qui est moins bon que $\sqrt n$.`, R`Somme simple face à une somme de carrés : Cauchy-Schwarz avec des $1$.`)
+]);
+})();

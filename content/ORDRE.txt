@@ -298,3 +298,7 @@ transition-complexes-2
 transition-fonctions
 transition-integrales
 transition-series
+transition-raisonnement
+transition-inegalites
+transition-limites
+transition-derivation
