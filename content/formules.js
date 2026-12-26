@@ -234,5 +234,10 @@ LEMME.FORMULES = (R => ({
   ccv: ["Fonction concave", R`f(x)\leqslant f(a)+f'(a)(x-a)`],
   jor: ["Inégalité à connaître", R`\frac2\pi\,t\leqslant\sin t\leqslant t\qquad\Big(0\leqslant t\leqslant\frac\pi2\Big)`],
   asn: ["Dérivée de $\\arcsin$", R`\arcsin'x = \frac1{\sqrt{1-x^2}}`],
+  dsi: ["Dérivation sous l'intégrale", R`\Big|\frac{\partial f}{\partial x}(x,t)\Big|\leqslant g(t)\text{ intégrable}\implies F'(x) = \int_I\frac{\partial f}{\partial x}(x,t)\,\mathrm dt`],
+  dir: ["Intégrale de Dirichlet", R`\int_0^{+\infty}\frac{\sin t}t\,\mathrm dt = \frac\pi2`],
+  dth: ["Dérivée de $\\operatorname{th}$", R`\operatorname{th}'x = \frac1{\operatorname{ch}^2x} = 1-\operatorname{th}^2x`],
+  exi: ["Exponentielle complexe", R`\mathrm e^{a+\mathrm ib} = \mathrm e^a(\cos b+\mathrm i\sin b)\qquad|\mathrm e^{a+\mathrm ib}| = \mathrm e^a`],
+  wal: ["Intégrale de Wallis", R`\int_0^{\pi/2}\cos^{2k}\theta\,\mathrm d\theta = \int_0^{\pi/2}\sin^{2k}\theta\,\mathrm d\theta = \frac\pi2\cdot\frac{(2k)!}{4^k(k!)^2}`],
   cha: ["Règle de la chaîne", R`\frac{\mathrm d}{\mathrm dt}f\big(x(t),y(t)\big) = x'\,\frac{\partial f}{\partial x}+y'\,\frac{\partial f}{\partial y}`]
 }))(String.raw);
