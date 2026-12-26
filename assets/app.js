@@ -1710,6 +1710,11 @@ function splitEnonce(root, e) {
   walk(root);
   /* Oraux : le début de l'énoncé reste visible ; une question traitée avec la précédente s'affiche avec elle. */
   if (e.subj === "oraux") { let last = null; [...M.keys()].forEach(k => { if (want.has(k)) { last = k; return; } if (last) M.get(last).push(...M.get(k)); }); if (pre.length) M.forEach((v, k) => M.set(k, [...pre, ...v])); }
+  /* Exercices : le texte placé avant la première question (hypothèses, définitions) reste visible à chaque question. */
+  if (e.subj === "maths" && !e.kind) {
+    const L = [...root.childNodes], k = L.findIndex(x => x.tagName === "OL" && !x.getAttribute("type")), deb = L.slice(0, Math.max(k, 0));
+    if (deb.some(x => x.textContent.trim() || x.nodeType === 1) && !deb.some(x => x.nodeType === 1 && num(x))) { const d = document.createElement("div"); d.className = "deb"; deb.forEach(x => d.append(x.cloneNode(true))); M.forEach((v, q) => M.set(q, [d.outerHTML, ...v])); }
+  }
   const n = [...want].filter(q => M.has(q)).length;
   return n >= want.size * .9 ? M : null;
 }

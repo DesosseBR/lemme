@@ -316,6 +316,7 @@ algebre-devoirs
 analyse-devoirs
 euclidiens-devoirs
 adjoint-devoirs
+evn-vectorielles
 exos-fractions
 exos-algebre-proba
 exos-fractions-algebre-2
