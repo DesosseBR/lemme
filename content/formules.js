@@ -252,5 +252,17 @@ LEMME.FORMULES = (R => ({
   dpr: ["Dérivée d'un produit", R`(uv)' = u'v+uv'`],
   pte: ["Pentes d'une fonction convexe", R`x\lt y\implies\frac{f(x)-f(a)}{x-a}\leqslant\frac{f(y)-f(a)}{y-a}`],
   dxi: ["Somme de cosinus et sinus", R`|a\cos x+b\sin x|\leqslant\sqrt{a^2+b^2}`],
+  epi: ["Variables indépendantes", R`E(XY) = E(X)\,E(Y)`],
+  vsi: ["Variables indépendantes", R`V(X+Y) = V(X)+V(Y)`],
+  evi: ["Événements indépendants", R`P(A\cap B) = P(A)\,P(B)`],
+  cov: ["Covariance", R`\operatorname{Cov}(X,Y) = E(XY)-E(X)\,E(Y)`],
+  brn: ["Loi de Bernoulli", R`P(X = 1) = p\quad P(X = 0) = 1-p\quad E(X) = p\quad V(X) = p(1-p)`],
+  gsi: ["Fonction génératrice d'une somme", R`X,Y\text{ indépendantes}\implies G_{X+Y}(t) = G_X(t)\,G_Y(t)`],
+  vge: ["Moments avec $G_X$", R`E(X) = G_X'(1)\qquad V(X) = G_X''(1)+G_X'(1)-G_X'(1)^2`],
+  idc: ["Indicatrice", R`E(\mathbf 1_A) = P(A)`],
+  crb: ["Réunion de trois événements", R`P(A\cup B\cup C) = P(A)+P(B)+P(C)-P(A\cap B)-P(B\cap C)-P(C\cap A)+P(A\cap B\cap C)`],
+  csp: ["Inégalité de Cauchy-Schwarz", R`E(XY)^2\leqslant E(X^2)\,E(Y^2)`],
+  pab: ["Coefficients binomiaux", R`k\binom nk = n\binom{n-1}{k-1}`],
+  esk: ["Espérance avec les queues", R`E(X) = \sum_{k=1}^{+\infty}P(X\geqslant k)\qquad(X\in\mathbb N)`],
   cha: ["Règle de la chaîne", R`\frac{\mathrm d}{\mathrm dt}f\big(x(t),y(t)\big) = x'\,\frac{\partial f}{\partial x}+y'\,\frac{\partial f}{\partial y}`]
 }))(String.raw);
