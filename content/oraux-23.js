@@ -62,7 +62,7 @@ X(28, 4, "x", 4, "20 min", "Les valeurs prises par un polynôme sur le disque un
 X(46, 1, "x", 4, "20 min", "Un commutateur qui commute",
   R`<p>Soit $A,B\in\mathrm{GL}_2(\mathbb R)$. On suppose que $C = ABA^{-1}B^{-1}$ commute avec $A$ et avec $B$. Montrer que $BA = \pm AB$.</p>`,
   R`$AB = CBA$ et $\det C = 1$.`, R`Distinguer $C$ scalaire ou non.`,
-  [["Si C est scalaire", R`$\det C = 1$.`, R`<p>Si $C = cI_2$, $\det C = c^2 = 1$ : $c = \pm1$, et $AB = \pm BA$.</p>`],
+  [["Si C est scalaire", R`$\det C = 1$.`, R`<p>Si $C = cI_2$, ⟦$\det C = c^2 = 1$¦¤=$\det(MN) = \det M\,\det N$¤ $C = ABA^{-1}B^{-1}$ : tout se simplifie.⟧ : $c = \pm1$, et $AB = \pm BA$.</p>`],
    ["Si C n'est pas scalaire", R`Quel est le commutant d'une matrice $2\times2$ non scalaire ?`, R`<p>Il existe $x$ avec $(x,Cx)$ base de $\mathbb R^2$. Si $M$ commute avec $C$, $Mx = \alpha x+\beta Cx$, et $M$ coïncide avec $\alpha I_2+\beta C$ en $x$ et en $Cx$. Donc $M = \alpha I_2+\beta C$. $A$ et $B$ sont de cette forme : elles commutent. Alors $C = I_2$, qui est scalaire : contradiction. Ce cas n'arrive pas.</p>`, ["o-r-libre-iteres"]]],
   R`Le résultat est propre à la taille $2$ : en taille $3$, une matrice non scalaire peut avoir un commutant plus grand.`, R`Matrice $2\times2$ non scalaire : son commutant est $\operatorname{Vect}(I_2,C)$.`),
 

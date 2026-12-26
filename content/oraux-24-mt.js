@@ -39,7 +39,7 @@ X(23, 4, 2, "20 min", "Matrices de permutation",
 X(24, 1, 1, "10 min", "Diagonaliser une matrice triangulaire par blocs",
   R`<p>Soit $A = \begin{pmatrix}3&1&-1\\1&3&1\\0&0&4\end{pmatrix}$. Est-elle diagonalisable ? Donner ses valeurs propres et ses vecteurs propres.</p>`,
   [R`La dernière ligne permet de développer le déterminant.`], R`Comparer la dimension de $E_4$ à la multiplicité de $4$.`,
-  [["Valeurs propres", R`Développe suivant la dernière ligne.`, R`$$\chi_A(X) = \begin{vmatrix}X-3&-1&1\\-1&X-3&-1\\0&0&X-4\end{vmatrix} = (X-4)\big((X-3)^2-1\big).$$<div class="sbox">$$\chi_A = (X-4)^2(X-2).$$</div>`],
+  [["Valeurs propres", R`Développe suivant la dernière ligne.`, R`$$\chi_A(X) = \begin{vmatrix}X-3&-1&1\\-1&X-3&-1\\0&0&X-4\end{vmatrix} = (X-4)\big((X-3)^2-1\big).$$<div class="sbox">⟦$$\chi_A = (X-4)^2(X-2).$$¦¤=$a^2-b^2 = (a-b)(a+b)$¤ $(X-3)^2-1 = (X-4)(X-2)$.⟧</div>`],
    ["Vecteurs propres", R`Calcule le rang de $A-4I_3$.`, R`<p><b>Pour 4.</b> $(A-4I_3)X = 0$ se réduit à $-x+y-z = 0$ : c'est un plan.</p>$$E_4 = \operatorname{Vect}\big((1,1,0),(-1,0,1)\big).$$<p><b>Pour 2.</b> La dernière ligne donne $z = 0$, puis $x+y = 0$ :</p>$$E_2 = \operatorname{Vect}(1,-1,0).$$<div class="sbox">$\dim E_4+\dim E_2 = 3$ : $A$ est diagonalisable.</div>`, ["o-b-diag-crit"]]],
   R`$4$ est valeur propre double : il faut vérifier que $\dim E_4 = 2$.`, R`Valeur propre double : tout se joue sur la dimension du sous-espace propre.`),
 
