@@ -264,5 +264,11 @@ LEMME.FORMULES = (R => ({
   csp: ["Inégalité de Cauchy-Schwarz", R`E(XY)^2\leqslant E(X^2)\,E(Y^2)`],
   pab: ["Coefficients binomiaux", R`k\binom nk = n\binom{n-1}{k-1}`],
   esk: ["Espérance avec les queues", R`E(X) = \sum_{k=1}^{+\infty}P(X\geqslant k)\qquad(X\in\mathbb N)`],
+  eqc: ["Équation caractéristique", R`y''+ay'+by = 0,\ r^2+ar+b = 0\,:\quad y = \lambda\mathrm e^{r_1x}+\mu\mathrm e^{r_2x}\quad\text{ou }(\lambda+\mu x)\mathrm e^{rx}\text{ si racine double}`],
+  osc: ["Équation à connaître", R`y''+\omega^2y = 0\iff y = A\cos(\omega x)+B\sin(\omega x)`],
+  osh: ["Équation à connaître", R`y''-\omega^2y = 0\iff y = A\operatorname{ch}(\omega x)+B\operatorname{sh}(\omega x)`],
+  vc2: ["Variation des constantes", R`y = \lambda y_1+\mu y_2\,:\quad\lambda'y_1+\mu'y_2 = 0\quad\text{et}\quad\lambda'y_1'+\mu'y_2' = f`],
+  wro: ["Wronskien", R`W = y_1y_2'-y_1'y_2\qquad y''+qy = 0\implies W' = 0`],
+  uca: ["Unicité de Cauchy", R`y(x_0) = y'(x_0) = 0\implies y = 0`],
   cha: ["Règle de la chaîne", R`\frac{\mathrm d}{\mathrm dt}f\big(x(t),y(t)\big) = x'\,\frac{\partial f}{\partial x}+y'\,\frac{\partial f}{\partial y}`]
 }))(String.raw);
