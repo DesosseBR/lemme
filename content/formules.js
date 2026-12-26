@@ -226,5 +226,13 @@ LEMME.FORMULES = (R => ({
   csf: ["Inégalité de Cauchy-Schwarz", R`\Big|\sum_{k=1}^{n}a_kb_k\Big|^2\leqslant\sum_{k=1}^{n}|a_k|^2\,\sum_{k=1}^{n}|b_k|^2`],
   npi: ["Décalage de $n\\pi$", R`\cos(n\pi+\theta) = (-1)^n\cos\theta\qquad\sin(n\pi+\theta) = (-1)^n\sin\theta`],
   sen: ["Somme des entiers", R`1+2+\dots+n = \frac{n(n+1)}2`],
+  dbv: ["Dérivée avec une borne variable", R`\frac{\mathrm d}{\mathrm dx}\int_a^{u(x)}f(t)\,\mathrm dt = u'(x)\,f\big(u(x)\big)`],
+  gad: ["Intégrale de Gauss", R`\int_0^{+\infty}\mathrm e^{-t^2}\,\mathrm dt = \frac{\sqrt\pi}2`],
+  tam: ["Tangente de l'angle moitié", R`t = \tan\frac x2\,:\quad\cos x = \frac{1-t^2}{1+t^2}\quad\sin x = \frac{2t}{1+t^2}\quad\mathrm dx = \frac{2\,\mathrm dt}{1+t^2}`],
+  sym: ["Symétrie", R`\int_a^bf(x)\,\mathrm dx = \int_a^bf(a+b-x)\,\mathrm dx`],
+  per: ["Fonction de période $T$", R`\int_a^{a+T}f = \int_0^Tf`],
+  ccv: ["Fonction concave", R`f(x)\leqslant f(a)+f'(a)(x-a)`],
+  jor: ["Inégalité à connaître", R`\frac2\pi\,t\leqslant\sin t\leqslant t\qquad\Big(0\leqslant t\leqslant\frac\pi2\Big)`],
+  asn: ["Dérivée de $\\arcsin$", R`\arcsin'x = \frac1{\sqrt{1-x^2}}`],
   cha: ["Règle de la chaîne", R`\frac{\mathrm d}{\mathrm dt}f\big(x(t),y(t)\big) = x'\,\frac{\partial f}{\partial x}+y'\,\frac{\partial f}{\partial y}`]
 }))(String.raw);
