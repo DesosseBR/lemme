@@ -53,7 +53,7 @@ M(6, 2007, 6, 4, "25 min", "Une série qui converge avec toutes les suites de li
   R`Si $\displaystyle\sum|a_n|$ diverge, ses sommes partielles $S_n = |a_0|+\dots+|a_n|$ tendent vers $+\infty$.`, R`Montrer la réciproque par contraposée : construire une mauvaise suite $(b_n)$.`,
   [["Le sens facile", R`$(b_n)$ est bornée.`, R`<p>Si $|b_n|\leqslant B$, alors $|a_nb_n|\leqslant B|a_n|$ : la série $\displaystyle\sum a_nb_n$ converge absolument.</p>`, ["o-a-cv-abs"]],
    ["Construire (bₙ)", R`Divise par quelque chose qui tend vers $+\infty$, mais lentement : $\sqrt{S_n}$.`, R`<p>Supposons que $\displaystyle\sum|a_n|$ diverge. $S_n\to+\infty$, donc $S_n\gt0$ à partir d'un rang $n_0$. On pose $b_n = \dfrac1{\sqrt{S_n}}$ si $a_n\geqslant0$, $b_n = -\dfrac1{\sqrt{S_n}}$ si $a_n\lt0$ (et $b_n = 0$ pour $n\lt n_0$). Alors $b_n\to0$ et $a_nb_n = \dfrac{|a_n|}{\sqrt{S_n}}$.</p>`],
-   ["La série diverge", R`$(S_n)$ est croissante : minore chaque $\dfrac1{\sqrt{S_k}}$ par $\dfrac1{\sqrt{S_n}}$.`, R`<p>Pour $n\gt n_0$ : $\displaystyle\sum_{k=n_0+1}^na_kb_k\geqslant\frac1{\sqrt{S_n}}\sum_{k=n_0+1}^n|a_k| = \frac{S_n-S_{n_0}}{\sqrt{S_n}}\to+\infty$. La série $\displaystyle\sum a_nb_n$ diverge.</p>`]],
+   ["La série diverge", R`$(S_n)$ est croissante : minore chaque $\dfrac1{\sqrt{S_k}}$ par $\dfrac1{\sqrt{S_n}}$.`, R`<p>Pour $n\gt n_0$ : ⟦$\displaystyle\sum_{k=n_0+1}^na_kb_k\geqslant\frac1{\sqrt{S_n}}\sum_{k=n_0+1}^n|a_k| = \frac{S_n-S_{n_0}}{\sqrt{S_n}}\to+\infty$¦$\frac{S_n-S_{n_0}}{\sqrt{S_n}} = \sqrt{S_n}-\frac{S_{n_0}}{\sqrt{S_n}}$.⟧. La série $\displaystyle\sum a_nb_n$ diverge.</p>`]],
   R`$b_n = \dfrac{\pm1}{S_n}$ marche aussi, mais la preuve est plus longue. $\sqrt{S_n}$ donne une minoration directe.`, R`Série divergente à termes positifs : diviser par $\sqrt{S_n}$ donne encore une série divergente.`),
 
 M(10, 2009, 0, 4, "35 min", "Une formule d'intégration avec des points entiers",
@@ -167,7 +167,7 @@ M(28, 2007, 6, 2, "15 min", "Une somme alternée à calculer",
   R`<p>Calculer $\dfrac1{1\times2}-\dfrac1{3\times4}+\dfrac1{5\times6}-\dfrac1{7\times8}+\cdots$</p>`,
   R`$\displaystyle\sum_{n=0}^{+\infty}\frac{(-1)^n}{2n+1} = \frac\pi4$ et $\displaystyle\sum_{n=0}^{+\infty}\frac{(-1)^n}{n+1} = \ln2$.`, R`Décomposer le terme général.`,
   [["Décomposer", R`$\dfrac1{(2n+1)(2n+2)} = \dfrac1{2n+1}-\dfrac1{2n+2}$.`, R`<p>La somme est $\displaystyle\sum_{n=0}^{+\infty}\frac{(-1)^n}{(2n+1)(2n+2)}$. Les deux séries $\displaystyle\sum\frac{(-1)^n}{2n+1}$ et $\displaystyle\sum\frac{(-1)^n}{2n+2}$ convergent, d'après le critère des séries alternées : on peut séparer.</p>`, ["o-a-alternee"]],
-   ["Conclure", R`$\dfrac1{2n+2} = \dfrac12\cdot\dfrac1{n+1}$.`, R`<div class="sbox">$$\sum_{n=0}^{+\infty}\frac{(-1)^n}{(2n+1)(2n+2)} = \frac\pi4-\frac{\ln2}2\simeq0{,}439.$$</div>`]],
+   ["Conclure", R`$\dfrac1{2n+2} = \dfrac12\cdot\dfrac1{n+1}$.`, R`<div class="sbox">⟦$$\sum_{n=0}^{+\infty}\frac{(-1)^n}{(2n+1)(2n+2)} = \frac\pi4-\frac{\ln2}2\simeq0{,}439.$$¦¤=$\sum_{n=0}^{+\infty}\frac{(-1)^n}{2n+1} = \frac\pi4\qquad\sum_{n=0}^{+\infty}\frac{(-1)^n}{n+1} = \ln2$¤ La seconde est multipliée par $\frac12$.⟧</div>`]],
   R`Avant de couper une somme infinie en deux, il faut vérifier que les deux séries convergent.`, R`Terme général rationnel : décomposer en éléments simples et reconnaître des sommes connues.`),
 
 M(31, 2009, 12, 2, "10 min", R`Quand $xf'(x)+f(x)$ reste entre $a$ et $b$`,

@@ -216,5 +216,15 @@ LEMME.FORMULES = (R => ({
   iv2: ["Inverse en taille $2$", R`\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1} = \frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}`],
   stb: ["Endomorphismes qui commutent", R`uv = vu\implies v\big(E_\lambda(u)\big)\subset E_\lambda(u)`],
   sbl: ["Matrices semblables", R`B = P^{-1}AP\implies\operatorname{tr}B = \operatorname{tr}A,\ \det B = \det A,\ \chi_B = \chi_A`],
+  ces: ["Théorème de Cesàro", R`u_n\to\ell\implies\frac1n\sum_{k=1}^{n}u_k\to\ell`],
+  csa: ["Critère des séries alternées", R`a_n\text{ décroît vers }0\implies\sum(-1)^na_n\text{ converge}`],
+  btr: ["Séries de Bertrand", R`\sum\frac1{n(\ln n)^b}\text{ converge}\iff b\gt1`],
+  eqv: ["Règle des équivalents", R`u_n\sim v_n\gt0\implies\sum u_n\text{ et }\sum v_n\text{ de même nature}`],
+  rst: ["Restes de séries convergentes", R`u_n\sim v_n\gt0\implies\sum_{k\gt n}u_k\sim\sum_{k\gt n}v_k`],
+  rsr: ["Reste d'une série de Riemann", R`\sum_{k\gt n}\frac1{k^\alpha}\sim\frac1{(\alpha-1)\,n^{\alpha-1}}\qquad(\alpha\gt1)`],
+  abl: ["Transformation d'Abel", R`\sum_{k=1}^{n}a_kb_k = A_nb_n+\sum_{k=1}^{n-1}A_k(b_k-b_{k+1})\qquad A_k = a_1+\dots+a_k`],
+  csf: ["Inégalité de Cauchy-Schwarz", R`\Big|\sum_{k=1}^{n}a_kb_k\Big|^2\leqslant\sum_{k=1}^{n}|a_k|^2\,\sum_{k=1}^{n}|b_k|^2`],
+  npi: ["Décalage de $n\\pi$", R`\cos(n\pi+\theta) = (-1)^n\cos\theta\qquad\sin(n\pi+\theta) = (-1)^n\sin\theta`],
+  sen: ["Somme des entiers", R`1+2+\dots+n = \frac{n(n+1)}2`],
   cha: ["Règle de la chaîne", R`\frac{\mathrm d}{\mathrm dt}f\big(x(t),y(t)\big) = x'\,\frac{\partial f}{\partial x}+y'\,\frac{\partial f}{\partial y}`]
 }))(String.raw);
