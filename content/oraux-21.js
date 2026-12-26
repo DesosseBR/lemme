@@ -314,8 +314,8 @@ X(651, 5, "mp", 3, "25 min", "L'écart entre le plus grand et le plus petit él�
 X(1210, 2, "ccinp", 3, "15 min", "Évaluer en 0 n'est pas un produit scalaire",
   R`<p>On munit $\mathbb R[X]$ du produit scalaire $\langle P,Q\rangle = \displaystyle\int_0^1P(t)Q(t)\,\mathrm dt$.</p><ol><li>Calculer la norme de $P_n = \sqrt n(1-X)^n$.</li><li>Montrer qu'il n'existe pas de $T\in\mathbb R[X]$ tel que $\langle T,P\rangle = P(0)$ pour tout $P\in\mathbb R[X]$.</li></ol>`,
   R`Inégalité de Cauchy-Schwarz.`, R`Trouver une suite de norme bornée dont les valeurs en $0$ tendent vers l'infini.`,
-  [["Q1 · Calcul", R`Une primitive de $(1-t)^{2n}$.`, R`<p>$\|P_n\|^2 = n\displaystyle\int_0^1(1-t)^{2n}\,\mathrm dt = \frac n{2n+1}$. Donc $\|P_n\| = \sqrt{\dfrac n{2n+1}}\leqslant\dfrac1{\sqrt2}$.</p>`],
-   ["Q2 · Contradiction", R`Applique Cauchy-Schwarz à $\langle T,P_n\rangle$.`, R`<p>Si $T$ existe, $\sqrt n = P_n(0) = \langle T,P_n\rangle\leqslant\|T\|\,\|P_n\|\leqslant\dfrac{\|T\|}{\sqrt2}$ pour tout $n$. Le membre de gauche tend vers $+\infty$ : contradiction.</p>`, ["o-a-cs"]]],
+  [["Q1 · Calcul", R`Une primitive de $(1-t)^{2n}$.`, R`<p>⟦$\|P_n\|^2 = n\displaystyle\int_0^1(1-t)^{2n}\,\mathrm dt = \frac n{2n+1}$¦$\Big[-\frac{(1-t)^{2n+1}}{2n+1}\Big]_0^1 = \frac1{2n+1}$.⟧. Donc $\|P_n\| = \sqrt{\dfrac n{2n+1}}\leqslant\dfrac1{\sqrt2}$.</p>`],
+   ["Q2 · Contradiction", R`Applique Cauchy-Schwarz à $\langle T,P_n\rangle$.`, R`<p>Si $T$ existe, ⟦$\sqrt n = P_n(0) = \langle T,P_n\rangle\leqslant\|T\|\,\|P_n\|\leqslant\dfrac{\|T\|}{\sqrt2}$¦¤cs¤ $\|P_n\|\leqslant\frac1{\sqrt2}$.⟧ pour tout $n$. Le membre de gauche tend vers $+\infty$ : contradiction.</p>`, ["o-a-cs"]]],
   R`En dimension finie (dans $\mathbb R_n[X]$), un tel $T$ existe toujours. Ici la dimension est infinie.`, R`Forme linéaire qui n'est pas un produit scalaire : montrer qu'elle n'est pas continue.`)
 ]);
 })();

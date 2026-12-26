@@ -2355,6 +2355,13 @@ function respirer(root) {
   $$("p", root).forEach(p => { if (!p.closest(non) && !p.matches(".rt, .count")) aerer(p, 60, 62); });
   const bulle = !!root.closest(".tip");
   $$("p", root).forEach(p => { if (!p.closest(non) && !p.matches(".rt, .count, .mn")) etapes(p, bulle); });
+  aligner(root);
+}
+/* Un calcul aligné sur plusieurs lignes : de l'air entre les lignes (pas dans les matrices). */
+function aligner(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) { const n = w.currentNode; if (!n.data.includes("\\begin{aligned}")) continue; const pile = [];
+    n.data = n.data.replace(/\\begin\{([a-zA-Z*]+)\}|\\end\{[a-zA-Z*]+\}|\\\\(?!\s*\[)/g, (m, env) => { if (env) pile.push(env); else if (m[1] === "e") pile.pop(); else if (pile[pile.length - 1] === "aligned") return "\\\\[.6em]"; return m; }); }
 }
 /* La page Méthode est une feuille de cours : une partie à la fois, le nom de chaque étape en note dans la marge. */
 let partOf = "", partI = 0;

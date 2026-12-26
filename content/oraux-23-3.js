@@ -50,7 +50,7 @@ X(89, 2, "x", 3, "25 min", "Une matrice inversible et des distances",
   R`$AA^{-1} = I_n$ : le produit scalaire de $L_i$ et de la $j$-ième colonne de $A^{-1}$ vaut $\delta_{i,j}$.`, R`Calculer la norme des colonnes de $A^{-1}$.`,
   [["Inversible", R`Aucune ligne n'est combinaison des autres.`, R`<p>La distance de $L_i$ à $H_i$ est $\gt0$, donc $L_i\notin H_i$. Les lignes sont libres : $A$ est inversible.</p>`],
    ["Les colonnes de A⁻¹", R`$C_j$ est orthogonale à $H_j$.`, R`<p>Soit $C_1,\dots,C_n$ les colonnes de $A^{-1}$. $\langle L_i,C_j\rangle = \delta_{i,j}$ : $C_j\in H_j^\perp$, qui est une droite. La distance de $L_j$ à $H_j$ est la norme du projeté de $L_j$ sur cette droite : $\dfrac{|\langle L_j,C_j\rangle|}{\|C_j\|_2} = \dfrac1{\|C_j\|_2}$. Donc $\|C_j\|_2\leqslant\dfrac1\varepsilon$.</p>`, ["o-b-proj-orth"]],
-   ["Conclusion", R`$A^{-1}x = \displaystyle\sum_jx_jC_j$.`, R`<p>$\|A^{-1}x\|_2\leqslant\displaystyle\sum_j|x_j|\|C_j\|_2\leqslant\frac{\|x\|_1}\varepsilon$.</p>`]],
+   ["Conclusion", R`$A^{-1}x = \displaystyle\sum_jx_jC_j$.`, R`<p>⟦$\|A^{-1}x\|_2\leqslant\displaystyle\sum_j|x_j|\|C_j\|_2\leqslant\frac{\|x\|_1}\varepsilon$¦¤itn¤ $\|C_j\|_2\leqslant\frac1\varepsilon$ et $\sum_j|x_j| = \|x\|_1$.⟧.</p>`]],
   R`La norme au départ est $\|\cdot\|_1$, celle à l'arrivée est $\|\cdot\|_2$.`, R`Lignes de $A$ et colonnes de $A^{-1}$ : utiliser les produits scalaires.`),
 
 X(91, 6, "x", 4, "30 min", "Une récurrence double à coefficients variables",
