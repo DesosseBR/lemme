@@ -314,6 +314,7 @@ lemme-zorn
 reduction-devoirs
 algebre-devoirs
 analyse-devoirs
+euclidiens-devoirs
 exos-fractions
 exos-algebre-proba
 exos-fractions-algebre-2
