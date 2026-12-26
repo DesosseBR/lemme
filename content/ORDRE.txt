@@ -307,6 +307,7 @@ devoirs-4
 devoirs-5
 devoirs-6
 devoirs-7
+groupes-actions
 exos-fractions
 exos-algebre-proba
 exos-fractions-algebre-2
