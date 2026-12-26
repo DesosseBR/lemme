@@ -270,5 +270,15 @@ LEMME.FORMULES = (R => ({
   vc2: ["Variation des constantes", R`y = \lambda y_1+\mu y_2\,:\quad\lambda'y_1+\mu'y_2 = 0\quad\text{et}\quad\lambda'y_1'+\mu'y_2' = f`],
   wro: ["Wronskien", R`W = y_1y_2'-y_1'y_2\qquad y''+qy = 0\implies W' = 0`],
   uca: ["Unicité de Cauchy", R`y(x_0) = y'(x_0) = 0\implies y = 0`],
+  bru: ["Probabilité d'une réunion", R`P\Big(\bigcup_nA_n\Big)\leqslant\sum_nP(A_n)`],
+  evn: ["Plusieurs événements indépendants", R`P(A_1\cap\dots\cap A_k) = P(A_1)\cdots P(A_k)`],
+  cex: ["Inégalité de convexité", R`1-t\leqslant\mathrm e^{-t}`],
+  agm: ["Suite arithmético-géométrique", R`u_{n+1} = q\,u_n+b,\ \ell = q\,\ell+b\implies u_n-\ell = q^n(u_0-\ell)`],
+  rl2: ["Récurrence d'ordre $2$", R`u_{n+2} = a\,u_{n+1}+b\,u_n,\ r^2 = ar+b\implies u_n = \alpha r_1^n+\beta r_2^n\qquad(r_1\neq r_2)`],
+  crg: ["Formule du crible", R`\operatorname{Card}\Big(\bigcup_iA_i\Big) = \sum_{I\neq\emptyset}(-1)^{|I|-1}\operatorname{Card}\Big(\bigcap_{i\in I}A_i\Big)`],
+  mrg: ["Complémentaire", R`\bigcap_kA_k = \overline{\bigcup_k\overline{A_k}}`],
+  cvm: ["Fonction convexe et moyenne", R`f\text{ convexe}\implies f\Big(\frac1N\sum_{k=1}^Nt_k\Big)\leqslant\frac1N\sum_{k=1}^Nf(t_k)`],
+  uni: ["Loi uniforme", R`P(A) = \frac{\operatorname{Card}A}{\operatorname{Card}\Omega}`],
+  rcn: ["Somme de racines de l'unité", R`\frac1K\sum_{j=0}^{K-1}\mathrm e^{2\mathrm i\pi jx/K} = \begin{cases}1&\text{si }K\mid x\\0&\text{sinon}\end{cases}\qquad(x\in\mathbb Z)`],
   cha: ["Règle de la chaîne", R`\frac{\mathrm d}{\mathrm dt}f\big(x(t),y(t)\big) = x'\,\frac{\partial f}{\partial x}+y'\,\frac{\partial f}{\partial y}`]
 }))(String.raw);
