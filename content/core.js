@@ -22,7 +22,15 @@ const LEMME = window.LEMME = {
     const keep = { title: o.title, tt: o.tt, time: o.time };
     Object.assign(o, e, keep); delete o.lite;
   },
+  /* Explications au survol : « ⟦ce qu'on lit¦l'explication⟧ » dans un corrigé devient un passage souligné et sa bulle.
+     « ⟪ » au début d'un corrigé : il est complet sans l'indice, qui va dans la marge. */
+  details(e) {
+    if (!e.steps) return; let n = 0;
+    const f = s => typeof s === "string" && s.includes("⟦") ? s.replace(/⟦([^¦⟧]*)¦([^⟧]*)⟧/g, (m, a, x) => { const k = "dc" + ++n; e.decode = e.decode || {}; (e.decode.cles = e.decode.cles || {})[k] = x; return `<span class="dc" data-k="${k}">${a}</span>`; }) : s;
+    for (const st of e.steps) { if (st.b && st.b.includes("⟪")) { st.mg = 1; st.b = st.b.replace("⟪", ""); } st.b = f(st.b); if (st.m2) st.m2 = st.m2.map(f); }
+  },
   exercises(list) {
+    list.forEach(e => this.details(e));
     const rest = [], touched = new Set();
     for (const e of list) { if (e.subj === "annales" && e.part && !e.plus) { const k = "ann-" + e.chap; (this.__ann[k] = this.__ann[k] || []).push(e); touched.add(k); } else rest.push(e); }
     this.mergeParts(rest).forEach(e => this.put(e));

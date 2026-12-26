@@ -1646,3 +1646,18 @@ body:has(.cs) footer.site{display:none}
 .dom .filters{margin-top:18px}
 /* début de l'énoncé rappelé au-dessus de la question affichée */
 .deb{margin-bottom:.9em}
+
+/* L'idée de départ dans la marge ; les calculs expliqués ; la bulle, assez haute pour tout le calcul. */
+@media (min-width:761px){.pane-cor.avi,.pane-cor.avi:not(:has(.mn:not(.qno))){--mg:clamp(168px,14.5vw,224px)}}
+.sheet .ln > .mn.idm{hyphens:auto}
+.dc{cursor:help;text-decoration:none!important;border-bottom:2px dotted var(--rule);padding-bottom:1px;transition:background-color .15s}
+.dc:has(mjx-container[display="true"]){display:block;width:fit-content;max-width:100%;margin:14px auto;padding:0 6px 4px}
+.sheet .player .prose .dc mjx-container[display="true"],.dc.dc.dc mjx-container.MathJax[display="true"]{margin:0!important}
+.tip .tip-in p:last-child > mjx-container[display="true"]:last-child{margin-bottom:0!important}
+.dc .fm{margin:0!important;padding:0!important}
+.dc:hover,.dc.open,.dc:focus-visible{background:var(--yellow-soft)}
+.tip{max-width:min(680px,calc(100vw - 32px));padding:0;font-size:16.5px;line-height:1.65}
+.tip-in{padding:20px 24px;overflow-y:auto;overscroll-behavior:contain}
+.tip p{margin:0 0 12px}
+.tip p:last-child{margin-bottom:0}
+.tip mjx-container[display="true"]{margin:12px 0!important}
