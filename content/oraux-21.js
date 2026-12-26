@@ -69,8 +69,8 @@ X(60, 11, "x", 5, "35 min", "Une application qui éloigne les points d'un compac
 X(77, 12, "x", 3, "20 min", "Une inégalité fonctionnelle",
   R`<ol><li>Trouver les fonctions $f:\mathbb R\to\mathbb R$ dérivables telles que $f(0) = 0$ et $f(x+y)\leqslant xy+f(x)+f(y)$ pour tous $x,y$.</li><li>Y a-t-il des solutions continues non dérivables ?</li></ol>`,
   R`$xy = \dfrac{(x+y)^2-x^2-y^2}2$.`, R`Enlever le terme $xy$.`,
-  [["Q1 · Changer de fonction", R`Pose $g(x) = f(x)-\dfrac{x^2}2$.`, R`<p>On pose $g(x) = f(x)-\dfrac{x^2}2$. La condition devient $g(x+y)\leqslant g(x)+g(y)$, avec $g(0) = 0$.</p>`],
-   ["Q1 · Dériver", R`Compare $\dfrac{g(x+h)-g(x)}h$ et $\dfrac{g(h)}h$ pour $h\gt0$, puis $h\lt0$.`, R`<p>$g(x+h)-g(x)\leqslant g(h)$. On divise par $h\gt0$ et $h\to0$ : $g'(x)\leqslant g'(0)$. On divise par $h\lt0$ : $g'(x)\geqslant g'(0)$. Donc $g'$ est constante, et $g(x) = ax$.</p><div class="sbox">$$f(x) = \frac{x^2}2+ax,\quad a\in\mathbb R.$$</div><p>Ces fonctions conviennent, avec égalité.</p>`, ["o-a-taux"]],
+  [["Q1 · Changer de fonction", R`Pose $g(x) = f(x)-\dfrac{x^2}2$.`, R`<p>On pose $g(x) = f(x)-\dfrac{x^2}2$. La condition ⟦devient $g(x+y)\leqslant g(x)+g(y)$¦$\frac{(x+y)^2}2 = \frac{x^2}2+\frac{y^2}2+xy$ : le $xy$ se simplifie.⟧, avec $g(0) = 0$.</p>`],
+   ["Q1 · Dériver", R`Compare $\dfrac{g(x+h)-g(x)}h$ et $\dfrac{g(h)}h$ pour $h\gt0$, puis $h\lt0$.`, R`<p>⟦$g(x+h)-g(x)\leqslant g(h)$¦¤tau¤ $\frac{g(h)}h = \frac{g(h)-g(0)}h\to g'(0)$.⟧. On divise par $h\gt0$ et $h\to0$ : $g'(x)\leqslant g'(0)$. On divise par $h\lt0$ : $g'(x)\geqslant g'(0)$. Donc $g'$ est constante, et $g(x) = ax$.</p><div class="sbox">$$f(x) = \frac{x^2}2+ax,\quad a\in\mathbb R.$$</div><p>Ces fonctions conviennent, avec égalité.</p>`, ["o-a-taux"]],
    ["Q2 · Oui", R`Une fonction continue avec $g(x+y)\leqslant g(x)+g(y)$.`, R`<p>$g(x) = |x|$ convient (inégalité triangulaire). $f(x) = \dfrac{x^2}2+|x|$ est continue, non dérivable en $0$, et vérifie la condition.</p>`]],
   R`Diviser par $h\lt0$ change le sens de l'inégalité.`, R`Terme $xy$ dans une équation fonctionnelle : essayer $f(x)-\dfrac{x^2}2$.`),
 
@@ -139,7 +139,7 @@ X(177, 12, "x", 3, "15 min", "Un polynôme positif et la somme de ses dérivées
   R`<p>Soit $P\in\mathbb R_n[X]$ positif sur $\mathbb R$. Montrer que $Q = P+P'+P''+\dots+P^{(n)}$ est positif sur $\mathbb R$.</p>`,
   R`$P^{(n+1)} = 0$.`, R`Trouver une relation entre $Q$ et $Q'$.`,
   [["Une équation différentielle", R`Calcule $Q-Q'$.`, R`<p>$Q' = P'+P''+\dots+P^{(n)}$, car $P^{(n+1)} = 0$. Donc $Q-Q' = P\geqslant0$.</p>`],
-   ["Conclusion", R`Dérive $\mathrm e^{-x}Q(x)$.`, R`<p>$h(x) = \mathrm e^{-x}Q(x)$ a pour dérivée $\mathrm e^{-x}(Q'-Q) = -\mathrm e^{-x}P(x)\leqslant0$ : $h$ est décroissante. $h(x)\to0$ en $+\infty$ (croissances comparées). Donc $h\geqslant0$, et $Q\geqslant0$.</p>`, ["o-a-croissances"]]],
+   ["Conclusion", R`Dérive $\mathrm e^{-x}Q(x)$.`, R`<p>$h(x) = \mathrm e^{-x}Q(x)$ a pour dérivée ⟦$\mathrm e^{-x}(Q'-Q) = -\mathrm e^{-x}P(x)\leqslant0$¦¤dpr¤ $u = \mathrm e^{-x}$ : $u' = -\mathrm e^{-x}$.⟧ : $h$ est décroissante. $h(x)\to0$ en $+\infty$ (croissances comparées). Donc $h\geqslant0$, et $Q\geqslant0$.</p>`, ["o-a-croissances"]]],
   R`On peut aussi écrire $Q(x) = \displaystyle\int_0^{+\infty}P(x+t)\mathrm e^{-t}\,\mathrm dt$ : la positivité se voit tout de suite.`, R`Signe d'une fonction liée à sa dérivée : multiplier par une exponentielle.`),
 
 X(183, 3, "x", 3, "15 min", "Élever au carré ne garde pas l'ordre des matrices",

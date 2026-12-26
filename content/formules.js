@@ -246,5 +246,11 @@ LEMME.FORMULES = (R => ({
   usc: ["Unicité des coefficients", R`\sum a_nx^n = \sum b_nx^n\text{ près de }0\implies a_n = b_n`],
   cch: ["Coefficient et intégrale", R`a_n\,r^n = \frac1{2\pi}\int_0^{2\pi}f(r\,\mathrm e^{\mathrm it})\,\mathrm e^{-\mathrm int}\,\mathrm dt\qquad(0\lt r\lt R)`],
   tla: ["Inégalité de Taylor-Lagrange", R`\Big|f(x)-\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k\Big|\leqslant\frac{|x-a|^{n+1}}{(n+1)!}\sup|f^{(n+1)}|`],
+  rol: ["Théorème de Rolle", R`f(a) = f(b)\implies\exists c\in\,]a,b[,\ f'(c) = 0`],
+  taf: ["Théorème des accroissements finis", R`\exists c\in\,]a,b[,\quad f(b)-f(a) = (b-a)\,f'(c)`],
+  ldv: ["Dérivée logarithmique", R`P = \lambda\prod_{i=1}^r(X-x_i)^{m_i}\implies\frac{P'}P = \sum_{i=1}^r\frac{m_i}{X-x_i}`],
+  dpr: ["Dérivée d'un produit", R`(uv)' = u'v+uv'`],
+  pte: ["Pentes d'une fonction convexe", R`x\lt y\implies\frac{f(x)-f(a)}{x-a}\leqslant\frac{f(y)-f(a)}{y-a}`],
+  dxi: ["Somme de cosinus et sinus", R`|a\cos x+b\sin x|\leqslant\sqrt{a^2+b^2}`],
   cha: ["Règle de la chaîne", R`\frac{\mathrm d}{\mathrm dt}f\big(x(t),y(t)\big) = x'\,\frac{\partial f}{\partial x}+y'\,\frac{\partial f}{\partial y}`]
 }))(String.raw);
