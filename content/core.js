@@ -22,7 +22,7 @@ const LEMME = window.LEMME = {
     const keep = { title: o.title, tt: o.tt, time: o.time };
     Object.assign(o, e, keep); delete o.lite;
   },
-  /* Explications au survol : « ⟦ce qu'on lit¦l'explication⟧ » dans un corrigé devient un passage souligné et sa bulle.
+  /* Explications au survol : « ⟦ce qu'on lit¦L'explication⟧ » dans un corrigé devient un passage souligné et sa bulle.
      « ⟪ » au début d'un corrigé : il est complet sans l'indice, qui va dans la marge. */
   details(e) {
     if (!e.steps) return; let n = 0;

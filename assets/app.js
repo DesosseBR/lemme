@@ -189,7 +189,7 @@ function fitMath(root) {
   L.map(c => {
     const dis = c.getAttribute("display") === "true", g = c.querySelector("svg"); if (!g) return null;
     let w = c.clientWidth;
-    if (!dis) { const b = c.closest("p, li, td, .sbox, .sj-t, .ttl, .qz-o button > span, div"); if (!b) return null; const cs = getComputedStyle(b); w = b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); }
+    if (!dis) { const b = c.closest(".cz, p, li, td, .sbox, .sj-t, .ttl, .qz-o button > span, div"); if (!b) return null; const cs = getComputedStyle(b); w = b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); }
     const need = g.getBoundingClientRect().width; return w > 0 && need > w + 1 ? [c, w, need, dis] : null;
   }).filter(Boolean).forEach(([c, w, need, dis]) => {
     need = fold(c, w, need, dis); if (!dis && c.__svg && !c.closest(".nw")) c.classList.add("pli"); if (need <= w + 1) return;
@@ -283,7 +283,7 @@ function applyTheme() {
 }
 MQD.addEventListener("change", applyTheme); applyTheme();
 /* Une seule présentation, la même pour tous : ces réglages internes ne sont plus proposés à l'élève. */
-const UI = { rmots: true, deux: true, declic: true, hs: true, trou: true, bareme: true, jury: true, phrases: true, annales: true, suivi: true };
+const UI = { rmots: true, deux: true, declic: true, hs: true, trou: true, bareme: true, jury: true, phrases: true, annales: true, suivi: true, bref: true };
 {
   const sb = $("#set-toggle"), sp = $("#setpop");
   const seg = (key, lab, cur, os) => `<div class="sp-f"><span>${lab}</span><div class="segm" role="group" aria-label="${lab}">${os.map(([v, l]) => `<button type="button" data-set="${key}" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`).join("")}</div></div>`;
@@ -576,7 +576,25 @@ function ideeEnTete(st) {
   if (/^(?:Donc|Alors|Ainsi|Cette?|Ces|Elles?|Ils?|Or|De plus|Mais|Puis|Ensuite|Enfin|D'où|C'est|Ce |On en déduit|Par conséquent|Le premier|La première|Les deux|Ce sont)(?![\wÀ-ÿ])/.test(r) || (h.match(/\$[^$]*\$/g) || []).some(f => RE_REL.test(f))) return false;
   return /^On (?!pose|note|suppose|peut|obtient|a |trouve|sait|conjecture|prend|choisit|appelle|voit|admet|travaille|se place|numérote|identifie|regarde|part )/.test(h) || /^(?:Plus |Récurrence|Formule|Théorème|Inégalité|Compacité|Continuité|Même |Règle|Convergence dominée|Raisonnement)/.test(h);
 }
-const corps = st => ideeEnTete(st) ? `<p class="idee">${st.h.slice(3)}${st.b.slice(st.h.length)}` : st.b;
+const corps = st => bref(ideeEnTete(st) ? `<p class="idee">${st.h.slice(3)}${st.b.slice(st.h.length)}` : st.b);
+/* Moins de phrases, plus de maths : « $a$ vaut $b$ » s'écrit $a = b$, « pour tout $x$, $P$ » s'écrit $\forall x,\ P$… Seules les tournures entre deux formules entières sont touchées. */
+const BR = (() => {
+  const F = "(?<!\\$)\\$([^$<>]+)\\$(?!\\$)", rel = f => RE_REL.test(f) || /\\(?:forall|exists)/.test(f), rx = x => new RegExp(x.replace(/F/g, () => F), "g"), fin = "(?=\\s*(?:[.;:<]|,(?!\\s*\\$)|$|\\s(?:donc|car|puis|quand|si)\\b))";
+  const simple = f => !rel(f) && !/,|\\(?:quad|text)/.test(f) || /^\s*[A-Za-z](?:_\{?\w\}?)?(?:\s*,\s*[A-Za-z](?:_\{?\w\}?)?)*\s*\\in(?![a-z])/.test(f);
+  const quant = f => /^\s*\(?\s*\\?[A-Za-z]/.test(f) && f.length < 70 && !/\\(?:sum|int|frac)/.test(f);
+  /* la formule doit ouvrir la proposition : « la ligne $i$ vaut $L$ » et « $A$ et $B$ pour tout $n$ » ne changent pas */
+  const deb = "(?<=^|<p>|<li>|[.:;,] |[Dd]onc |[Aa]lors |[Aa]insi |[Oo]r |[Pp]uis |\\bque |\\bcar )", tete = "(?<=^|<p>|<li>|[.] (?:Donc |Alors |Ainsi |Or |Enfin )?|<p>(?:Donc |Alors |Ainsi |Or ))";
+  return [
+    [rx(deb + "F (?:vaut|est égale? à) F" + fin), (m, a, b) => rel(a) || rel(b) || /^\\mathrm/.test(a) ? m : `$${a} = ${b}$`],
+    [rx(deb + "F tend vers F" + fin), (m, a, b) => rel(a) || rel(b) ? m : `$${a}\\to ${b}$`],
+    [rx(deb + "F si,? et seulement si,? F" + fin), (m, a, b) => rel(a) && rel(b) ? `$${a}\\iff ${b}$` : m],
+    [rx("(?<=^|<p>|<li>|[.:] |(?:^|<p>|[.] )(?:Donc|Alors|Ainsi|Or),? )([Pp]our tout(?:e|es)?|[Pp]our tous) F ?, F" + fin), (m, w, a, b) => quant(a) && simple(a) && RE_REL.test(b) && !/\\(?:forall|exists)/.test(a + b) ? `$\\forall ${a},\\ ${b}$` : m],
+    [rx(tete + "F pour tou(?:t|s) F" + fin), (m, b, a) => quant(a) && simple(a) && RE_REL.test(b) && !/\\(?:forall|exists)/.test(a + b) ? `$\\forall ${a},\\ ${b}$` : m],
+    [/(^|<p>|<li>|[.;:] )(?:On (?:en déduit que|a donc|obtient donc|trouve donc)|Par conséquent,?|Il en résulte que|On en conclut que)\s+(?=\$|⟦|<span class="dc)/g, "$1Donc "],
+    [rx("(<p>|<li>|\\. )On (?:a|obtient|trouve) F"), (m, a, f) => /[=<>]|\\(?:leqslant|geqslant|lt|gt|sim|to)(?![a-z])/.test(f) ? `${a}$${f}$` : m]
+  ];
+})();
+function bref(h) { if (!h || !UI.bref) return h; const P = h.split(/(\$\$[\s\S]*?\$\$)/); return P.map((x, i) => i % 2 ? x : BR.reduce((t, [r, f]) => t.replace(r, f), x)).join(""); }
 function stepAids(e, st, i, veil) {
   let hint = "";
   if (st.hs && UI.hs && hintsOn()) hint = `<div class="hints">${st.hs.map((h, k) => `<div class="hstep" data-hk="${k}" hidden><span class="hn">Indice ${k + 1}</span><div class="prose">${annotate(h, e)}</div></div>`).join("")}<button type="button" class="btn btn-ghost btn-sm hnext" data-hnext>Indice 1 sur ${st.hs.length}</button></div>`;
@@ -590,7 +608,7 @@ function stepAids(e, st, i, veil) {
     ? `<div class="vue2" role="tablist" aria-label="Lecture du corrigé"><button type="button" role="tab" data-vue-b="tete" aria-selected="${v === "tete"}">Dans ma tête <kbd>T</kbd></button><button type="button" role="tab" data-vue-b="copie" aria-selected="${v === "copie"}">Ce que j'écris sur ma copie <kbd>C</kbd></button></div><div class="prose" data-vue="tete"${v === "tete" ? "" : " hidden"}>${tete}</div><div class="prose copie-v${UI.phrases ? " ph-on" : ""}" data-vue="copie"${v === "copie" ? "" : " hidden"}>${annotate(st.copie, e)}${UI.phrases ? `<button type="button" class="linkbtn phall" data-phall>Toutes les phrases types</button>` : ""}</div>`
     : `<div class="prose">${tete}</div>`;
   const hide = trouOn || veil;
-  if (st.m2) body += `<section class="m2"><h4>Deuxième méthode <span>${st.m2[0]}</span></h4><div class="prose">${annotate(st.m2[1], e)}</div></section>`;
+  if (st.m2) body += `<section class="m2"><h4>Deuxième méthode <span>${st.m2[0]}</span></h4><div class="prose">${annotate(bref(st.m2[1]), e)}</div></section>`;
   body += rapJury(e, i);
   body = hide ? `${trouOn ? "" : `<button type="button" class="btn btn-navy reveal" data-reveal>Voir le corrigé</button>`}<div class="veiled" hidden>${body}</div>` : body;
   return hint + trou + body;
@@ -1618,12 +1636,14 @@ function openTip(el, html) {
   const p = typeset(t); if (p) p.then(() => { fitMath(t); place(); });
 }
 
+/* La formule du cours rappelée en tête de la bulle. */
+const formules = c => (c[0] === "=" ? [["Formule", c.slice(1).trim().replace(/^\$+|\$+$/g, "")]] : c.split(/[\s,]+/).map(k => (LEMME.FORMULES || {})[k]).filter(Boolean)).map(([t, f]) => `<div class="tf"><b>${t}</b>$$${f}$$</div>`).join("");
 /* Mots surlignés (énoncé et corrigé) : un clic affiche leur explication */
 function bindKeys(root, ex) {
   if (!root) return;
   $$("[data-k]", root).forEach(k => {
     k.setAttribute("tabindex", "0"); k.setAttribute("role", "button");
-    const html = k.dataset.k.split(" ").map(c => (ex.decode && ex.decode.cles && ex.decode.cles[c]) || "").filter(Boolean).map(h => aerate(/^\s*<p\b/.test(h) ? h : `<p>${h}</p>`)).join("");
+    const html = k.dataset.k.split(" ").map(c => (ex.decode && ex.decode.cles && ex.decode.cles[c]) || "").filter(Boolean).map(h => { const q = h.match(/^\s*¤([^¤]*)¤/), r = bref(h.slice(q ? q[0].length : 0)).trim(); return (q ? formules(q[1]) : "") + (r ? aerate(/^\s*<p\b/.test(r) ? r : `<p>${r}</p>`) : ""); }).join("");
     if (!html) { k.classList.remove("dc"); k.removeAttribute("data-k"); k.removeAttribute("role"); k.removeAttribute("tabindex"); return; }
     const toggle = ev => { ev.stopPropagation(); if (tipFor === k && tipFixe) closeTip(); else { if (tipFor !== k) openTip(k, html); tipFixe = true; } };
     /* à la souris, l'explication s'ouvre au survol ; un clic la garde ouverte */
@@ -2293,12 +2313,48 @@ function aerer(p, seuil = 170, ligne = 130) {
   if (out) p.replaceWith(...out);
 }
 /* Corrigé : une idée par ligne. Les phrases d'un même paragraphe se suivent de près, les paragraphes sont bien séparés. */
+const FREL = t => (t.match(/\$[^$]+\$/g) || []).some(f => RE_REL.test(f));
+const LIEN = /(?<![\p{L}'’])(,?|;?)\s*(?<![\p{L}'’])(?=(?:et donc|donc|d'où|puis|car|c'est-à-dire|soit|ainsi|mais|avec)\s)/gu;
+function etapes(p, serre) {
+  if (p.closest(".sbox") || $(".sn, .cz", p)) return;
+  const S = phrases(p), L = []; if (!S.length) return;
+  for (const a of S) {
+    const tout = txtDe(a), v = VIS(tout); let cur = [], gau = "", par = 0, sub = false;
+    const pousse = () => { if (txtDe(cur).trim()) { L.push([cur, sub]); sub = true; } cur = []; gau = ""; };
+    if (!FREL(tout) || v < (serre ? 14 : 34)) { L.push([a, false]); continue; }
+    let reste = tout;
+    a.forEach((n, i) => {
+      const t = n.textContent; if (n.nodeType !== 3 || t[0] === "$") { cur.push(n); gau += t; reste = reste.slice(t.length); return; }
+      let k = 0; const garde = x => { if (x) { cur.push(document.createTextNode(x)); gau += x; } };
+      for (const m of t.matchAll(LIEN)) {
+        const av = t.slice(0, m.index), o = par + (av.match(/\(/g) || []).length - (av.match(/\)/g) || []).length;
+        const ap = reste.slice(m.index + m[0].length), mot = ap.match(/^\S+/)[0], d = ap.slice(mot.length).trimStart();
+        if (o > 0 || m.index < k || !FREL(gau + t.slice(k, m.index)) || VIS(gau + t.slice(k, m.index)) < 9) continue;
+        if (mot === "avec" || mot === "soit" ? !/^\$/.test(d) || !FREL(d) : !FREL(ap) && VIS(ap) < 26) continue;
+        garde(t.slice(k, m.index) + m[1]); pousse(); k = m.index + m[0].length;
+      }
+      garde(t.slice(k)); par += (t.match(/\(/g) || []).length - (t.match(/\)/g) || []).length; reste = reste.slice(t.length);
+      const nx = a[i + 1]; if (nx && par <= 0 && /:\s*$/.test(t) && VIS(gau) > 13 && FREL(nx.textContent)) pousse();
+    });
+    pousse();
+  }
+  if (L.length < 2) { grand(p); return; }
+  p.replaceChildren(...L.map(([a, sub]) => { const s = document.createElement("span"); s.className = sub ? "cz s" : "cz"; s.append(...a); const f = s.firstChild, l = s.lastChild; if (f && f.nodeType === 3 && f.textContent[0] !== "$") f.textContent = f.textContent.trimStart(); if (l && l.nodeType === 3) l.textContent = l.textContent.trimEnd(); return s; }));
+  p.classList.add("cal"); grand(p);
+}
+/* Sur sa propre ligne, une fraction ou une somme s'écrit en grand. */
+function grand(p) {
+  const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) { const n = w.currentNode; if (n.data.includes("$") && !n.data.includes("$$")) n.data = n.data.replace(/\$([^$]+)\$/g, (m, f) => /\\(?:frac|sum|int|prod|lim|bigcup|bigcap)(?![a-z])/.test(f) && !/\\displaystyle|\\begin/.test(f) ? `$\\displaystyle ${f}$` : m); }
+}
 function respirer(root) {
   const non = ".sbox, table, figure, svg, .fig, .viz, .mn, .hints, .hint, .trou, .folds, .donebox";
   $$("li", root).forEach(li => { if (li.closest(non) || $("p, ul, ol, div, table, figure", li) || li.textContent.length < 90) return; const p = document.createElement("p"); p.append(...li.childNodes); li.append(p); });
   /* à côté d'une note de marge, tout le texte reste dans la même colonne */
   $$(".ln > p:not(.mn)", root).forEach(p => { const b = document.createElement("div"); b.className = "lnb"; p.replaceWith(b); b.append(p); });
   $$("p", root).forEach(p => { if (!p.closest(non) && !p.matches(".rt, .count")) aerer(p, 60, 62); });
+  const bulle = !!root.closest(".tip");
+  $$("p", root).forEach(p => { if (!p.closest(non) && !p.matches(".rt, .count, .mn")) etapes(p, bulle); });
 }
 /* La page Méthode est une feuille de cours : une partie à la fois, le nom de chaque étape en note dans la marge. */
 let partOf = "", partI = 0;

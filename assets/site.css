@@ -1661,3 +1661,19 @@ body:has(.cs) footer.site{display:none}
 .tip p{margin:0 0 12px}
 .tip p:last-child{margin-bottom:0}
 .tip mjx-container[display="true"]{margin:12px 0!important}
+
+/* Une étape de calcul par ligne, bien espacée. */
+.cor p .cz{display:block;margin:0 0 13px}
+.cor p .cz.s{padding-left:1.5em}
+.cor p .cz:last-child{margin-bottom:0}
+.cor p.cal{margin-bottom:26px}
+.cor p.ph{margin-bottom:16px}
+.tip .cz{display:block;margin:0 0 11px}
+.tip .cz.s{padding-left:1.1em}
+.tip .cz:last-child{margin-bottom:0}
+@media (max-width:760px){.cor p .cz.s{padding-left:.9em}.cor p.cal{margin-bottom:22px}}
+/* La formule du cours, en tête de la bulle. */
+.tf{margin:0 0 16px;padding:0 0 14px;border-bottom:1px solid color-mix(in srgb,var(--on-navy) 28%,transparent)}
+.tf:last-child{margin:0;padding:0;border:0}
+.tf b{display:block;margin:0 0 6px;font:500 13.5px/1.4 var(--f-display);color:#FFE04A}
+.tip .tf mjx-container[display="true"]{margin:6px 0!important;text-align:left!important}
