@@ -159,5 +159,11 @@ LEMME.FORMULES = (R => ({
   dtp: ["Déterminant", R`\det(AB) = \det A\,\det B\qquad\det(A^\top) = \det A`],
   cco: ["Produit de cosinus", R`\cos a\cos b = \frac12\big(\cos(a-b)+\cos(a+b)\big)`],
   lag: ["Interpolation de Lagrange", R`P = \sum_kP(x_k)\,L_k\qquad L_k(x_j) = \begin{cases}1&\text{si }j = k\\0&\text{sinon}\end{cases}`],
+  pol: ["Identité de polarisation", R`\langle x,y\rangle = \frac14\big(\|x+y\|^2-\|x-y\|^2\big)`],
+  qfd: ["Dans une base orthonormée de vecteurs propres", R`X^\top AX = \sum_i\lambda_i\,y_i^2\qquad(Y = P^\top X)`],
+  pvd: ["Double produit vectoriel", R`a\wedge(b\wedge x) = \langle a,x\rangle\,b-\langle a,b\rangle\,x`],
+  cmt: ["Comatrice", R`A\operatorname{Com}(A)^\top = \det(A)\,I_n`],
+  esp: ["Rang d'un endomorphisme diagonalisable", R`\operatorname{rg}u = \text{nombre de valeurs propres non nulles (avec multiplicité)}`],
+  aso: ["Adjoint d'une composée", R`(u\circ v)^* = v^*\circ u^*`],
   cha: ["Règle de la chaîne", R`\frac{\mathrm d}{\mathrm dt}f\big(x(t),y(t)\big) = x'\,\frac{\partial f}{\partial x}+y'\,\frac{\partial f}{\partial y}`]
 }))(String.raw);

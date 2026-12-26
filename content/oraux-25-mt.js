@@ -220,7 +220,7 @@ X(44, 3, 1, "5 min", "Matrice symétrique dont une puissance vaut l'identité",
   R`<p>Soit $A\in\mathcal S_n(\mathbb R)$. On suppose qu'il existe $k\in\mathbb N^*$ tel que $A^k = I_n$. Montrer que $A^2 = I_n$.</p>`,
   [R`$A$ est symétrique <b>réelle</b>.`], R`Trouver les valeurs propres possibles.`,
   [["Valeurs propres", R`Théorème spectral.`, R`<p>$A$ est symétrique réelle : d'après le théorème spectral, $A = P\operatorname{diag}(\lambda_1,\dots,\lambda_n)P^{-1}$ avec les $\lambda_i$ <b>réels</b>.</p><p>$A^k = I_n$ donne $\lambda_i^k = 1$. Comme $\lambda_i$ est réel, $|\lambda_i| = 1$ et $\lambda_i\in\{-1,1\}$.</p>`, ["spectral"]],
-   ["Conclusion", R`Calcule $\lambda_i^2$.`, R`<p>$\lambda_i^2 = 1$ pour tout $i$, donc $A^2 = P\,I_n\,P^{-1}$.</p><div class="sbox">$$A^2 = I_n.$$</div>`]],
+   ["Conclusion", R`Calcule $\lambda_i^2$.`, R`<p>$\lambda_i^2 = 1$ pour tout $i$, donc ⟦$A^2 = P\,I_n\,P^{-1}$¦$A^2 = P\operatorname{diag}(\lambda_i^2)P^{-1}$.⟧.</p><div class="sbox">$$A^2 = I_n.$$</div>`]],
   R`Le résultat est faux sans la symétrie : une rotation d'angle $\frac{2\pi}3$ vérifie $A^3 = I_2$ mais $A^2\neq I_2$.`, R`Symétrique réelle : diagonaliser tout de suite et raisonner sur les valeurs propres.`),
 
 X(45, 10, 2, "15 min", "Traces des puissances quand A³ = −A",

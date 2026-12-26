@@ -135,16 +135,16 @@ $$N^p = 0\ \Longrightarrow\ \forall k\geqslant p,\ N^k = N^pN^{k-p} = 0.$$
 <p>Une matrice <b>triangulaire stricte</b> (zéros sur la diagonale et en dessous) est nilpotente : chaque puissance pousse les coefficients d'un cran vers le coin en haut à droite.</p>
 
 <h2 id="m-transp">7. Transposée</h2>
-<div class="sbox"><ul class="sbl"><li>$\displaystyle ({}^tA)_{i,j} = a_{j,i}$</li><li>$\displaystyle A\in\mathcal M_{n,p}\ \Longrightarrow\ {}^tA\in\mathcal M_{p,n}$</li></ul></div>
-<p>La ligne $i$ de $A$ devient la colonne $i$ de $\,{}^tA$.</p>
-$$\,{}^t\!\begin{pmatrix}\cB1&\cB2&\cB3\\\cR4&\cR5&\cR6\end{pmatrix} = \begin{pmatrix}\cB1&\cR4\\\cB2&\cR5\\\cB3&\cR6\end{pmatrix}$$
+<div class="sbox"><ul class="sbl"><li>$\displaystyle (A^\top)_{i,j} = a_{j,i}$</li><li>$\displaystyle A\in\mathcal M_{n,p}\ \Longrightarrow\ A^\top\in\mathcal M_{p,n}$</li></ul></div>
+<p>La ligne $i$ de $A$ devient la colonne $i$ de $A^\top$.</p>
+$$\begin{pmatrix}\cB1&\cB2&\cB3\\\cR4&\cR5&\cR6\end{pmatrix}^\top = \begin{pmatrix}\cB1&\cR4\\\cB2&\cR5\\\cB3&\cR6\end{pmatrix}$$
 <p>La <span class="kB">ligne 1</span> devient la <span class="kB">colonne 1</span>, la <span class="kR">ligne 2</span> devient la <span class="kR">colonne 2</span>.</p>
 <p class="ml">Règles</p>
-<div class="sbox"><ul class="sbl"><li>$\displaystyle {}^t({}^tA) = A$</li><li>$\displaystyle {}^t(\lambda A + B) = \lambda\,{}^tA + {}^tB$</li><li>$\displaystyle {}^t(AB) = {}^tB\,{}^tA$</li></ul></div>
+<div class="sbox"><ul class="sbl"><li>$\displaystyle (A^\top)^\top = A$</li><li>$\displaystyle (\lambda A + B)^\top = \lambda A^\top + B^\top$</li><li>$\displaystyle (AB)^\top = B^\top A^\top$</li></ul></div>
 <p class="ml piege">Piège</p>
-<p>$\,{}^t(AB) = {}^tA\,{}^tB$ est faux : vérifie les tailles, $\,{}^tA\,{}^tB$ n'existe même pas en général.</p>
+<p>$(AB)^\top = A^\top B^\top$ est faux : vérifie les tailles, $A^\top B^\top$ n'existe même pas en général.</p>
 <p class="ml">Symétrique, antisymétrique (matrices carrées)</p>
-$$\mathcal S_n:\ {}^tA = A,\qquad\mathcal A_n:\ {}^tA = -A\ \Longrightarrow\ a_{i,i} = 0.$$
+$$\mathcal S_n:\ A^\top = A,\qquad\mathcal A_n:\ A^\top = -A\ \Longrightarrow\ a_{i,i} = 0.$$
 <p>Les coefficients de même couleur sont symétriques par rapport à la diagonale :</p>
 $$\begin{pmatrix}1&\cB2&\cR3\\\cB2&0&\cG5\\\cR3&\cG5&4\end{pmatrix}\in\mathcal S_3\ \ (\text{égaux}),\qquad\begin{pmatrix}0&\cB2&\cR{-1}\\\cB{-2}&0&\cG3\\\cR1&\cG{-3}&0\end{pmatrix}\in\mathcal A_3\ \ (\text{opposés, diagonale nulle}).$$
 
@@ -154,7 +154,7 @@ $$\begin{pmatrix}1&\cB2&\cR3\\\cB2&0&\cG5\\\cR3&\cG5&4\end{pmatrix}\in\mathcal S
 <ul>
 <li>Pour une matrice carrée, <b>un seul côté suffit</b> : $AB = I_n\Longrightarrow BA = I_n$.</li>
 <li>$A$ inversible $\iff\det A\neq0\iff$ le pivot de Gauss donne $n$ pivots non nuls.</li>
-<li>$(AB)^{-1} = B^{-1}A^{-1}$ et $({}^tA)^{-1} = {}^t(A^{-1})$.</li>
+<li>$(AB)^{-1} = B^{-1}A^{-1}$ et $(A^\top)^{-1} = (A^{-1})^\top$.</li>
 </ul>
 <p class="ml">Réflexe : quelle méthode ?</p>
 <ol>
@@ -250,7 +250,7 @@ $$\left\{\begin{aligned}x + y + mz &= 1\\x + my + z &= 1\\mx + y + z &= 1\end{al
 <div class="sbox">$$A\in\mathcal M_n(\mathbb K):\quad\operatorname{tr}A = \sum_{i=1}^na_{i,i}.$$</div>
 $$\operatorname{tr}\begin{pmatrix}\cB3&1&0\\2&\cB{-1}&4\\5&0&\cB{-8}\end{pmatrix} = \cB3 + \cB{(-1)} + \cB{(-8)} = -6,\qquad\operatorname{tr}I_n = n.$$
 <p>On ne garde que la <span class="kB">diagonale</span>.</p>
-<div class="sbox">$$\operatorname{tr}(A + B) = \operatorname{tr}A + \operatorname{tr}B,\quad\operatorname{tr}(\lambda A) = \lambda\operatorname{tr}A,\quad\operatorname{tr}({}^tA) = \operatorname{tr}A,\quad\operatorname{tr}(AB) = \operatorname{tr}(BA).$$</div>
+<div class="sbox">$$\operatorname{tr}(A + B) = \operatorname{tr}A + \operatorname{tr}B,\quad\operatorname{tr}(\lambda A) = \lambda\operatorname{tr}A,\quad\operatorname{tr}(A^\top) = \operatorname{tr}A,\quad\operatorname{tr}(AB) = \operatorname{tr}(BA).$$</div>
 <p class="ml">Exemple d'usage</p>
 <p>Soit $n\geqslant1$. <b>Montrer qu'il n'existe pas de matrices $A, B\in\mathcal M_n(\mathbb R)$ telles que $AB - BA = I_n$.</b></p>
 <p><b>Étape 1 : Rappel.</b> Pour toutes matrices carrées $A, B$ de taille $n$ : $\operatorname{tr}(AB) = \operatorname{tr}(BA)$, et $\operatorname{tr}(I_n) = n$.</p>
@@ -303,7 +303,7 @@ $$f(\cB1) = 2\cdot0 - 1 = -1,\qquad f(\cB X) = 2\cdot1 - X = 2 - X,\qquad f(\cB{
 
 <p class="ml piege">Piège</p>
 <ul>
-<li>Mettre les coordonnées <b>en ligne</b> : on obtient $\,{}^tA$, pas $A$.</li>
+<li>Mettre les coordonnées <b>en ligne</b> : on obtient $A^\top$, pas $A$.</li>
 <li>Oublier un coefficient nul : chaque colonne doit avoir $\dim F$ coefficients.</li>
 <li>Changer l'ordre des vecteurs de base change la matrice.</li>
 </ul>
@@ -443,7 +443,7 @@ $$A = PDP^{-1},\ D = \operatorname{diag}(\lambda_1,\dots,\lambda_n)\ \Longrighta
 <p><b>Astuce</b> : pour retenir le produit, ce sont les indices du milieu qui doivent être égaux, puis ils disparaissent (encore les dominos).</p>
 $$AE_{i,j}\ \text{a pour seule colonne non nulle la colonne}\ j,\ \text{égale à la colonne}\ i\ \text{de}\ A\ \Longrightarrow\ \operatorname{tr}(AE_{i,j}) = a_{j,i}.$$
 <p class="ml">Une preuve classique</p>
-$$\operatorname{tr}({}^tAA) = \sum_{i,j}a_{i,j}^2\ \Longrightarrow\ \big(\operatorname{tr}({}^tAA) = 0\iff A = 0\big)\quad(A\ \text{réelle}).$$
+$$\operatorname{tr}(A^\top A) = \sum_{i,j}a_{i,j}^2\ \Longrightarrow\ \big(\operatorname{tr}(A^\top A) = 0\iff A = 0\big)\quad(A\ \text{réelle}).$$
 <p>Réflexe : quand un énoncé dit « pour toute matrice $M$ », on teste la relation sur toutes les $E_{i,j}$.</p>
 
 <h2 id="m-inv2">17. Montrer qu'une matrice est inversible, et trouver $A^{-1}$</h2>
@@ -463,7 +463,7 @@ $$\operatorname{tr}({}^tAA) = \sum_{i,j}a_{i,j}^2\ \Longrightarrow\ \big(\operat
 
 <p class="ml">Exemple 3 : la comatrice en taille $3$</p>
 <p>$P = \begin{pmatrix}1&1&1\\-1&0&2\\0&-1&3\end{pmatrix}$. Calculer $P^{-1}$.</p>
-<p><b>Étape 1 : Rappel.</b> Le déterminant ; la comatrice $A^{-1} = \frac1{\det A}{}^t\operatorname{com}(A)$.</p>
+<p><b>Étape 1 : Rappel.</b> Le déterminant ; la comatrice $A^{-1} = \frac1{\det A}\operatorname{com}(A)^\top$.</p>
 <p><b>Étape 2 : Ligne 1 des cofacteurs.</b> $+\begin{vmatrix}0&2\\-1&3\end{vmatrix} = 0\times3 - 2\times(-1) = 2$ ; $-\begin{vmatrix}-1&2\\0&3\end{vmatrix} = -(-3 - 0) = 3$ ; $+\begin{vmatrix}-1&0\\0&-1\end{vmatrix} = 1 - 0 = 1$.</p>
 <p><b>Étape 3 : Le déterminant</b> (développement selon la ligne 1) : $\det P = 1\times2 + 1\times3 + 1\times1 = 6$.</p>
 <p><b>Étape 4 : Lignes 2 et 3.</b> $-\begin{vmatrix}1&1\\-1&3\end{vmatrix} = -(3 + 1) = -4$, $+\begin{vmatrix}1&1\\0&3\end{vmatrix} = 3$, $-\begin{vmatrix}1&1\\0&-1\end{vmatrix} = -(-1) = 1$. Puis $+\begin{vmatrix}1&1\\0&2\end{vmatrix} = 2$, $-\begin{vmatrix}1&1\\-1&2\end{vmatrix} = -(2 + 1) = -3$, $+\begin{vmatrix}1&1\\-1&0\end{vmatrix} = 0 + 1 = 1$.</p>
@@ -473,10 +473,10 @@ $$\operatorname{com}(P) = \begin{pmatrix}2&3&1\\-4&3&1\\2&-3&1\end{pmatrix},\qqu
 
 <p class="ml">Exemple 4 : reconnaître une matrice orthogonale</p>
 <p>$A = \begin{pmatrix}2&2&1\\1&-2&2\\2&-1&-2\end{pmatrix}$. Calculer $A^{-1}$.</p>
-<p><b>Étape 1 : Rappel.</b> $\frac1cA$ orthogonale : $A^{-1} = \frac1{c^2}{}^tA$.</p>
+<p><b>Étape 1 : Rappel.</b> $\frac1cA$ orthogonale : $A^{-1} = \frac1{c^2}A^\top$.</p>
 <p><b>Étape 2 : Les normes.</b> $C_1 = (2, 1, 2)$ : $4 + 1 + 4 = 9$. $C_2 = (2, -2, -1)$ : $4 + 4 + 1 = 9$. $C_3 = (1, 2, -2)$ : $1 + 4 + 4 = 9$. Toutes de norme $3$.</p>
-<p><b>Étape 3 : Les produits scalaires.</b> $C_1\cdot C_2 = 4 - 2 - 2 = 0$, $C_1\cdot C_3 = 2 + 2 - 4 = 0$, $C_2\cdot C_3 = 2 - 4 + 2 = 0$. Donc $\,{}^tAA = 9I_3$.</p>
-<p><b>Étape 4 : Conclusion.</b> $A\times\frac19{}^tA = I_3$ : $\cG{A^{-1} = \frac19{}^tA}$, sans aucun calcul d'inverse.</p>
+<p><b>Étape 3 : Les produits scalaires.</b> $C_1\cdot C_2 = 4 - 2 - 2 = 0$, $C_1\cdot C_3 = 2 + 2 - 4 = 0$, $C_2\cdot C_3 = 2 - 4 + 2 = 0$. Donc $A^\top A = 9I_3$.</p>
+<p><b>Étape 4 : Conclusion.</b> $A\times\frac19A^\top = I_3$ : $\cG{A^{-1} = \frac19A^\top}$, sans aucun calcul d'inverse.</p>
 
 <p class="ml">Exemple 5 : résoudre $AX = Y$ pour $a_{ij} = \min(i, j)$</p>
 <p>Soit $A\in\mathcal M_n(\mathbb R)$ de coefficients $a_{ij} = \min(i, j)$. <b>Montrer que $A$ est inversible et calculer $A^{-1}$ en résolvant $AX = Y$.</b></p>
@@ -489,9 +489,9 @@ $$\cG{A^{-1} = \begin{pmatrix}2&-1&&\\-1&2&\ddots&\\&\ddots&2&-1\\&&-1&1\end{pma
 
 <p class="ml">Exemple 6 : inversible dans $\mathcal M_n(\mathbb Z)$</p>
 <p>Montrer : $A\in\mathcal M_n(\mathbb Z)$ a un inverse à coefficients entiers $\iff\det A = \pm1$.</p>
-<p><b>Étape 1 : Rappel.</b> Le déterminant ; la comatrice $A^{-1} = \frac1{\det A}{}^t\operatorname{com}(A)$.</p>
+<p><b>Étape 1 : Rappel.</b> Le déterminant ; la comatrice $A^{-1} = \frac1{\det A}\operatorname{com}(A)^\top$.</p>
 <p><b>Étape 2 : $\Rightarrow$.</b> $AB = I_n$ avec $B$ entière : $\det A\times\det B = 1$, deux entiers de produit $1$, donc $\det A = \pm1$.</p>
-<p><b>Étape 3 : $\Leftarrow$.</b> Les cofacteurs sont des déterminants de matrices entières : entiers. Avec $\det A = \pm1$, $A^{-1} = \pm{}^t\operatorname{com}(A)$ est entière.</p>
+<p><b>Étape 3 : $\Leftarrow$.</b> Les cofacteurs sont des déterminants de matrices entières : entiers. Avec $\det A = \pm1$, $A^{-1} = \pm\operatorname{com}(A)^\top$ est entière.</p>
 <p><b>Étape 4 : Conclusion.</b> $\cG{A\in GL_n(\mathbb Z)\iff\det A = \pm1}$. Exemple : $\begin{pmatrix}2&1\\1&1\end{pmatrix}$, $\det = 2 - 1 = 1$, inverse $\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$.</p>
 
 <h2 id="m-an2">18. Calculer $A^p$ : les exemples types</h2>
@@ -646,7 +646,7 @@ $$\det A = (2 + 3a)\begin{vmatrix}1&a&a&a\\1&2&a&a\\1&a&2&a\\1&a&a&2\end{vmatrix
 <p><b>Étape 5 : Conclusion.</b> $\cG{X = B - \tfrac{\operatorname{tr}B}{1 + \operatorname{tr}A}A}$ si $\operatorname{tr}A\neq-1$ ; sinon $\varnothing$ ou la droite $\{B - \lambda A\}$.</p>
 
 <p class="ml">Exemple 25 : la trace de la transposition</p>
-<p>$\varphi(M) = {}^tM$ sur $\mathcal M_n(\mathbb K)$. Calculer $\operatorname{tr}\varphi$.</p>
+<p>$\varphi(M) = M^\top$ sur $\mathcal M_n(\mathbb K)$. Calculer $\operatorname{tr}\varphi$.</p>
 <p><b>Étape 1 : Rappel.</b> $\mathcal M_n = S_n\oplus A_n$, $\dim S_n = \frac{n(n + 1)}2$, $\dim A_n = \frac{n(n - 1)}2$.</p>
 <p><b>Étape 2 : La matrice.</b> $\varphi = \operatorname{id}$ sur $S_n$ et $-\operatorname{id}$ sur $A_n$ : dans une base adaptée, $\operatorname{diag}(1, \dots, 1, -1, \dots, -1)$.</p>
 <p><b>Étape 3 : Conclusion.</b> $\cG{\operatorname{tr}\varphi = \frac{n(n + 1)}2 - \frac{n(n - 1)}2 = \frac{n^2 + n - n^2 + n}2 = n}$, et $\varphi^2 = \operatorname{id}$ donne $\operatorname{rg}\varphi = n^2$.</p>
@@ -684,7 +684,7 @@ $$\det A = (2 + 3a)\begin{vmatrix}1&a&a&a\\1&2&a&a\\1&a&2&a\\1&a&a&2\end{vmatrix
 <div><b>« Montrer que $A$ est inversible »</b><span>Trouver $B$ avec $AB = I_n$.</span></div>
 <div><b>Système à 3 inconnues</b><span>$AX = B$, puis pivot sur $(A\,|\,B)$.</span></div>
 <div><b>$AB - BA = \dots$</b><span>Prendre la trace.</span></div>
-<div><b>$\,{}^t(\cdots)$ d'un produit</b><span>L'ordre s'inverse.</span></div>
+<div><b>$(\cdots)^\top$ d'un produit</b><span>L'ordre s'inverse.</span></div>
 <div><b>Triangulaire, zéros sur la diagonale</b><span>Nilpotente.</span></div>
 <div><b>$AB = C$, isoler $B$</b><span>Multiplier par $A^{-1}$ à gauche.</span></div>
 <div><b>Produit à poser</b><span>Tailles d'abord : $(n,p)(p,r)$.</span></div>
@@ -699,7 +699,7 @@ $$\det A = (2 + 3a)\begin{vmatrix}1&a&a&a\\1&2&a&a\\1&a&2&a\\1&a&a&2\end{vmatrix
 <li>Écrire $A + 3$ au lieu de $A + 3I_n$.</li>
 <li>Diviser par une matrice.</li>
 <li>Appliquer le binôme sans prouver $AB = BA$.</li>
-<li>Écrire $\,{}^t(AB) = {}^tA\,{}^tB$ ou $(AB)^{-1} = A^{-1}B^{-1}$.</li>
+<li>Écrire $(AB)^\top = A^\top B^\top$ ou $(AB)^{-1} = A^{-1}B^{-1}$.</li>
 <li>Déduire $A = 0$ ou $B = 0$ de $AB = 0$.</li>
 <li>Multiplier par $A^{-1}$ à gauche d'un côté et à droite de l'autre.</li>
 <li>Oublier $A^0 = I_n$ dans le binôme ($k = 0$).</li>
@@ -908,7 +908,7 @@ $$\begin{pmatrix}+&-&+\\-&+&-\\+&-&+\end{pmatrix},\qquad\begin{pmatrix}+&-&+&-\\
 $$\det A = \cB{+1\times(-3)}\ \cR{-\ 4\times4}\ \cG{+\ 5\times2} = -3 - 16 + 10 = \cG{-9}.$$
 
 <h2 id="d-form">10. Les formules</h2>
-<div class="sbox">$$\left\{\begin{aligned}&\det(AB) = \det A\,\det B,\qquad\det(A^n) = (\det A)^n\\&\det(\lambda A) = \lambda^n\det A\quad(A\in\mathcal M_n)\\&\det({}^tA) = \det A\\&A\ \text{inversible}\iff\det A\neq0,\qquad\det(A^{-1}) = \frac1{\det A}\end{aligned}\right.$$</div>
+<div class="sbox">$$\left\{\begin{aligned}&\det(AB) = \det A\,\det B,\qquad\det(A^n) = (\det A)^n\\&\det(\lambda A) = \lambda^n\det A\quad(A\in\mathcal M_n)\\&\det(A^\top) = \det A\\&A\ \text{inversible}\iff\det A\neq0,\qquad\det(A^{-1}) = \frac1{\det A}\end{aligned}\right.$$</div>
 <p class="ml">Pourquoi $\lambda^n$</p>
 $$\det(\lambda A) = \det\big((\lambda I_n)A\big) = \det(\lambda I_n)\det A = \lambda^n\det A.$$
 <p class="ml">Pourquoi $\frac1{\det A}$</p>
@@ -940,7 +940,7 @@ $$V(\alpha_1,\dots,\alpha_n) = \prod_{i=2}^n(\alpha_i - \alpha_1)\cdot V(\alpha_
 <p class="ml">Déterminant par blocs</p>
 <div class="sbox">$$\det\begin{pmatrix}A&B\\0&D\end{pmatrix} = \det A\,\det D\qquad(A, D\ \text{carrées}).$$</div>
 <p class="ml">Comatrice</p>
-<div class="sbox">$$A\,{}^t\operatorname{Com}(A) = {}^t\operatorname{Com}(A)\,A = \det(A)\,I_n\ \Longrightarrow\ A^{-1} = \frac1{\det A}\,{}^t\operatorname{Com}(A).$$</div>
+<div class="sbox">$$A\operatorname{Com}(A)^\top = \operatorname{Com}(A)^\top\,A = \det(A)\,I_n\ \Longrightarrow\ A^{-1} = \frac1{\det A}\operatorname{Com}(A)^\top.$$</div>
 <p>En taille 2, on retrouve $\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1} = \frac1{ad - bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$.</p>
 <p class="ml">Formules de Cramer</p>
 $$AX = B,\ \det A\neq0\ \Longrightarrow\ x_k = \frac{\det A_k}{\det A},\qquad A_k = A\ \text{avec sa colonne}\ k\ \text{remplacée par}\ B.$$
@@ -1064,7 +1064,7 @@ $$U\begin{pmatrix}I_n&-A\\0&xI_p\end{pmatrix} = \begin{pmatrix}xI_n&0\\B&xI_p - 
 <div><b>« $A$ inversible ? »</b><span>$\det A\neq0$.</span></div>
 <div><b>$\det(\lambda A)$, $\det(A^{-1})$</b><span>$\lambda^n\det A$, $\frac1{\det A}$.</span></div>
 <div><b>Signature d'une permutation</b><span>Cycles disjoints, $(-1)^{\sum(p_k - 1)}$.</span></div>
-<div><b>$A$ antisymétrique, $n$ impair</b><span>$\det A = \det({}^tA) = (-1)^n\det A$, donc $0$.</span></div>
+<div><b>$A$ antisymétrique, $n$ impair</b><span>$\det A = \det(A^\top) = (-1)^n\det A$, donc $0$.</span></div>
 </div>
 
 <h2 id="d-erreurs">Les 8 erreurs qui coûtent des points</h2>
@@ -1107,7 +1107,7 @@ $$U\begin{pmatrix}I_n&-A\\0&xI_p\end{pmatrix} = \begin{pmatrix}xI_n&0\\B&xI_p - 
 <div class="tb tO"><div class="tt">Une formule</div>
 <div class="tq">Un produit ?</div><a class="tl" href="#d-form">$\det(AB) = \det A\det B$</a><div class="tno">un scalaire</div>
 <div class="tq">$\det(\lambda A)$ ?</div><a class="tl" href="#d-form">$\lambda^n\det A$, pas $\lambda\det A$</a><div class="tno">un inverse, une transposée</div>
-<a class="tl tend" href="#d-form">$\det(A^{-1}) = \frac1{\det A}$, $\det({}^tA) = \det A$</a></div>
+<a class="tl tend" href="#d-form">$\det(A^{-1}) = \frac1{\det A}$, $\det(A^\top) = \det A$</a></div>
 <div class="tb tV"><div class="tt">Résoudre ou inverser</div>
 <div class="tq">Système $AX = B$, $\det A\neq0$ ?</div><a class="tl" href="#d-plus">oui : Cramer, $x_k = \frac{\det A_k}{\det A}$</a><div class="tno">inverser $A$</div>
 <div class="tq">Taille $2$ ou $3$ ?</div><a class="tl" href="#d-plus">oui : comatrice</a><div class="tno">non</div>
@@ -1403,14 +1403,14 @@ $$\cG{A^{-1} = I_2 - \frac14A = \frac14(4I_2 - A) = \frac14\begin{pmatrix}4 - 1&
 <p class="ml">Exemple 6 : la matrice compagnon</p>
 $$C = \begin{pmatrix}0&0&\cdots&0&-a_0\\1&0&\cdots&0&-a_1\\0&1&\ddots&\vdots&\vdots\\\vdots&\ddots&\ddots&0&-a_{n-2}\\0&\cdots&0&1&-a_{n-1}\end{pmatrix}.$$
 <p>$P = X^n + \sum_{i\lt n}a_iX^i$, $C$ sa matrice compagnon (des $1$ sous la diagonale, dernière colonne $-a_0, \dots, -a_{n-1}$). Éléments propres, et quand $C$ est-elle diagonalisable ?</p>
-<p><b>Étape 1 : Rappel.</b> $\chi_C = P$ (fiche Déterminants, développement selon la dernière colonne). $C$ et $\,{}^tC$ ont les mêmes valeurs propres.</p>
-<p><b>Étape 2 : $\,{}^tCX = \lambda X$.</b> Les lignes donnent $x_2 = \lambda x_1$, $x_3 = \lambda x_2$, …, $x_n = \lambda x_{n-1}$, et la dernière $-a_0x_1 - \dots - a_{n-1}x_n = \lambda x_n$.</p>
-<p><b>Étape 3 : On résout.</b> $x_i = \lambda^{i-1}x_1$ ; la dernière équation devient $P(\lambda)x_1 = 0$, automatique si $P(\lambda) = 0$. Donc $E_\lambda({}^tC) = \operatorname{Vect}(1, \lambda, \dots, \lambda^{n-1})$ : dimension $1$.</p>
-<p><b>Étape 4 : Conclusion.</b> Chaque sous-espace propre est une droite : $\cG{C\ \text{diagonalisable}\iff P\ \text{scindé à racines simples}}$, et alors $\,{}^tC = QDQ^{-1}$ avec $Q$ de Vandermonde.</p>
+<p><b>Étape 1 : Rappel.</b> $\chi_C = P$ (fiche Déterminants, développement selon la dernière colonne). $C$ et $C^\top$ ont les mêmes valeurs propres.</p>
+<p><b>Étape 2 : $C^\top X = \lambda X$.</b> Les lignes donnent $x_2 = \lambda x_1$, $x_3 = \lambda x_2$, …, $x_n = \lambda x_{n-1}$, et la dernière $-a_0x_1 - \dots - a_{n-1}x_n = \lambda x_n$.</p>
+<p><b>Étape 3 : On résout.</b> $x_i = \lambda^{i-1}x_1$ ; la dernière équation devient $P(\lambda)x_1 = 0$, automatique si $P(\lambda) = 0$. Donc $E_\lambda(C^\top) = \operatorname{Vect}(1, \lambda, \dots, \lambda^{n-1})$ : dimension $1$.</p>
+<p><b>Étape 4 : Conclusion.</b> Chaque sous-espace propre est une droite : $\cG{C\ \text{diagonalisable}\iff P\ \text{scindé à racines simples}}$, et alors $C^\top = QDQ^{-1}$ avec $Q$ de Vandermonde.</p>
 
 <p class="ml">Exemple 7 : lignes de même somme, trace et déterminant</p>
 <p>$A = \begin{pmatrix}6&-6&5\\-4&-1&10\\7&-6&4\end{pmatrix}$. <b>Déterminer les valeurs propres de $A$ sans calculer $\chi_A$ en entier.</b></p>
-<p><b>Étape 1 : Rappel.</b> $(1, \dots, 1)$ est vecteur propre de $A$ (ou de $\,{}^tA$), puis <b>trace et déterminant</b> pour les autres.</p>
+<p><b>Étape 1 : Rappel.</b> $(1, \dots, 1)$ est vecteur propre de $A$ (ou de $A^\top$), puis <b>trace et déterminant</b> pour les autres.</p>
 <p><b>Étape 2 : Une valeur propre.</b> Sommes des lignes : $6 - 6 + 5 = 5$, $-4 - 1 + 10 = 5$, $7 - 6 + 4 = 5$. Donc $A(1, 1, 1) = 5(1, 1, 1)$.</p>
 <p><b>Étape 3 : Les deux autres.</b> $\operatorname{tr}A = 6 + (-1) + 4 = 9$. Le déterminant, développé selon la 1<sup>re</sup> ligne :</p>
 $$\det A = 6\begin{vmatrix}-1&10\\-6&4\end{vmatrix} - (-6)\begin{vmatrix}-4&10\\7&4\end{vmatrix} + 5\begin{vmatrix}-4&-1\\7&-6\end{vmatrix} = 6(-4 + 60) + 6(-16 - 70) + 5(24 + 7) = 336 - 516 + 155 = -25.$$
@@ -1462,11 +1462,11 @@ $$J_n = \begin{pmatrix}0&1&0&\cdots&0\\0&0&1&\ddots&\vdots\\\vdots&&\ddots&\ddot
 
 <p class="ml">Exemple 13 : le théorème spectral</p>
 <p>$A = \begin{pmatrix}1&2&-2\\2&1&2\\-2&2&1\end{pmatrix}$. Diagonaliser dans une base orthonormée.</p>
-<p><b>Étape 1 : Rappel.</b> Symétrique réelle : diagonalisable en base orthonormée, sous-espaces propres orthogonaux, $P^{-1} = {}^tP$.</p>
+<p><b>Étape 1 : Rappel.</b> Symétrique réelle : diagonalisable en base orthonormée, sous-espaces propres orthogonaux, $P^{-1} = P^\top$.</p>
 <p><b>Étape 2 : $A - 3I_3$.</b> $\begin{pmatrix}-2&2&-2\\2&-2&2\\-2&2&-2\end{pmatrix}$, rang $1$ : $3$ d'ordre $2$, $E_3$ : $x - y + z = 0$.</p>
 <p><b>Étape 3 : La dernière.</b> $\operatorname{tr}A = 3 = 3 + 3 + \lambda$, $\lambda = -3$. $E_{-3} = E_3^\perp$ : la normale $(1, -1, 1)$.</p>
 <p><b>Étape 4 : Bases orthonormées.</b> $w = \frac1{\sqrt3}(1, -1, 1)$. Dans le plan : $u = \frac1{\sqrt2}(1, 1, 0)$ ($1 - 1 + 0 = 0$), puis $v = w\wedge u = \frac1{\sqrt6}(-1, 1, 2)$ (contrôle : $-1 - 1 + 2 = 0$, $u\cdot v = \frac{-1 + 1}{\sqrt{12}} = 0$).</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{A = PDP^{-1},\ D = \operatorname{diag}(3, 3, -3),\ P = (u\mid v\mid w),\ P^{-1} = {}^tP}$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{A = PDP^{-1},\ D = \operatorname{diag}(3, 3, -3),\ P = (u\mid v\mid w),\ P^{-1} = P^\top}$.</p>
 
 <h2 id="r-sfdiag">12. Étudier la diagonalisabilité : la boîte à outils</h2>
 <p class="ml">Exemple 14 : par le rang</p>
@@ -1611,8 +1611,8 @@ $$P = \begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix},\qquad D = \begin{pmatrix}
 <p><b>Étape 3 : $\Rightarrow$ (contraposée).</b> $D = P\wedge\pi_A$ non constant : $\pi_A = DQ$ avec $\deg Q \lt \deg\pi_A$, donc $Q(A)\neq0$. Et $P = DR$, donc $P(A)Q(A) = R(A)D(A)Q(A) = R(A)\pi_A(A) = 0$ : $P(A)$ n'est pas inversible.</p>
 <p><b>Étape 4 : Conclusion.</b> $\cG{P(A)\in GL_n\iff P\wedge\pi_A = 1}$, autrement dit $P$ ne s'annule sur aucune valeur propre de $A$ (dans $\mathbb C$).</p>
 
-<p class="ml">Exemple 31 : trace et déterminant de $M\mapsto a\,{}^tM + bM$</p>
-<p>Soient $a, b\in\mathbb R$ et $u:M\mapsto a\,{}^tM + bM$ sur $\mathcal M_n(\mathbb R)$. <b>Calculer la trace et le déterminant de $u$.</b></p>
+<p class="ml">Exemple 31 : trace et déterminant de $M\mapsto aM^\top + bM$</p>
+<p>Soient $a, b\in\mathbb R$ et $u:M\mapsto aM^\top + bM$ sur $\mathcal M_n(\mathbb R)$. <b>Calculer la trace et le déterminant de $u$.</b></p>
 <p><b>Étape 1 : Rappel.</b> $\operatorname{tr} = \sum\lambda_i$, $\det = \prod\lambda_i$ avec multiplicités.</p>
 <p><b>Étape 2 : Les sous-espaces.</b> $M\in S_n$ : $u(M) = aM + bM = (a + b)M$. $M\in A_n$ : $u(M) = -aM + bM = (b - a)M$. Et $\mathcal M_n = S_n\oplus A_n$.</p>
 <p><b>Étape 3 : Les dimensions.</b> $\dim S_n = \frac{n(n + 1)}2$, $\dim A_n = \frac{n(n - 1)}2$.</p>
@@ -1626,13 +1626,13 @@ $$P = \begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix},\qquad D = \begin{pmatrix}
 <p><b>Étape 4 : Conclusion.</b> $\operatorname{tr}A = \frac36 = \frac12$ ou $\frac16 + \frac12 = \frac23$ : $\cG{0 \lt \operatorname{tr}A \lt 2}$.</p>
 
 <h2 id="r-sfstab">17. Sous-espaces stables, exponentielle</h2>
-<div class="sbox"><ul class="sbl"><li>$\displaystyle D = \mathbb Kx\ \text{stable}\iff x\ \text{vecteur propre}$</li><li>$H:\ {}^tLX = 0$ stable par $A\iff L$ vecteur propre de $\,{}^tA$</li><li>$\displaystyle \exp(P^{-1}AP) = P^{-1}\exp(A)P,\quad\det\exp A = e^{\operatorname{tr}A}$</li></ul></div>
+<div class="sbox"><ul class="sbl"><li>$\displaystyle D = \mathbb Kx\ \text{stable}\iff x\ \text{vecteur propre}$</li><li>$H:\ L^\top X = 0$ stable par $A\iff L$ vecteur propre de $A^\top$</li><li>$\displaystyle \exp(P^{-1}AP) = P^{-1}\exp(A)P,\quad\det\exp A = e^{\operatorname{tr}A}$</li></ul></div>
 
 <p class="ml">Exemple 33 : tous les sous-espaces stables d'une matrice $3\times3$</p>
 <p>$A = \begin{pmatrix}3&1&0\\0&3&0\\0&0&-1\end{pmatrix}$. <b>Déterminer tous les sous-espaces de $\mathbb R^3$ stables par $A$.</b></p>
-<p><b>Étape 1 : Rappel.</b> Dimensions $0$ et $3$ : évidents. Droites : vecteurs propres de $A$. Plans : $\{{}^tLX = 0\}$ avec $L$ vecteur propre de $\,{}^tA$.</p>
+<p><b>Étape 1 : Rappel.</b> Dimensions $0$ et $3$ : évidents. Droites : vecteurs propres de $A$. Plans : $\{L^\top X = 0\}$ avec $L$ vecteur propre de $A^\top$.</p>
 <p><b>Étape 2 : Les droites.</b> $E_3$ : $(A - 3I)X = (y, 0, -4z) = 0$, donc $y = z = 0$ : $\mathbb Re_1$. $E_{-1}$ : $(4x + y, 4y, 0) = 0$ : $\mathbb Re_3$.</p>
-<p><b>Étape 3 : Les plans.</b> $\,{}^tA = \begin{pmatrix}3&0&0\\1&3&0\\0&0&-1\end{pmatrix}$. Pour $3$ : $(0, x, -4z) = 0$, $L = (0, 1, 0)$, plan $y = 0$. Pour $-1$ : $(4x, x + 4y, 0) = 0$, $L = (0, 0, 1)$, plan $z = 0$.</p>
+<p><b>Étape 3 : Les plans.</b> $A^\top = \begin{pmatrix}3&0&0\\1&3&0\\0&0&-1\end{pmatrix}$. Pour $3$ : $(0, x, -4z) = 0$, $L = (0, 1, 0)$, plan $y = 0$. Pour $-1$ : $(4x, x + 4y, 0) = 0$, $L = (0, 0, 1)$, plan $z = 0$.</p>
 <p><b>Étape 4 : Conclusion.</b> $\cG{\{0\},\ \mathbb Re_1,\ \mathbb Re_3,\ \{y = 0\},\ \{z = 0\},\ \mathbb R^3}$ : $A$ n'est pas diagonalisable, donc il n'y en a que six.</p>
 
 <p class="ml">Exemple 34 : $\exp(A)$ par un annulateur</p>
@@ -1670,7 +1670,7 @@ $$\cG{\exp(A) = \frac12\begin{pmatrix}e^4 + e^2&-3e^4 + 3e^2&2e^4 - 2e^2\\-e^4 +
 <div><b>$\operatorname{Sp}(A) = \{\lambda\}$ seul</b><span>Diagonalisable $\iff A = \lambda I_n$.</span></div>
 <div><b>$AB = BA$</b><span>Les $E_\lambda(A)$ sont stables par $B$ ; si $A$ a $n$ valeurs propres distinctes, $B$ est diagonalisable dans la même base.</span></div>
 <div><b>$u$ diagonalisable, $F$ stable par $u$</b><span>L'endomorphisme induit $u_F$ est diagonalisable.</span></div>
-<div><b>$A$ et $\,{}^tA$</b><span>Même $\chi$, même spectre, mêmes dimensions de sous-espaces propres.</span></div>
+<div><b>$A$ et $A^\top$</b><span>Même $\chi$, même spectre, mêmes dimensions de sous-espaces propres.</span></div>
 <div><b>$A$ semblable à $B$</b><span>Même $\chi$, trace, déterminant, rang ; diagonalisables en même temps.</span></div>
 </div>
 
@@ -8822,7 +8822,7 @@ $$d^2 = \int_0^1\Big(t^2 - t + \frac16\Big)t^2\,dt = \int_0^1t^4 - \int_0^1t^3 +
 
 <p class="ml">Exemple 13 : par la matrice <span class="hp">programme de Spé</span></p>
 <p>$\varphi(x, y) = a\sum_ix_iy_i + b\sum_{i\neq j}x_iy_j$ sur $\mathbb R^n$ ($n\geq2$). Condition ?</p>
-<p><b>Étape 1 : Rappel.</b> La <b>matrice</b> $A = (\varphi(e_i, e_j))$ : $\varphi(x, y) = {}^tXAY$ ; symétrique $\iff A$ symétrique ; définie positive $\iff$ valeurs propres $> 0$ <span class="hp">programme de Spé</span>.</p>
+<p><b>Étape 1 : Rappel.</b> La <b>matrice</b> $A = (\varphi(e_i, e_j))$ : $\varphi(x, y) = X^\top AY$ ; symétrique $\iff A$ symétrique ; définie positive $\iff$ valeurs propres $> 0$ <span class="hp">programme de Spé</span>.</p>
 <p><b>Étape 2 : La matrice.</b> $\varphi(e_i, e_i) = a$ et $\varphi(e_i, e_j) = b$ ($i\neq j$) :</p>
 $$A = \begin{pmatrix}a&b&\cdots&b\\b&a&\ddots&\vdots\\\vdots&\ddots&\ddots&b\\b&\cdots&b&a\end{pmatrix} = (a - b)I_n + bJ.$$
 <p><b>Étape 3 : Les valeurs propres</b> (fiche Réduction) : $a - b$ (ordre $n - 1$) et $a + (n - 1)b$.</p>
@@ -8837,8 +8837,8 @@ $$A = \begin{pmatrix}a&b&\cdots&b\\b&a&\ddots&\vdots\\\vdots&\ddots&\ddots&b\\b&
 <p><b>Étape 3 : Le bon $v$.</b> On veut $\varphi(u, v) = x + y + z$ : $2x' = 1$, $y' = 1$, $3z' = 1$, soit $v = \big(\frac12, 1, \frac13\big)$. Alors $\varphi(v, v) = 2\times\frac14 + 1 + 3\times\frac19 = \frac12 + 1 + \frac13 = \frac{11}6$.</p>
 <p><b>Étape 4 : Conclusion.</b> $(x + y + z)^2 = \varphi(u, v)^2\leq\varphi(u, u)\varphi(v, v)\leq1\times\frac{11}6$ : $\cG{(x + y + z)^2\leq\frac{11}6}$.</p>
 
-<p class="ml">Exemple 15 : $\operatorname{tr}A\leq\sqrt n\sqrt{\operatorname{tr}({}^tAA)}$ et $\|AB\|\leq\|A\|\,\|B\|$</p>
-<p>Sur $\mathcal M_n(\mathbb R)$, $\langle A, B\rangle = \operatorname{tr}({}^tAB) = \sum a_{ij}b_{ij}$. <b>Montrer que $\operatorname{tr}A\leq\sqrt n\sqrt{\operatorname{tr}({}^tAA)}$, et que $\|AB\|\leq\|A\|\,\|B\|$ pour la norme associée.</b></p>
+<p class="ml">Exemple 15 : $\operatorname{tr}A\leq\sqrt n\sqrt{\operatorname{tr}(A^\top A)}$ et $\|AB\|\leq\|A\|\,\|B\|$</p>
+<p>Sur $\mathcal M_n(\mathbb R)$, $\langle A, B\rangle = \operatorname{tr}(A^\top B) = \sum a_{ij}b_{ij}$. <b>Montrer que $\operatorname{tr}A\leq\sqrt n\sqrt{\operatorname{tr}(A^\top A)}$, et que $\|AB\|\leq\|A\|\,\|B\|$ pour la norme associée.</b></p>
 <p><b>Étape 1 : Rappel.</b> Cauchy-Schwarz, en précisant l'espace, le produit scalaire et les deux vecteurs.</p>
 <p><b>Étape 2 : La trace.</b> $\langle I_n, A\rangle = \operatorname{tr}A$ et $\|I_n\| = \sqrt{\operatorname{tr}I_n} = \sqrt n$ : $|\operatorname{tr}A|\leq\sqrt n\,\|A\|$, avec égalité ssi $A = \lambda I_n$ (et $\operatorname{tr}A\geq0$ pour l'inégalité sans valeur absolue).</p>
 <p><b>Étape 3 : Le produit.</b> $c_{ij} = \sum_ka_{ik}b_{kj}$, Cauchy-Schwarz dans $\mathbb R^n$ : $c_{ij}^2\leq\Big(\sum_ka_{ik}^2\Big)\Big(\sum_kb_{kj}^2\Big)$.</p>
@@ -8867,13 +8867,13 @@ $$A = \begin{pmatrix}a&b&\cdots&b\\b&a&\ddots&\vdots\\\vdots&\ddots&\ddots&b\\b&
 <p><b>Étape 2 : On calcule.</b> Pour tout $z$ : $\langle f(\lambda x + x') - \lambda f(x) - f(x'), z\rangle = \langle\lambda x + x', g(z)\rangle - \lambda\langle x, g(z)\rangle - \langle x', g(z)\rangle = 0$ (bilinéarité).</p>
 <p><b>Étape 3 : Conclusion.</b> $\cG{f(\lambda x + x') = \lambda f(x) + f(x')}$ ; par symétrie $g$ est linéaire aussi.</p>
 
-<p class="ml">Exemple 19 : $\ker A = \ker{}^tAA$, puis $\operatorname{Im}{}^tA = \operatorname{Im}{}^tAA$</p>
-<p>Soit $A\in\mathcal M_{n,p}(\mathbb R)$. <b>Montrer que $\ker A = \ker({}^tAA)$, puis que $\operatorname{Im}{}^tA = \operatorname{Im}({}^tAA)$.</b></p>
+<p class="ml">Exemple 19 : $\ker A = \ker A^\top A$, puis $\operatorname{Im}A^\top = \operatorname{Im}A^\top A$</p>
+<p>Soit $A\in\mathcal M_{n,p}(\mathbb R)$. <b>Montrer que $\ker A = \ker(A^\top A)$, puis que $\operatorname{Im}A^\top = \operatorname{Im}(A^\top A)$.</b></p>
 <p><b>Étape 1 : Rappel.</b> $\|x - y\|^2 = 0$, ou $\langle x - y, z\rangle = 0$ pour tout $z$.</p>
-<p><b>Étape 2 : $\ker A\subset\ker{}^tAA$.</b> $AX = 0\Rightarrow{}^tAAX = 0$.</p>
-<p><b>Étape 3 : L'autre inclusion.</b> $\,{}^tAAX = 0\Rightarrow{}^tX{}^tAAX = 0$, soit $\,{}^t(AX)(AX) = \|AX\|^2 = 0$, donc $AX = 0$.</p>
-<p><b>Étape 4 : Les images.</b> $\operatorname{rg}{}^tAA = n - \dim\ker{}^tAA = n - \dim\ker A = \operatorname{rg}A = \operatorname{rg}{}^tA$, et $\operatorname{Im}{}^tAA\subset\operatorname{Im}{}^tA$.</p>
-<p><b>Étape 5 : Conclusion.</b> $\cG{\ker A = \ker{}^tAA,\ \operatorname{Im}{}^tA = \operatorname{Im}{}^tAA}$ : une structure euclidienne cachée débloque l'exercice.</p>
+<p><b>Étape 2 : $\ker A\subset\ker A^\top A$.</b> $AX = 0\Rightarrow A^\top AX = 0$.</p>
+<p><b>Étape 3 : L'autre inclusion.</b> $A^\top AX = 0\Rightarrow X^\top A^\top AX = 0$, soit $(AX)^\top(AX) = \|AX\|^2 = 0$, donc $AX = 0$.</p>
+<p><b>Étape 4 : Les images.</b> $\operatorname{rg}A^\top A = n - \dim\ker A^\top A = n - \dim\ker A = \operatorname{rg}A = \operatorname{rg}A^\top$, et $\operatorname{Im}A^\top A\subset\operatorname{Im}A^\top$.</p>
+<p><b>Étape 5 : Conclusion.</b> $\cG{\ker A = \ker A^\top A,\ \operatorname{Im}A^\top = \operatorname{Im}A^\top A}$ : une structure euclidienne cachée débloque l'exercice.</p>
 
 <h2 id="h-sforth">11. Trouver l'orthogonal d'un sous-espace</h2>
 <p class="ml">Exemple 20 : un hyperplan d'orthogonal nul</p>
@@ -8890,12 +8890,12 @@ $$A = \begin{pmatrix}a&b&\cdots&b\\b&a&\ddots&\vdots\\\vdots&\ddots&\ddots&b\\b&
 <p><b>Étape 3 : La somme.</b> $g = \lambda\operatorname{ch} + \mu\operatorname{sh}$ (solutions de $g'' = g$). On veut $h - g\in F$ : $g(0) = h(0)$ donne $\lambda = h(0)$ ; $g(1) = h(1)$ donne $\mu = \frac{h(1) - h(0)\operatorname{ch}1}{\operatorname{sh}1}$.</p>
 <p><b>Étape 4 : Conclusion.</b> $h = (h - g) + g$ : $\cG{E = F\overset\perp\oplus G}$.</p>
 
-<p class="ml">Exemple 22 : $\mathcal S_n\perp\mathcal A_n$ et $(\ker A)^\perp = \operatorname{Im}{}^tA$</p>
-<p>Sur $\mathcal M_n(\mathbb R)$ muni de $\langle A, B\rangle = \operatorname{tr}({}^tAB)$, <b>montrer que $\mathcal S_n^\perp = \mathcal A_n$, puis que $(\ker A)^\perp = \operatorname{Im}{}^tA$.</b></p>
+<p class="ml">Exemple 22 : $\mathcal S_n\perp\mathcal A_n$ et $(\ker A)^\perp = \operatorname{Im}A^\top$</p>
+<p>Sur $\mathcal M_n(\mathbb R)$ muni de $\langle A, B\rangle = \operatorname{tr}(A^\top B)$, <b>montrer que $\mathcal S_n^\perp = \mathcal A_n$, puis que $(\ker A)^\perp = \operatorname{Im}A^\top$.</b></p>
 <p><b>Étape 1 : Rappel.</b> Une inclusion $G\subset F^\perp$ et $E = F + G$, ou les dimensions.</p>
-<p><b>Étape 2 : $\mathcal S_n\perp\mathcal A_n$.</b> $\langle S, A\rangle = \operatorname{tr}({}^tSA) = \operatorname{tr}(SA)$ et aussi $= \operatorname{tr}({}^t(SA)) = \operatorname{tr}({}^tA\,{}^tS) = -\operatorname{tr}(AS) = -\operatorname{tr}(SA)$ : donc $0$. Avec $\mathcal M_n = \mathcal S_n\oplus\mathcal A_n$ : supplémentaires orthogonaux.</p>
-<p><b>Étape 3 : $\operatorname{Im}{}^tA\subset(\ker A)^\perp$.</b> $Y = {}^tAX$, $Z\in\ker A$ : $\langle Y, Z\rangle = {}^tX AZ = 0$.</p>
-<p><b>Étape 4 : Conclusion.</b> $\dim\operatorname{Im}{}^tA = \operatorname{rg}A = n - \dim\ker A = \dim(\ker A)^\perp$ : $\cG{(\ker A)^\perp = \operatorname{Im}{}^tA}$.</p>
+<p><b>Étape 2 : $\mathcal S_n\perp\mathcal A_n$.</b> $\langle S, A\rangle = \operatorname{tr}(S^\top A) = \operatorname{tr}(SA)$ et aussi $= \operatorname{tr}((SA)^\top) = \operatorname{tr}(A^\top S^\top) = -\operatorname{tr}(AS) = -\operatorname{tr}(SA)$ : donc $0$. Avec $\mathcal M_n = \mathcal S_n\oplus\mathcal A_n$ : supplémentaires orthogonaux.</p>
+<p><b>Étape 3 : $\operatorname{Im}A^\top\subset(\ker A)^\perp$.</b> $Y = A^\top X$, $Z\in\ker A$ : $\langle Y, Z\rangle = X^\top AZ = 0$.</p>
+<p><b>Étape 4 : Conclusion.</b> $\dim\operatorname{Im}A^\top = \operatorname{rg}A = n - \dim\ker A = \dim(\ker A)^\perp$ : $\cG{(\ker A)^\perp = \operatorname{Im}A^\top}$.</p>
 
 <p class="ml">Exemple 23 : l'orthogonal par une base</p>
 <p>$F = \{x + y + z + t = 0,\ x - y + z - t = 0\}\subset\mathbb R^4$. <b>Déterminer $F^\perp$.</b></p>
@@ -8959,7 +8959,7 @@ $$A = \frac1n\begin{pmatrix}1&1&\cdots&1\\1&1&\cdots&1\\\vdots&\vdots&\ddots&\vd
 <p><b>Étape 1 : Rappel.</b> $p_F(x) = \sum\frac{\langle e_i, x\rangle}{\|e_i\|^2}e_i$.</p>
 <p><b>Étape 2 : Une base.</b> $z, t$ libres : soustraire les équations donne $y + 2z + 3t = 0$, $y = -2z - 3t$, puis $x = -y - z - t = z + 2t$. $a_1 = (1, -2, 1, 0)$ ($z = 1, t = 0$), $a_2 = (2, -3, 0, 1)$.</p>
 <p><b>Étape 3 : Orthogonaliser.</b> $\langle a_1, a_2\rangle = 2 + 6 + 0 + 0 = 8$, $\|a_1\|^2 = 1 + 4 + 1 = 6$ : $a_2 - \frac86a_1 = \big(\frac23, -\frac13, -\frac43, 1\big)$, qu'on multiplie par $3$ : $e_2 = (2, -1, -4, 3)$, $\|e_2\|^2 = 4 + 1 + 16 + 9 = 30$.</p>
-<p><b>Étape 4 : La formule.</b> $p(u) = \frac{\langle a_1, u\rangle}6a_1 + \frac{\langle e_2, u\rangle}{30}e_2$, soit la matrice $\frac16a_1{}^ta_1 + \frac1{30}e_2{}^te_2$. Coefficient $(1, 1)$ : $\frac16 + \frac4{30} = \frac{5 + 4}{30} = \frac3{10}$.</p>
+<p><b>Étape 4 : La formule.</b> $p(u) = \frac{\langle a_1, u\rangle}6a_1 + \frac{\langle e_2, u\rangle}{30}e_2$, soit la matrice $\frac16a_1a_1^\top + \frac1{30}e_2e_2^\top$. Coefficient $(1, 1)$ : $\frac16 + \frac4{30} = \frac{5 + 4}{30} = \frac3{10}$.</p>
 <p><b>Étape 5 : Conclusion.</b></p>
 $$\cG{M(p) = \frac1{10}\begin{pmatrix}3&-4&-1&2\\-4&7&-2&-1\\-1&-2&7&-4\\2&-1&-4&3\end{pmatrix},\qquad M(s) = 2M(p) - I_4 = \frac15\begin{pmatrix}-2&-4&-1&2\\-4&2&-2&-1\\-1&-2&2&-4\\2&-1&-4&-2\end{pmatrix}}.$$
 
@@ -9185,7 +9185,7 @@ $$\cG{J = \cV PDP^\top,\quad\cV P = \begin{pmatrix}\frac1{\sqrt3}&\frac1{\sqrt2}
 
 <h2 id="e-sfsym">12. Montrer qu'un endomorphisme est symétrique</h2>
 <p class="ml">Exemple 10 : $u(M) = \alpha M + \operatorname{tr}(M)I_n$ sur $\mathcal M_n(\mathbb R)$</p>
-<p>Soit $\alpha\in\mathbb R$ et $u(M) = \alpha M + \operatorname{tr}(M)I_n$ sur $\mathcal M_n(\mathbb R)$, muni de $\langle A, B\rangle = \operatorname{tr}({}^tAB)$. <b>Montrer que $u$ est autoadjoint.</b></p>
+<p>Soit $\alpha\in\mathbb R$ et $u(M) = \alpha M + \operatorname{tr}(M)I_n$ sur $\mathcal M_n(\mathbb R)$, muni de $\langle A, B\rangle = \operatorname{tr}(A^\top B)$. <b>Montrer que $u$ est autoadjoint.</b></p>
 <p><b>Étape 1 : Rappel.</b> La <b>définition</b> : $\langle u(x), y\rangle = \langle x, u(y)\rangle$ pour tous $x, y$.</p>
 <p><b>Étape 2 : On calcule.</b> $\langle u(M), N\rangle = \alpha\langle M, N\rangle + \operatorname{tr}(M)\langle I_n, N\rangle = \alpha\langle M, N\rangle + \operatorname{tr}(M)\operatorname{tr}(N)$.</p>
 <p><b>Étape 3 : Symétrique en $M, N$.</b> L'expression ne change pas quand on échange $M$ et $N$ : $\langle u(M), N\rangle = \langle M, u(N)\rangle$.</p>
@@ -9204,14 +9204,14 @@ $$\begin{pmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{pmatrix}^2 = \begin{pmatrix}6&-3&
 <p class="ml">Exemple 12 : $f\circ g$ symétrique $\iff f\circ g = g\circ f$</p>
 <p>Soient $f, g$ deux endomorphismes symétriques d'un espace euclidien. <b>Montrer que $f\circ g$ est symétrique si et seulement si $f\circ g = g\circ f$.</b></p>
 <p><b>Étape 1 : Rappel.</b> $u$ symétrique $\iff$ sa matrice dans une base <b>orthonormée</b> est symétrique.</p>
-<p><b>Étape 2 : On transpose.</b> $\,{}^t(AB) = {}^tB\,{}^tA = BA$. Donc $AB$ symétrique $\iff AB = BA$.</p>
+<p><b>Étape 2 : On transpose.</b> $(AB)^\top = B^\top A^\top = BA$. Donc $AB$ symétrique $\iff AB = BA$.</p>
 <p><b>Étape 3 : Un contre-exemple qui ne commute pas.</b></p>
 $$A = \begin{pmatrix}1&0\\0&0\end{pmatrix},\ B = \begin{pmatrix}0&1\\1&0\end{pmatrix}:\quad AB = \begin{pmatrix}1\times0 + 0\times1&1\times1 + 0\times0\\0&0\end{pmatrix} = \begin{pmatrix}0&1\\0&0\end{pmatrix},\ \text{pas symétrique}.$$
 <p><b>Étape 4 : Conclusion.</b> $\cG{f\circ g\ \text{symétrique}\iff f\circ g = g\circ f}$.</p>
 
 <h2 id="e-sfusym">13. Utiliser les endomorphismes symétriques</h2>
-<div class="sbox"><ul class="sbl"><li>$\displaystyle \langle u(x), y\rangle = {}^t(AX)Y = {}^tXAY$</li><li>$\displaystyle {}^tXAX = \sum_{i,j}a_{ij}x_ix_j$</li><li>$\displaystyle {}^tX\,{}^tAA\,X = \|AX\|^2$</li></ul>
-$$u\ \text{symétrique},\ F\ \text{stable}\Rightarrow F^\perp\ \text{stable}.\qquad\textbf{Spectral}:\ S = PDP^{-1} = PD\,{}^tP,\ P\in O_n(\mathbb R).$$</div>
+<div class="sbox"><ul class="sbl"><li>$\displaystyle \langle u(x), y\rangle = (AX)^\top Y = X^\top AY$</li><li>$\displaystyle X^\top AX = \sum_{i,j}a_{ij}x_ix_j$</li><li>$\displaystyle X^\top A^\top A\,X = \|AX\|^2$</li></ul>
+$$u\ \text{symétrique},\ F\ \text{stable}\Rightarrow F^\perp\ \text{stable}.\qquad\textbf{Spectral}:\ S = PDP^{-1} = PDP^\top,\ P\in O_n(\mathbb R).$$</div>
 
 <p class="ml">Exemple 13 : $\operatorname{Sp}(p\circ q)\subset[0, 1]$ pour deux projecteurs orthogonaux</p>
 <p>Soient $p, q$ deux projecteurs orthogonaux d'un espace euclidien. <b>Montrer que les valeurs propres de $p\circ q$ sont dans $[0, 1]$.</b></p>
@@ -9227,20 +9227,20 @@ $$p = \begin{pmatrix}1&0\\0&0\end{pmatrix},\quad q = \begin{pmatrix}c^2&cs\\cs&s
 <p>$A = (\min(i, j))_{1\leq i,j\leq n}$, par exemple pour $n = 4$ :</p>
 $$A = \begin{pmatrix}1&1&1&1\\1&2&2&2\\1&2&3&3\\1&2&3&4\end{pmatrix}.$$
 <p><b>Montrer que $A$ est symétrique définie positive.</b></p>
-<p><b>Étape 1 : Rappel.</b> Si $A = {}^tTT$ avec $T$ inversible, $\,{}^tXAX = \|TX\|^2 > 0$ pour $X\neq0$.</p>
+<p><b>Étape 1 : Rappel.</b> Si $A = T^\top T$ avec $T$ inversible, $X^\top AX = \|TX\|^2 > 0$ pour $X\neq0$.</p>
 <p><b>Étape 2 : La factorisation.</b> $T$ triangulaire supérieure remplie de $1$ :</p>
-$$T = \begin{pmatrix}1&1&1&1\\0&1&1&1\\0&0&1&1\\0&0&0&1\end{pmatrix},\qquad{}^tTT = \begin{pmatrix}1&0&0&0\\1&1&0&0\\1&1&1&0\\1&1&1&1\end{pmatrix}\begin{pmatrix}1&1&1&1\\0&1&1&1\\0&0&1&1\\0&0&0&1\end{pmatrix} = \begin{pmatrix}1&1&1&1\\1&2&2&2\\1&2&3&3\\1&2&3&4\end{pmatrix}.$$
-<p>Case $(i, j)$ : ligne $i$ de $\,{}^tT$ (des $1$ jusqu'à la place $i$) fois colonne $j$ de $T$ (des $1$ jusqu'à la place $j$) : il y a $\min(i, j)$ produits $1\times1$.</p>
-<p><b>Étape 3 : La forme quadratique.</b> $TX = (x_1 + x_2 + x_3 + x_4,\ x_2 + x_3 + x_4,\ x_3 + x_4,\ x_4)$, donc $\,{}^tXAX = (x_1 + x_2 + x_3 + x_4)^2 + (x_2 + x_3 + x_4)^2 + (x_3 + x_4)^2 + x_4^2$.</p>
-<p><b>Étape 4 : Les valeurs propres.</b> $AX = \lambda X$, $X\neq0$ : $\,{}^tXAX = \lambda\|X\|^2$, et $\,{}^tXAX = \|TX\|^2 > 0$ ($T$ inversible, $\det T = 1$).</p>
+$$T = \begin{pmatrix}1&1&1&1\\0&1&1&1\\0&0&1&1\\0&0&0&1\end{pmatrix},\qquad T^\top T = \begin{pmatrix}1&0&0&0\\1&1&0&0\\1&1&1&0\\1&1&1&1\end{pmatrix}\begin{pmatrix}1&1&1&1\\0&1&1&1\\0&0&1&1\\0&0&0&1\end{pmatrix} = \begin{pmatrix}1&1&1&1\\1&2&2&2\\1&2&3&3\\1&2&3&4\end{pmatrix}.$$
+<p>Case $(i, j)$ : ligne $i$ de $T^\top$ (des $1$ jusqu'à la place $i$) fois colonne $j$ de $T$ (des $1$ jusqu'à la place $j$) : il y a $\min(i, j)$ produits $1\times1$.</p>
+<p><b>Étape 3 : La forme quadratique.</b> $TX = (x_1 + x_2 + x_3 + x_4,\ x_2 + x_3 + x_4,\ x_3 + x_4,\ x_4)$, donc $X^\top AX = (x_1 + x_2 + x_3 + x_4)^2 + (x_2 + x_3 + x_4)^2 + (x_3 + x_4)^2 + x_4^2$.</p>
+<p><b>Étape 4 : Les valeurs propres.</b> $AX = \lambda X$, $X\neq0$ : $X^\top AX = \lambda\|X\|^2$, et $X^\top AX = \|TX\|^2 > 0$ ($T$ inversible, $\det T = 1$).</p>
 <p><b>Étape 5 : Conclusion.</b> $\cG{\text{toutes les valeurs propres de}\ A\ \text{sont}\ > 0}$.</p>
 
-<p class="ml">Exemple 15 : la décomposition spectrale $S = \sum\lambda_iU_i{}^tU_i$</p>
-<p>$S = \begin{pmatrix}2&1\\1&2\end{pmatrix}$. <b>Écrire $S$ sous la forme $\sum\lambda_iU_i{}^tU_i$.</b></p>
-<p><b>Étape 1 : Rappel.</b> Base orthonormée de vecteurs propres $(U_1, \dots, U_n)$ : $S = \sum\lambda_iU_i{}^tU_i$ (les deux côtés coïncident sur chaque $U_j$, car $\,{}^tU_iU_j = \delta_{ij}$).</p>
+<p class="ml">Exemple 15 : la décomposition spectrale $S = \sum\lambda_iU_iU_i^\top$</p>
+<p>$S = \begin{pmatrix}2&1\\1&2\end{pmatrix}$. <b>Écrire $S$ sous la forme $\sum\lambda_iU_iU_i^\top$.</b></p>
+<p><b>Étape 1 : Rappel.</b> Base orthonormée de vecteurs propres $(U_1, \dots, U_n)$ : $S = \sum\lambda_iU_iU_i^\top$ (les deux côtés coïncident sur chaque $U_j$, car $U_i^\top U_j = \delta_{ij}$).</p>
 <p><b>Étape 2 : Éléments propres.</b> Somme des lignes $3$ : $U_1 = \frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}$, $\lambda_1 = 3$. Trace $4$ : $\lambda_2 = 1$, $U_2 = \frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}$ (orthogonal à $U_1$).</p>
 <p><b>Étape 3 : Les projecteurs.</b></p>
-$$U_1{}^tU_1 = \frac12\begin{pmatrix}1\\1\end{pmatrix}\begin{pmatrix}1&1\end{pmatrix} = \frac12\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad U_2{}^tU_2 = \frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.$$
+$$U_1U_1^\top = \frac12\begin{pmatrix}1\\1\end{pmatrix}\begin{pmatrix}1&1\end{pmatrix} = \frac12\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad U_2U_2^\top = \frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.$$
 <p><b>Étape 4 : Conclusion.</b></p>
 $$\cG{3\times\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix} + 1\times\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix} = \frac12\begin{pmatrix}3 + 1&3 - 1\\3 - 1&3 + 1\end{pmatrix} = \begin{pmatrix}2&1\\1&2\end{pmatrix} = S}.$$
 
@@ -9254,11 +9254,11 @@ $$\cG{3\times\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix} + 1\times\frac12\begin{
 
 <h2 id="e-sfiso">14. Montrer qu'un endomorphisme est une isométrie</h2>
 <p class="ml">Exemple 17 : $M\mapsto AM$ est une isométrie $\iff A\in O_n$</p>
-<p>Soit $A\in\mathcal M_n(\mathbb R)$ et $f_A:M\mapsto AM$ sur $\mathcal M_n(\mathbb R)$ muni de $\langle M, N\rangle = \operatorname{tr}({}^tMN)$. <b>Montrer que $f_A$ est une isométrie si et seulement si $A\in O_n(\mathbb R)$.</b></p>
+<p>Soit $A\in\mathcal M_n(\mathbb R)$ et $f_A:M\mapsto AM$ sur $\mathcal M_n(\mathbb R)$ muni de $\langle M, N\rangle = \operatorname{tr}(M^\top N)$. <b>Montrer que $f_A$ est une isométrie si et seulement si $A\in O_n(\mathbb R)$.</b></p>
 <p><b>Étape 1 : Rappel.</b> Conserver la norme (ou le produit scalaire).</p>
-<p><b>Étape 2 : On calcule.</b> $\langle AM, AN\rangle = \operatorname{tr}({}^tM\,{}^tAAN)$, donc $f_A$ isométrie $\iff\operatorname{tr}\big({}^tM({}^tAA - I_n)N\big) = 0$ pour tous $M, N$, soit $\langle M, ({}^tAA - I_n)N\rangle = 0$.</p>
-<p><b>Étape 3 : Le seul vecteur orthogonal à tout est $0$.</b> $({}^tAA - I_n)N = 0$ pour tout $N$ ; avec $N = I_n$ : $\,{}^tAA = I_n$.</p>
-<p><b>Étape 4 : Conclusion.</b> $\cG{f_A\ \text{isométrie}\iff A\in O_n(\mathbb R)}$. Exemple : $A = \begin{pmatrix}0&-1\\1&0\end{pmatrix}$, $\,{}^tAA = \begin{pmatrix}0&1\\-1&0\end{pmatrix}\begin{pmatrix}0&-1\\1&0\end{pmatrix} = \begin{pmatrix}1&0\\0&1\end{pmatrix}$.</p>
+<p><b>Étape 2 : On calcule.</b> $\langle AM, AN\rangle = \operatorname{tr}(M^\top A^\top AN)$, donc $f_A$ isométrie $\iff\operatorname{tr}\big(M^\top(A^\top A - I_n)N\big) = 0$ pour tous $M, N$, soit $\langle M, (A^\top A - I_n)N\rangle = 0$.</p>
+<p><b>Étape 3 : Le seul vecteur orthogonal à tout est $0$.</b> $(A^\top A - I_n)N = 0$ pour tout $N$ ; avec $N = I_n$ : $A^\top A = I_n$.</p>
+<p><b>Étape 4 : Conclusion.</b> $\cG{f_A\ \text{isométrie}\iff A\in O_n(\mathbb R)}$. Exemple : $A = \begin{pmatrix}0&-1\\1&0\end{pmatrix}$, $A^\top A = \begin{pmatrix}0&1\\-1&0\end{pmatrix}\begin{pmatrix}0&-1\\1&0\end{pmatrix} = \begin{pmatrix}1&0\\0&1\end{pmatrix}$.</p>
 
 <p class="ml">Exemple 18 : $\langle e_i, e_j\rangle = \langle f_i, f_j\rangle$ entraîne une isométrie $e_i\mapsto f_i$</p>
 <p>Soient $(e_1, \dots, e_n)$ une base et $(f_1, \dots, f_n)$ une famille d'un espace euclidien avec $\langle e_i, e_j\rangle = \langle f_i, f_j\rangle$ pour tous $i, j$. <b>Montrer que l'application linéaire $u$ définie par $u(e_i) = f_i$ est une isométrie.</b></p>
@@ -9269,7 +9269,7 @@ $$\cG{3\times\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix} + 1\times\frac12\begin{
 
 <p class="ml">Exemple 19 : une rotation de $\mathbb R^3$</p>
 <p>$A = \frac13\begin{pmatrix}2&2&-1\\-1&2&2\\2&-1&2\end{pmatrix}$. <b>Montrer que $A$ est une rotation et déterminer son axe et son angle.</b></p>
-<p><b>Étape 1 : Rappel.</b> Colonnes orthonormées (plus rapide que calculer $\,{}^tMM$).</p>
+<p><b>Étape 1 : Rappel.</b> Colonnes orthonormées (plus rapide que calculer $M^\top M$).</p>
 <p><b>Étape 2 : Orthogonale.</b> Colonnes de $3A$ : $C_1 = (2, -1, 2)$, $C_2 = (2, 2, -1)$, $C_3 = (-1, 2, 2)$. Normes : $4 + 1 + 4 = 9$ chacune. Produits : $C_1\cdot C_2 = 4 - 2 - 2 = 0$, $C_1\cdot C_3 = -2 - 2 + 4 = 0$, $C_2\cdot C_3 = -2 + 4 - 2 = 0$.</p>
 <p><b>Étape 3 : Le déterminant</b> de $3A$, développé selon la 1<sup>re</sup> ligne :</p>
 $$\begin{vmatrix}2&2&-1\\-1&2&2\\2&-1&2\end{vmatrix} = 2\begin{vmatrix}2&2\\-1&2\end{vmatrix} - 2\begin{vmatrix}-1&2\\2&2\end{vmatrix} + (-1)\begin{vmatrix}-1&2\\2&-1\end{vmatrix} = 2(4 + 2) - 2(-2 - 4) - (1 - 4) = 12 + 12 + 3 = 27,$$
@@ -9281,14 +9281,14 @@ $$\begin{pmatrix}-1&2&-1\\-1&-1&2\\2&-1&-1\end{pmatrix}\begin{pmatrix}x\\y\\z\en
 
 <p class="ml">Exemple 20 : une réflexion, reconnue sans calcul de valeurs propres</p>
 <p>$A = \frac17\begin{pmatrix}-2&6&-3\\6&3&2\\-3&2&6\end{pmatrix}$. <b>Montrer que $A$ est une réflexion et préciser son plan.</b></p>
-<p><b>Étape 1 : Rappel.</b> C'est une symétrie orthogonale ($A^2 = {}^tAA = I_n$).</p>
+<p><b>Étape 1 : Rappel.</b> C'est une symétrie orthogonale ($A^2 = A^\top A = I_n$).</p>
 <p><b>Étape 2 : Orthogonale.</b> Normes des colonnes de $7A$ : $4 + 36 + 9 = 49$, $36 + 9 + 4 = 49$, $9 + 4 + 36 = 49$. Produits : $-12 + 18 - 6 = 0$, $6 + 12 - 18 = 0$, $-18 + 6 + 12 = 0$.</p>
 <p><b>Étape 3 : Les invariants.</b> $(7A - 7I_3)V = 0$ : ligne $1$ : $-9x + 6y - 3z = 0$, soit $3x - 2y + z = 0$ ; les lignes $2$ ($6x - 4y + 2z = 0$) et $3$ ($-3x + 2y - z = 0$) sont proportionnelles.</p>
 <p><b>Étape 4 : Conclusion.</b> $\cG{A\ \text{est la réflexion par rapport au plan}\ 3x - 2y + z = 0}$ (et $\operatorname{tr}A = \frac{-2 + 3 + 6}7 = 1 = 1 + 1 - 1$).</p>
 
 <p class="ml">Exemple 21 : un demi-tour</p>
 <p>$A = \frac19\begin{pmatrix}-7&4&4\\4&-1&8\\4&8&-1\end{pmatrix}$. <b>Montrer que $A$ est un demi-tour et préciser son axe.</b></p>
-<p><b>Étape 1 : Rappel.</b> C'est une symétrie orthogonale ($A^2 = {}^tAA = I_n$).</p>
+<p><b>Étape 1 : Rappel.</b> C'est une symétrie orthogonale ($A^2 = A^\top A = I_n$).</p>
 <p><b>Étape 2 : Orthogonale.</b> Normes : $49 + 16 + 16 = 81$, $16 + 1 + 64 = 81$, $16 + 64 + 1 = 81$. Produits : $-28 - 4 + 32 = 0$, $-28 + 32 - 4 = 0$, $16 - 8 - 8 = 0$.</p>
 <p><b>Étape 3 : La trace.</b> $\operatorname{tr}A = \frac{-7 - 1 - 1}9 = -1$, et $\dim E_1 + \dim E_{-1} = 3$ : $\dim E_1 = 1$, $\dim E_{-1} = 2$.</p>
 <p><b>Étape 4 : L'axe.</b> $(9A - 9I_3)V = 0$ : $-16x + 4y + 4z = 0$ et $4x - 10y + 8z = 0$. La 1<sup>re</sup> donne $y + z = 4x$ ; dans la 2<sup>e</sup> : $y + z - 10y + 8z = 0$, $y = z$, puis $x = \frac y2$ : $V = (1, 2, 2)$.</p>
@@ -9680,7 +9680,7 @@ $$T_n = T + \begin{pmatrix}\frac1n&&&0\\&\frac2n&&\\&&\ddots&\\0&&&\frac pn\end{
 <p class="ml">Exemple 31 : $O_n(\mathbb R)$ est compact</p>
 <p><b>Montrer que $O_n(\mathbb R)$ est une partie compacte de $\mathcal M_n(\mathbb R)$.</b></p>
 <p><b>Étape 1 : Rappel.</b> Suites extraites ; ou image d'un compact par une continue ; ou fermé dans un compact ; en dimension finie, <b>fermé borné</b>.</p>
-<p><b>Étape 2 : Fermé.</b> $M\mapsto{}^tMM$ est continue (coefficients polynomiaux) : $O_n = \{M,\ {}^tMM = I_n\}$ est l'image réciproque du fermé $\{I_n\}$.</p>
+<p><b>Étape 2 : Fermé.</b> $M\mapsto M^\top M$ est continue (coefficients polynomiaux) : $O_n = \{M,\ M^\top M = I_n\}$ est l'image réciproque du fermé $\{I_n\}$.</p>
 <p><b>Étape 3 : Borné.</b> Les colonnes sont unitaires : $|m_{ij}|\leq1$, donc $\|M\|_\infty\leq1$. Exemple : $\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$.</p>
 <p><b>Étape 4 : Conclusion.</b> $\cG{O_n(\mathbb R)\ \text{est compact}}$.</p>
 

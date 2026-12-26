@@ -114,10 +114,10 @@ LEMME.exercises([
 { id: "topo-122", ...P, level: 1, time: "10 min",
   title: "Limite des puissances d'une matrice antisymétrique (Mines)",
   enonce: R`<p>Soit $A\in\mathcal M_n(\mathbb R)$ antisymétrique telle que la suite $(A^k)$ converge vers $B$. Que dire de $B$ ?</p>`,
-  decode: { donnees: [R`$\,{}^tA = -A$, donc $\,{}^t(A^k) = (-1)^kA^k$.`], but: R`Comparer les limites des puissances paires et impaires.`, cles: {} },
+  decode: { donnees: [R`$A^\top = -A$, donc $(A^k)^\top = (-1)^kA^k$.`], but: R`Comparer les limites des puissances paires et impaires.`, cles: {} },
   steps: [
-    { t: "Transposées des puissances", h: R`<p>La transposition est continue.</p>`, b: R`<p>$\,{}^t(A^k) = ({}^tA)^k = (-1)^kA^k$. La transposition étant linéaire (donc continue), $\,{}^t(A^k)\to{}^tB$.</p>` },
-    { t: "Pair et impair", h: R`<p>$k = 2p$ et $k = 2p+1$.</p>`, b: R`<p>Les suites extraites paires et impaires convergent aussi vers $B$, donc</p>$$\left\{\begin{aligned}{}^t(A^{2p})&= A^{2p}\to B,\\{}^t(A^{2p+1})&= -A^{2p+1}\to-B.\end{aligned}\right.$$<p>Ces deux suites sont extraites de $({}^tA^k)$, qui converge vers $\,{}^tB$. Par unicité de la limite :</p>$$B = {}^tB = -B.$$<div class="sbox">$$B = O_n.$$</div>`, rappels: ["nrm-lim"] }
+    { t: "Transposées des puissances", h: R`<p>La transposition est continue.</p>`, b: R`<p>$(A^k)^\top = (A^\top)^k = (-1)^kA^k$. La transposition étant linéaire (donc continue), $(A^k)^\top\to B^\top$.</p>` },
+    { t: "Pair et impair", h: R`<p>$k = 2p$ et $k = 2p+1$.</p>`, b: R`<p>Les suites extraites paires et impaires convergent aussi vers $B$, donc</p>$$\left\{\begin{aligned}(A^{2p})^\top&= A^{2p}\to B,\\(A^{2p+1})^\top&= -A^{2p+1}\to-B.\end{aligned}\right.$$<p>Ces deux suites sont extraites de $((A^k)^\top)$, qui converge vers $B^\top$. Par unicité de la limite :</p>$$B = B^\top = -B.$$<div class="sbox">$$B = O_n.$$</div>`, rappels: ["nrm-lim"] }
   ],
   piege: R`On n'a pas supposé $B$ symétrique ou antisymétrique : c'est le passage par les deux parités qui donne les deux égalités.`,
   methode: R`Quand une suite change de signe selon la parité, ses suites extraites paire et impaire donnent deux équations sur la limite.`

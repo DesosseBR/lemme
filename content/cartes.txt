@@ -478,7 +478,7 @@ $\deg(F+G)$ et $\deg(FG)$ ¦ $\deg(FG) = \deg F+\deg G$ // $\deg(F+G)\leqslant\m
 
 ## maths mpsi 13 ¦ Matrices et systèmes linéaires
 Coefficient $(i,j)$ de $AB$ ¦ $\sum_{k=1}^pa_{i,k}b_{k,j}$
-${}^t(AB)$, c'est-à-dire $(AB)^\top$ ¦ $B^\top A^\top$
+$(AB)^\top$, c'est-à-dire $(AB)^\top$ ¦ $B^\top A^\top$
 $(AB)^{-1}$ ($A$ et $B$ inversibles) ¦ $B^{-1}A^{-1}$
 $(A+B)^2$ pour des matrices ¦ $A^2+AB+BA+B^2$ // C'est $A^2+2AB+B^2$ seulement si $AB = BA$.
 Inverse d'une matrice $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ ¦ $\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\quad(ad-bc\neq0)$

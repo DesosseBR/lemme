@@ -97,7 +97,7 @@ Raccord en un point ¦ \lim_{x\to a^-}f = \lim_{x\to a^+}f = f(a)\iff f\ \text{c
 Application linéaire continue ¦ u\ \text{linéaire continue}\iff\exists C\geqslant0,\ \forall x,\ \|u(x)\|\leqslant C\|x\| ¦ On majore $\|u(x)\|$. En dimension finie, toute application linéaire est continue. ¦ linéaire|\\\|u\(|dimension finie|\\leqslant ?C
 Application linéaire non continue ¦ \exists(x_n),\ \|x_n\| = 1\ \text{et}\ \|u(x_n)\|\to+\infty ¦ On cherche une suite de norme $1$ dont l'image explose. ¦ pas continue|non continue|discontinu
 Continuité et ouverts, fermés ¦ f\ \text{continue}\iff f^{-1}(\text{ouvert})\ \text{ouvert}\iff f^{-1}(\text{fermé})\ \text{fermé} ¦ On reconnaît l'ensemble comme $\{f = 0\}$, $\{f\leqslant c\}$ ou $\{f\gt c\}$. ¦ ouvert|fermé|image réciproque
-Continuité du déterminant et du produit ¦ M\mapsto\det M,\quad(A,B)\mapsto AB,\quad M\mapsto{}^tM\ \ \text{continues} ¦ Ce sont des polynômes en les coefficients. Si $A_k\to A$, alors $\det A_k\to\det A$ et $A_kB\to AB$. ¦ det|matric|coefficients|M_n
+Continuité du déterminant et du produit ¦ M\mapsto\det M,\quad(A,B)\mapsto AB,\quad M\mapsto M^\top\ \ \text{continues} ¦ Ce sont des polynômes en les coefficients. Si $A_k\to A$, alors $\det A_k\to\det A$ et $A_kB\to AB$. ¦ det|matric|coefficients|M_n
 Égalité par densité ¦ f,g\ \text{continues},\ f = g\ \text{sur une partie dense}\ \Longrightarrow\ f = g ¦ On prouve la formule sur la partie dense, puis on passe à la limite. ¦ dens
 = Suites et séries de fonctions
 Continuité d'une limite ou d'une somme ¦ f_n\ \text{continues},\ f_n\to f\ \text{uniformément sur tout segment}\ \Longrightarrow\ f\ \text{continue} ¦ Pour une série, on montre la convergence normale : $\sum\|f_n\|_\infty\lt\infty$. ¦ uniform|normale|série|sum
@@ -313,7 +313,7 @@ Dans une direction ¦ df_a(h) = \lim_{t\to0}\frac{f(a+th)-f(a)}t ¦ Pratique pou
 Exemples matriciels ¦ d(M\mapsto M^2)_M(H) = MH+HM,\qquad d\det{}_{I}(H) = \operatorname{tr}H ¦ L'ordre des produits compte. ¦ det|M\^2|HM|tr
 ## point-critique
 Trouver les points critiques ¦ \nabla f(a) = 0\iff\frac{\partial f}{\partial x}(a) = \frac{\partial f}{\partial y}(a) = 0 ¦ On résout le système obtenu. ¦ .
-Étudier la nature ¦ f(a+h)-f(a) = \tfrac12\,{}^thH_f(a)h+o(\|h\|^2) ¦ Valeurs propres de $H_f(a)$ toutes $\gt0$ : minimum local ; toutes $\lt0$ : maximum local ; de signes contraires : pas d'extremum. ¦ hess|nature|second|valeurs? propres?|signe
+Étudier la nature ¦ f(a+h)-f(a) = \tfrac12h^\top H_f(a)h+o(\|h\|^2) ¦ Valeurs propres de $H_f(a)$ toutes $\gt0$ : minimum local ; toutes $\lt0$ : maximum local ; de signes contraires : pas d'extremum. ¦ hess|nature|second|valeurs? propres?|signe
 Sur un compact ¦ \max_Kf\ \text{est atteint à l'intérieur (point critique) ou au bord} ¦ On étudie les deux cas et on compare. ¦ bord|compact|maximum
 ## extremum
 Condition nécessaire ¦ a\ \text{intérieur},\ f\ \text{différentiable},\ \text{extremum local en}\ a\ \Longrightarrow\ \nabla f(a) = 0 ¦ Au bord de l'ensemble, la condition ne s'applique pas. ¦ critique|= ?0|nabla|f'
@@ -592,7 +592,7 @@ Théorème du rang ¦ \dim\ker u = \dim E-\operatorname{rg}u ¦ Le noyau d'une f
 Valeur propre ¦ \lambda\in\operatorname{Sp}(u)\iff\ker(u-\lambda\operatorname{id})\neq\{0\} ¦ Ce noyau est le sous-espace propre $E_\lambda$. ¦ lambda|propre
 Stabilité ¦ uv = vu\ \Longrightarrow\ \ker v\ \text{et}\ \operatorname{Im}v\ \text{stables par}\ u ¦ $v(x) = 0\Rightarrow v(u(x)) = u(v(x)) = 0$. ¦ stable|commut
 Composée nulle ¦ v\circ u = 0\iff\operatorname{Im}u\subset\ker v ¦ Donne $\operatorname{rg}u\leqslant\dim\ker v$. ¦ circ|= ?0.*Im|Im.*subset
-Noyau de $A$ et de ${}^tAA$ ¦ \ker({}^tAA) = \ker A\quad(A\ \text{réelle}) ¦ ${}^tX{}^tAAX = \|AX\|^2$. ¦ \^t|top|\\\|AX
+Noyau de $A$ et de $A^\top A$ ¦ \ker(A^\top A) = \ker A\quad(A\ \text{réelle}) ¦ $X^\top A^\top AX = \|AX\|^2$. ¦ \^t|top|\\\|AX
 = Morphisme de groupes ou d'anneaux
 Injectivité ¦ \ker f = \{x : f(x) = e\} = \{e\}\iff f\ \text{injectif} ¦ $\ker f$ est un sous-groupe (distingué) de $G$. ¦ groupe|morphisme|\\\{e
 Compter ¦ \operatorname{card}G = \operatorname{card}(\ker f)\times\operatorname{card}(\operatorname{Im}f) ¦ Pour $G$ fini. ¦ card|\|G|fini|ordre
@@ -614,8 +614,8 @@ Calculer un rang ¦ \operatorname{rg}A = \text{nombre de pivots} = \dim\operator
 Encadrer ¦ \operatorname{rg}(AB)\leqslant\min(\operatorname{rg}A,\operatorname{rg}B),\quad|\operatorname{rg}A-\operatorname{rg}B|\leqslant\operatorname{rg}(A+B)\leqslant\operatorname{rg}A+\operatorname{rg}B ¦ On utilise les images : $\operatorname{Im}(AB)\subset\operatorname{Im}A$. ¦ leqslant|min|AB|A ?\+ ?B
 Produit par une inversible ¦ P,Q\ \text{inversibles}\ \Longrightarrow\ \operatorname{rg}(PAQ) = \operatorname{rg}A ¦ Donc deux matrices semblables ont le même rang. ¦ invers|semblable|PAQ
 Forme réduite ¦ \operatorname{rg}A = r\iff A = PJ_rQ,\ P,Q\in GL_n ¦ Permet de se ramener à $J_r$. ¦ J_r|équivalent
-Rang 1 ¦ \operatorname{rg}A = 1\iff A = X\,{}^tY,\quad A^2 = \operatorname{tr}(A)\,A ¦ $X,Y$ colonnes non nulles, ${}^tYX = \operatorname{tr}A$. ¦ rang ?\$?1|= ?1|tr
-Transposée ¦ \operatorname{rg}({}^tA) = \operatorname{rg}A,\qquad\operatorname{rg}({}^tAA) = \operatorname{rg}A\ (A\ \text{réelle}) ¦ On passe des lignes aux colonnes. ¦ \^t|top|transpos
+Rang 1 ¦ \operatorname{rg}A = 1\iff A = XY^\top,\quad A^2 = \operatorname{tr}(A)\,A ¦ $X,Y$ colonnes non nulles, $Y^\top X = \operatorname{tr}A$. ¦ rang ?\$?1|= ?1|tr
+Transposée ¦ \operatorname{rg}(A^\top) = \operatorname{rg}A,\qquad\operatorname{rg}(A^\top A) = \operatorname{rg}A\ (A\ \text{réelle}) ¦ On passe des lignes aux colonnes. ¦ \^t|top|transpos
 Inversibilité ¦ A\in\mathcal M_n(\mathbb K)\ \text{inversible}\iff\operatorname{rg}A = n ¦ Une matrice extraite inversible de taille $r$ donne $\operatorname{rg}A\geqslant r$. ¦ = ?n|extraite|GL
 ## dimension
 T: Grassmann
@@ -684,7 +684,7 @@ Définition utile ¦ \lambda\in\operatorname{Sp}(u)\iff\exists x\neq0,\ u(x) = \
 Racines du polynôme caractéristique ¦ \lambda\in\operatorname{Sp}(A)\iff\det(A-\lambda I_n) = 0 ¦ $\iff A-\lambda I_n$ non inversible. ¦ det|chi|caractéristique|invers
 Polynôme annulateur ¦ P(u) = 0\ \Longrightarrow\ \operatorname{Sp}(u)\subset\{\text{racines de}\ P\} ¦ Les racines sont des candidates, pas toujours toutes des valeurs propres. ¦ annul|P\(u|P\(A|racines?
 Trace et déterminant ¦ \operatorname{tr}A = \sum\lambda_i,\qquad\det A = \prod\lambda_i ¦ Comptées avec multiplicité, sur $\mathbb C$. Donne la valeur propre manquante. ¦ tr|prod|somme
-Matrice symétrique réelle ¦ A\in S_n(\mathbb R)\ \Longrightarrow\ \operatorname{Sp}(A)\subset\mathbb R,\ \lambda_{\min}\|X\|^2\leqslant{}^tXAX\leqslant\lambda_{\max}\|X\|^2 ¦ Tous les sous-espaces propres sont orthogonaux. ¦ symétri|S_n|\^tX|positi
+Matrice symétrique réelle ¦ A\in S_n(\mathbb R)\ \Longrightarrow\ \operatorname{Sp}(A)\subset\mathbb R,\ \lambda_{\min}\|X\|^2\leqslant X^\top AX\leqslant\lambda_{\max}\|X\|^2 ¦ Tous les sous-espaces propres sont orthogonaux. ¦ symétri|S_n|\^tX|X\^\\top|positi
 Matrice réelle, valeurs complexes ¦ A\in\mathcal M_n(\mathbb R):\ \lambda\in\operatorname{Sp}_{\mathbb C}(A)\Rightarrow\overline\lambda\in\operatorname{Sp}_{\mathbb C}(A) ¦ Avec la même multiplicité. ¦ conjug|overline|complexe
 Valeur propre nulle ¦ 0\in\operatorname{Sp}(A)\iff A\ \text{non inversible} ¦ $E_0 = \ker A$, de dimension $n-\operatorname{rg}A$. ¦ 0 ?\\in|valeur propre ?\$?0|ker ?A|rg
 Majorer ¦ |\lambda|\leqslant|||A||| ¦ Matrice stochastique : $|\lambda|\leqslant1$. ¦ \|\\lambda\||major|norme|module
@@ -699,7 +699,7 @@ T: diagonalisabilité|Diagonalis|Séparation par les racines
 Valeurs propres distinctes ¦ \chi_u\ \text{a}\ n\ \text{racines distinctes}\ \Longrightarrow\ u\ \text{diagonalisable} ¦ Condition suffisante, pas nécessaire. ¦ distinct
 Polynôme scindé à racines simples ¦ \exists P\ \text{scindé à racines simples},\ P(u) = 0\iff u\ \text{diagonalisable} ¦ On trouve $P$ et on le factorise. ¦ scindé|racines simples|annul|P\(
 Dimensions ¦ u\ \text{diagonalisable}\iff\sum_\lambda\dim E_\lambda = n\iff\chi_u\ \text{scindé et}\ \dim E_\lambda = m_\lambda ¦ On compare la dimension à la multiplicité, seulement pour les racines multiples. ¦ dim|multipl|sum
-Matrice symétrique réelle ¦ A\in S_n(\mathbb R)\ \Longrightarrow\ A = PD\,{}^tP,\ P\in O_n(\mathbb R) ¦ Théorème spectral. Faux pour une matrice symétrique complexe. ¦ symétri|spectral|O_n|orthog
+Matrice symétrique réelle ¦ A\in S_n(\mathbb R)\ \Longrightarrow\ A = PDP^\top,\ P\in O_n(\mathbb R) ¦ Théorème spectral. Faux pour une matrice symétrique complexe. ¦ symétri|spectral|O_n|orthog
 S'en servir ¦ A = PDP^{-1}\ \Longrightarrow\ A^k = PD^kP^{-1},\quad Q(A) = PQ(D)P^{-1} ¦ On se ramène à des calculs sur les $\lambda_i$. ¦ PDP|P ?D|\^k|\^n|puissance
 Montrer que $u$ ne l'est pas ¦ \text{une seule valeur propre}\ \lambda\ \text{et}\ u\neq\lambda\operatorname{id}\ \Longrightarrow\ u\ \text{non diagonalisable} ¦ Ou bien $\dim E_\lambda\lt m_\lambda$, ou $\chi_u$ non scindé. ¦ pas diagonalisable|non diagonalisable|n'est pas
 Restriction ¦ u\ \text{diagonalisable},\ F\ \text{stable}\ \Longrightarrow\ u_{|F}\ \text{diagonalisable} ¦ Le même polynôme annulateur convient. ¦ stable|restr|induit|_\{?\|
@@ -709,7 +709,7 @@ Densité ¦ \{\text{matrices diagonalisables}\}\ \text{dense dans}\ \mathcal M_n
 Le calculer ¦ \chi_A(X) = \det(XI_n-A) = X^n-\operatorname{tr}(A)X^{n-1}+\dots+(-1)^n\det A ¦ Opérations sur lignes et colonnes pour faire sortir un facteur. ¦ det|tr|calcul
 Racines ¦ \chi_A(\lambda) = 0\iff\lambda\in\operatorname{Sp}(A) ¦ La multiplicité majore $\dim E_\lambda$. ¦ racine|propre|Sp
 Cayley-Hamilton ¦ \chi_A(A) = 0 ¦ Abaisse les puissances de $A$, donne $A^{-1}$ si $\det A\neq0$. ¦ cayley|annul|chi_\{?A\}?\(A
-Invariance ¦ \chi_{P^{-1}AP} = \chi_A,\qquad\chi_{{}^tA} = \chi_A,\qquad\chi_{AB} = \chi_{BA} ¦ Deux matrices semblables ont le même. ¦ semblable|AB|BA|transpos
+Invariance ¦ \chi_{P^{-1}AP} = \chi_A,\qquad\chi_{A^\top} = \chi_A,\qquad\chi_{AB} = \chi_{BA} ¦ Deux matrices semblables ont le même. ¦ semblable|AB|BA|transpos
 Sous-espace stable ¦ F\ \text{stable}\ \Longrightarrow\ \chi_{u_{|F}}\mid\chi_u ¦ Matrice triangulaire par blocs. ¦ stable|divise|bloc
 Matrice compagnon (HP) ¦ \chi_C = P ¦ Tout polynôme unitaire est un polynôme caractéristique. ¦ compagnon
 ## polynome-minimal
@@ -743,12 +743,12 @@ Calculer ¦ \operatorname{tr}A = \sum_ia_{i,i},\quad\operatorname{tr}(\lambda A+
 Échanger ¦ \operatorname{tr}(AB) = \operatorname{tr}(BA),\qquad\operatorname{tr}(P^{-1}AP) = \operatorname{tr}A ¦ Mais $\operatorname{tr}(ABC)\neq\operatorname{tr}(ACB)$ en général. ¦ AB|BA|P\^\{-1\}|semblable
 Valeurs propres ¦ \operatorname{tr}A = \sum\lambda_i,\qquad\operatorname{tr}(A^k) = \sum\lambda_i^k ¦ Avec multiplicité, sur $\mathbb C$. ¦ lambda|propre|A\^
 Projecteur ¦ p^2 = p\ \Longrightarrow\ \operatorname{tr}p = \operatorname{rg}p ¦ La trace est donc un entier. ¦ project|rg|entier
-Produit scalaire ¦ \langle A,B\rangle = \operatorname{tr}({}^tAB) = \sum_{i,j}a_{ij}b_{ij} ¦ $\operatorname{tr}({}^tAA) = 0\Rightarrow A = 0$. ¦ \^tA|\^t|langle|top
+Produit scalaire ¦ \langle A,B\rangle = \operatorname{tr}(A^\top B) = \sum_{i,j}a_{ij}b_{ij} ¦ $\operatorname{tr}(A^\top A) = 0\Rightarrow A = 0$. ¦ \^tA|A\^\\top|\^t|\\top|langle|top
 Impossibilité ¦ AB-BA = I_n\ \text{impossible}:\ \operatorname{tr}(AB-BA) = 0\neq n ¦ On prend la trace des deux membres. ¦ AB ?- ?BA|impossible
 ## determinant
 Le calculer ¦ L_i\leftarrow L_i+\lambda L_j\ \text{ne change pas}\ \det ¦ On fait apparaître des zéros, puis on développe. Échanger deux lignes change le signe. ¦ leftarrow|L_|C_|ligne|colonne|dévelop
 Inversibilité ¦ A\ \text{inversible}\iff\det A\neq0 ¦ $\det A = 0\iff$ les colonnes sont liées. ¦ neq ?0|invers|= ?0|liée
-Produit ¦ \det(AB) = \det A\det B,\quad\det(A^{-1}) = \frac1{\det A},\quad\det({}^tA) = \det A ¦ $\det(\lambda A) = \lambda^n\det A$. ¦ AB|produit|\^\{-1\}|\\lambda A|\\det ?.* ?\\det
+Produit ¦ \det(AB) = \det A\det B,\quad\det(A^{-1}) = \frac1{\det A},\quad\det(A^\top) = \det A ¦ $\det(\lambda A) = \lambda^n\det A$. ¦ AB|produit|\^\{-1\}|\\lambda A|\\det ?.* ?\\det
 Par blocs ¦ \det\begin{pmatrix}A&B\\0&D\end{pmatrix} = \det A\det D ¦ Il faut un bloc de zéros. ¦ bloc|begin\{pmatrix\}
 Valeurs propres ¦ \det A = \prod\lambda_i,\qquad\chi_A(\lambda) = \det(\lambda I_n-A) ¦ Sur $\mathbb C$, avec multiplicité. ¦ propre|lambda|prod
 Récurrence ¦ D_n = aD_{n-1}+bD_{n-2} ¦ On développe deux fois, puis on résout la suite récurrente. ¦ D_|récurr
@@ -773,9 +773,9 @@ De $\mathbb C$ à $\mathbb R$ ¦  A,B\ \text{réelles, semblables sur}\ \mathbb 
 ## equivalentes-mat
 Critère ¦ B = QAP\ (P,Q\in GL)\iff\operatorname{rg}A = \operatorname{rg}B ¦ Toute matrice de rang $r$ est équivalente à $J_r$. ¦ .
 ## transposee
-Produit ¦ {}^t(AB) = {}^tB\,{}^tA,\qquad({}^tA)^{-1} = {}^t(A^{-1}) ¦ L'ordre s'inverse. ¦ AB|produit|\^\{-1\}
-Invariants ¦ \det{}^tA = \det A,\ \operatorname{tr}{}^tA = \operatorname{tr}A,\ \operatorname{rg}{}^tA = \operatorname{rg}A,\ \chi_{{}^tA} = \chi_A ¦ On passe des lignes aux colonnes. ¦ det|tr|rg|chi|propre
-Produit scalaire ¦ \langle AX,Y\rangle = \langle X,{}^tAY\rangle,\qquad{}^tX{}^tAAX = \|AX\|^2 ¦ Donne $\ker({}^tAA) = \ker A$. ¦ langle|\\\||ker
+Produit ¦ (AB)^\top = B^\top A^\top,\qquad(A^\top)^{-1} = (A^{-1})^\top ¦ L'ordre s'inverse. ¦ AB|produit|\^\{-1\}
+Invariants ¦ \det A^\top = \det A,\ \operatorname{tr}A^\top = \operatorname{tr}A,\ \operatorname{rg}A^\top = \operatorname{rg}A,\ \chi_{A^\top} = \chi_A ¦ On passe des lignes aux colonnes. ¦ det|tr|rg|chi|propre
+Produit scalaire ¦ \langle AX,Y\rangle = \langle X,A^\top Y\rangle,\qquad X^\top A^\top AX = \|AX\|^2 ¦ Donne $\ker(A^\top A) = \ker A$. ¦ langle|\\\||ker
 ## homothetie
 La reconnaître ¦ \forall x,\ (x,u(x))\ \text{liée}\ \Longrightarrow\ u = \lambda\operatorname{id} ¦ On montre que $\lambda_x$ ne dépend pas de $x$. ¦ liée|lambda
 Centre ¦ \{u : \forall v,\ uv = vu\} = \{\lambda\operatorname{id}\} ¦ On teste avec les projecteurs ou les $E_{ij}$. ¦ commut|centre|E_
@@ -966,7 +966,7 @@ Transpositions ¦ (a_1\ a_2\ \dots\ a_p) = (a_1\ a_2)(a_2\ a_3)\cdots(a_{p-1}\ a
 Compter ¦ \operatorname{card}S_n = n! ¦ Une permutation est un ordre des $n$ éléments. ¦ n!|nombre|compt
 Cycles ¦ \sigma = c_1\cdots c_r\ \text{à supports disjoints} ¦ Donne l'ordre et la signature. ¦ cycle|ordre|signature
 Réindexer ¦ \sum_{i=1}^na_{\sigma(i)} = \sum_{i=1}^na_i ¦ $\sigma$ est une bijection des indices. ¦ sum|prod|indice
-Matrice de permutation ¦ P_\sigma e_j = e_{\sigma(j)},\quad P_\sigma P_\tau = P_{\sigma\tau},\quad P_\sigma^{-1} = {}^tP_\sigma ¦ Trace = nombre de points fixes. ¦ matrice|P_|trace|e_
+Matrice de permutation ¦ P_\sigma e_j = e_{\sigma(j)},\quad P_\sigma P_\tau = P_{\sigma\tau},\quad P_\sigma^{-1} = P_\sigm^\top a ¦ Trace = nombre de points fixes. ¦ matrice|P_|trace|e_
 ## derangement
 Nombre ¦ D_n = n!\sum_{k=0}^n\frac{(-1)^k}{k!} ¦ Formule du crible. $\frac{D_n}{n!}\to\frac1e$. ¦ .
 Récurrence ¦ D_{n+1} = n(D_n+D_{n-1}),\qquad n! = \sum_k\binom nkD_{n-k} ¦ On classe les permutations selon leurs points fixes. ¦ récurr|binom|points? fixes?
@@ -993,8 +993,8 @@ Exemple ¦ \mathbb K[u] = \{P(u)\},\quad\text{commutative, de dimension}\ \deg\p
 Le montrer ¦ \text{symétrique},\ \text{linéaire à gauche},\ \langle x,x\rangle\geqslant0,\ \langle x,x\rangle = 0\Rightarrow x = 0 ¦ Le dernier point demande toujours un argument (continuité, nombre de racines). ¦ est un produit scalaire|défini|symétri|positi
 Développer ¦ \|x+y\|^2 = \|x\|^2+2\langle x,y\rangle+\|y\|^2 ¦ On retrouve $\langle x,y\rangle = \frac14(\|x+y\|^2-\|x-y\|^2)$. ¦ \\\|.*\^2|dévelop|polaris
 Montrer qu'un vecteur est nul ¦ \forall y\in E,\ \langle x,y\rangle = 0\ \Longrightarrow\ x = 0 ¦ On prend $y = x$. ¦ = ?0|nul
-Coordonnées ¦ (e_i)\ \text{orthonormée}:\quad\langle x,y\rangle = \sum x_iy_i = {}^tXY ¦ $\langle AX,Y\rangle = \langle X,{}^tAY\rangle$. ¦ coordonn|\^t|orthonorm|e_i
-Exemples à connaître ¦ \int_a^bfg,\qquad\operatorname{tr}({}^tAB),\qquad\sum x_iy_i ¦ On vérifie que l'intégrale existe. ¦ int|tr|sum
+Coordonnées ¦ (e_i)\ \text{orthonormée}:\quad\langle x,y\rangle = \sum x_iy_i = X^\top Y ¦ $\langle AX,Y\rangle = \langle X,A^\top Y\rangle$. ¦ coordonn|\^t|\\top|orthonorm|e_i
+Exemples à connaître ¦ \int_a^bfg,\qquad\operatorname{tr}(A^\top B),\qquad\sum x_iy_i ¦ On vérifie que l'intégrale existe. ¦ int|tr|sum
 Majorer ¦ |\langle x,y\rangle|\leqslant\|x\|\|y\| ¦ Cauchy-Schwarz. ¦ cauchy|leqslant|major
 ## orthogonal
 Définition utile ¦ x\in F^\perp\iff\forall y\in F,\ \langle x,y\rangle = 0 ¦ Il suffit de le vérifier sur une base de $F$. ¦ langle|= ?0|base
@@ -1002,8 +1002,8 @@ Dimension ¦ \dim F^\perp = n-\dim F,\qquad E = F\oplus F^\perp,\qquad(F^\perp)^
 Pythagore ¦ x\perp y\ \Longrightarrow\ \|x+y\|^2 = \|x\|^2+\|y\|^2 ¦ Pour des vecteurs deux à deux orthogonaux, on additionne les carrés. ¦ pythagore|\\\|.*\^2
 Projection ¦ p_F(x) = \sum_i\langle x,e_i\rangle e_i,\qquad x-p_F(x)\in F^\perp ¦ $(e_i)$ base orthonormée de $F$. ¦ project|p\(|p_|distance
 Libre ¦ \text{famille orthogonale de vecteurs non nuls}\ \Longrightarrow\ \text{libre} ¦ On fait le produit scalaire de la relation avec un des vecteurs. ¦ libre|famille
-Matrice orthogonale ¦ {}^tAA = I_n\iff\text{colonnes orthonormées}\iff\|AX\| = \|X\|\ \text{pour tout}\ X ¦ $A^{-1} = {}^tA$ et $\det A = \pm1$. ¦ matrice|O_n|\^t|I_n|det
-Noyau et image ¦ \ker({}^tA) = (\operatorname{Im}A)^\perp ¦ $\langle AX,Y\rangle = \langle X,{}^tAY\rangle$. ¦ ker|Im|noyau
+Matrice orthogonale ¦ A^\top A = I_n\iff\text{colonnes orthonormées}\iff\|AX\| = \|X\|\ \text{pour tout}\ X ¦ $A^{-1} = A^\top$ et $\det A = \pm1$. ¦ matrice|O_n|\^t|\\top|I_n|det
+Noyau et image ¦ \ker(A^\top) = (\operatorname{Im}A)^\perp ¦ $\langle AX,Y\rangle = \langle X,A^\top Y\rangle$. ¦ ker|Im|noyau
 ## cauchy-schwarz
 Inégalité ¦ |\langle x,y\rangle|\leqslant\|x\|\,\|y\| ¦ On choisit bien $x$ et $y$. ¦ .
 Sommes ¦ \Big(\sum a_kb_k\Big)^2\leqslant\sum a_k^2\sum b_k^2 ¦ Avec $b_k = 1$ : $\big(\sum a_k\big)^2\leqslant n\sum a_k^2$. ¦ sum|somme
@@ -1013,7 +1013,7 @@ Cas d'égalité ¦ |\langle x,y\rangle| = \|x\|\|y\|\iff(x,y)\ \text{liée} ¦ O
 ## bon
 Coordonnées ¦ x = \sum\langle x,e_i\rangle e_i,\quad\|x\|^2 = \sum\langle x,e_i\rangle^2,\quad\langle x,y\rangle = \sum x_iy_i ¦ Pas de système à résoudre. ¦ langle|coordonn|sum
 En construire une ¦ e_{k+1} = \frac{x_{k+1}-\sum_{i\leqslant k}\langle x_{k+1},e_i\rangle e_i}{\|\cdots\|} ¦ Gram-Schmidt. ¦ gram|schmidt|constru
-Matrice de passage ¦ P\ \text{entre deux bases orthonormées}\ \Longrightarrow\ P\in O_n(\mathbb R),\ P^{-1} = {}^tP ¦ L'inverse est la transposée : aucun calcul. ¦ passage|O_n|\^t
+Matrice de passage ¦ P\ \text{entre deux bases orthonormées}\ \Longrightarrow\ P\in O_n(\mathbb R),\ P^{-1} = P^\top ¦ L'inverse est la transposée : aucun calcul. ¦ passage|O_n|\^t
 Diagonaliser ¦ A\in S_n(\mathbb R)\ \Longrightarrow\ \text{base orthonormée de vecteurs propres} ¦ Théorème spectral. ¦ spectral|propre|symétri|diagonal
 ## gram-schmidt ¦ (?:procédé|algorithme|orthonormalisation|méthode) (?:d'orthonormalisation )?de (?:Gram-)?Schmidt|Gram-Schmidt|orthonormalisation|orthonormalise ¦ Procédé de Gram-Schmidt
 D: f_{k+1} = x_{k+1}-\sum_{i=1}^k\langle x_{k+1},e_i\rangle e_i,\qquad e_{k+1} = \frac{f_{k+1}}{\|f_{k+1}\|}.
@@ -1025,44 +1025,44 @@ Caractériser ¦ y = p_F(x)\iff y\in F\ \text{et}\ \forall z\in F,\ \langle x-y,
 Distance ¦ d(x,F)^2 = \|x-p_F(x)\|^2 = \|x\|^2-\|p_F(x)\|^2 ¦ $\min\int(f-P)^2$ est une distance au carré. ¦ distance|d\(|min|\\\|
 Inégalité ¦ \|p_F(x)\|\leqslant\|x\| ¦ Avec égalité seulement si $x\in F$. ¦ leqslant|bessel
 ## adjoint
-Définition ¦ \langle u(x),y\rangle = \langle x,u^*(y)\rangle ¦ En base orthonormée, sa matrice est ${}^tA$. ¦ .
+Définition ¦ \langle u(x),y\rangle = \langle x,u^*(y)\rangle ¦ En base orthonormée, sa matrice est $A^\top$. ¦ .
 Noyau et image ¦ \ker u^* = (\operatorname{Im}u)^\perp,\qquad\operatorname{Im}u^* = (\ker u)^\perp ¦ On traduit $\langle u(x),y\rangle = 0$. ¦ ker|Im|perp
 Stabilité ¦ F\ \text{stable par}\ u\iff F^\perp\ \text{stable par}\ u^* ¦ Permet de raisonner par récurrence. ¦ stable
 Composition ¦ (uv)^* = v^*u^*,\quad(u^*)^* = u,\quad\ker(u^*u) = \ker u ¦ $\langle u^*u(x),x\rangle = \|u(x)\|^2$. ¦ uv|\^\*u|\\\|
 ## isometrie
 T: [Rr]otations? et symétries du plan
 Reconnaître ¦ \|u(x)\| = \|x\|\ \forall x\iff\langle u(x),u(y)\rangle = \langle x,y\rangle\iff u^*u = \operatorname{id} ¦ Ou bien : l'image d'une base orthonormée est orthonormée. ¦ \\\||langle|conserve|base
-Matrice ¦ A\in O_n(\mathbb R)\iff{}^tAA = I_n,\qquad\det A = \pm1 ¦ Valeurs propres réelles possibles : $\pm1$. ¦ \^t|O_n|det|matrice
+Matrice ¦ A\in O_n(\mathbb R)\iff A^\top A = I_n,\qquad\det A = \pm1 ¦ Valeurs propres réelles possibles : $\pm1$. ¦ \^t|\\top|O_n|det|matrice
 Dimension 2 et 3 ¦ R_\theta = \begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix},\qquad\operatorname{tr}A = 1+2\cos\theta\ \text{dans}\ SO_3 ¦ L'axe est $\ker(A-I)$. ¦ rotation|theta|axe|SO
 Stabilité ¦ F\ \text{stable}\ \Longrightarrow\ F^\perp\ \text{stable} ¦ Donne la réduction par blocs $2\times2$. ¦ stable|perp|bloc
 ## spectral ¦ théorème spectral ¦ Théorème spectral
-D: A\in S_n(\mathbb R)\ \Longrightarrow\ \exists P\in O_n(\mathbb R),\ A = PD\,{}^tP,\quad D\ \text{diagonale réelle}.
-Encadrer une forme quadratique ¦ \lambda_{\min}\|X\|^2\leqslant{}^tXAX\leqslant\lambda_{\max}\|X\|^2 ¦ On écrit ${}^tXAX = \sum\lambda_iy_i^2$ avec $Y = {}^tPX$. ¦ \^tX|leqslant|lambda|langle
-Racine carrée ¦ A\in S_n^+\ \Longrightarrow\ \exists!B\in S_n^+,\ B^2 = A,\quad B = P\operatorname{diag}(\sqrt{\lambda_i})\,{}^tP ¦ On prend les racines carrées des valeurs propres. ¦ sqrt|racine carrée|B\^2
+D: A\in S_n(\mathbb R)\ \Longrightarrow\ \exists P\in O_n(\mathbb R),\ A = PDP^\top,\quad D\ \text{diagonale réelle}.
+Encadrer une forme quadratique ¦ \lambda_{\min}\|X\|^2\leqslant X^\top AX\leqslant\lambda_{\max}\|X\|^2 ¦ On écrit $X^\top AX = \sum\lambda_iy_i^2$ avec $Y = P^\top X$. ¦ \^tX|X\^\\top|leqslant|lambda|langle
+Racine carrée ¦ A\in S_n^+\ \Longrightarrow\ \exists!B\in S_n^+,\ B^2 = A,\quad B = P\operatorname{diag}(\sqrt{\lambda_i})P^\top ¦ On prend les racines carrées des valeurs propres. ¦ sqrt|racine carrée|B\^2
 Positivité ¦ A\in S_n^{+}\iff\operatorname{Sp}(A)\subset\mathbb R_+,\quad A\in S_n^{++}\iff\operatorname{Sp}(A)\subset\mathbb R_+^* ¦ On lit le signe sur les valeurs propres. ¦ positi|S_n|Sp
-Norme ¦ A\in S_n(\mathbb R)\ \Longrightarrow\ |||A|||_2 = \max|\lambda_i| ¦ Pour $A$ quelconque : $|||A|||_2^2 = \max\operatorname{Sp}({}^tAA)$. ¦ norme|\|\|\||max
+Norme ¦ A\in S_n(\mathbb R)\ \Longrightarrow\ |||A|||_2 = \max|\lambda_i| ¦ Pour $A$ quelconque : $|||A|||_2^2 = \max\operatorname{Sp}(A^\top A)$. ¦ norme|\|\|\||max
 ## symetrique-pos
-Définitions équivalentes ¦ A\in S_n^+\iff\forall X,\ {}^tXAX\geqslant0\iff\operatorname{Sp}(A)\subset\mathbb R_+ ¦ On choisit la plus pratique. ¦ \^tX|Sp|propre|geqslant
-En fabriquer ¦ A = {}^tMM\ \Longrightarrow\ A\in S_n^+,\qquad\text{définie}\iff M\ \text{inversible} ¦ ${}^tX{}^tMMX = \|MX\|^2$. ¦ \^tM|\^tA|\\\|
+Définitions équivalentes ¦ A\in S_n^+\iff\forall X,\ X^\top AX\geqslant0\iff\operatorname{Sp}(A)\subset\mathbb R_+ ¦ On choisit la plus pratique. ¦ \^tX|X\^\\top|Sp|propre|geqslant
+En fabriquer ¦ A = M^\top M\ \Longrightarrow\ A\in S_n^+,\qquad\text{définie}\iff M\ \text{inversible} ¦ $X^\top M^\top MX = \|MX\|^2$. ¦ \^tM|M\^\\top|\^tA|A\^\\top|\\\|
 Racine carrée ¦ A = B^2,\ B\in S_n^+ ¦ Se ramène à $B$ pour échanger ou factoriser. ¦ B\^2|sqrt|racine
 Déterminant et trace ¦ \det A\geqslant0,\qquad(\det A)^{1/n}\leqslant\frac{\operatorname{tr}A}n ¦ Inégalité arithmético-géométrique sur les $\lambda_i$. ¦ det|tr
 ## symetrique ¦ matrices? symétriques?(?: réelles?)?|symétriques?(?: réelles?)|endomorphismes? (?:symétriques?|autoadjoints?)|autoadjoints? ¦ Symétrique
-D: \text{matrice}:\ {}^tA = A\qquad;\qquad\text{relation}:\ x\,\mathcal R\,y\Rightarrow y\,\mathcal R\,x\qquad;\qquad\langle u(x),y\rangle = \langle x,u(y)\rangle.
+D: \text{matrice}:\ A^\top = A\qquad;\qquad\text{relation}:\ x\,\mathcal R\,y\Rightarrow y\,\mathcal R\,x\qquad;\qquad\langle u(x),y\rangle = \langle x,u(y)\rangle.
 = Relation ou forme bilinéaire
 Le vérifier ¦ x\,\mathcal R\,y\Rightarrow y\,\mathcal R\,x\qquad;\qquad\varphi(x,y) = \varphi(y,x) ¦ On échange $x$ et $y$ et on compare. ¦ relation|réflexiv|transitiv|bilinéaire|varphi\(y|langle g|produit scalaire
 = Matrice, endomorphisme
-Diagonaliser ¦ A\in S_n(\mathbb R)\ \Longrightarrow\ A = PD\,{}^tP,\ P\in O_n(\mathbb R) ¦ Valeurs propres réelles, sous-espaces propres orthogonaux. ¦ diagonal|propre|spectral|O_n
-Décomposer ¦ M = \underbrace{\tfrac{M+{}^tM}2}_{\text{symétrique}}+\underbrace{\tfrac{M-{}^tM}2}_{\text{antisymétrique}} ¦ $\mathcal M_n = S_n\oplus A_n$, orthogonaux pour $\operatorname{tr}({}^tAB)$. ¦ antisym|oplus|décompos|frac
-Nulle ¦ A\in S_n(\mathbb R),\ \forall X,\ {}^tXAX = 0\ \Longrightarrow\ A = 0 ¦ Toutes les valeurs propres sont nulles et $A$ est diagonalisable. ¦ = ?0|nulle|nilpot
+Diagonaliser ¦ A\in S_n(\mathbb R)\ \Longrightarrow\ A = PDP^\top,\ P\in O_n(\mathbb R) ¦ Valeurs propres réelles, sous-espaces propres orthogonaux. ¦ diagonal|propre|spectral|O_n
+Décomposer ¦ M = \underbrace{\tfrac{M+M^\top}2}_{\text{symétrique}}+\underbrace{\tfrac{M-M^\top}2}_{\text{antisymétrique}} ¦ $\mathcal M_n = S_n\oplus A_n$, orthogonaux pour $\operatorname{tr}(A^\top B)$. ¦ antisym|oplus|décompos|frac
+Nulle ¦ A\in S_n(\mathbb R),\ \forall X,\ X^\top AX = 0\ \Longrightarrow\ A = 0 ¦ Toutes les valeurs propres sont nulles et $A$ est diagonalisable. ¦ = ?0|nulle|nilpot
 Dimension ¦ \dim S_n(\mathbb K) = \frac{n(n+1)}2 ¦ On choisit librement les coefficients au-dessus de la diagonale. ¦ dim
 ## antisymetrique ¦ antisymétriques? ¦ Antisymétrique
-D: \text{matrice}:\ {}^tA = -A\qquad;\qquad\text{relation}:\ (x\,\mathcal R\,y\ \text{et}\ y\,\mathcal R\,x)\Rightarrow x = y.
+D: \text{matrice}:\ A^\top = -A\qquad;\qquad\text{relation}:\ (x\,\mathcal R\,y\ \text{et}\ y\,\mathcal R\,x)\Rightarrow x = y.
 = Relation
 Le montrer ¦ x\leqslant y\ \text{et}\ y\leqslant x\ \Longrightarrow\ x = y ¦ On suppose les deux relations et on arrive à l'égalité. ¦ relation|réflexiv|transitiv|preccurlyeq|mathcal R|divise
 = Matrice
-Diagonale nulle ¦ a_{ii} = 0,\qquad{}^tXAX = 0\ \text{pour tout}\ X ¦ Un réel égal à son opposé est nul. ¦ \^tX|a_|= ?0|langle
+Diagonale nulle ¦ a_{ii} = 0,\qquad X^\top AX = 0\ \text{pour tout}\ X ¦ Un réel égal à son opposé est nul. ¦ \^tX|X\^\\top|a_|= ?0|langle
 Valeurs propres ¦ A\in A_n(\mathbb R)\ \Longrightarrow\ \operatorname{Sp}_{\mathbb C}(A)\subset i\mathbb R ¦ La seule valeur propre réelle possible est $0$. Donc $I_n+A$ est inversible. ¦ Sp|propre|invers|I
-Taille impaire ¦ n\ \text{impair}\ \Longrightarrow\ \det A = 0 ¦ $\det A = \det{}^tA = (-1)^n\det A$. ¦ impair|det
+Taille impaire ¦ n\ \text{impair}\ \Longrightarrow\ \det A = 0 ¦ $\det A = \det A^\top = (-1)^n\det A$. ¦ impair|det
 Dimension ¦ \dim A_n(\mathbb K) = \frac{n(n-1)}2 ¦ Et $\mathcal M_n = S_n\oplus A_n$. ¦ dim|oplus
 ## forme-lineaire ¦ formes? linéaires? ¦ Forme linéaire
 D: \varphi\in\mathcal L(E,\mathbb K).
@@ -1078,7 +1078,7 @@ Fermé ou dense ¦ H\ \text{fermé}\iff\varphi\ \text{continue},\quad\text{sinon
 ## passage ¦ matrices? de passage|changements? de bases? ¦ Matrice de passage
 D: P = \operatorname{Mat}_{\mathcal B}(e_1',\dots,e_n'),\qquad X = PX'.
 Changer la matrice d'un endomorphisme ¦ A' = P^{-1}AP ¦ On vérifie $AP = PA'$ sans calculer $P^{-1}$. ¦ P\^\{-1\}|A'|AP
-Bases orthonormées ¦ P^{-1} = {}^tP ¦ $P\in O_n(\mathbb R)$. ¦ \^t|orthonorm|O_n
+Bases orthonormées ¦ P^{-1} = P^\top ¦ $P\in O_n(\mathbb R)$. ¦ \^t|\\top|orthonorm|O_n
 Composer ¦ P_{\mathcal B\to\mathcal B''} = P_{\mathcal B\to\mathcal B'}P_{\mathcal B'\to\mathcal B''},\quad P_{\mathcal B'\to\mathcal B} = P_{\mathcal B\to\mathcal B'}^{-1} ¦ On inverse en exprimant les anciens vecteurs avec les nouveaux. ¦ invers|compos
 ## blocs ¦ (?:par |en )blocs|matrices? (?:triangulaires? |diagonales? )?par blocs|blocs? ¦ Matrice par blocs
 D: \begin{pmatrix}A&B\\C&D\end{pmatrix}\begin{pmatrix}A'&B'\\C'&D'\end{pmatrix} = \begin{pmatrix}AA'+BC'&AB'+BD'\\CA'+DC'&CB'+DD'\end{pmatrix}.
@@ -1106,10 +1106,10 @@ Unicité ¦ A\ \text{carrée inversible}\iff AX = B\ \text{a une solution unique
 Dimension ¦ \dim\{X : AX = 0\} = p-\operatorname{rg}A ¦ $p$ inconnues. Plus d'inconnues que d'équations : solution non nulle. ¦ dim|rg|inconnues|équations
 Compatible ¦ AX = B\ \text{a une solution}\iff B\in\operatorname{Im}A ¦ On le lit sur les lignes nulles après le pivot. ¦ compatib|Im|solution
 ## comatrice ¦ comatrices?|cofacteurs?|développ(?:e|ant|ement) (?:selon|suivant|par rapport à) (?:la |une )?(?:première |dernière )?(?:ligne|colonne) ¦ Cofacteurs, comatrice
-D: \det A = \sum_{j}(-1)^{i+j}a_{ij}\Delta_{ij},\qquad A\,{}^t\operatorname{com}(A) = \det(A)\,I_n.
+D: \det A = \sum_{j}(-1)^{i+j}a_{ij}\Delta_{ij},\qquad A\operatorname{com}(A)^\top = \det(A)\,I_n.
 Développer ¦ \det A = \sum_{i}(-1)^{i+j}a_{ij}\Delta_{ij}\ \ (\text{colonne}\ j) ¦ On choisit la ligne ou la colonne qui a le plus de zéros. ¦ dévelop|ligne|colonne|Delta
-Inverse ¦ A^{-1} = \frac1{\det A}\,{}^t\operatorname{com}(A) ¦ Montre que $A^{-1}$ est à coefficients entiers si $\det A = \pm1$. ¦ invers|\^\{-1\}|entier
-Rang de la comatrice ¦ \operatorname{rg}\operatorname{com}(A) = n,\ 1,\ 0\ \text{selon que}\ \operatorname{rg}A = n,\ n-1,\ \leqslant n-2 ¦ On utilise $A\,{}^t\operatorname{com}(A) = 0$. ¦ rg|rang
+Inverse ¦ A^{-1} = \frac1{\det A}\operatorname{com}(A)^\top ¦ Montre que $A^{-1}$ est à coefficients entiers si $\det A = \pm1$. ¦ invers|\^\{-1\}|entier
+Rang de la comatrice ¦ \operatorname{rg}\operatorname{com}(A) = n,\ 1,\ 0\ \text{selon que}\ \operatorname{rg}A = n,\ n-1,\ \leqslant n-2 ¦ On utilise $A\operatorname{com}(A)^\top = 0$. ¦ rg|rang
 ## exp-matrice ¦ exponentielles? (?:de matrices?|d'une matrice|matricielles?|d'un endomorphisme) ¦ Exponentielle de matrice
 D: e^A = \sum_{k=0}^{+\infty}\frac{A^k}{k!}.
 Somme ¦ AB = BA\ \Longrightarrow\ e^{A+B} = e^Ae^B ¦ En particulier $(e^A)^{-1} = e^{-A}$. ¦ \+|AB|commut|invers
