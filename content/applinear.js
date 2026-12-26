@@ -234,7 +234,7 @@ LEMME.exercises([
     { q: 2, t: "En dimension finie, f est inversible", h: R`<p>Un inverse à droite d'un endomorphisme en dimension finie est un inverse à gauche.</p>`, b: R`<p>De $f\circ h = \mathrm{Id}_E$ : pour tout $y\in E$, $y = f(h(y))$ est une image par $f$, donc $f$ est surjective. <b>Rappel</b> : en dimension finie, par le théorème du rang, $\dim\ker f = \dim E-\operatorname{rg}f = \dim E-\dim E = 0$, donc $f$ est injective, donc bijective. On compose $f\circ h = \mathrm{Id}_E$ à gauche par $f^{-1}$ : $h = f^{-1}$. Donc $h\circ f = f^{-1}\circ f = \mathrm{Id}_E$.</p>`, rappels: ["theoreme-rang"] },
     { q: 3, t: "Conclusion", h: R`<p>Développe $h\circ f = (f+g)\circ f = \mathrm{Id}_E$ et compare avec l'hypothèse.</p>`, b: R`<p>On développe $h\circ f = (f+g)\circ f = f\circ f+g\circ f = f^2+g\circ f$. D'après l'étape précédente, $f^2+g\circ f = \mathrm{Id}_E$. L'hypothèse donne $f^2+f\circ g = \mathrm{Id}_E$. On soustrait membre à membre : $g\circ f-f\circ g = 0$.</p><div class="sbox">$$f\circ g = g\circ f.$$</div>` }
   ],
-  piege: R`Sans l'hypothèse de dimension finie, $f\circ h = \mathrm{Id}$ ne donne pas $h\circ f = \mathrm{Id}$ (ex. : $D\circ I = \mathrm{Id}$ mais $I\circ D\neq\mathrm{Id}$ dans l'exercice 7).`,
+  piege: R`Sans l'hypothèse de dimension finie, $f\circ h = \mathrm{Id}$ ne donne pas $h\circ f = \mathrm{Id}$ (ex. : $D\circ I = \mathrm{Id}$ mais $I\circ D\neq\mathrm{Id}$ dans <a href="#e-al-derivee-primitive">cet exercice</a>).`,
   methode: R`En dimension finie, il suffit d'un inverse d'un seul côté pour avoir un inverse (théorème d'isomorphisme).`
 },
 { id: "al-commutant-cyclique", ...C16, level: 3, time: "35 min",
