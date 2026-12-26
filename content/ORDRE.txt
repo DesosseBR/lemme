@@ -312,6 +312,7 @@ anneaux-arith
 matrices-irreductibles
 lemme-zorn
 reduction-devoirs
+algebre-devoirs
 exos-fractions
 exos-algebre-proba
 exos-fractions-algebre-2
