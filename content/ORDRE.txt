@@ -309,6 +309,7 @@ devoirs-6
 devoirs-7
 groupes-actions
 anneaux-arith
+matrices-irreductibles
 exos-fractions
 exos-algebre-proba
 exos-fractions-algebre-2
