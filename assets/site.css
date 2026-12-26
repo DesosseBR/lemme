@@ -1677,3 +1677,5 @@ body:has(.cs) footer.site{display:none}
 .tf:last-child{margin:0;padding:0;border:0}
 .tf b{display:block;margin:0 0 6px;font:500 13.5px/1.4 var(--f-display);color:#FFE04A}
 .tip .tf mjx-container[display="true"]{margin:6px 0!important;text-align:left!important}
+/* Deux lignes de formules hautes ne se touchent jamais. */
+.prose mjx-container:not([display="true"]) > svg{margin-top:8px}
