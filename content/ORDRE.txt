@@ -315,6 +315,7 @@ reduction-devoirs
 algebre-devoirs
 analyse-devoirs
 euclidiens-devoirs
+adjoint-devoirs
 exos-fractions
 exos-algebre-proba
 exos-fractions-algebre-2
