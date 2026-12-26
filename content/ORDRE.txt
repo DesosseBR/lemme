@@ -239,6 +239,10 @@ normes-suites
 determinants-2
 reduction-polynomes
 integrales-generalisees
+series-sommables
+endo-euclidiens
+exponentielle-matrice
+calcul-differentiel
 topo3
 topo4
 topo5
