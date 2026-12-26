@@ -1644,3 +1644,5 @@ body:has(.cs) footer.site{display:none}
 /* Page Devoirs maison. */
 .dm-p{margin:12px 0 0;color:var(--muted);max-width:62ch}
 .dom .filters{margin-top:18px}
+/* début de l'énoncé rappelé au-dessus de la question affichée */
+.deb{margin-bottom:.9em}
