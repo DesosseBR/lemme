@@ -239,5 +239,12 @@ LEMME.FORMULES = (R => ({
   dth: ["Dérivée de $\\operatorname{th}$", R`\operatorname{th}'x = \frac1{\operatorname{ch}^2x} = 1-\operatorname{th}^2x`],
   exi: ["Exponentielle complexe", R`\mathrm e^{a+\mathrm ib} = \mathrm e^a(\cos b+\mathrm i\sin b)\qquad|\mathrm e^{a+\mathrm ib}| = \mathrm e^a`],
   wal: ["Intégrale de Wallis", R`\int_0^{\pi/2}\cos^{2k}\theta\,\mathrm d\theta = \int_0^{\pi/2}\sin^{2k}\theta\,\mathrm d\theta = \frac\pi2\cdot\frac{(2k)!}{4^k(k!)^2}`],
+  sbi: ["Série du binôme", R`(1+x)^\alpha = 1+\sum_{n=1}^{+\infty}\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n\qquad(|x|\lt1)`],
+  dve: ["Dérivée d'une série entière", R`\Big(\sum_{n=0}^{+\infty}a_nx^n\Big)' = \sum_{n=1}^{+\infty}n\,a_nx^{n-1} = \sum_{n=0}^{+\infty}(n+1)a_{n+1}x^n`],
+  rce: ["Rayon et équivalents", R`|a_n|\sim|b_n|\implies R_a = R_b`],
+  rda: ["Rayon avec d'Alembert", R`\Big|\frac{a_{n+1}}{a_n}\Big|\to\ell\implies R = \frac1\ell`],
+  usc: ["Unicité des coefficients", R`\sum a_nx^n = \sum b_nx^n\text{ près de }0\implies a_n = b_n`],
+  cch: ["Coefficient et intégrale", R`a_n\,r^n = \frac1{2\pi}\int_0^{2\pi}f(r\,\mathrm e^{\mathrm it})\,\mathrm e^{-\mathrm int}\,\mathrm dt\qquad(0\lt r\lt R)`],
+  tla: ["Inégalité de Taylor-Lagrange", R`\Big|f(x)-\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k\Big|\leqslant\frac{|x-a|^{n+1}}{(n+1)!}\sup|f^{(n+1)}|`],
   cha: ["Règle de la chaîne", R`\frac{\mathrm d}{\mathrm dt}f\big(x(t),y(t)\big) = x'\,\frac{\partial f}{\partial x}+y'\,\frac{\partial f}{\partial y}`]
 }))(String.raw);
