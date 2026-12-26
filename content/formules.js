@@ -175,5 +175,18 @@ LEMME.FORMULES = (R => ({
   cps: ["Compact", R`(u_n)\in K^{\mathbb N}\implies\exists\varphi,\ u_{\varphi(n)}\to\ell\in K`],
   tvi: ["Valeurs intermédiaires", R`g\text{ continue},\ g(0)\lt y\lt g(1)\implies\exists u,\ g(u) = y`],
   tfi: ["Intégrale d'une dérivée", R`f(x) = f(a)+\int_a^xf'(t)\,\mathrm dt`],
+  gss: ["Lemme de Gauss", R`a\mid bc\ \text{ et }\ a\wedge b = 1\implies a\mid c`],
+  bez: ["Théorème de Bézout", R`a\wedge b = 1\iff\exists u,v\in\mathbb Z,\ au+bv = 1`],
+  fer: ["Petit théorème de Fermat", R`p\nmid a\implies a^{p-1}\equiv1\ [p]`],
+  eur: ["Théorème d'Euler", R`a\wedge n = 1\implies a^{\varphi(n)}\equiv1\ [n]`],
+  ind: ["Indicatrice d'Euler", R`\varphi(p^k) = p^k-p^{k-1}\qquad\varphi(mn) = \varphi(m)\varphi(n)\ \text{ si }m\wedge n = 1`],
+  chi: ["Théorème chinois", R`m\wedge n = 1\implies\mathbb Z/mn\mathbb Z\simeq\mathbb Z/m\mathbb Z\times\mathbb Z/n\mathbb Z`],
+  odr: ["Ordre d'un élément", R`x^m = e\iff o(x)\mid m`],
+  orp: ["Ordre d'une puissance", R`o(a^k) = \frac n{k\wedge n}\quad\text{si }o(a) = n`],
+  lgr: ["Théorème de Lagrange", R`H\text{ sous-groupe de }G\text{ fini}\implies|H|\text{ divise }|G|`],
+  cyc: ["Conjugué d'un cycle", R`\sigma\,(a_1\ \cdots\ a_k)\,\sigma^{-1} = (\sigma(a_1)\ \cdots\ \sigma(a_k))`],
+  nbr: ["Nombre de racines", R`P\neq0,\ \deg P = n\implies P\text{ a au plus }n\text{ racines dans un corps}`],
+  idr: ["Factorisation", R`a^n-b^n = (a-b)\sum_{k=0}^{n-1}a^kb^{n-1-k}`],
+  leg: ["Formule de Legendre", R`v_p(n!) = \sum_{k\geqslant1}\Big\lfloor\frac n{p^k}\Big\rfloor`],
   cha: ["Règle de la chaîne", R`\frac{\mathrm d}{\mathrm dt}f\big(x(t),y(t)\big) = x'\,\frac{\partial f}{\partial x}+y'\,\frac{\partial f}{\partial y}`]
 }))(String.raw);
