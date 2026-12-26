@@ -63,7 +63,7 @@ X(60, 11, "x", 5, "35 min", "Une application qui éloigne les points d'un compac
   R`<p>Soit $K$ un compact non vide d'un espace vectoriel normé et $f:K\to K$ telle que $\|f(x)-f(y)\|\geqslant\|x-y\|$ pour tous $x,y\in K$. Montrer que $f$ conserve les distances.</p>`,
   R`$f$ n'est pas supposée continue.`, R`Étudier les itérés $f^n(x)$ et $f^n(y)$.`,
   [["Revenir près du départ", R`Extrais une suite convergente de $(f^n(x),f^n(y))$.`, R`<p>Soit $x,y\in K$ et $\varepsilon\gt0$. On pose $x_n = f^n(x)$ et $y_n = f^n(y)$. $K\times K$ est compact : une extraite de $(x_n,y_n)$ converge. Il existe donc $p\lt q$ avec $\|x_q-x_p\|\leqslant\varepsilon$ et $\|y_q-y_p\|\leqslant\varepsilon$. $f$ éloigne les points : $\|x_q-x_p\|\geqslant\|x_{q-p}-x\|$. Avec $m = q-p\geqslant1$ : $\|x_m-x\|\leqslant\varepsilon$ et $\|y_m-y\|\leqslant\varepsilon$.</p>`, ["o-a-compact"]],
-   ["Conclusion", R`Encadre $\|f(x)-f(y)\|$.`, R`$$\|x-y\|\leqslant\|f(x)-f(y)\|\leqslant\|x_m-y_m\|\leqslant\|x-y\|+2\varepsilon.$$<p>C'est vrai pour tout $\varepsilon\gt0$. Donc $\|f(x)-f(y)\| = \|x-y\|$.</p>`]],
+   ["Conclusion", R`Encadre $\|f(x)-f(y)\|$.`, R`⟦$$\|x-y\|\leqslant\|f(x)-f(y)\|\leqslant\|x_m-y_m\|\leqslant\|x-y\|+2\varepsilon.$$¦¤itn¤ $x_m-y_m = (x_m-x)+(x-y)+(y-y_m)$.⟧<p>C'est vrai pour tout $\varepsilon\gt0$. Donc $\|f(x)-f(y)\| = \|x-y\|$.</p>`]],
   R`On ne peut pas passer à la limite dans $f(x_n)$ : $f$ n'est pas supposée continue. On le déduit seulement à la fin.`, R`Compact stable par $f$ : regarder les itérés et utiliser qu'ils reviennent près du départ.`),
 
 X(77, 12, "x", 3, "20 min", "Une inégalité fonctionnelle",

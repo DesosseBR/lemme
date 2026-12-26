@@ -165,5 +165,15 @@ LEMME.FORMULES = (R => ({
   cmt: ["Comatrice", R`A\operatorname{Com}(A)^\top = \det(A)\,I_n`],
   esp: ["Rang d'un endomorphisme diagonalisable", R`\operatorname{rg}u = \text{nombre de valeurs propres non nulles (avec multiplicité)}`],
   aso: ["Adjoint d'une composée", R`(u\circ v)^* = v^*\circ u^*`],
+  nor: ["Les trois axiomes d'une norme", R`N(x) = 0\implies x = 0\qquad N(\lambda x) = |\lambda|\,N(x)\qquad N(x+y)\leqslant N(x)+N(y)`],
+  eqn: ["Normes équivalentes", R`\exists\,c,C\gt0,\quad c\,N_1\leqslant N_2\leqslant C\,N_1`],
+  ntr: ["Norme subordonnée", R`|||u||| = \sup_{x\neq0}\frac{\|u(x)\|}{\|x\|}\qquad\|u(x)\|\leqslant|||u|||\,\|x\|`],
+  itu: ["Inégalité triangulaire renversée", R`\big|\|x\|-\|y\|\big|\leqslant\|x-y\|`],
+  adh: ["Adhérence", R`x\in\overline A\iff\exists(a_n)\in A^{\mathbb N},\ a_n\to x`],
+  irf: ["Image réciproque", R`f\text{ continue},\ F\text{ fermé}\implies f^{-1}(F)\text{ fermé}`],
+  fbc: ["En dimension finie", R`\text{compact}\iff\text{fermé et borné}`],
+  cps: ["Compact", R`(u_n)\in K^{\mathbb N}\implies\exists\varphi,\ u_{\varphi(n)}\to\ell\in K`],
+  tvi: ["Valeurs intermédiaires", R`g\text{ continue},\ g(0)\lt y\lt g(1)\implies\exists u,\ g(u) = y`],
+  tfi: ["Intégrale d'une dérivée", R`f(x) = f(a)+\int_a^xf'(t)\,\mathrm dt`],
   cha: ["Règle de la chaîne", R`\frac{\mathrm d}{\mathrm dt}f\big(x(t),y(t)\big) = x'\,\frac{\partial f}{\partial x}+y'\,\frac{\partial f}{\partial y}`]
 }))(String.raw);

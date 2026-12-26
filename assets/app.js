@@ -33,6 +33,12 @@ const I = {
 const DONE = (() => { try { return JSON.parse(localStorage.getItem("lemme-done") || "{}") || {}; } catch (e) { return {}; } })();
 const doneN = id => DONE[id] || 0;
 function setDone(id, n) { if (typeof trackDone === "function" && n !== (DONE[id] || 0)) trackDone(id, n > (DONE[id] || 0) ? 1 : -1); if (n > 0) DONE[id] = n; else delete DONE[id]; try { localStorage.setItem("lemme-done", JSON.stringify(DONE)); } catch (e) {} }
+/* Titre de l'onglet : les formules en texte simple */
+const TB = { leqslant: "≤", geqslant: "≥", lt: "<", gt: ">", infty: "∞", varphi: "φ", lambda: "λ", omega: "ω", theta: "θ", pi: "π", ell: "ℓ", rho: "ρ", mapsto: "↦", to: "→", in: "∈", sum: "Σ", int: "∫", sqrt: "√", cdot: "·", dots: "…", neq: "≠", subset: "⊂", cap: "∩", cup: "∪", times: "×", circ: "∘", top: "⊤", iff: "⟺", implies: "⟹", alpha: "α", beta: "β", gamma: "γ", mu: "μ", partial: "∂", wedge: "∧", varepsilon: "ε", Gamma: "Γ", Delta: "Δ", prod: "Π", setminus: "∖" };
+function texteBrut(t) {
+  return t.replace(/\$([^$]*)\$/g, (m, x) => x.replace(/\\[dt]?frac\s*(\{[^{}]*\}|\w)\s*(\{[^{}]*\}|\w)/g, "$1/$2").replace(/\\mathbb\s*\{?([A-Z])\}?/g, (q, c) => ({ R: "ℝ", N: "ℕ", C: "ℂ", Z: "ℤ", Q: "ℚ", K: "𝕂" })[c] || c)
+    .replace(/\\(?:mathcal|mathrm|operatorname|mathring|overline|text|big|Big|bigg|left|right|displaystyle)(?![a-z])\s*/g, "").replace(/\\\|/g, "‖").replace(/\\[,;!: ]/g, " ").replace(/\\([a-zA-Z]+)\s*/g, (q, w) => TB[w] || w + " ").replace(/[{}\\]/g, "")).replace(/\s+/g, " ").trim();
+}
 const MT = (() => {
   const SYM = {"⊂":"\\subset ","⊃":"\\supset ","∘":"\\circ ","≤":"\\leqslant ","≥":"\\geqslant ","⩽":"\\leqslant ","⩾":"\\geqslant ","∈":"\\in ","∉":"\\notin ","ℝ":"\\mathbb R","ℕ":"\\mathbb N","ℤ":"\\mathbb Z","ℂ":"\\mathbb C","ℚ":"\\mathbb Q","𝕂":"\\mathbb K","∑":"\\sum ","∏":"\\prod ","√":"\\sqrt ","∫":"\\int ","→":"\\to ","↦":"\\mapsto ","⇒":"\\Rightarrow ","⇔":"\\iff ","≠":"\\neq ","∞":"\\infty ","Δ":"\\Delta ","𝒫":"\\mathcal P","−":"-","×":"\\times ","∩":"\\cap ","∪":"\\cup ","∖":"\\setminus ","≡":"\\equiv ","∼":"\\sim ","≈":"\\approx ","∀":"\\forall ","∃":"\\exists ","∂":"\\partial ","∇":"\\nabla ","⊥":"\\perp ","∅":"\\emptyset ","±":"\\pm ","α":"\\alpha ","β":"\\beta ","γ":"\\gamma ","δ":"\\delta ","ε":"\\varepsilon ","θ":"\\theta ","λ":"\\lambda ","μ":"\\mu ","ν":"\\nu ","π":"\\pi ","ρ":"\\rho ","σ":"\\sigma ","τ":"\\tau ","φ":"\\varphi ","χ":"\\chi ","ψ":"\\psi ","ω":"\\omega ","ξ":"\\xi ","ζ":"\\zeta ","η":"\\eta ","Γ":"\\Gamma ","Λ":"\\Lambda ","Π":"\\Pi ","Σ":"\\Sigma ","Φ":"\\Phi ","Ω":"\\Omega ","ℓ":"\\ell ","‖":"\\|","ⁿ⁻¹":"^{n-1}","ⁿ⁺¹":"^{n+1}","⁻¹":"^{-1}","ⁿ":"^n","²":"^2","³":"^3","ᵏ":"^k","ᵖ":"^p","⁰":"^0","¹":"^1","⁴":"^4","ˣ":"^x","₀":"_0","₁":"_1","₂":"_2","₃":"_3","ₙ":"_n","ₖ":"_k","ᵢ":"_i","ⱼ":"_j","ₚ":"_p","ᵣ":"_r"};
   const FN = {ker:"\\ker",Im:"\\operatorname{Im}",det:"\\det",tr:"\\operatorname{tr}",rg:"\\operatorname{rg}",sin:"\\sin",cos:"\\cos",tan:"\\tan",ln:"\\ln",exp:"\\exp",arctan:"\\arctan",sh:"\\operatorname{sh}",ch:"\\operatorname{ch}",th:"\\operatorname{th}",min:"\\min",max:"\\max",sup:"\\sup",inf:"\\inf",lim:"\\lim",dim:"\\dim",Vect:"\\operatorname{Vect}",Id:"\\mathrm{Id}",deg:"\\deg",pgcd:"\\operatorname{pgcd}"};
@@ -56,7 +62,7 @@ const MT = (() => {
     if (/^[A-Za-z]{1,2}\d+$/.test(core) && !/^Q\d/.test(core)) return true;
     return false;
   };
-  const conv = s => s.replace(SYMRE, m => SYM[m].replace(/^([_^])(-?\w)$/, "$1{$2}")).replace(/\b([A-Za-z]+)\b/g, (m, w) => FN[w] || m).replace(/\\sqrt \(([^()]*)\)/g, "\\sqrt{$1}").replace(/\^\(([^()]*)\)/g, "^{$1}").replace(/_([A-Za-z0-9])/g, "_{$1}").replace(/\^(-?[A-Za-z0-9]+)/g, "^{$1}").replace(/([_^])\{[^{}]*\}(?:\s*\1\{[^{}]*\})+/g, (m, k) => k + "{" + m.replace(/[_^{}\s]/g, "") + "}");
+  const conv = s => s.replace(/‖∞/g, "‖_∞").replace(SYMRE, m => SYM[m].replace(/^([_^])(-?\w)$/, "$1{$2}")).replace(/\b([A-Za-z]+)\b/g, (m, w) => FN[w] || m).replace(/\\sqrt \(([^()]*)\)/g, "\\sqrt{$1}").replace(/\^\(([^()]*)\)/g, "^{$1}").replace(/_([A-Za-z0-9])/g, "_{$1}").replace(/\^(-?[A-Za-z0-9]+)/g, "^{$1}").replace(/([_^])\{[^{}]*\}(?:\s*\1\{[^{}]*\})+/g, (m, k) => k + "{" + m.replace(/[_^{}\s]/g, "") + "}");
   return function (t) {
     if (!t || t.includes("$")) return null;
     const ws = t.split(/\s+/).filter(Boolean);
@@ -5594,7 +5600,7 @@ function render(keepScroll) {
   app.innerHTML = html;
   $$("img.fi", app).forEach(im => { if (im.complete && im.naturalWidth) im.classList.add("ld"); });
   closeMenus(); nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false");
-  document.title = h === "accueil" ? "Lemme · Prépa scientifique" : (ex ? ex.title : (($("h1", app) || {}).textContent || "Lemme")) + " · Lemme";
+  document.title = h === "accueil" ? "Lemme · Prépa scientifique" : (ex ? texteBrut(ex.title) : (($("h1", app) || {}).textContent || "Lemme")) + " · Lemme";
   wire(ex); wireCartes(); wireJeux(h);
   if (h === "tableau") wireDash();
   if ($(".tf", app)) wireTrouver();
