@@ -27,7 +27,7 @@ const LEMME = window.LEMME = {
   details(e) {
     if (!e.steps) return; let n = 0;
     const f = s => typeof s === "string" && s.includes("⟦") ? s.replace(/⟦([^¦⟧]*)¦([^⟧]*)⟧/g, (m, a, x) => { const k = "dc" + ++n; e.decode = e.decode || {}; (e.decode.cles = e.decode.cles || {})[k] = x; return `<span class="dc" data-k="${k}">${a}</span>`; }) : s;
-    for (const st of e.steps) { if (st.b && st.b.includes("⟪")) { st.mg = 1; st.b = st.b.replace("⟪", ""); } st.b = f(st.b); if (st.m2) st.m2 = st.m2.map(f); }
+    for (const st of e.steps) { if (st.b && st.b.includes("⟪")) { st.mg = 1; st.b = st.b.replace("⟪", ""); } if (st.h && st.h.includes("⟦")) { const colle = st.b && st.b.startsWith(st.h), r = colle ? st.b.slice(st.h.length) : st.b; st.h = f(st.h); st.b = colle ? st.h + f(r) : f(r); } else st.b = f(st.b); if (st.m2) st.m2 = st.m2.map(f); }
   },
   exercises(list) {
     list.forEach(e => this.details(e));

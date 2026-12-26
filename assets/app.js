@@ -196,6 +196,14 @@ function fitMath(root) {
     const k = Math.max(FIT_MIN * .9, w / need * .985); c.style.setProperty("font-size", (105 * k).toFixed(1) + "%", "important");
     if (need * k > w + 1) c.classList.add("defile");
   });
+  /* explication posée sur une phrase avec des fractions : le trait passe sous la fraction */
+  const bas = [...root.querySelectorAll(".dc")].map(d => {
+    if (d.querySelector('mjx-container[display="true"]')) return null;
+    let b = 0, h = 0; const fs = parseFloat(getComputedStyle(d).fontSize);
+    d.querySelectorAll("mjx-container > svg").forEach(g => { const m = parseFloat(g.style.verticalAlign), x = parseFloat(g.getAttribute("height")), y = g.getBoundingClientRect().height; if (!x || !y) return; const e = -(m || 0) * y / x; b = Math.max(b, e); h = Math.max(h, y - e); });
+    return [d, Math.max(1, b - .27 * fs + 2), Math.max(0, h - .95 * fs)];
+  }).filter(Boolean);
+  bas.forEach(([d, b, h]) => { d.style.paddingBottom = b.toFixed(1) + "px"; d.style.paddingTop = h.toFixed(1) + "px"; });
   /* étiquette d'une figure qui dépasse à droite : on la ramène */
   root.querySelectorAll(".viz-ov > *").forEach(x => { x.style.marginLeft = ""; const d = x.getBoundingClientRect().right - x.parentElement.getBoundingClientRect().right; if (d > 0) x.style.marginLeft = -Math.ceil(d) + "px"; });
 }
