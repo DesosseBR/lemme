@@ -369,3 +369,7 @@ oraux-e25-2
 oraux-e25-3
 oraux-e25-4
 oraux-e25-5
+sup-idees
+analyse-sup-plus
+algebre-sup-plus
+hasard-sup-plus
