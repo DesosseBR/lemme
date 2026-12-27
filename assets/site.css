@@ -1873,3 +1873,8 @@ html.dk{--c3:#E3CF6B}
 .lv-a b{margin-right:8px;font-weight:500;color:var(--note)}
 .lv .txl{display:inline-block;margin-top:6px}
 @media (max-width:560px){.lv li{grid-template-columns:88px minmax(0,1fr);gap:18px}.lv-i{width:88px;height:126px;padding:5px}.lv-i span{font-size:11px}.lv ul{gap:32px}}
+.qz-c .ca-q.long{font-size:19px;line-height:1.65;text-wrap:wrap}
+.qz-c .ca-q.long p{margin:0 0 10px}
+.qz-c .ca-q.long > :last-child,.qz-c .ca-q.long > div > :last-child{margin-bottom:0}
+.qz-r .qz-p a,.cl-a a{color:inherit;text-underline-offset:3px}
+@media(max-width:640px){.qz-c .ca-q.long{font-size:18px}.segm.big button{padding-inline:10px}}

@@ -169,6 +169,7 @@ LEMME.FILES = ${JSON.stringify(FILES.map(f => `${f}.js?v=${hash(C(f))}`))};
 LEMME.METH_T = ${JSON.stringify(Object.keys(L.METHODES || {}))};
 LEMME.METH_F = ${JSON.stringify(mf.map(f => FILES.indexOf(f)))};
 LEMME.QCM_N = ${JSON.stringify(Object.fromEntries(Object.entries(QCM).map(([k, v]) => [k, v.length])))};
+LEMME.JEUX = ${JSON.stringify(Object.fromEntries(["sup", "spe", "oraux", "concours"].map(k => [k, `content/idees-${k}.js?v=${hash(path.join(ROOT, `content/idees-${k}.js`))}`])))};
 LEMME.CARTES_N = ${JSON.stringify(Object.fromEntries(Object.entries(CARTES).map(([k, v]) => [k, v.length])))};
 LEMME.EXERCISES = ${JSON.stringify(stubs)};
 `;

@@ -27,6 +27,7 @@ tex/lemme.sty         Style LaTeX commun des PDF
 tex/cours/            Cours complets écrits à la main (optionnel)
 pdf/                  PDF générés (résumés, énoncés, DM, cours)
 scripts/build-pdf.js  Génère les PDF
+scripts/build-jeux.js  Génère content/idees-*.js (jeu « Quelle idée ? », tiré des exercices) ; relancer build-index.js ensuite
 scripts/build-index.js  Génère content/index.js, content/search.js et content/usages.js, met à jour les versions
 vendor/               MathJax et pdf.js, hébergés avec le site
 ```
