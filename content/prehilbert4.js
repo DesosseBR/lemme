@@ -25,17 +25,6 @@ LEMME.exercises([
   piege: R`La réciproque est vraie : pour une projection orthogonale, $\langle p(x),x\rangle = \langle p(x),p(x)+(x-p(x))\rangle = \|p(x)\|^2\geqslant0$.`,
   methode: R`Pour montrer $\ker p\perp\mathrm{Im}\,p$ : injecter $x = y+tz$ dans l'hypothèse et exploiter le paramètre libre $t$.`
 },
-{ id: "pre-38", ...P, level: 3, time: "15 min",
-  title: "Projection orthogonale ⟺ ‖p(x)‖ ≤ ‖x‖ (Mines)",
-  enonce: R`<p>Soit $p$ une projection d'un espace euclidien $E$. Montrer que $p$ est orthogonale si et seulement si $\|p(x)\|\leqslant\|x\|$ pour tout $x\in E$.</p>`,
-  decode: { donnees: [R`$x = p(x)+(x-p(x))$, avec $x-p(x)\in\ker p$.`], but: R`Sens direct : Pythagore. Réciproque : $x = y+tz$ et un trinôme de signe constant.`, cles: {} },
-  steps: [
-    { t: "Sens direct", h: R`<p>Pythagore : $\|x\|^2 = \|p(x)\|^2+\|x-p(x)\|^2$.</p>`, b: R`<p>Si $p$ est orthogonale, $p(x)\in\mathrm{Im}\,p$ et $x-p(x)\in\ker p$ sont orthogonaux, donc par Pythagore</p>⟦$$\|x\|^2 = \|p(x)\|^2+\|x-p(x)\|^2\geqslant\|p(x)\|^2.$$¦¤pyg¤ $u = p(x)$ et $v = x-p(x)$.⟧`, rappels: ["eu-projo"] },
-    { t: "Réciproque", h: R`<p>$y\in\mathrm{Im}\,p$, $z\in\ker p$, $x = y+tz$ : $\|y\|^2\leqslant\|y+tz\|^2$.</p>`, b: R`<p>Soient $y\in\mathrm{Im}\,p$, $z\in\ker p$, $t\in\mathbb R$ et $x = y+tz$ : $p(x) = y$. L'hypothèse ⟦$\|y\|^2\leqslant\|y+tz\|^2 = \|y\|^2+2t\langle y,z\rangle+t^2\|z\|^2$¦¤car¤ $u = y$ et $v = tz$.⟧ donne</p>$$2t\langle y,z\rangle+t^2\|z\|^2\geqslant0\quad\text{pour tout }t\in\mathbb R.$$<p>Pour $t>0$, divisons par $t$ : $2\langle y,z\rangle+t\|z\|^2\geqslant0$, et en faisant $t\to0^+$, $\langle y,z\rangle\geqslant0$. Pour $t\lt0$, la division renverse l'inégalité : $2\langle y,z\rangle+t\|z\|^2\leqslant0$, et $t\to0^-$ donne $\langle y,z\rangle\leqslant0$. Donc $\langle y,z\rangle = 0$ : $\ker p\perp\mathrm{Im}\,p$, et $p$ est orthogonale.</p>` }
-  ],
-  piege: R`Une projection non orthogonale peut augmenter la norme : dans $\mathbb R^2$, la projection sur $\mathbb R(1,0)$ parallèlement à $\mathbb R(1,1)$ envoie $(1,-1)$, de norme $\sqrt2$, sur $(2,0)$, de norme $2$.`,
-  methode: R`Inégalité vraie pour tout $t$ réel : diviser par $t$ selon son signe et faire $t\to0$ (dérivée en $0$ d'une fonction minimale en $0$).`
-},
 { id: "pre-39", ...P, level: 2, time: "15 min",
   title: "Matrice d'une projection orthogonale en base orthonormée",
   enonce: R`<p>Soit $E$ un espace euclidien de dimension $n\geqslant1$, muni d'une base orthonormée $\mathcal B$, et $p$ la projection orthogonale sur un sous-espace $F$ de base orthonormée $(x_1,\dots,x_r)$. On note $X_1,\dots,X_r$ les colonnes de coordonnées de $x_1,\dots,x_r$ dans $\mathcal B$. Montrer que la matrice de $p$ dans $\mathcal B$ est</p>$$A = \sum_{k=1}^rX_kX_k^\top.$$`,
@@ -135,4 +124,5 @@ LEMME.exercises([
   methode: R`Majorer un cardinal en dimension finie : exhiber une famille libre trop grande.`
 }
 ]);
+LEMME.ALIAS["pre-38"] = "ph-projection-norme";
 })();
