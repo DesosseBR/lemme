@@ -242,7 +242,7 @@ const loadFiles = ids => Promise.all(missing(ids).map(i => {
   if (!GOT.has(i)) GOT.set(i, loadJs("content/" + FILES[i]).then(() => { GOT.set(i, true); }, er => { GOT.delete(i); throw er; }));
   return GOT.get(i);
 }));
-const exByHash = h => { const m = h.match(/^e-([a-z0-9-]+)$/); if (!m) return null; const id = (window.LEMME.ALIAS || {})[m[1]] || m[1]; return EXERCISES.find(x => x.id === id) || null; };
+const exByHash = h => { const m = h.match(/^e-([A-Za-z0-9-]+)$/); if (!m) return null; const id = (window.LEMME.ALIAS || {})[m[1]] || m[1]; return EXERCISES.find(x => x.id === id) || null; };
 
 /* ---------- Menus ---------- */
 $("#dd-mat").innerHTML = VISIBLE.map(s => `<a href="#s-${s.id}"><b>${s.name}</b></a>`).join("");
@@ -1596,7 +1596,7 @@ function annotate(html, ex, used, strong) {
   return out;
 }
 /* Lien avec l'exercice : la phrase où le mot apparaît, et les étapes qui l'utilisent */
-const curEx = () => { const m = location.hash.match(/^#e-([a-z0-9-]+)$/); return m ? EXERCISES.find(x => x.id === m[1]) : null; };
+const curEx = () => { const m = location.hash.match(/^#e-([A-Za-z0-9-]+)$/); return m ? EXERCISES.find(x => x.id === m[1]) : null; };
 function stepLinks(ex, pred, label) {
   if (!ex || !ex.steps) return "";
   const ks = ex.steps.map((st, k) => pred(st) ? k : -1).filter(k => k >= 0).slice(0, 6);
@@ -4843,7 +4843,7 @@ function ttFlush() {
 }
 function trackRoute(h) {
   ttFlush();
-  const m = /^e-([a-z0-9-]+)$/.exec(h);
+  const m = /^e-([A-Za-z0-9-]+)$/.exec(h);
   TT.id = m ? m[1] : null; TT.t0 = m && document.visibilityState === "visible" ? Date.now() : 0; TT.acc = 0;
 }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { if (TT.id) TT.t0 = Date.now(); } else ttFlush(); });
@@ -5574,7 +5574,7 @@ function render(keepScroll) {
   else if ((m = h.match(/^concours-(mp|mpi|pc|psi|ect)$/))) { Object.assign(TF, TFD, { fil: FILE[m[1]] }); html = concoursPage(); }
   else if ((m = h.match(/^c-annales-mp-(\d+)$/))) { const x = sujEx(+m[1]); if (x) { location.replace("#e-" + x.id); return; } html = sujetPage(+m[1]); }
   else if ((m = h.match(/^c-([a-z]+)-(mpsi|mp)-(\d+)$/))) html = chapterPage(m[1], m[2], +m[3]);
-  else if ((m = h.match(/^e-([a-z0-9-]+)$/))) { const al = (window.LEMME.ALIAS || {})[m[1]]; if (al) { location.replace("#e-" + al); return; } ex = EXERCISES.find(x => x.id === m[1]); html = exercisePage(m[1]); }
+  else if ((m = h.match(/^e-([A-Za-z0-9-]+)$/))) { const al = (window.LEMME.ALIAS || {})[m[1]]; if (al) { location.replace("#e-" + al); return; } ex = EXERCISES.find(x => x.id === m[1]); html = exercisePage(m[1]); }
   else if (h === "exercices") html = exercisesPage(false);
   else if (h === "classiques") html = exercisesPage(true);
   else if (h === "cartes") html = cartesPage();
