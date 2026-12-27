@@ -318,6 +318,9 @@ lineaire-td
 reduction-td
 fonctions-td
 mines-oral-td
+asymptotique-td
+deux-variables-td
+derivation-td
 analyse-devoirs
 euclidiens-devoirs
 adjoint-devoirs

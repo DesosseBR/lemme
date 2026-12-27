@@ -1716,7 +1716,7 @@ function bindSrc(root) {
 /* Rédaction complète d'un corrigé, et sa vue en grand */
 function redaction(e) {
   const nu = t => stt(String(t).replace(/^\s*Q\s*\d+(?:\.\d+)?\s*[.:·]\s*/, ""));
-  if (e.qnav) return e.steps.map((st, k) => { const [j, m] = qpos(e, k); return `${j === 1 ? `<h3 class="rq">Question ${st.q}</h3>` : ""}<p class="rt"><b>${m > 1 ? `Étape ${j}. ` : ""}${nu(st.t)}</b></p>${annotate(corps(st), e)}${rapJury(e, k)}`; }).join("");
+  if (e.qnav) return e.steps.map((st, k) => { const [j, m] = qpos(e, k); return `${j === 1 ? `<h3 class="rq">${nomQ(e, st)}</h3>` : ""}<p class="rt"><b>${m > 1 ? `Étape ${j}. ` : ""}${nu(st.t)}</b></p>${annotate(corps(st), e)}${rapJury(e, k)}`; }).join("");
   return e.steps.map((st, k) => `<p class="rt"><b>${/^\d+[a-z]?\)/.test(st.t) ? "" : k + 1 + ". "}${stt(st.t)}</b></p>${annotate(corps(st), e)}${rapJury(e, k)}`).join("");
 }
 function qpos(e, k) { const q = e.steps[k].q, same = e.steps.map((st, j) => [st, j]).filter(x => x[0].q === q); return [same.findIndex(x => x[1] === k) + 1, same.length]; }
@@ -1769,6 +1769,9 @@ function toMargin(root) {
   });
 }
 /* Découpe l'énoncé question par question, pour n'afficher que celle qu'on lit. */
+const lq = (e, st) => st.ql && e.subj === "maths" ? st.ql.split("-") : [String(st.q)];
+const nomQ = (e, st) => { const L = lq(e, st); return L.length > 2 && L.every((k, i) => !i || +k === +L[i - 1] + 1) ? `Questions ${L[0]} à ${L[L.length - 1]}` : L.length > 1 ? `Questions ${L.slice(0, -1).join(", ")} et ${L[L.length - 1]}` : `Question ${st.q}`; };
+const numQ = (e, st) => { const L = lq(e, st); if (L.length < 2) return st.ql || st.q; return L.every((k, i) => !i || +k === +L[i - 1] + 1) ? `${L[0]}-${L[L.length - 1]}` : L.join(", "); };
 function splitEnonce(root, e) {
   const M = new Map(), want = new Set(e.steps.map(st => String(st.q))); let cur = null;
   /* énoncé balisé : data-q = une question, data-c = le contexte commun à toutes les questions d'un groupe (« 2.3 » pour 2.3.1, 2.3.2…) */
@@ -1796,6 +1799,8 @@ function splitEnonce(root, e) {
   walk(root);
   /* Oraux : le début de l'énoncé reste visible ; une question traitée avec la précédente s'affiche avec elle. */
   if (e.subj === "oraux") { let last = null; [...M.keys()].forEach(k => { if (want.has(k)) { last = k; return; } if (last) M.get(last).push(...M.get(k)); }); if (pre.length) M.forEach((v, k) => M.set(k, [...pre, ...v])); }
+  /* Une étape qui traite plusieurs questions montre toutes ces questions, avec leur numéro. */
+  if (e.subj === "maths" && !e.kind) { const T = new Map(M); e.steps.forEach(st => { const L = lq(e, st); if (L.length > 1 && L.every(k => T.has(k))) M.set(String(st.q), [`<ol>${L.map(k => `<li value="${k}">${T.get(k).join("")}</li>`).join("")}</ol>`]); }); }
   /* Exercices : le texte placé avant la première question (hypothèses, définitions) reste visible à chaque question. */
   if (e.subj === "maths" && !e.kind) {
     const L = [...root.childNodes], k = L.findIndex(x => x.tagName === "OL" && !x.getAttribute("type")), deb = L.slice(0, Math.max(k, 0));
@@ -1844,7 +1849,7 @@ function mountPlayer(e, host) {
     let jump = false; try { jump = sessionStorage.getItem("lemme-jump") === "1"; sessionStorage.removeItem("lemme-jump"); } catch (_) {}
     if (jump) setTimeout(() => $(".split").scrollIntoView({ block: "start" }), 350);
   }
-  const label = k => k >= n ? "Bilan" : !e.qnav ? `Étape ${k + 1}` : e.steps[k].q !== (e.steps[state.i] || {}).q ? `Question ${e.steps[k].q}` : `Étape ${qpos(e, k)[0]}`;
+  const label = k => k >= n ? "Bilan" : !e.qnav ? `Étape ${k + 1}` : e.steps[k].q !== (e.steps[state.i] || {}).q ? nomQ(e, e.steps[k]) : `Étape ${qpos(e, k)[0]}`;
   function show(i, dir, quiet) { if (quiet || i >= n || state.i >= n) return showNow(i, dir, quiet); smooth(() => showNow(i, dir, quiet)); }
   function showNow(i, dir, quiet) {
     state.i = Math.max(0, Math.min(n, i));
@@ -1855,13 +1860,13 @@ function mountPlayer(e, host) {
     if (state.i > 0) { const ab = $(".about", lay); if (ab) ab.remove(); }
     const curQ = last ? null : st.q, qi = qs.indexOf(curQ);
     if (nav) {
-      nav.innerHTML = (e.qnav ? qs.map((q, k) => `<button type="button" data-q="${q}" class="${last || k < qi ? "done" : ""}"${q === curQ ? ' aria-current="step"' : ""} aria-label="Question ${q}">${(e.steps.find(st => st.q === q) || {}).ql || q}</button>`) : e.steps.map((_, k) => `<button type="button" data-go="${k}" class="${k < state.i ? "done" : ""}"${k === state.i ? ' aria-current="step"' : ""} aria-label="Étape ${k + 1}">${k + 1}</button>`)).join("") + `<button type="button" class="qb" data-go="${n}"${last ? ' aria-current="step"' : ""}>Bilan</button>`;
+      nav.innerHTML = (e.qnav ? qs.map((q, k) => `<button type="button" data-q="${q}" class="${last || k < qi ? "done" : ""}"${q === curQ ? ' aria-current="step"' : ""} aria-label="${nomQ(e, e.steps.find(st => st.q === q))}">${numQ(e, e.steps.find(st => st.q === q))}</button>`) : e.steps.map((_, k) => `<button type="button" data-go="${k}" class="${k < state.i ? "done" : ""}"${k === state.i ? ' aria-current="step"' : ""} aria-label="Étape ${k + 1}">${k + 1}</button>`)).join("") + `<button type="button" class="qb" data-go="${n}"${last ? ' aria-current="step"' : ""}>Bilan</button>`;
       const on = $('[aria-current]', nav); if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - nav.clientWidth / 2;
     }
     const pos = e.qnav && !last ? qpos(e, state.i) : null;
     host.innerHTML = `<div class="step" aria-live="polite">${last
         ? `<h3>La rédaction complète</h3><div class="prose">${redaction(e)}</div><div class="folds">${e.piege ? `<details class="fold"><summary>Le piège</summary><div>${annotate(e.piege, e)}</div></details>` : ""}${e.methode ? `<details class="fold"><summary>La méthode</summary><div>${annotate(e.methode, e)}</div></details>` : ""}</div>`
-        : `${pos && pos[1] > 1 ? `<p class="count">Question ${curQ}, étape ${pos[0]} sur ${pos[1]}</p>` : ""}<div class="ln qt"><p class="mn qno" aria-hidden="true">${e.qnav ? curQ : state.i + 1}.</p><h3>${stt(st.t)}</h3></div>${stepAids(e, st, state.i, veil)}`}</div>
+        : `${pos && pos[1] > 1 ? `<p class="count">${nomQ(e, st)}, étape ${pos[0]} sur ${pos[1]}</p>` : ""}<div class="ln qt"><p class="mn qno" aria-hidden="true">${e.qnav ? (lq(e, st).length > 1 ? numQ(e, st) : curQ) : state.i + 1}.</p><h3>${stt(st.t)}</h3></div>${stepAids(e, st, state.i, veil)}`}</div>
       <div class="extras">${last ? `<div class="donebox">${doneHtml(e)}</div><button class="lk" type="button" data-big>Lire en grand</button>` : ""}</div>
       <div class="copybar">${state.i ? `<button class="btn btn-ghost" type="button" data-step="-1">${I.left} ${label(state.i - 1)}</button>` : "<span></span>"}${last ? `<button class="btn btn-navy" type="button" data-step="restart">Recommencer</button>` : `<button class="btn btn-navy" type="button" data-step="1">${label(state.i + 1)} ${I.arrow}</button>`}</div>`;
     const ti = $(".step .qt h3", host), nq = String(curQ).replace(/\./g, "\\."); if (ti && !last) ti.innerHTML = ti.innerHTML.replace(e.qnav ? new RegExp(`^\\s*${nq}\\s*[.)·:]?\\s+(?=\\S)`) : /^$/, "").replace(/^\s*Q\s*\d+(?:\.\d+)?\s*[.:·]?\s*/, "").replace(/^[a-zà-ÿ]/, m => m.toUpperCase());
@@ -1876,7 +1881,7 @@ function mountPlayer(e, host) {
     closeTip(); bindKeys(host, e); bindSrc(host); if (!last) bindAids(e, st, state.i, host, reveal); if (!last) rapWire(e, st, host, last);
     /* l'énoncé suit la question */
     const has = QM && !last && QM.has(String(curQ));
-    if (qt) { qt.hidden = !has; if (has) { qt.textContent = QM.partie && QM.partie.has(String(curQ)) ? "Cette partie" : "Question " + curQ; qp.innerHTML = QM.get(String(curQ)).join(""); bindKeys(qp, e); if (!quiet) typeset(qp); } }
+    if (qt) { qt.hidden = !has; if (has) { qt.textContent = QM.partie && QM.partie.has(String(curQ)) ? "Cette partie" : nomQ(e, st); qp.innerHTML = QM.get(String(curQ)).join(""); bindKeys(qp, e); if (!quiet) typeset(qp); } }
     const seul = lay.dataset.mode === "sujet" && !lay.classList.contains("ouvert");
     if (seul) court = false;
     setTab(seul ? "e" : tab && tab !== "q" ? tab : has ? "q" : "e");
