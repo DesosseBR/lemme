@@ -322,6 +322,10 @@ asymptotique-td
 deux-variables-td
 derivation-td
 sup-td
+algebre-plus
+matrices-plus
+analyse-plus
+fonctions-hasard-plus
 analyse-devoirs
 euclidiens-devoirs
 adjoint-devoirs
