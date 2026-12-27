@@ -317,6 +317,7 @@ ideaux-devoirs
 lineaire-td
 reduction-td
 fonctions-td
+mines-oral-td
 analyse-devoirs
 euclidiens-devoirs
 adjoint-devoirs
