@@ -39,18 +39,6 @@ LEMME.exercises([
   piege: R`$\mathrm{tr}(ABAB)\neq\mathrm{tr}(A^2B^2)$ en général : la trace est invariante par permutation <b>circulaire</b> seulement, pas par n'importe quel réordonnement.`,
   methode: R`Pour majorer une trace de produit de matrices symétriques : l'écrire $\mathrm{tr}(X^\top Y)$ avec $X,Y$ bien choisis, et appliquer Cauchy-Schwarz.`
 },
-{ id: "pre-12", ...P, level: 2, time: "15 min",
-  title: "Un produit scalaire à poids e^{−t} sur ℝ[X]",
-  enonce: R`<p>Montrer que l'on définit un produit scalaire sur $\mathbb R[X]$ en posant</p>$$\varphi(P,Q) = \int_0^{+\infty}P(t)Q(t)e^{-t}\,dt.$$`,
-  decode: { donnees: [R`Intégrale sur un intervalle non borné.`], but: R`Justifier la convergence, puis les quatre propriétés.`, cles: {} },
-  steps: [
-    { t: "L'intégrale converge", h: R`<p>$t^2P(t)Q(t)e^{-t}\to0$ en $+\infty$.</p>`, b: R`<p>$f : t\mapsto P(t)Q(t)e^{-t}$ est continue sur $[0,+\infty[$. Par croissances comparées, ⟦$t^2f(t) = t^2P(t)Q(t)e^{-t}\to0$¦¤crc,ri1¤ $\alpha = 2$.⟧ (un polynôme est négligeable devant $e^t$), donc $f(t) = o\big(\frac1{t^2}\big)$ en $+\infty$, et $f$ est intégrable sur $[1,+\infty[$ (Riemann), donc sur $[0,+\infty[$. $\varphi(P,Q)$ est bien défini.</p>` },
-    { t: "Bilinéaire et symétrique", h: R`<p>Linéarité de l'intégrale (convergente).</p>`, b: R`<p>$\varphi(P,Q) = \varphi(Q,P)$ (l'intégrande est symétrique). Pour $\lambda,\mu\in\mathbb R$, toutes les intégrales étant convergentes :</p>$$\varphi(P,\lambda Q+\mu R) = \int_0^{+\infty}P(\lambda Q+\mu R)e^{-t}dt = \lambda\varphi(P,Q)+\mu\varphi(P,R).$$<p>$\varphi$ est linéaire à droite, donc bilinéaire par symétrie.</p>` },
-    { t: "Défini positif", h: R`<p>$P^2e^{-t}\geqslant0$ ; intégrale nulle d'une fonction continue positive.</p>`, b: R`<p>$\varphi(P,P) = \int_0^{+\infty}P(t)^2e^{-t}dt\geqslant0$. Si ⟦$\varphi(P,P) = 0$¦¤inu¤ On l'applique à $P(t)^2\mathrm e^{-t}$ sur $[0,+\infty[$.⟧, la fonction continue positive $t\mapsto P(t)^2e^{-t}$ est nulle sur $[0,+\infty[$ (sinon elle serait $>0$ sur un petit intervalle et l'intégrale serait $>0$). Comme $e^{-t}\neq0$, $P$ s'annule sur $[0,+\infty[$ : il a une infinité de racines, $P = 0$. Donc $\varphi$ est un produit scalaire.</p>`, rappels: ["eu-ps", "eu-intnulle"] }
-  ],
-  piege: R`Oublier de justifier la convergence : sans elle, $\varphi$ n'est même pas définie.`,
-  methode: R`Produit scalaire intégral à poids sur un intervalle non borné : croissances comparées pour la convergence, puis « continue, positive, d'intégrale nulle » pour le caractère défini.`
-},
 { id: "pre-13", ...P, level: 2, time: "30 min",
   title: "Gram-Schmidt pour le poids e^{−t} et une distance",
   enonce: R`<p>Sur $E = \mathbb R[X]$, on pose $\varphi(P,Q) = \int_0^{+\infty}P(t)Q(t)e^{-t}dt$.</p><ol><li>Montrer que $\varphi$ est un produit scalaire sur $E$.</li><li>Pour $p,q\in\mathbb N$, calculer $\varphi(X^p,X^q)$.</li><li>Orthonormaliser la famille $(1,X,X^2)$ par le procédé de Gram-Schmidt.</li><li>Calculer $\displaystyle\inf_{(a,b,c)\in\mathbb R^3}\int_0^{+\infty}\big(t^3-(at^2+bt+c)\big)^2e^{-t}dt$.</li></ol>`,
@@ -125,4 +113,5 @@ LEMME.exercises([
   methode: R`Pour exhiber $F\neq F^{\perp\perp}$ : trouver un $F$ (fermé ou non) avec $F^\perp = \{0\}$ ; tester contre $XP$ ou $P\cdot$(fonction qui s'annule là où $F$ impose une contrainte).`
 }
 ]);
+LEMME.ALIAS["pre-12"] = "pre-02";
 })();
