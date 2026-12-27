@@ -377,3 +377,8 @@ oraux-algebre-plus
 oraux-matrices-plus
 oraux-analyse-plus
 oraux-edo-series-plus
+devoirs-8
+devoirs-9
+oraux-concours-algebre
+oraux-concours-analyse
+oraux-concours-analyse-2
