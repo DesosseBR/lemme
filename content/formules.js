@@ -340,5 +340,14 @@ LEMME.FORMULES = (R => ({
   rnu: ["Racines $n$-ièmes de l'unité", R`z^n = 1\iff z = \mathrm e^{2\mathrm ik\pi/n},\ 0\leqslant k\leqslant n-1`],
   rcc: ["Racines carrées de $a+\\mathrm ib$", R`(x+\mathrm iy)^2 = a+\mathrm ib\iff x^2-y^2 = a,\ \ x^2+y^2 = \sqrt{a^2+b^2},\ \ 2xy = b`],
   cis: ["Forme trigonométrique", R`\mathrm e^{\mathrm i\theta} = \cos\theta+\mathrm i\sin\theta`],
+  dc2: ["Formules de duplication", R`\cos2a = 2\cos^2a-1 = 1-2\sin^2a\qquad\sin2a = 2\sin a\cos a`],
+  ecs: ["Égalité de deux cosinus", R`\cos u = \cos v\iff u = v+2k\pi\ \text{ou}\ u = -v+2k\pi`],
+  amp: ["Transformer en un seul cosinus", R`a\cos x+b\sin x = r\cos(x-\varphi)\qquad r = \sqrt{a^2+b^2},\ \cos\varphi = \frac ar,\ \sin\varphi = \frac br`],
+  cpl: ["Angles complémentaires", R`\cos\Big(\frac\pi2-x\Big) = \sin x\qquad\sin\Big(\frac\pi2-x\Big) = \cos x`],
+  vtr: ["Valeurs à connaître", R`\cos\frac\pi6 = \sin\frac\pi3 = \frac{\sqrt3}2\qquad\cos\frac\pi4 = \sin\frac\pi4 = \frac{\sqrt2}2\qquad\cos\frac\pi3 = \sin\frac\pi6 = \frac12`],
+  dpa: ["Dérivées de $x^\\alpha$ et $a^x$", R`(x^\alpha)' = \alpha\,x^{\alpha-1}\qquad(a^x)' = \ln(a)\,a^x`],
+  tac: ["Taux d'accroissement", R`\frac{f(x)-f(a)}{x-a}\xrightarrow[x\to a]{}f'(a)`],
+  cvt: ["Fonction convexe et tangente", R`f\text{ convexe}\implies f(u)\geqslant f(a)+f'(a)(u-a)`],
+  eqt: ["Équation de la tangente", R`y = f(a)+f'(a)(x-a)`],
   cha: ["Règle de la chaîne", R`\frac{\mathrm d}{\mathrm dt}f\big(x(t),y(t)\big) = x'\,\frac{\partial f}{\partial x}+y'\,\frac{\partial f}{\partial y}`]
 }))(String.raw);
