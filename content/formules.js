@@ -330,5 +330,15 @@ LEMME.FORMULES = (R => ({
   ctc: ["Somme d'une constante", R`\sum_{k=1}^nc = n\,c`],
   cub: ["Cube d'une somme", R`(a+b)^3 = a^3+3a^2b+3ab^2+b^3\qquad(a-b)^3 = a^3-3a^2b+3ab^2-b^3`],
   ptl: ["Produit télescopique", R`\prod_{k=p}^n\frac{a_{k+1}}{a_k} = \frac{a_{n+1}}{a_p}`],
+  imi: ["Le nombre $\\mathrm i$", R`\mathrm i^2 = -1\qquad\frac1{\mathrm i} = -\mathrm i`],
+  cjx: ["Conjugué et inverse", R`z\overline z = |z|^2\qquad\frac1z = \frac{\overline z}{|z|^2}`],
+  mdq: ["Module", R`z = x+\mathrm iy\,:\quad|z|^2 = z\overline z = x^2+y^2`],
+  rim: ["Parties réelle et imaginaire", R`z+\overline z = 2\operatorname{Re}z\qquad z-\overline z = 2\mathrm i\operatorname{Im}z`],
+  alg: ["Égalité de deux complexes", R`x+\mathrm iy = x'+\mathrm iy'\iff x = x'\ \text{et}\ y = y'\qquad(x,y,x',y'\in\mathbb R)`],
+  egt: ["Égalité, forme trigonométrique", R`r\,\mathrm e^{\mathrm i\theta} = r'\,\mathrm e^{\mathrm i\theta'}\iff r = r'\ \text{et}\ \theta = \theta'+2k\pi\qquad(r,r'\gt0)`],
+  arm: ["Arc moitié", R`\mathrm e^{\mathrm i\theta}+1 = 2\cos\frac\theta2\,\mathrm e^{\mathrm i\theta/2}\qquad\mathrm e^{\mathrm i\theta}-1 = 2\mathrm i\sin\frac\theta2\,\mathrm e^{\mathrm i\theta/2}`],
+  rnu: ["Racines $n$-ièmes de l'unité", R`z^n = 1\iff z = \mathrm e^{2\mathrm ik\pi/n},\ 0\leqslant k\leqslant n-1`],
+  rcc: ["Racines carrées de $a+\\mathrm ib$", R`(x+\mathrm iy)^2 = a+\mathrm ib\iff x^2-y^2 = a,\ \ x^2+y^2 = \sqrt{a^2+b^2},\ \ 2xy = b`],
+  cis: ["Forme trigonométrique", R`\mathrm e^{\mathrm i\theta} = \cos\theta+\mathrm i\sin\theta`],
   cha: ["Règle de la chaîne", R`\frac{\mathrm d}{\mathrm dt}f\big(x(t),y(t)\big) = x'\,\frac{\partial f}{\partial x}+y'\,\frac{\partial f}{\partial y}`]
 }))(String.raw);
