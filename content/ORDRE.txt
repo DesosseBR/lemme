@@ -373,3 +373,7 @@ sup-idees
 analyse-sup-plus
 algebre-sup-plus
 hasard-sup-plus
+oraux-algebre-plus
+oraux-matrices-plus
+oraux-analyse-plus
+oraux-edo-series-plus
