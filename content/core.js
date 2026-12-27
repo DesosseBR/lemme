@@ -24,9 +24,11 @@ const LEMME = window.LEMME = {
   },
   /* Explications au survol : « ⟦ce qu'on lit¦L'explication⟧ » dans un corrigé devient un passage souligné et sa bulle.
      « ⟪ » au début d'un corrigé : il est complet sans l'indice, qui va dans la marge. */
+  /* Le compteur est commun à tout le site : les parties d'un même sujet sont réunies, leurs bulles ne doivent pas porter le même numéro. */
+  nbulle: 0,
   details(e) {
-    if (!e.steps) return; let n = 0;
-    const f = s => typeof s === "string" && s.includes("⟦") ? s.replace(/⟦([^¦⟧]*)¦([^⟧]*)⟧/g, (m, a, x) => { const k = "dc" + ++n; e.decode = e.decode || {}; (e.decode.cles = e.decode.cles || {})[k] = x; return `<span class="dc" data-k="${k}">${a}</span>`; }) : s;
+    if (!e.steps) return;
+    const f = s => typeof s === "string" && s.includes("⟦") ? s.replace(/⟦([^¦⟧]*)¦([^⟧]*)⟧/g, (m, a, x) => { const k = "dc" + ++this.nbulle; e.decode = e.decode || {}; (e.decode.cles = e.decode.cles || {})[k] = x; return `<span class="dc" data-k="${k}">${a}</span>`; }) : s;
     for (const st of e.steps) { if (st.b && st.b.includes("⟪")) { st.mg = 1; st.b = st.b.replace("⟪", ""); } if (st.h && st.h.includes("⟦")) { const colle = st.b && st.b.startsWith(st.h), r = colle ? st.b.slice(st.h.length) : st.b; st.h = f(st.h); st.b = colle ? st.h + f(r) : f(r); } else st.b = f(st.b); if (st.m2) st.m2 = st.m2.map(f); }
   },
   exercises(list) {
