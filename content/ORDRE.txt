@@ -316,6 +316,7 @@ algebre-devoirs
 ideaux-devoirs
 lineaire-td
 reduction-td
+fonctions-td
 analyse-devoirs
 euclidiens-devoirs
 adjoint-devoirs
