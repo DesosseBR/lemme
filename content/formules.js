@@ -294,5 +294,18 @@ LEMME.FORMULES = (R => ({
   psc: ["Formule de Parseval, forme complexe", R`\frac1{2\pi}\int_{-\pi}^\pi|f|^2 = \sum_{n\in\mathbb Z}|c_n(f)|^2`],
   plr: ["Coordonnées polaires", R`\iint f(x,y)\,\mathrm dx\,\mathrm dy = \iint f(r\cos\theta,r\sin\theta)\,r\,\mathrm dr\,\mathrm d\theta`],
   tch: ["Intégrale double par tranches", R`\iint_Df(x,y)\,\mathrm dx\,\mathrm dy = \int_{a_1}^{a_2}\Big(\int_{u(x)}^{v(x)}f(x,y)\,\mathrm dy\Big)\mathrm dx`],
+  nim: ["Négation d'une implication", R`\text{non}(A\Rightarrow B)\iff A\ \text{et}\ \text{non}\,B`],
+  nqu: ["Négation des quantificateurs", R`\text{non}(\forall x,\ A)\iff\exists x,\ \text{non}\,A\qquad\text{non}(\exists x,\ A)\iff\forall x,\ \text{non}\,A`],
+  nou: ["Négation de « ou », de « et »", R`\text{non}(A\ \text{ou}\ B)\iff\text{non}\,A\ \text{et}\ \text{non}\,B\qquad\text{non}(A\ \text{et}\ B)\iff\text{non}\,A\ \text{ou}\ \text{non}\,B`],
+  imp: ["Implication", R`(A\Rightarrow B)\iff(\text{non}\,A\ \text{ou}\ B)`],
+  ctp: ["Contraposée", R`(A\Rightarrow B)\iff(\text{non}\,B\Rightarrow\text{non}\,A)`],
+  iqr: ["Identités remarquables", R`(a+b)^2 = a^2+2ab+b^2\qquad(a-b)(a+b) = a^2-b^2`],
+  frc: ["Même dénominateur", R`\frac ab\pm\frac cd = \frac{ad\pm bc}{bd}`],
+  ivs: ["Passer à l'inverse", R`0\lt a\leqslant b\implies\frac1b\leqslant\frac1a`],
+  pws: ["Règles des puissances", R`a^m\,a^n = a^{m+n}\qquad(a^m)^n = a^{mn}\qquad(ab)^n = a^nb^n`],
+  fcr: ["Factorielle", R`(n+1)! = (n+1)\times n!`],
+  lmn: ["Limite monotone", R`(u_n)\text{ croissante et majorée}\implies(u_n)\text{ converge}`],
+  leu: ["Lemme d'Euclide", R`p\text{ premier},\ p\mid ab\implies p\mid a\ \text{ou}\ p\mid b`],
+  dec: ["Division euclidienne", R`n = qm+r\qquad0\leqslant r\leqslant m-1`],
   cha: ["Règle de la chaîne", R`\frac{\mathrm d}{\mathrm dt}f\big(x(t),y(t)\big) = x'\,\frac{\partial f}{\partial x}+y'\,\frac{\partial f}{\partial y}`]
 }))(String.raw);
