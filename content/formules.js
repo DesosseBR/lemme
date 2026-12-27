@@ -286,5 +286,13 @@ LEMME.FORMULES = (R => ({
   fce: ["Minoration de $k!$", R`\mathrm e^k = \sum_{i=0}^{+\infty}\frac{k^i}{i!}\geqslant\frac{k^k}{k!}\implies k!\geqslant\Big(\frac k{\mathrm e}\Big)^k`],
   skk: ["Sommes à connaître", R`\sum_{k=1}^nk = \frac{n(n+1)}2\qquad\sum_{k=1}^nk^2 = \frac{n(n+1)(2n+1)}6`],
   csn: ["Inégalité de Cauchy-Schwarz", R`\Big(\sum_kx_ky_k\Big)^2\leqslant\sum_kx_k^2\,\sum_ky_k^2`],
+  fcp: ["Coefficients de Fourier, $f$ paire", R`a_0 = \frac1\pi\int_0^\pi f\qquad a_n = \frac2\pi\int_0^\pi f(t)\cos(nt)\,\mathrm dt\qquad b_n = 0`],
+  fci: ["Coefficients de Fourier, $f$ impaire", R`a_n = 0\qquad b_n = \frac2\pi\int_0^\pi f(t)\sin(nt)\,\mathrm dt`],
+  fse: ["Fonction continue, $\\mathcal C^1$ par morceaux", R`f(x) = a_0+\sum_{n=1}^{+\infty}\big(a_n\cos(nx)+b_n\sin(nx)\big)`],
+  fsa: ["En un point de saut", R`a_0+\sum_{n=1}^{+\infty}\big(a_n\cos(nx)+b_n\sin(nx)\big) = \frac{f(x^-)+f(x^+)}2`],
+  psv: ["Formule de Parseval", R`\frac1{2\pi}\int_{-\pi}^\pi f^2 = a_0^2+\frac12\sum_{n=1}^{+\infty}(a_n^2+b_n^2)`],
+  psc: ["Formule de Parseval, forme complexe", R`\frac1{2\pi}\int_{-\pi}^\pi|f|^2 = \sum_{n\in\mathbb Z}|c_n(f)|^2`],
+  plr: ["Coordonnées polaires", R`\iint f(x,y)\,\mathrm dx\,\mathrm dy = \iint f(r\cos\theta,r\sin\theta)\,r\,\mathrm dr\,\mathrm d\theta`],
+  tch: ["Intégrale double par tranches", R`\iint_Df(x,y)\,\mathrm dx\,\mathrm dy = \int_{a_1}^{a_2}\Big(\int_{u(x)}^{v(x)}f(x,y)\,\mathrm dy\Big)\mathrm dx`],
   cha: ["Règle de la chaîne", R`\frac{\mathrm d}{\mathrm dt}f\big(x(t),y(t)\big) = x'\,\frac{\partial f}{\partial x}+y'\,\frac{\partial f}{\partial y}`]
 }))(String.raw);
