@@ -313,6 +313,9 @@ matrices-irreductibles
 lemme-zorn
 reduction-devoirs
 algebre-devoirs
+ideaux-devoirs
+lineaire-td
+reduction-td
 analyse-devoirs
 euclidiens-devoirs
 adjoint-devoirs

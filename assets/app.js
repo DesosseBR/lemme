@@ -5539,7 +5539,7 @@ const LIVRES = [
     ["9782807306134", "Exercices d'algèbre et de probabilités MPSI", "David Delaunay", "De Boeck, 2017", "Sup", "Un résumé de cours, puis des exercices corrigés. Écrit avant le programme de 2021 : vérifie les chapitres avec ton cours."],
     ["9782807306233", "Exercices d'analyse MPSI", "David Delaunay", "De Boeck, 2017", "Sup", "336 exercices, avec un résumé de cours au début de chaque chapitre. Même remarque sur le programme."],
     ["9782807306271", "Exercices d'algèbre et de probabilités MP", "David Delaunay", "De Boeck, 2017", "Spé", "317 exercices corrigés. Bien placé entre le cours et les annales. Édition d'avant le programme actuel."],
-    ["9782807306288", "Exercices d'analyse MP", "David Delaunay", "De Boeck, 2017", "Spé", "Le même travail pour l'analyse de Spé : suites et séries de fonctions, intégrales, équations différentielles."],
+    ["9782807306288", "Exercices d'analyse MP", "David Delaunay", "De Boeck, 2017", "Spé", "Le même travail pour l'analyse de Spé : suites et séries de fonctions, intégrales, équations différentielles. Édition d'avant le programme actuel."],
     ["9782100879540", "Méthodes et exercices MP-MPI", "Jean-Marie Monier, Guillaume Haberer", "Dunod, 2025", "Spé", "172 méthodes et 461 exercices corrigés. Utile quand tu connais le cours mais ne sais pas par où commencer."]
   ]],
   ["Viser les concours les plus durs", [
