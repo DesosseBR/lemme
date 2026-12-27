@@ -8,7 +8,7 @@ LEMME.exercises([
 T(371, 2, 3, "10 min", "Une somme avec des coefficients binomiaux",
   R`<p>Pour $n\in\mathbb N$ et $x\in\mathbb R$, calculer $\displaystyle\sum_{k=0}^n\binom nk\frac{x^{k+1}}{k+1}$.</p>`,
   R`$\displaystyle\sum_{k=0}^n\binom nkt^k = (1+t)^n$.`, R`Voir la somme comme une primitive.`,
-  [["Dériver", R`Pose $S(x)$ la somme et calcule $S'(x)$.`, R`<p>$S'(x) = \displaystyle\sum_{k=0}^n\binom nkx^k = (1+x)^n$ et $S(0) = 0$. Donc :</p><div class="sbox">$$S(x) = \int_0^x(1+t)^n\,\mathrm dt = \frac{(1+x)^{n+1}-1}{n+1}.$$</div>`, ["ca-binome"]]],
+  [["Dériver", R`Pose $S(x)$ la somme et calcule $S'(x)$.`, R`<p>⟦$S'(x) = \displaystyle\sum_{k=0}^n\binom nkx^k = (1+x)^n$¦¤bin¤ $\Big(\frac{x^{k+1}}{k+1}\Big)' = \frac{(k+1)x^k}{k+1} = x^k$.⟧ et $S(0) = 0$. Donc :</p><div class="sbox">⟦$$S(x) = \int_0^x(1+t)^n\,\mathrm dt = \frac{(1+x)^{n+1}-1}{n+1}.$$¦¤tfi¤ $a = 0$ et $S(0) = 0$. Puis $\Big[\frac{(1+t)^{n+1}}{n+1}\Big]_0^x$.⟧</div>`, ["ca-binome"]]],
   R`N'oublie pas la constante : $S(0) = 0$ impose le $-1$.`, R`$\dfrac{x^{k+1}}{k+1}$ dans une somme : dériver par rapport à $x$.`),
 
 T(372, 20, 2, "10 min", "Le nombre moyen d'éléments d'une partie",

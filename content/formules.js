@@ -323,5 +323,12 @@ LEMME.FORMULES = (R => ({
   cls: ["Classe de $x$", R`y\in\mathrm{Cl}(x)\iff x\,\mathcal R\,y`],
   ans: ["Antisymétrie", R`x\preccurlyeq y\ \text{et}\ y\preccurlyeq x\implies x = y`],
   pge: ["Plus grand élément", R`b = \max A\iff b\in A\ \text{et}\ \forall x\in A,\ x\preccurlyeq b`],
+  pcl: ["Formule de Pascal", R`\binom{n+1}k = \binom n{k-1}+\binom nk`],
+  syb: ["Symétrie des coefficients", R`\binom n{n-k} = \binom nk`],
+  sb2: ["Somme des coefficients", R`\sum_{k=0}^n\binom nk = (1+1)^n = 2^n`],
+  lnm: ["Linéarité de la somme", R`\sum_k(\lambda a_k+b_k) = \lambda\sum_ka_k+\sum_kb_k`],
+  ctc: ["Somme d'une constante", R`\sum_{k=1}^nc = n\,c`],
+  cub: ["Cube d'une somme", R`(a+b)^3 = a^3+3a^2b+3ab^2+b^3\qquad(a-b)^3 = a^3-3a^2b+3ab^2-b^3`],
+  ptl: ["Produit télescopique", R`\prod_{k=p}^n\frac{a_{k+1}}{a_k} = \frac{a_{n+1}}{a_p}`],
   cha: ["Règle de la chaîne", R`\frac{\mathrm d}{\mathrm dt}f\big(x(t),y(t)\big) = x'\,\frac{\partial f}{\partial x}+y'\,\frac{\partial f}{\partial y}`]
 }))(String.raw);
