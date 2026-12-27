@@ -280,5 +280,11 @@ LEMME.FORMULES = (R => ({
   cvm: ["Fonction convexe et moyenne", R`f\text{ convexe}\implies f\Big(\frac1N\sum_{k=1}^Nt_k\Big)\leqslant\frac1N\sum_{k=1}^Nf(t_k)`],
   uni: ["Loi uniforme", R`P(A) = \frac{\operatorname{Card}A}{\operatorname{Card}\Omega}`],
   rcn: ["Somme de racines de l'unité", R`\frac1K\sum_{j=0}^{K-1}\mathrm e^{2\mathrm i\pi jx/K} = \begin{cases}1&\text{si }K\mid x\\0&\text{sinon}\end{cases}\qquad(x\in\mathbb Z)`],
+  dja: ["Réunion disjointe", R`A\cap B = \emptyset\implies|A\cup B| = |A|+|B|`],
+  npt: ["Nombre de parties", R`\operatorname{Card}E = p\implies E\text{ a }2^p\text{ parties}`],
+  etb: ["Listes de somme donnée", R`\text{Nombre de }(m_1,\dots,m_n)\in\mathbb N^n\text{ avec }m_1+\dots+m_n = k\,:\quad\binom{n+k-1}k`],
+  fce: ["Minoration de $k!$", R`\mathrm e^k = \sum_{i=0}^{+\infty}\frac{k^i}{i!}\geqslant\frac{k^k}{k!}\implies k!\geqslant\Big(\frac k{\mathrm e}\Big)^k`],
+  skk: ["Sommes à connaître", R`\sum_{k=1}^nk = \frac{n(n+1)}2\qquad\sum_{k=1}^nk^2 = \frac{n(n+1)(2n+1)}6`],
+  csn: ["Inégalité de Cauchy-Schwarz", R`\Big(\sum_kx_ky_k\Big)^2\leqslant\sum_kx_k^2\,\sum_ky_k^2`],
   cha: ["Règle de la chaîne", R`\frac{\mathrm d}{\mathrm dt}f\big(x(t),y(t)\big) = x'\,\frac{\partial f}{\partial x}+y'\,\frac{\partial f}{\partial y}`]
 }))(String.raw);

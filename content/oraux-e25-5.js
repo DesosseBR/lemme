@@ -67,9 +67,9 @@ X(939, 13, "mp", 4, "30 min", R`Une base de solutions de la forme $(g,g^2)$`, R`
 
 X(960, 5, "mp", 2, "10 min", R`Le minimum de $\sum\frac{\sigma(i)}i$`, R`<p>Soit $n\in\mathbb N^*$. Calculer $\displaystyle\min_{\sigma\in\mathcal S_n}\sum_{i=1}^n\frac{\sigma(i)}i$.</p>`,
  R`$\prod_{i=1}^n\frac{\sigma(i)}i = 1$.`, R`Utiliser l'inégalité entre la moyenne arithmétique et la moyenne géométrique.`, [
- ["Minoration", R`Le produit des termes est connu.`, R`<p>$\frac1n\sum_{i=1}^n\frac{\sigma(i)}i\geqslant\Big(\prod_{i=1}^n\frac{\sigma(i)}i\Big)^{1/n} = 1$. La somme est donc $\geqslant n$.</p>`],
+ ["Minoration", R`Le produit des termes est connu.`, R`<p>⟦$\frac1n\sum_{i=1}^n\frac{\sigma(i)}i\geqslant\Big(\prod_{i=1}^n\frac{\sigma(i)}i\Big)^{1/n} = 1$¦¤amg¤ $\prod_{i=1}^n\sigma(i) = n! = \prod_{i=1}^ni$.⟧. La somme est donc $\geqslant n$.</p>`],
  ["Égalité", R`On prend $\sigma = \mathrm{Id}$.`, R`<p>La somme vaut alors $n$. C'est le seul cas d'égalité, car il faut que tous les termes soient égaux, donc égaux à $1$.</p><div class="sbox"><p>Le minimum est $n$, atteint seulement pour $\sigma = \mathrm{Id}$.</p></div>`],
- ["Deuxième méthode", R`On utilise $x\geqslant1+\ln x$ pour $x\gt0$.`, R`<p>$\frac{\sigma(i)}i\geqslant1+\ln\sigma(i)-\ln i$. On somme sur $i$ : comme $\sigma$ est une bijection, $\sum\ln\sigma(i) = \sum\ln i$. La somme est donc $\geqslant n$.</p>`]],
+ ["Deuxième méthode", R`On utilise $x\geqslant1+\ln x$ pour $x\gt0$.`, R`<p>⟦$\frac{\sigma(i)}i\geqslant1+\ln\sigma(i)-\ln i$¦¤lnr¤ $x\geqslant1+\ln x$ avec $x = \frac{\sigma(i)}i$.⟧. On somme sur $i$ : comme $\sigma$ est une bijection, ⟦$\sum\ln\sigma(i) = \sum\ln i$¦Les mêmes nombres, dans un autre ordre. La somme est donc $\geqslant\sum_{i=1}^n1 = n$.⟧. La somme est donc $\geqslant n$.</p>`]],
  R`Croire que le minimum est obtenu en rangeant les grands $\sigma(i)$ avec les grands $i$ sans le prouver.`, R`Somme de termes positifs dont le produit est connu : inégalité entre les moyennes.`),
 
 X(983, 0, "mp", 3, "15 min", R`Une inégalité entre quatre rangs`, R`<p>Soit $A,B,C\in\mathcal M_n(\mathbb R)$. Montrer que $\mathrm{rg}(ABC)+\mathrm{rg}(B)\geqslant\mathrm{rg}(AB)+\mathrm{rg}(BC)$.</p>`,
