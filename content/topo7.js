@@ -24,7 +24,7 @@ LEMME.exercises([
   decode: { donnees: [R`$E_n$ est de dimension $n+1$.`], but: R`Reconnaître deux normes sur un espace de dimension finie.`, cles: {} },
   steps: [
     { t: "Deux normes sur Eₙ", h: R`<p>Séparation : un polynôme nul sur $[0,1]$ est nul.</p>`, b: R`<p>Posons $N_1(P) = \int_0^1|P|$ et $N_\infty(P) = \sup_{[0,1]}|P|$. Homogénéité et inégalité triangulaire sont immédiates. Séparation :</p><ul><li>si $N_\infty(P) = 0$, $P$ s'annule sur $[0,1]$ ;</li><li>si $N_1(P) = 0$, $|P|$ est continue, positive, d'intégrale nulle, donc $P$ s'annule sur $[0,1]$.</li></ul><p>Dans les deux cas, $P$ a une infinité de racines : $P = 0$.</p>` },
-    { t: "Conclusion", h: R`<p>Équivalence des normes en dimension finie.</p>`, b: R`<p>$E_n$ est de dimension finie : $N_1$ et $N_\infty$ sont équivalentes. Il existe donc $\lambda>0$ tel que $N_1\geqslant\lambda N_\infty$.</p><div class="sbox">$$\int_0^1|P|\geqslant\lambda\sup_{[0,1]}|P|\qquad(P\in E_n).$$</div><p>Sur $\mathbb R[X]$ tout entier, c'est faux : avec $P = X^k$, $\int_0^1t^k = \frac1{k+1}$ alors que $\sup = 1$. La constante $\lambda$ dépend donc de $n$.</p>`, rappels: ["nrm-dimfinie"] }
+    { t: "Conclusion", h: R`<p>Équivalence des normes en dimension finie.</p>`, b: R`<p>$E_n$ est de dimension finie : $N_1$ et $N_\infty$ sont équivalentes. Il existe donc $\lambda>0$ tel que $N_1\geqslant\lambda N_\infty$.</p><div class="sbox">$$\int_0^1|P|\geqslant\lambda\sup_{[0,1]}|P|\qquad(P\in E_n).$$</div><p>Sur $\mathbb R[X]$ tout entier, c'est faux : avec $P = X^k$, ⟦$\int_0^1t^k = \frac1{k+1}$¦$\frac1{k+1}\to0$, alors que $\sup_{[0,1]}t^k = 1$.⟧ alors que $\sup = 1$. La constante $\lambda$ dépend donc de $n$.</p>`, rappels: ["nrm-dimfinie"] }
   ],
   piege: R`L'existence de $\lambda$ est un pur argument de dimension finie : on ne la calcule pas, et elle tend vers $0$ quand $n$ grandit.`,
   methode: R`Inégalité entre deux quantités homogènes sur un espace de dimension finie : vérifier que ce sont des normes, puis invoquer l'équivalence.`
@@ -84,7 +84,7 @@ LEMME.exercises([
   enonce: R`<p>Soient $A,B\in\mathcal M_n(\mathbb R)$ telles que $A^k\xrightarrow[k\to+\infty]{}P$ et $B^k\xrightarrow[k\to+\infty]{}Q$. On suppose que $A$ et $B$ commutent. Montrer que $P$ et $Q$ commutent.</p>`,
   decode: { donnees: [R`$AB = BA\Rightarrow A^kB^k = B^kA^k$.`], but: R`Passer à la limite dans la relation de commutation.`, cles: {} },
   steps: [
-    { t: "Commutation des puissances", h: R`<p>Récurrence.</p>`, b: R`<p>Comme $AB = BA$, on montre par récurrence que $A^k$ et $B^k$ commutent : $A^kB^k = B^kA^k$ pour tout $k$.</p>` },
+    { t: "Commutation des puissances", h: R`<p>Récurrence.</p>`, b: R`<p>Comme $AB = BA$, on montre par récurrence que $A^k$ et $B^k$ commutent : ⟦$A^kB^k = B^kA^k$ pour tout $k$¦Exemple : $A^2B = A(AB) = A(BA) = (AB)A = BA^2$.⟧.</p>` },
     { t: "Passage à la limite", h: R`<p>Le produit matriciel est continu.</p>`, b: R`<p>Le produit $(M,N)\mapsto MN$ est continu (bilinéaire en dimension finie). En passant à la limite dans $A^kB^k = B^kA^k$ :</p><div class="sbox">$$PQ = QP.$$</div>`, rappels: ["nrm-lim"] }
   ],
   piege: R`Il faut la convergence des deux suites : si l'une diverge, on ne peut rien conclure.`,
@@ -106,7 +106,7 @@ LEMME.exercises([
   enonce: R`<p>Soit $A\in\mathcal M_p(\mathbb C)$. On suppose que la suite $(A^n)$ converge vers une matrice $B$. Montrer que $B^2 = B$.</p>`,
   decode: { donnees: [R`$(A^{2n})$ est une suite extraite de $(A^n)$.`], but: R`Calculer la limite de $A^{2n}$ de deux façons.`, cles: {} },
   steps: [
-    { t: "Deux calculs de la même limite", h: R`<p>Extraction, et $A^{2n} = A^n\cdot A^n$.</p>`, b: R`<ul><li><b>Par extraction</b> : $(A^{2n})$ est extraite de $(A^n)$, donc $A^{2n}\to B$.</li><li><b>Par produit</b> : $A^{2n} = A^n\times A^n\to B\times B = B^2$ (continuité du produit).</li></ul><p>Par unicité de la limite :</p><div class="sbox">$$B^2 = B.$$</div><p>$B$ est la matrice d'une projection.</p>`, rappels: ["nrm-lim"] }
+    { t: "Deux calculs de la même limite", h: R`<p>Extraction, et $A^{2n} = A^n\cdot A^n$.</p>`, b: R`<ul><li><b>Par extraction</b> : $(A^{2n})$ est extraite de $(A^n)$, donc $A^{2n}\to B$.</li><li><b>Par produit</b> : ⟦$A^{2n} = A^n\times A^n\to B\times B = B^2$¦La limite est unique : $B = B^2$.⟧ (continuité du produit).</li></ul><p>Par unicité de la limite :</p><div class="sbox">$$B^2 = B.$$</div><p>$B$ est la matrice d'une projection.</p>`, rappels: ["nrm-lim"] }
   ],
   piege: R`Ne pas oublier de justifier que $A^{2n}\to B$ : c'est une suite extraite.`,
   methode: R`Obtenir une équation sur une limite : calculer de deux façons la limite d'une suite extraite.`

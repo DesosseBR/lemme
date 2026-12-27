@@ -36,7 +36,7 @@ LEMME.exercises([
   steps: [
     { t: "1) Hyperplan", h: R`<p>Noyau d'une forme linéaire non nulle.</p>`, b: R`<p>$H = \ker(\mathrm{tr})$, et la trace est une forme linéaire non nulle ($\mathrm{tr}(I_n) = n$). Donc $H$ est un hyperplan.</p>` },
     { t: "2) Vecteur normal", h: R`<p>$\mathrm{tr}(M) = (I_n|M)$.</p>`, b: R`<p>$(I_n|M) = \mathrm{tr}(M)$, donc $M\in H\iff(I_n|M) = 0$ : $H = I_n^{\ \perp}$ et $I_n$ est un vecteur normal à $H$.</p>` },
-    { t: "3) Hyperplan quelconque", h: R`<p>$H' = N^\perp$ avec $N\neq0$ ; $(N|M) = \mathrm{tr}(N^\top M)$.</p>`, b: R`<p>$H'^{\perp}$ est une droite ; soit $N$ un vecteur directeur : $H' = (H'^\perp)^\perp = N^\perp$. Posons $A = N^\top\neq0$. Alors</p>$$M\in H'\iff(N|M) = 0\iff\mathrm{tr}(N^\top M) = 0\iff\mathrm{tr}(AM) = 0.$$`, rappels: ["eu-orth"] }
+    { t: "3) Hyperplan quelconque", h: R`<p>$H' = N^\perp$ avec $N\neq0$ ; $(N|M) = \mathrm{tr}(N^\top M)$.</p>`, b: R`<p>$H'^{\perp}$ est une droite ; soit $N$ un vecteur directeur : $H' = (H'^\perp)^\perp = N^\perp$. Posons $A = N^\top\neq0$. Alors</p>⟦$$M\in H'\iff(N|M) = 0\iff\mathrm{tr}(N^\top M) = 0\iff\mathrm{tr}(AM) = 0.$$¦¤trs¤ $A = N^\top$.⟧`, rappels: ["eu-orth"] }
   ],
   piege: R`En dimension finie seulement, $(H^\perp)^\perp = H$ et $H^\perp$ est une droite.`,
   methode: R`Équation d'un hyperplan d'un espace euclidien : produit scalaire avec un vecteur normal.`

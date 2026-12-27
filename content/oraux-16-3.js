@@ -43,7 +43,7 @@ X(145, 16, 2, "10 min", "Rendre une variable aléatoire injective",
   R`<p>Soit $X$ une variable aléatoire discrète sur un espace probabilisé $(\Omega,\mathcal F,P)$. Construire un espace probabilisé $(\Omega',\mathcal F',P')$ et une variable $X'$ sur cet espace, de même loi que $X$, telle que $X'$ soit injective.</p>`,
   [R`$X(\Omega)$ est fini ou dénombrable.`], R`Prendre les valeurs de $X$ comme nouvel univers.`,
   [["La construction", R`Quel est l'espace le plus simple ? Et la fonction la plus simple ?`, R`<p>On prend $\Omega' = X(\Omega)$, qui est fini ou dénombrable, $\mathcal F' = \mathcal P(\Omega')$, et $X' = \mathrm{id}_{\Omega'}$, qui est injective. Pour $x\in\Omega'$, on pose $P'(\{x\}) = P(X = x)$.</p>`],
-   ["Vérification", R`Des nombres positifs de somme $1$.`, R`<p>Les $P(X = x)$, $x\in X(\Omega)$, sont positifs. Les événements $(X = x)$ forment un système complet : leur somme vaut $1$. Il existe donc une unique probabilité $P'$ sur $\mathcal F'$ avec ces valeurs. Et $P'(X' = x) = P'(\{x\}) = P(X = x)$ : $X'$ et $X$ ont la même loi.</p>`]],
+   ["Vérification", R`Des nombres positifs de somme $1$.`, R`<p>Les $P(X = x)$, $x\in X(\Omega)$, sont positifs. Les événements $(X = x)$ forment un système complet : leur somme vaut $1$. Il existe donc une unique probabilité $P'$ sur $\mathcal F'$ avec ces valeurs. Et ⟦$P'(X' = x) = P'(\{x\}) = P(X = x)$¦$X'$ est l'identité : $X' = x$ veut dire $\omega = x$.⟧ : $X'$ et $X$ ont la même loi.</p>`]],
   R`Deux variables de même loi peuvent être définies sur des univers différents.`, R`Seule la loi compte : on peut toujours choisir l'univers $X(\Omega)$.`),
 
 X(331, 16, 3, "15 min", "Deux dés truqués et une somme uniforme",

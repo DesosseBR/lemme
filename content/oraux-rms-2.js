@@ -24,7 +24,7 @@ M(44, 2010, 4, 4, "25 min", "Une première minoration du nombre de nombres premi
 M(48, 2009, 0, 2, "15 min", "Décaler un polynôme pour rendre ses coefficients positifs",
   R`<p>Soit $P\in\mathbb R[X]$ unitaire de degré $n\geqslant1$. Montrer qu'il existe $r\in\mathbb R$ tel que, pour tout $a\geqslant r$, tous les coefficients de $P(X+a)$ soient strictement positifs. En déduire que les racines réelles de $P$ sont toutes $\lt r$.</p>`,
   R`Formule de Taylor : $P(X+a) = \displaystyle\sum_{k=0}^n\frac{P^{(k)}(a)}{k!}X^k$.`, R`Regarder la limite de chaque $P^{(k)}$ en $+\infty$.`,
-  [["Les coefficients", R`Quel est le coefficient dominant de $P^{(k)}$ ?`, R`<p>Pour $0\leqslant k\leqslant n-1$, $P^{(k)}$ est de degré $n-k\geqslant1$ et de coefficient dominant $\gt0$ : $P^{(k)}(a)\to+\infty$ quand $a\to+\infty$. Et $\dfrac{P^{(n)}(a)}{n!} = 1$. Il existe donc $r_k$ tel que $P^{(k)}(a)\gt0$ pour $a\geqslant r_k$. On prend $r$, le plus grand des $r_k$.</p>`, ["o-b-taylor-poly"]],
+  [["Les coefficients", R`Quel est le coefficient dominant de $P^{(k)}$ ?`, R`<p>Pour $0\leqslant k\leqslant n-1$, $P^{(k)}$ est de degré $n-k\geqslant1$ et de coefficient dominant $\gt0$ : $P^{(k)}(a)\to+\infty$ quand $a\to+\infty$. Et ⟦$\dfrac{P^{(n)}(a)}{n!} = 1$¦¤txp¤ $P$ est unitaire de degré $n$ : $P^{(n)} = n!$.⟧. Il existe donc $r_k$ tel que $P^{(k)}(a)\gt0$ pour $a\geqslant r_k$. On prend $r$, le plus grand des $r_k$.</p>`, ["o-b-taylor-poly"]],
    ["Les racines", R`Si $x\geqslant r$, prends $a = x$.`, R`<p>Le coefficient constant de $P(X+x)$ est $P(x)$, qui est $\gt0$. Donc $x$ n'est pas racine.</p>`]],
   R`Il y a un nombre fini de coefficients : c'est ce qui permet de prendre un seul $r$ pour tous.`, R`Coefficients de $P(X+a)$ : formule de Taylor.`),
 

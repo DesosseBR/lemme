@@ -156,7 +156,7 @@ LEMME.exercises([
   decode: { donnees: [R`$t^n\to0$ pour $t\in[0,1[$ ; $f$ bornée sur $[0,1]$.`], but: R`Convergence dominée avec $\varphi = \|f\|_\infty$.`, cles: {} },
   steps: [
     { t: "Limite simple", h: R`<p>Continuité de $f$ en $0$.</p>`, b: R`<p>Pour $t\in[0,1[$, $t^n\to0$, donc par continuité de $f$ en $0$ : $f(t^n)\to f(0)$. En $t = 1$, $f(1^n) = f(1)$. La limite simple vaut $f(0)$ sauf en un point.</p>` },
-    { t: "Domination et conclusion", h: R`<p>$|f(t^n)|\leqslant\|f\|_\infty$.</p>`, b: R`<p>$f$ est continue sur le segment $[0,1]$, donc bornée : $|f(t^n)|\leqslant\|f\|_\infty$, constante intégrable sur $[0,1]$. Par convergence dominée :</p><div class="sbox">$$\int_0^1f(t^n)\,dt\xrightarrow[n\to+\infty]{}f(0).$$</div>`, rappels: ["ip-cvd"] }
+    { t: "Domination et conclusion", h: R`<p>$|f(t^n)|\leqslant\|f\|_\infty$.</p>`, b: R`<p>$f$ est continue sur le segment $[0,1]$, donc bornée : $|f(t^n)|\leqslant\|f\|_\infty$, constante intégrable sur $[0,1]$. Par convergence dominée :</p><div class="sbox">⟦$$\int_0^1f(t^n)\,dt\xrightarrow[n\to+\infty]{}f(0).$$¦¤dcv¤ Si $0\leqslant t\lt1$, $t^n\to0$, donc $f(t^n)\to f(0)$.⟧</div>`, rappels: ["ip-cvd"] }
   ],
   piege: R`La valeur $f(1)$ n'intervient pas : un seul point ne compte pas.`,
   methode: R`Composer une fonction bornée avec une suite qui converge simplement : domination par la borne.`

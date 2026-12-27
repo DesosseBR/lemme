@@ -121,7 +121,7 @@ LEMME.exercises([
   enonce: R`<p>On norme l'espace $\mathcal B(\mathbb N,\mathbb R)$ des suites réelles bornées par $\|\cdot\|_\infty$. Déterminer la distance de la suite $e$ constante égale à $1$ au sous-espace $\mathcal C_0$ des suites réelles de limite nulle.</p>`,
   decode: { donnees: [R`$d(e,\mathcal C_0) = \inf_{x\in\mathcal C_0}\|x-e\|_\infty$.`], but: R`Majorer avec la suite nulle, minorer en faisant tendre $n$ vers l'infini.`, cles: {} },
   steps: [
-    { t: "Majoration", h: R`<p>$0\in\mathcal C_0$.</p>`, b: R`<p>La suite nulle est dans $\mathcal C_0$, donc</p>$$d(e,\mathcal C_0)\leqslant\|e-0\|_\infty = 1.$$`, rappels: ["nrm-dist"] },
+    { t: "Majoration", h: R`<p>$0\in\mathcal C_0$.</p>`, b: R`<p>La suite nulle est dans $\mathcal C_0$, donc</p>⟦$$d(e,\mathcal C_0)\leqslant\|e-0\|_\infty = 1.$$¦¤=$d(x,A) = \inf_{a\in A}\|x-a\|$¤ On prend $a = 0$.⟧`, rappels: ["nrm-dist"] },
     { t: "Minoration", h: R`<p>$|x_n-1|\leqslant\|x-e\|_\infty$ et $x_n\to0$.</p>`, b: R`<p>Soit $x\in\mathcal C_0$. Pour tout $n$ :</p>$$|x_n-1|\leqslant\|x-e\|_\infty.$$<p>En faisant $n\to+\infty$ ($x_n\to0$) : $1\leqslant\|x-e\|_\infty$. C'est vrai pour tout $x\in\mathcal C_0$, donc $d(e,\mathcal C_0)\geqslant1$.</p><div class="sbox">$$d(e,\mathcal C_0) = 1.$$</div><p>La distance est atteinte par la suite nulle, et par toute $x\in\mathcal C_0$ à valeurs dans $[0,2]$ convient.</p>` }
   ],
   piege: R`Pour minorer une borne inférieure, il faut une minoration valable pour <b>toutes</b> les suites $x\in\mathcal C_0$.`,
