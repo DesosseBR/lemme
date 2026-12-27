@@ -3606,7 +3606,29 @@ $$u_n = \Big(\frac n{2n + 1}\Big)^n:\qquad\sqrt[n]{u_n} = \frac n{2n + 1}\to\fra
 $$\sum_{k=n+1}^{+\infty}\Big(\frac1{k - 1} - \frac1k\Big) = \frac1n.$$
 <p><b>Étape 4 : Conclusion.</b> $\cG{R_n = \sum_{k=n+1}^{+\infty}\frac1{k^2}\sim\frac1n}$.</p>
 
-<h2 id="s-calc">10. Calculer la somme</h2>
+<h2 id="s-plus">10. Cinq outils en plus <span class="hp">hors programme</span></h2>
+<p>Ils ne sont pas dans le cours : on les redémontre avant de s'en servir. Les preuves complètes sont dans les devoirs « La transformation d'Abel » et « Quand la règle de d'Alembert ne conclut pas ».</p>
+<p class="ml">La transformation d'Abel</p>
+<div class="sbox">$$B_n = \sum_{k=0}^nb_k:\qquad\sum_{k=0}^na_kb_k = \sum_{k=0}^{n-1}(a_k-a_{k+1})B_k+a_nB_n.$$
+$$(a_n)\ \text{décroît vers}\ 0,\ (B_n)\ \text{bornée}\quad\Longrightarrow\quad\sum a_nb_n\ \text{converge}.$$</div>
+<p>C'est l'intégration par parties des sommes. Exemple : $\displaystyle\sum\frac{\mathrm e^{\mathrm in\theta}}{n^\alpha}$ converge pour $\alpha\gt0$ et $\theta\notin2\pi\mathbb Z$.</p>
+<p class="ml">La comparaison des quotients</p>
+<div class="sbox">$$u_n,v_n\gt0,\quad\frac{u_{n+1}}{u_n}\leqslant\frac{v_{n+1}}{v_n}\ \text{à partir d'un rang}\quad\Longrightarrow\quad u_n = O(v_n).$$</div>
+<p class="ml">La règle de Raabe-Duhamel</p>
+<div class="sbox">$$u_n\gt0,\quad\frac{u_{n+1}}{u_n} = 1-\frac an+O\Big(\frac1{n^\beta}\Big)\ \text{avec}\ \beta\gt1\quad\Longrightarrow\quad u_n\sim\frac C{n^a},\ C\gt0.$$</div>
+<p>La série converge si, et seulement si, $a\gt1$. On s'en sert quand $\dfrac{u_{n+1}}{u_n}\to1$, là où d'Alembert ne dit rien. Avec seulement $o\Big(\dfrac1n\Big)$ à la place du $O$, on conclut encore pour $a\gt1$ et $a\lt1$, mais plus pour $a = 1$.</p>
+<p class="ml">La règle de la racine (Cauchy)</p>
+<div class="sbox">$$u_n\geqslant0,\ \sqrt[n]{u_n}\to\ell:\qquad\ell\lt1\Rightarrow\sum u_n\ \text{converge},\qquad\ell\gt1\Rightarrow\sum u_n\ \text{diverge}.$$</div>
+<p class="ml">La condensation (Cauchy)</p>
+<div class="sbox">$$(u_n)\ \text{positive et décroissante}:\qquad\sum u_n\ \text{converge}\iff\sum2^nu_{2^n}\ \text{converge}.$$</div>
+<p class="ml">Exemple : $\sum\frac1{n(\ln n)^\beta}$</p>
+<p>Soit $\beta\geqslant0$. <b>Trouver la nature de cette série avec la condensation.</b></p>
+<p><b>Étape 1 : Rappel.</b> $u_n = \dfrac1{n(\ln n)^\beta}$ est positive et décroissante.</p>
+<p><b>Étape 2 : Calculer $2^nu_{2^n}$.</b> $\ln(2^n) = n\ln2$, donc</p>
+$$2^nu_{2^n} = \frac{2^n}{2^n(n\ln2)^\beta} = \frac1{(\ln2)^\beta}\cdot\frac1{n^\beta}.$$
+<p><b>Étape 3 : Conclusion.</b> C'est une série de Riemann : $\cG{\text{converge}\iff\beta\gt1}$.</p>
+
+<h2 id="s-calc">11. Calculer la somme</h2>
 <p>On ne connaît la somme que pour quelques familles : télescopique, géométrique, exponentielle (et leurs dérivées). On ramène $u_n$ à l'une d'elles.</p>
 <p class="ml">Exemple 1 : décomposer pour télescoper</p>
 <p><b>Calculer $\sum_{n=1}^{+\infty}\frac1{n(n + 1)(n + 2)}$.</b></p>
@@ -3633,7 +3655,7 @@ $$\sum_{n=1}^{+\infty}\frac1{(n - 1)!} = \sum_{m=0}^{+\infty}\frac1{m!} = e.$$
 <p><b>Étape 3 : On applique avec $x = \frac12$.</b></p>
 $$\sum_{n=1}^{+\infty}\frac n{2^n} = \frac12\cdot\frac1{(1 - 1/2)^2} = \frac12\cdot4 = \cV2.$$
 
-<h2 id="s-plan">11. Le plan d'attaque, dans l'ordre</h2>
+<h2 id="s-plan">12. Le plan d'attaque, dans l'ordre</h2>
 <ol>
 <li><b>$u_n\to0$ ?</b> Sinon : divergence grossière, c'est fini.</li>
 <li><b>Une série de référence</b> déguisée : géométrique, télescopique, Riemann, exponentielle ?</li>
@@ -3643,9 +3665,9 @@ $$\sum_{n=1}^{+\infty}\frac n{2^n} = \frac12\cdot\frac1{(1 - 1/2)^2} = \frac12\c
 <li><b>Signe variable</b> : absolue convergence d'abord ; sinon critère spécial ou développement limité.</li>
 </ol>
 
-<h2 id="s-enonce">12. Ce que l'énoncé te donne, et ce que tu en déduis</h2>
+<h2 id="s-enonce">13. Ce que l'énoncé te donne, et ce que tu en déduis</h2>
 <div class="mrefl wide">
-<div><b>« Nature de $\sum u_n$ »</b><span>Suivre le plan du §11 dans l'ordre.</span></div>
+<div><b>« Nature de $\sum u_n$ »</b><span>Suivre le plan du §12 dans l'ordre.</span></div>
 <div><b>« Montrer que la série converge et calculer sa somme »</b><span>Télescopage, géométrique ou exponentielle. Travailler sur $S_N$, puis $N\to+\infty$.</span></div>
 <div><b>Une fraction rationnelle en $n$</b><span>Équivalent : quotient des termes de plus haut degré, puis Riemann.</span></div>
 <div><b>$\sin$, $\cos$, $\ln$, $e$ de $\frac1n$</b><span>Développement limité pour trouver l'équivalent.</span></div>
@@ -10251,11 +10273,34 @@ $$e^{\theta J} = \sum_k\frac{(-1)^k\theta^{2k}}{(2k)!}I + \sum_k\frac{(-1)^k\the
 <p><b>Étape 4 : La limite.</b> $\|A^{N+1}\|\leq\|A\|^{N+1}\to0$, et le produit matriciel est continu : $(I - A)S = I$.</p>
 <p><b>Étape 5 : Conclusion.</b> $\cG{(I - A)^{-1} = \sum_{k\geq0}A^k}$. Conséquence : $GL_n$ contient la boule $B(I, 1)$, il est ouvert.</p>
 
-<h2 id="f-pos">5. Familles de réels positifs</h2>
+<h2 id="f-den">5. Ensembles dénombrables</h2>
+<div class="sbox"><ul class="sbl"><li>$I$ dénombrable $\iff$ il existe une bijection de $\mathbb N$ sur $I$</li><li>$I$ fini ou dénombrable $\iff$ il existe une injection de $I$ dans $\mathbb N$</li><li>$I$ non vide, fini ou dénombrable $\iff$ il existe une surjection de $\mathbb N$ sur $I$</li></ul></div>
+<table class="mtab">
+<tr><th>Opération</th><th>Résultat</th></tr>
+<tr><td>Partie d'un ensemble dénombrable</td><td>finie ou dénombrable</td></tr>
+<tr><td>$I_1\times\dots\times I_p$, chaque $I_k$ dénombrable</td><td>dénombrable</td></tr>
+<tr><td>$\displaystyle\bigcup_{n\in\mathbb N}I_n$, chaque $I_n$ fini ou dénombrable</td><td>finie ou dénombrable</td></tr>
+<tr><td>$\mathbb N^2$, $\mathbb Z$, $\mathbb Q$, $\mathbb Q[X]$</td><td>dénombrables</td></tr>
+<tr><td>$\{0,1\}^{\mathbb N}$, $[0,1]$, $\mathbb R$, $\mathcal P(\mathbb N)$</td><td><b>non</b> dénombrables</td></tr>
+</table>
+<p class="ml">Exemple : $\mathbb N^2$ est dénombrable</p>
+<p><b>Donner une injection de $\mathbb N^2$ dans $\mathbb N$.</b></p>
+<p><b>Étape 1 : Rappel.</b> La décomposition en facteurs premiers est unique.</p>
+<p><b>Étape 2 : L'application.</b> $f(p,q) = 2^p3^q$. Si $2^p3^q = 2^{p'}3^{q'}$, alors $p = p'$ et $q = q'$.</p>
+<p><b>Étape 3 : Conclusion.</b> $f$ est injective et $\mathbb N^2$ est infini : $\cG{\mathbb N^2\ \text{est dénombrable}}$.</p>
+<p class="ml">Exemple : $\{0,1\}^{\mathbb N}$ n'est pas dénombrable</p>
+<p><b>Montrer qu'aucune suite $(x_n)$ d'éléments de $\{0,1\}^{\mathbb N}$ ne contient tous les éléments.</b></p>
+<p><b>Étape 1 : Rappel.</b> $x_n$ est elle-même une suite : $x_n = (x_{n,0},x_{n,1},x_{n,2},\dots)$, avec $x_{n,k}\in\{0,1\}$.</p>
+<p><b>Étape 2 : La diagonale.</b> On pose $y_n = 1-x_{n,n}$ : on change le terme numéro $n$ de la suite numéro $n$.</p>
+<p><b>Étape 3 : Conclusion.</b> $y\neq x_n$ pour tout $n$, car $y_n\neq x_{n,n}$. Donc $y$ n'est pas dans la liste : $\cG{\{0,1\}^{\mathbb N}\ \text{n'est pas dénombrable}}$.</p>
+<p class="ml">Lien avec les familles sommables</p>
+<p>Si $(a_i)_{i\in I}$ est sommable, $\{i\in I,\ a_i\neq0\}$ est fini ou dénombrable. En effet, pour $n\geqslant1$, $\Big\{i,\ |a_i|\geqslant\dfrac1n\Big\}$ a au plus $n\displaystyle\sum_{i\in I}|a_i|$ éléments, et on réunit ces ensembles finis.</p>
+
+<h2 id="f-pos">6. Familles de réels positifs</h2>
 <div class="sbox"><ul class="sbl"><li>$\displaystyle \sum_{i\in I}a_i = \sup\Big\{\sum_{i\in J}a_i,\ J\subset I\ \text{fini}\Big\}\in[0, +\infty]$</li><li>$I = \mathbb N$ : c'est la somme de la série</li></ul></div>
 <p>Pour une famille <b>positive</b>, tout est permis : on peut réordonner, regrouper, intervertir les sommes, et le résultat (fini ou $+\infty$) ne change pas.</p>
 
-<h2 id="f-paq">6. Sommation par paquets</h2>
+<h2 id="f-paq">7. Sommation par paquets</h2>
 <div class="sbox">$$I = \bigsqcup_{n}\cR{I_n}\ \text{(partition)},\ a_i\geq0:\quad\sum_{i\in I}a_i = \sum_n\Big(\sum_{i\in\cR{I_n}}a_i\Big).$$</div>
 <p class="ml">La méthode</p>
 <p>Pour une famille indexée par $\mathbb N^2$, on groupe par <b>diagonales</b> $\cR{I_n = \{(p, q),\ p + q = n\}}$ (quand le terme dépend de $p + q$), ou par lignes $\{p\}\times\mathbb N$ (Fubini). On regarde d'abord les $|a_i|$.</p>
@@ -10268,13 +10313,22 @@ $$e^{\theta J} = \sum_k\frac{(-1)^k\theta^{2k}}{(2k)!}I + \sum_k\frac{(-1)^k\the
 <p><b>Étape 4 : La série des paquets.</b> $n - 1\sim n$, donc $\frac{n - 1}{n^\alpha}\sim\frac n{n^\alpha} = \frac1{n^{\alpha - 1}}$ : série de Riemann, converge $\iff\alpha - 1 > 1$.</p>
 <p><b>Étape 5 : Conclusion.</b> $\cG{\text{sommable}\iff\alpha > 2}$.</p>
 
-<h2 id="f-som">7. Familles sommables de nombres complexes</h2>
+<h2 id="f-som">8. Familles sommables de nombres complexes</h2>
 <div class="sbox">$$(a_i)\ \text{sommable}\iff\sum_{i\in I}\cO{|a_i|} \lt +\infty.\qquad\text{Alors}:\ \text{linéarité},\ \Big|\sum a_i\Big|\leq\sum|a_i|,\ \text{sommation par paquets},\ \text{tout ordre donne la même somme}.$$
 $$I = \mathbb N:\quad(a_n)\ \text{sommable}\iff\sum a_n\ \text{absolument convergente}.$$</div>
 <p class="ml piege">Piège</p>
 <p>Pour une famille <b>non positive</b>, on vérifie d'abord la sommabilité avec $|a_i|$. Sans elle, regrouper ou intervertir peut changer le résultat (exemple 9).</p>
 
-<h2 id="f-double">8. Séries doubles, Fubini</h2>
+<p class="ml">Changer l'ordre des termes</p>
+<div class="sbox">$$\sum a_n\ \text{absolument convergente},\ \sigma\ \text{bijection de}\ \mathbb N\quad\Longrightarrow\quad\sum a_{\sigma(n)}\ \text{absolument convergente et}\ \sum_{n=0}^{+\infty}a_{\sigma(n)} = \sum_{n=0}^{+\infty}a_n.$$</div>
+<p>C'est faux si la série converge sans converger absolument. Avec $\ln2 = 1-\dfrac12+\dfrac13-\dfrac14+\dots$, on place deux termes négatifs après chaque terme positif :</p>
+$$\Big(1-\frac12\Big)-\frac14+\Big(\frac13-\frac16\Big)-\frac18+\dots = \frac12-\frac14+\frac16-\frac18+\dots = \frac12\ln2.$$
+<p class="ml">Suites exhaustives</p>
+<p>Si $J_0\subset J_1\subset J_2\subset\dots$ sont des parties finies de réunion $I$, et si $(a_i)$ est sommable (ou positive), alors</p>
+$$\sum_{i\in I}a_i = \lim_{n\to+\infty}\sum_{i\in J_n}a_i.$$
+<p>Exemple pour $\mathbb N^2$ : les carrés $J_n = [\![0,n]\!]^2$, ou les triangles $J_n = \{(p,q),\ p+q\leqslant n\}$.</p>
+
+<h2 id="f-double">9. Séries doubles, Fubini</h2>
 <div class="sbox">$$(a_{p,q})\ \text{positive ou sommable}:\quad\sum_{(p, q)\in\mathbb N^2}a_{p,q} = \sum_{p=0}^{+\infty}\sum_{q=0}^{+\infty}a_{p,q} = \sum_{q=0}^{+\infty}\sum_{p=0}^{+\infty}a_{p,q}.$$
 $$\text{Sommable}\iff\sum_p\Big(\sum_q|a_{p,q}|\Big) \lt +\infty.\qquad\text{Produit}:\ \sum_{p,q}x_py_q = \Big(\sum x_p\Big)\Big(\sum y_q\Big).$$</div>
 
@@ -10294,8 +10348,10 @@ $$\sum_{n\geq2}\Big(\frac1k\Big)^n = \frac{\text{premier terme}}{1 - \text{raiso
 <p><b>Étape 3 : Colonnes d'abord.</b> Colonne $q$ fixée : $a_{p,q}\neq0$ seulement si $p = q$ (valeur $1$) ou $p = q - 1$ (valeur $-1$). Pour $q = 0$, seul $a_{0,0} = 1$ existe ($p = -1$ est exclu). Pour $q\geq1$ : $1 + (-1) = 0$. Donc $\sum_q\sum_pa_{p,q} = 1 + 0 + 0 + \dots = 1$.</p>
 <p><b>Étape 4 : Conclusion.</b> $\cG{0\neq1}$ : la famille n'est pas sommable ($\sum|a_{p,q}| = +\infty$), et l'interversion est interdite.</p>
 
-<h2 id="f-cauchy">9. Produit de Cauchy</h2>
+<h2 id="f-cauchy">10. Produit de Cauchy</h2>
 <div class="sbox">$$\sum a_n,\ \sum b_n\ \text{absolument convergentes},\ c_n = \sum_{k=0}^na_kb_{n-k}:\quad\sum c_n\ \text{ACV et}\ \sum_{n\geq0}c_n = \Big(\sum_{n\geq0}a_n\Big)\Big(\sum_{n\geq0}b_n\Big).$$</div>
+<p class="ml piege">Piège</p>
+<p>Si les deux séries convergent sans converger absolument, leur produit de Cauchy peut diverger : pour $a_n = b_n = \dfrac{(-1)^n}{\sqrt{n+1}}$, on trouve $|c_n|\geqslant1$. Si <b>une seule</b> converge absolument, la formule reste vraie (théorème de Mertens, <span class="hp">hors programme</span>).</p>
 <p class="ml">Exemple 10 : $\frac1{(1 - x)^2} = \sum(n + 1)x^n$</p>
 <p>Pour $|x| \lt 1$. <b>Montrer que $\frac1{(1 - x)^2} = \sum_{n\geq0}(n + 1)x^n$ par un produit de Cauchy.</b></p>
 <p><b>Étape 1 : Rappel.</b> Produit de Cauchy de deux séries ACV.</p>
@@ -10311,7 +10367,7 @@ $$\sum_{n\geq2}\Big(\frac1k\Big)^n = \frac{\text{premier terme}}{1 - \text{raiso
 $$c_n = \sum_{k=0}^n\frac{a^k}{k!}\frac{b^{n-k}}{(n - k)!} = \frac1{n!}\sum_{k=0}^n\frac{n!}{k!(n - k)!}a^kb^{n-k} = \frac1{n!}\sum_{k=0}^n\binom nka^kb^{n-k} = \frac{(a + b)^n}{n!}\ \text{(binôme)}.$$
 <p><b>Étape 4 : Conclusion.</b> $\cG{e^ae^b = e^{a + b}}$. Pour des matrices, le binôme exige $AB = BA$ : d'où l'hypothèse du §3.</p>
 
-<h2 id="f-enonce">10. Ce que l'énoncé te donne, et ce que tu en déduis</h2>
+<h2 id="f-enonce">11. Ce que l'énoncé te donne, et ce que tu en déduis</h2>
 <div class="mrefl wide">
 <div><b>« Calculer $e^A$ »</b><span>Nilpotente, diagonalisable, $\lambda I + N$, ou polynôme annulateur.</span></div>
 <div><b>« $e^{A + B}$ »</b><span>Vérifier $AB = BA$ avant tout.</span></div>

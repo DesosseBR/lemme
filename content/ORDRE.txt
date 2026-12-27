@@ -384,3 +384,5 @@ oraux-concours-analyse
 oraux-concours-analyse-2
 oraux-concours-suite
 cours-concours
+devoirs-10
+series-classiques

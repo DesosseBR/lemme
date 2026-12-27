@@ -219,6 +219,7 @@ LEMME.EXMETH = {
   String.raw`D'Alembert : limite du rapport $\frac{u_{n+1}}{u_n}$.`,
   String.raw`D'Alembert, puis $(1 + \frac1n)^{-n}\to\frac1e$.`,
   String.raw`Comparer les restes à une série télescopique.`,
+  String.raw`Condensation : calculer $2^nu_{2^n}$, puis Riemann.`,
   String.raw`Décomposer en différence de termes consécutifs.`,
   String.raw`$\frac n{n!} = \frac1{(n - 1)!}$, puis décaler l'indice.`,
   String.raw`Dériver la série géométrique.`
@@ -763,6 +764,8 @@ LEMME.EXMETH = {
   String.raw`$J^2 = -I$ : séparer pairs et impairs.`,
   String.raw`Trigonaliser : $e^T$ triangulaire de diagonale $e^{\lambda_i}$.`,
   String.raw`Convergence absolue, puis télescopage $(I - A)\sum A^k$.`,
+  String.raw`Trouver une injection dans $\mathbb N$, avec des nombres premiers.`,
+  String.raw`Procédé diagonal : changer le terme numéro $n$ de la suite numéro $n$.`,
   String.raw`Paquets par diagonales $p + q = n$.`,
   String.raw`Positive : intervertir, géométrique, télescoper.`,
   String.raw`Comparer les deux ordres : pas sommable.`,
