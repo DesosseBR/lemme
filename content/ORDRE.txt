@@ -321,6 +321,7 @@ mines-oral-td
 asymptotique-td
 deux-variables-td
 derivation-td
+sup-td
 analyse-devoirs
 euclidiens-devoirs
 adjoint-devoirs
