@@ -1878,3 +1878,10 @@ html.dk{--c3:#E3CF6B}
 .qz-c .ca-q.long > :last-child,.qz-c .ca-q.long > div > :last-child{margin-bottom:0}
 .qz-r .qz-p a,.cl-a a{color:inherit;text-underline-offset:3px}
 @media(max-width:640px){.qz-c .ca-q.long{font-size:18px}.segm.big button{padding-inline:10px}}
+.hy{display:inline-block;min-width:3.2em;padding:0 10px;border-bottom:2px solid var(--note);text-align:center;color:var(--note)}
+.hy.ok{min-width:0;padding:1px 8px;border:0;background:var(--mark);color:var(--on-mark)}
+.qz-j{display:block;margin:10px 0 6px}
+.rf-jm{display:none}
+@media(max-width:760px){.rf-j{display:none}.segm.big.rf-j{display:none}.rf-jm{display:block;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--line)}}
+.qz-o.lig .faux span{text-decoration:none}
+.rf-r > .rf-o + .rf-g{margin-top:16px}

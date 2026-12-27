@@ -18,6 +18,8 @@ content/cartes.txt    Cartes de révision, par chapitre (à modifier à la main 
 content/cartes.js     Généré depuis cartes.txt, chargé avec la première carte
 content/qcm.txt       QCM par chapitre (donne content/qcm.js)
 content/reflexes.txt  Questions du jeu « Réflexe », par thème (donne content/reflexes.js)
+content/pieges.txt    Copies du jeu « Trouve l'erreur » (donne content/pieges.js)
+content/hypotheses.txt  Théorèmes du jeu « L'hypothèse qui manque » (donne content/hypotheses.js)
 content/outils.js     Fonctions de figures partagées
 content/<matiere>.js  Chapitres, résumés, rappels, exercices, problèmes, DM, khôlles
 content/kholles-*.js  Exercices classiques de khôlle (sujet caché « kholles », visibles seulement page Khôlles)

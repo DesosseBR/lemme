@@ -154,6 +154,23 @@ const lignes = (f, titre, ajoute) => {
 lignes("qcm.txt", (t, err) => { const [a, n] = t.split(" ¦ "), [s, y, i] = a.trim().split(" "), S = L.SUBJECTS.find(x => x.id === s), c = S && S.years[y] && S.years[y][+i]; if (!c || c.t !== n.trim()) err("chapitre inconnu ou titre différent"); return `${s}-${y}-${i}`; }, (k, q) => (QCM[k] = QCM[k] || []).push(q));
 const TYPES = new Set("eg in ex un pt eq en im li na so it ef re pa mo lq hy pi bl fm co al".split(" ")); /* types de question, voir RTY dans assets/app.js ; sans type : une information de l'énoncé */
 lignes("reflexes.txt", (l, err) => { const [t, ty] = l.split(" ¦ "), m = t.match(/^(\w+) (mpsi|mp) (?:([23]) )?(\D.+)$/); if (!m) err("thème mal écrit"); if (ty && !TYPES.has(ty)) err("type inconnu"); let i = REFLEXES.findIndex(x => x.s === m[1] && x.y === m[2] && x.t === m[4]); if (i < 0) { if (m[3] && !ty) err("thème inconnu au niveau de base"); i = REFLEXES.push({ s: m[1], y: m[2], t: m[4], q: [] }) - 1; } return [i, +(m[3] || 1), ty]; }, ([k, n, ty], q) => REFLEXES[k].q.push(ty ? [...q, n, ty] : [...q, n]));
+/* « Trouve l'erreur » (pieges.txt) et « L'hypothèse qui manque » (hypotheses.txt) */
+const PIEGES = [], HYPOS = [];
+const jeu = (f, L0, lit) => {
+  let T = null; const ids = new Set();
+  fs.readFileSync(path.join(ROOT, "content", f), "utf8").split("\n").forEach((l, i) => {
+    const err = m => { throw new Error(`${f} ligne ${i + 1} : ${m}`); };
+    if (!l.trim() || /^# /.test(l)) return;
+    if (l.startsWith("## ")) { const m = l.slice(3).trim().match(/^(mpsi|mp) (.+)$/); if (!m) err("thème mal écrit"); L0.push(T = { y: m[1], t: m[2], q: [] }); return; }
+    const c = l.split(" ¦ ").map(x => x.trim()); if (c.some(x => x.split("$").length % 2 === 0) || /\$[^$]*[<>][^$]*\$/.test(l)) err("fermer les $, écrire \\lt");
+    const id = crypto.createHash("sha1").update(c[0]).digest("hex").slice(0, 7); if (ids.has(id)) err("question en double"); ids.add(id); T.q.push(lit(c, id, err));
+  });
+};
+const IDS = new Set(L.EXERCISES.map(e => e.id));
+jeu("pieges.txt", PIEGES, (c, id, err) => { if (c.length < 4 || c.length > 5) err(c.length + " champs"); const G = c[1].split(" // ").map(x => x.trim()), n = G.findIndex(x => x[0] === "*"); if (n < 0 || G.filter(x => x[0] === "*").length !== 1) err("une seule ligne avec *"); if (c[4] && !IDS.has(c[4])) err("exercice inconnu " + c[4]); return [id, txt(c[0]), G.map(x => txt(x.replace(/^\*/, ""))), n, txt(c[2]), txt(c[3]), ...(c[4] ? [c[4]] : [])]; });
+jeu("hypotheses.txt", HYPOS, (c, id, err) => { if (c.length !== 6) err(c.length + " champs"); if (c[0].split("___").length !== 2) err("un seul ___"); if (new Set(c.slice(1, 5)).size < 4) err("deux réponses identiques"); return [id, txt(c[0]).replace("___", '<span class="hy">?</span>'), c.slice(1, 5).map(txt), txt(c[5])]; });
+fs.writeFileSync(path.join(ROOT, "content/pieges.js"), `/* Généré par scripts/build-index.js à partir de content/pieges.txt. */\nLEMME.PIEGES = ${JSON.stringify(PIEGES)};\n`);
+fs.writeFileSync(path.join(ROOT, "content/hypotheses.js"), `/* Généré par scripts/build-index.js à partir de content/hypotheses.txt. */\nLEMME.HYPOS = ${JSON.stringify(HYPOS)};\n`);
 fs.writeFileSync(path.join(ROOT, "content/qcm.js"), `/* Généré par scripts/build-index.js à partir de content/qcm.txt. */\nLEMME.QCM = ${JSON.stringify(QCM)};\n`);
 fs.writeFileSync(path.join(ROOT, "content/reflexes.js"), `/* Généré par scripts/build-index.js à partir de content/reflexes.txt. */\nLEMME.REFLEXES = ${JSON.stringify(REFLEXES)};\n`);
 fs.writeFileSync(path.join(ROOT, "content/cartes.js"), `/* Généré par scripts/build-index.js à partir de content/cartes.txt. */\nLEMME.CARTES = ${JSON.stringify(CARTES)};\n`);
@@ -169,7 +186,7 @@ LEMME.FILES = ${JSON.stringify(FILES.map(f => `${f}.js?v=${hash(C(f))}`))};
 LEMME.METH_T = ${JSON.stringify(Object.keys(L.METHODES || {}))};
 LEMME.METH_F = ${JSON.stringify(mf.map(f => FILES.indexOf(f)))};
 LEMME.QCM_N = ${JSON.stringify(Object.fromEntries(Object.entries(QCM).map(([k, v]) => [k, v.length])))};
-LEMME.JEUX = ${JSON.stringify(Object.fromEntries(["sup", "spe", "oraux", "concours"].map(k => [k, `content/idees-${k}.js?v=${hash(path.join(ROOT, `content/idees-${k}.js`))}`])))};
+LEMME.JEUX = ${JSON.stringify(Object.fromEntries(["sup", "spe", "oraux", "concours"].map(k => [k, `content/idees-${k}.js?v=${hash(path.join(ROOT, `content/idees-${k}.js`))}`]).concat(["pieges", "hypotheses"].map(k => [k, `content/${k}.js?v=${hash(path.join(ROOT, `content/${k}.js`))}`]))))};
 LEMME.CARTES_N = ${JSON.stringify(Object.fromEntries(Object.entries(CARTES).map(([k, v]) => [k, v.length])))};
 LEMME.EXERCISES = ${JSON.stringify(stubs)};
 `;
