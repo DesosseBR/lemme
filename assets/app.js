@@ -275,8 +275,9 @@ function chronoTick() {
 }
 setInterval(chronoTick, 1000);
 const hintsOn = () => { try { return localStorage.getItem("lemme-hints") !== "0"; } catch (_) { return true; } };
-/* Signalements et documents : à passer à true quand /api/message a un espace où ranger les messages (la fonction est prête dans scripts/messages : la copier dans api/, avec package.json à la racine). */
-const MSG_OK = false;
+/* Signalements et documents : l'interface est visible, l'envoi attend un espace de stockage.
+   Pour l'ouvrir : copier scripts/messages/message.mjs dans api/, son package.json à la racine, relier un stockage privé au projet, puis passer MSG_ENVOI à true. */
+const MSG_ENVOI = false;
 /* Affichage d'un exercice : le sujet seul, une question à la fois avec le corrigé caché, ou le corrigé seul. */
 const MODES = [["sujet", "Sujet seul"], ["pas", "Pas à pas"], ["cor", "Corrigé seul"]];
 const modeOf = () => { const m = lsGet("lemme-mode", ""); return MODES.some(x => x[0] === m) ? m : hintsOn() ? "pas" : "cor"; };
@@ -838,7 +839,7 @@ function exercisePage(eid) {
       ${pdf ? `<a class="op" href="pdf/${pdf[0]}.pdf" target="_blank" rel="noopener">${IC.doc}${pdf[1]}</a>` : ""}
       ${cpdf ? `<a class="op" href="pdf/corrige-${e.id}.pdf" download>${IC.cor}Corrigé en PDF</a>` : ""}
       <button type="button" class="op" data-printex>${IC.print}Imprimer</button>
-      ${MSG_OK ? `<button type="button" class="op" data-signaler>${IC.drap}Signaler ou proposer</button>` : ""}</div></details>`;
+      <button type="button" class="op" data-signaler>${IC.drap}Signaler ou proposer</button></div></details>`;
   const head = `<section class="exhead"><div class="wrap"><div class="extop"><a class="exback" href="${bh}">${I.left}${esc(bt)}</a>${opts}</div><h1 class="ttl">${ttl(e)}</h1>
     <div class="exbar"><div class="segm" role="group" aria-label="Affichage">${MODES.map(([k, l]) => `<button type="button" data-mode-b="${k}" aria-pressed="${k === modeOf()}">${l}</button>`).join("")}</div><label class="hck"><input type="checkbox" data-hints${hintsOn() ? " checked" : ""}>Indices</label>${tailleHtml()}</div>
     <nav class="qn" id="qn" aria-label="${e.qnav ? "Questions" : "Étapes"}"></nav></div></section>`;
@@ -863,7 +864,7 @@ function exercisePage(eid) {
     const card = (x, dir) => x ? `<a class="pnav ${dir}" href="#e-${x.id}"><span class="pdir">${dir === "prev" ? "← Partie précédente" : "Partie suivante →"}</span><span class="plab">${esc(plab(x.part))}</span><span class="ptt">${ttl(x)}</span></a>` : `<span class="pnav ${dir} off"><span class="pdir">${dir === "prev" ? "Début du sujet" : "Fin du sujet"}</span><a class="plab" href="${home}">Retour au sujet</a></span>`;
     more = sib.length > 1 ? `<section class="more"><h2>${esc(plab(e.part))} sur ${sib.length}</h2><div class="pnavs">${card(pv, "prev")}${card(nx, "next")}</div></section>` : "";
   } else more = others.length ? `<section class="more"><h2>Dans le même chapitre</h2><div class="exgrid">${others.map(exCard).join("")}</div></section>` : "";
-  return head + `<div class="wrap ex-layout" data-mode="${modeOf()}">${about}<div class="split">${en}${cor}</div>${MSG_OK ? `<p class="sig"><button type="button" class="lk" data-signaler>Signaler une erreur ou proposer une autre démonstration</button></p>` : ""}${viz}${annSection(e)}${jury}${more}</div>`;
+  return head + `<div class="wrap ex-layout" data-mode="${modeOf()}">${about}<div class="split">${en}${cor}</div><p class="sig"><button type="button" class="lk" data-signaler>Signaler une erreur ou proposer une autre démonstration</button></p>${viz}${annSection(e)}${jury}${more}</div>`;
 }
 
 let exFilter = lsGet("lemme-exmat", "maths");
@@ -5511,18 +5512,55 @@ const insec = h => h.replace(/ (?=[:;?!»](?:\s|<))/g, "\u00a0").replace(/« /g,
 function plansPage(id) {
   const p = PLANS.find(x => x.id === id) || PLANS.find(x => x.id === PLAN_B[dashPrefs().bank]) || PLANS[0], now = Date.now(), lien = ([t, u]) => `<li><a href="${u}"${u[0] === "#" ? "" : ` target="_blank" rel="noopener"`}>${esc(t)}</a></li>`;
   const ins = p.id === "cnc" ? "" : now < Date.parse("2027-01-11T16:00:00Z") ? `<p class="bp-i"><b>Inscriptions ouvertes jusqu'au lundi 11 janvier 2027 à 17 h</b>, sur <a href="${SCEI}" target="_blank" rel="noopener">scei-concours.fr</a>. Les pièces et le paiement sont à rendre avant le 19 janvier à 17 h.</p>` : now < Date.parse("2027-01-19T16:00:00Z") ? `<p class="bp-i"><b>Pièces et paiement à rendre avant le mardi 19 janvier 2027 à 17 h</b>, sur <a href="${SCEI}" target="_blank" rel="noopener">scei-concours.fr</a>.</p>` : "";
-  return insec(phead({ crumb: [["Bons plans"]], title: "Bons plans", meta: "Pour chaque concours : les dates, les conseils et les documents à avoir.", tabs: `<nav class="tabs" aria-label="Concours">${PLANS.map(x => `<a href="#bons-plans-${x.id}"${x === p ? ' aria-current="page"' : ""}>${x.n}</a>`).join("")}</nav>` }) + `<div class="wrap layout bp">${ins}
+  return insec(phead({ crumb: [["Bons plans"]], title: "Bons plans", meta: "Pour chaque concours : les dates, les conseils et les documents à avoir.", tabs: plansTabs(p.id) }) + `<div class="wrap layout bp">${ins}
   <dl class="bp-d"><div><dt>Écrits</dt><dd>${p.d}</dd></div><div><dt>Maths</dt><dd>${p.e}</dd></div></dl>
   <div class="bp-2"><section><h2>Conseils</h2><ol class="bp-c">${p.c.map(x => `<li>${x}</li>`).join("")}</ol></section>
-  <section><h2>À avoir</h2><ul class="bp-l">${p.a.map(lien).join("")}</ul><h3>Sur Lemme</h3><ul class="bp-l">${[["Les sujets " + p.n + " corrigés", "#banque-" + bslug(p.n)], ...p.l, ["Réussir un DS de 4 h", "#ds"]].map(lien).join("")}</ul></section></div>
+  <section><h2>À avoir</h2><ul class="bp-l">${p.a.map(lien).join("")}</ul><h3>Sur Lemme</h3><ul class="bp-l">${[["Les sujets " + p.n + " corrigés", "#banque-" + bslug(p.n)], ...p.l, ["Réussir un DS de 4 h", "#ds"], ["Les livres à avoir", "#livres"]].map(lien).join("")}</ul></section></div>
   <section class="bp-t"><h2>Pour tous les concours</h2><ul class="bp-c">
     <li>Lis le rapport du jury juste après avoir fait un sujet : il dit où les points se perdent.</li>
     <li>Fais au moins un sujet entier par semaine, dans le temps, sans téléphone ni corrigé.</li>
     <li>Tiens une feuille de tes erreurs. Relis-la avant chaque devoir.</li>
     <li>Regarde la première page du sujet : elle dit si la calculatrice est autorisée.</li>
     <li>La veille : convocation, pièce d'identité, deux stylos foncés, une montre. Et tu dors.</li></ul></section>
-  ${MSG_OK ? `<section class="bp-t" id="partager"><h2>Partager un document</h2><p class="bp-p">Tu as un devoir, un sujet, un oral ou un bon conseil ? Envoie-le. Je relis tout avant de mettre quelque chose en ligne.</p>${msgForm("document")}</section>` : ""}</div>`);
+  <section class="bp-t" id="partager"><h2>Partager un document</h2><p class="bp-p">Tu as un devoir, un sujet, un oral ou un bon conseil ? Envoie-le. Je relis tout avant de mettre quelque chose en ligne.</p>${msgForm("document")}</section></div>`);
 }
+
+/* ---------- Livres conseillés ----------
+   [ISBN, titre, auteur, éditeur et année, pour qui, description, recherche Amazon si ce n'est pas l'ISBN].
+   Couverture : vignette servie par la librairie Eyrolles ; si elle manque, le titre prend sa place. Lien : recherche Amazon par ISBN, qui reste juste quand une fiche change d'adresse. */
+const LIVRES = [
+  ["Le cours", [
+    ["9782100862016", "Maths tout‑en‑un MPSI-MP2I", "Deschamps, Moulin et leurs collègues", "Dunod, 2024", "Sup", "Tout le cours de Sup, 1 035 exemples et des exercices corrigés. À ouvrir quand un point du cours reste flou."],
+    ["9782100879250", "Maths tout‑en‑un MP-MPI", "Deschamps, Moulin et leurs collègues", "Dunod, 2025", "Spé", "La suite pour la Spé : cours complet, 573 exemples et des exercices résolus. À consulter plus qu'à lire d'un bout à l'autre."]
+  ]],
+  ["S'entraîner", [
+    ["9782100861200", "Cahier de calcul en maths", "Colas Bardavid et 26 professeurs", "Dunod, 2023", "Sup", "33 fiches et 1 018 calculs corrigés. Dix minutes par jour suffisent pour devenir plus sûr en calcul."],
+    ["9782100828845", "Exercices incontournables MPSI-MP2I", "Bages, Bernard, Lagrange et autres", "Dunod, 2023", "Sup", "Les exercices que tout le monde doit savoir faire. La méthode est expliquée avant la rédaction."],
+    ["9782807306134", "Exercices d'algèbre et de probabilités MPSI", "David Delaunay", "De Boeck, 2017", "Sup", "Un résumé de cours, puis des exercices corrigés. Écrit avant le programme de 2021 : vérifie les chapitres avec ton cours."],
+    ["9782807306233", "Exercices d'analyse MPSI", "David Delaunay", "De Boeck, 2017", "Sup", "336 exercices, avec un résumé de cours au début de chaque chapitre. Même remarque sur le programme."],
+    ["9782807306271", "Exercices d'algèbre et de probabilités MP", "David Delaunay", "De Boeck, 2017", "Spé", "317 exercices corrigés. Bien placé entre le cours et les annales. Édition d'avant le programme actuel."],
+    ["9782807306288", "Exercices d'analyse MP", "David Delaunay", "De Boeck, 2017", "Spé", "Le même travail pour l'analyse de Spé : suites et séries de fonctions, intégrales, équations différentielles."],
+    ["9782100879540", "Méthodes et exercices MP-MPI", "Jean-Marie Monier, Guillaume Haberer", "Dunod, 2025", "Spé", "172 méthodes et 461 exercices corrigés. Utile quand tu connais le cours mais ne sais pas par où commencer."]
+  ]],
+  ["Viser les concours les plus durs", [
+    ["9782340056763", "Les maths en tête : algèbre et probabilités", "Xavier Gourdon", "Ellipses, 2021", "Spé", "Le classique des MP*. Cours serré, puis 267 exercices et problèmes corrigés."],
+    ["9782340038561", "Les maths en tête : analyse", "Xavier Gourdon", "Ellipses, 2020", "Spé", "Le second tome, aussi exigeant. À travailler après ton cours, pas à la place."],
+    ["9782340110977", "Algèbre et probabilités pour les étoilés", "Xavier Gourdon", "Ellipses, 2025", "Spé", "La suite des Maths en tête : des problèmes plus durs, pour la dernière ligne droite avant l'X et les ENS."],
+    ["9782842252410", "Oraux X-ENS, sept volumes", "Francinou, Gianella, Nicolas", "Cassini, à partir de 2019", "Spé", "La référence pour l'oral de l'X et des ENS : des exercices posés aux concours. Choisis le volume du chapitre que tu travailles.", "Oraux X-ENS mathématiques Francinou Gianella Nicolas Cassini"],
+    ["9782916352299", "Un max de maths", "Maxime Zavidovique", "Calvage et Mounet, 2013", "Spé et après", "De beaux problèmes, pour le plaisir de chercher. Difficile : garde-le pour quand tu es à l'aise."]
+  ]],
+  ["Physique, chimie et formulaire", [
+    ["9782100879229", "Physique tout‑en‑un MPSI-MP2I", "Salamito, Cardini, Jurine et autres", "Dunod, 2025", "Sup", "Tout le cours de physique de Sup, avec 506 exercices et problèmes."],
+    ["9782100837489", "Chimie tout‑en‑un MP-PT", "Fosset, Baudin, Lahitète", "Dunod, 2022", "Spé", "La chimie de Spé en un seul livre de 336 pages : cours et exercices."],
+    ["9782100884766", "Formulaire MPSI-MP2I-MP-MPI", "Fredon, Brès et autres", "Dunod, 9e édition", "Sup et Spé", "Les formules de maths, physique, chimie et informatique des deux années. Pratique la veille d'un DS."]
+  ]]
+];
+const livreImg = i => `https://servimg.eyrolles.com/static/media/${i.slice(-4)}/${i}_internet_w290.jpg`, livreUrl = x => "https://www.amazon.fr/s?k=" + encodeURIComponent(x[6] || x[0]);
+const plansTabs = cur => `<nav class="tabs" aria-label="Bons plans">${PLANS.map(x => `<a href="#bons-plans-${x.id}"${x.id === cur ? ' aria-current="page"' : ""}>${x.n}</a>`).join("")}<a href="#livres"${cur === "livres" ? ' aria-current="page"' : ""}>Livres</a></nav>`;
+function livresPage() {
+  return insec(phead({ crumb: [["Bons plans", "#bons-plans"], ["Livres"]], title: "Les livres à avoir", meta: "Un livre de cours et un livre d'exercices suffisent pour l'année. Lemme ne touche rien sur les ventes.", tabs: plansTabs("livres") }) + `<div class="wrap layout">${LIVRES.map(([t, L]) => `<section class="lv"><h2>${t}</h2><ul>${L.map(x => `<li><a class="lv-i" href="${livreUrl(x)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span>${esc(x[1])}</span><img src="${livreImg(x[0])}" alt="" width="116" height="166" loading="lazy" referrerpolicy="no-referrer"></a><div><h3>${esc(x[1])}</h3><p class="lv-a"><b>${x[4]}</b> ${esc(x[2])}. ${esc(x[3])}</p><p>${x[5]}</p><a class="txl" href="${livreUrl(x)}" target="_blank" rel="noopener" aria-label="${esc(x[1])}, voir sur Amazon">Voir sur Amazon</a></div></li>`).join("")}</ul></section>`).join("")}</div>`);
+}
+document.addEventListener("error", ev => { const i = ev.target; if (i.matches && i.matches(".lv-i img")) i.remove(); }, true);
 
 /* ---------- Messages : signaler, proposer une démonstration, partager un document ----------
    Envoyés à /api/message, qui les range dans un espace privé. */
@@ -5530,6 +5568,7 @@ const MSG_T = [["erreur", "Une erreur"], ["demonstration", "Une autre démonstra
 function msgForm(kind, e, q) {
   const doc = kind === "document", T = doc ? DOC_T : MSG_T, id = doc ? "md" : "ms", ex = e ? (e.qnav ? [...new Set(e.steps.map(x => String(x.q)))] : []) : [];
   return `<form class="msg" data-msg="${kind}"${e ? ` data-ex="${e.id}"` : ""} novalidate>
+    ${MSG_ENVOI ? "" : `<p class="msg-i">L'envoi ouvre bientôt. Pour l'instant, rien ne part quand tu cliques sur « Envoyer ».</p>`}
     <fieldset><legend>${doc ? "C'est quoi ?" : "Tu veux signaler"}</legend>${T.map(([v, t], i) => `<label class="msg-r"><input type="radio" name="type" value="${v}"${i ? "" : " checked"}>${t}</label>`).join("")}</fieldset>
     ${ex.length ? `<label class="msg-f" for="${id}-q"><span>Question</span><select id="${id}-q" name="q"><option value="">Tout l'exercice</option>${ex.map(x => `<option${x === String(q) ? " selected" : ""}>${esc(x)}</option>`).join("")}</select></label>` : ""}
     ${doc ? `<label class="msg-f" for="${id}-t"><span>Titre</span><input id="${id}-t" name="titre" maxlength="120" placeholder="DS 4 de MP, réduction"></label>` : ""}
@@ -5553,6 +5592,7 @@ function wireMsg(f) {
     if (fi && !/^(application\/pdf|image\/(jpeg|png))$/.test(fi.type)) return dit("Seuls les fichiers PDF, JPG et PNG passent.", f.elements.fichier);
     if (fi && fi.size > 3e6) return dit("Ce fichier dépasse 3 Mo. Mets plutôt un lien.", f.elements.fichier);
     if ((fi || v("lien")) && !f.elements.droit.checked) return dit("Coche la case : tu dois avoir le droit de partager ce document.", f.elements.droit);
+    if (!MSG_ENVOI) return dit("L'envoi n'est pas encore ouvert : ton message n'est pas parti. Garde-le de ton côté.");
     bt.disabled = true; bt.textContent = "Envoi en cours";
     try {
       const m = { genre: f.dataset.msg, type: v("type"), ex: f.dataset.ex || "", q: v("q"), titre: v("titre"), texte: v("texte"), lien: v("lien"), contact: v("contact"), site: v("site") };
@@ -5632,9 +5672,10 @@ function render(keepScroll) {
   else if (h === "a-revoir") { const L = EXERCISES.filter(e => FAV.has(e.id)); html = phead({ crumb: [["À revoir"]], title: "À revoir" }) + `<div class="wrap layout"><div>${L.length ? exList(L) : empty("Rien pour l'instant", " Sur un exercice, clique sur « Garder pour plus tard ».")}</div></div>`; }
   else if (h === "oral") html = oralPage();
   else if (h === "tableau") html = dashPage();
+  else if (h === "livres") html = livresPage();
   else if ((m = h.match(/^bons-plans(?:-([a-z0-9-]+))?$/))) html = plansPage(m[1]);
   else html = notFound();
-  const sec = /^(s|c)-/.test(h) && !/^c-annales/.test(h) && !/^(s|c)-(xens|oraux|kholles)/.test(h) ? "cours" : /^(exercices|classiques|problemes|kholles|dm|ds|c-kholles)/.test(h) ? "exos" : /^(concours|oral|trouver|bq\/|banque|c-annales|commando|xens-chapitres|s-xens|c-xens|oraux|s-oraux|c-oraux)/.test(h) ? "conc" : /^(cartes|qcm|reflexe)/.test(h) ? "rev" : h === "tableau" ? "tab" : /^bons-plans/.test(h) ? "plan" : "";
+  const sec = /^(s|c)-/.test(h) && !/^c-annales/.test(h) && !/^(s|c)-(xens|oraux|kholles)/.test(h) ? "cours" : /^(exercices|classiques|problemes|kholles|dm|ds|c-kholles)/.test(h) ? "exos" : /^(concours|oral|trouver|bq\/|banque|c-annales|commando|xens-chapitres|s-xens|c-xens|oraux|s-oraux|c-oraux)/.test(h) ? "conc" : /^(cartes|qcm|reflexe)/.test(h) ? "rev" : h === "tableau" ? "tab" : /^(bons-plans|livres)/.test(h) ? "plan" : "";
   $$("[data-sec]").forEach(x => x.classList.toggle("on", x.dataset.sec === sec));
   $$(".panel a").forEach(a => { if (a.getAttribute("href") === "#" + h) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   head.classList.remove("scrolled");
