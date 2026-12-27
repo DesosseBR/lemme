@@ -382,3 +382,5 @@ devoirs-9
 oraux-concours-algebre
 oraux-concours-analyse
 oraux-concours-analyse-2
+oraux-concours-suite
+cours-concours
