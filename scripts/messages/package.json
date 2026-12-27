@@ -1,0 +1,6 @@
+{
+  "name": "lemme",
+  "private": true,
+  "description": "Site statique ; la seule dépendance sert à la fonction api/message.mjs.",
+  "dependencies": { "@vercel/blob": "2.9.0" }
+}

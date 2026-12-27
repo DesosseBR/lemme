@@ -9,8 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' fill='%23FBFAF5'/%3E%3Cpath d='M9 0v34' stroke='%23C8372D' stroke-width='2'/%3E%3Ctext x='21' y='25' font-family='Georgia,serif' font-weight='700' font-size='23' fill='%2317233F' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=8538b42e">
-<script>try{var t=localStorage.getItem("lemme-theme")||"auto",z=localStorage.getItem("lemme-size");if(t==="sombre"||t==="synthwave"||t==="ardoise"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dk");if(z&&z!=="n")document.documentElement.dataset.size=z}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css?v=04ca0303">
+<script>try{var t=localStorage.getItem("lemme-theme")||"auto",z=localStorage.getItem("lemme-size");if(t==="sombre"||t==="synthwave"||t==="ardoise"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dk");z=z==="p"?90:z==="g"?110:+z;if(z>=80&&z<=150&&z!==100)document.documentElement.style.setProperty("--z",z/100)}catch(e){}</script>
 </head>
 <body data-reflexes="content/reflexes.js?v=a311fe68" data-qcm="content/qcm.js?v=297e0553" data-cartes="content/cartes.js?v=ff164d47" data-extraits="content/extraits.js?v=2bd63ff9" data-usages="content/usages.js?v=9e6b8008" data-search="content/search.js?v=6ffab1ef">
 
@@ -26,6 +26,7 @@
         <div class="panel" id="dd-conc" hidden><a href="#concours">Sujets d'écrits</a><a href="#oral">Oraux</a><a href="#commando">Exercices X-ENS</a></div></div>
       <div class="dd"><button class="navbtn" type="button" data-sec="rev" aria-expanded="false" aria-controls="dd-rev">Réviser <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
         <div class="panel" id="dd-rev" hidden><a href="#cartes">Cartes</a><a href="#qcm">QCM</a><a href="#reflexe">Réflexe</a></div></div>
+      <a class="navlink" data-sec="plan" href="#bons-plans">Bons plans</a>
       <a class="navlink" data-sec="tab" href="#tableau">Mon suivi</a>
     </nav>
     <div class="head-end">
@@ -39,7 +40,7 @@
 
 <main id="app"></main>
 
-<footer class="site"><div class="wrap foot"><span>Lemme, projet indépendant, sans lien avec les concours cités</span><a href="#s-maths">Cours</a><a href="#exercices">Exercices</a><a href="#cartes">Cartes</a><a href="#concours">Concours</a><a href="#tableau">Mon suivi</a></div></footer>
+<footer class="site"><div class="wrap foot"><span>Lemme, projet indépendant, sans lien avec les concours cités</span><a href="#s-maths">Cours</a><a href="#exercices">Exercices</a><a href="#cartes">Cartes</a><a href="#concours">Concours</a><a href="#bons-plans">Bons plans</a><a href="#tableau">Mon suivi</a></div></footer>
 
 <script>
 window.MathJax = {
@@ -53,9 +54,9 @@ window.MathJax = {
 <script src="vendor/mathjax/tex-svg.js" defer></script>
 <script src="content/core.js?v=3abb8995"></script>
 <script src="content/formules.js?v=e79877a1"></script>
-<script src="content/index.js?v=0db92ad1"></script>
+<script src="content/index.js?v=1a413597"></script>
 <script src="content/pdfs.js?v=eaa4c8a2"></script>
 <script src="assets/figs.js?v=922a698a"></script>
-<script src="assets/app.js?v=c07ca1a9"></script>
+<script src="assets/app.js?v=00e1d513"></script>
 </body>
 </html>

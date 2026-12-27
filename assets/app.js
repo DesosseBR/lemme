@@ -275,6 +275,21 @@ function chronoTick() {
 }
 setInterval(chronoTick, 1000);
 const hintsOn = () => { try { return localStorage.getItem("lemme-hints") !== "0"; } catch (_) { return true; } };
+/* Signalements et documents : à passer à true quand /api/message a un espace où ranger les messages (la fonction est prête dans scripts/messages : la copier dans api/, avec package.json à la racine). */
+const MSG_OK = false;
+/* Affichage d'un exercice : le sujet seul, une question à la fois avec le corrigé caché, ou le corrigé seul. */
+const MODES = [["sujet", "Sujet seul"], ["pas", "Pas à pas"], ["cor", "Corrigé seul"]];
+const modeOf = () => { const m = lsGet("lemme-mode", ""); return MODES.some(x => x[0] === m) ? m : hintsOn() ? "pas" : "cor"; };
+/* Taille du texte, en pour cent. */
+const TAILLES = [80, 90, 100, 110, 120, 135, 150];
+const tailleOf = () => { const v = lsGet("lemme-size", "n"), n = v === "p" ? 90 : v === "g" ? 110 : +v; return TAILLES.includes(n) ? n : 100; };
+const tailleHtml = () => { const t = tailleOf(); return `<span class="fsz" role="group" aria-label="Taille du texte"><button type="button" data-fs="-1" aria-label="Diminuer le texte" title="Diminuer le texte"${t === TAILLES[0] ? " disabled" : ""}>A−</button><button type="button" data-fs="0" class="fsv" title="Revenir à 100 %" aria-label="Taille ${t} %, revenir à 100 %">${t} %</button><button type="button" data-fs="1" aria-label="Agrandir le texte" title="Agrandir le texte"${t === TAILLES[TAILLES.length - 1] ? " disabled" : ""}>A+</button></span>`; };
+function tailleVa(d) {
+  const i = TAILLES.indexOf(tailleOf()), t = d ? TAILLES[Math.max(0, Math.min(TAILLES.length - 1, i + d))] : 100;
+  lsSet("lemme-size", String(t)); document.documentElement.style.setProperty("--z", t / 100);
+  $$(".fsz").forEach(x => { const f = x.contains(document.activeElement) && document.activeElement.dataset.fs; x.outerHTML = tailleHtml(); });
+}
+document.addEventListener("click", ev => { const b = ev.target.closest("[data-fs]"); if (!b) return; const w = b.closest("#setpop") ? "#setpop " : ".exbar ", d = b.dataset.fs; tailleVa(+d); const n = $(`${w}[data-fs="${d}"]:not(:disabled)`); if (n) n.focus({ preventScroll: true }); }, true);
 /* ---------- Apparence ---------- */
 const MQD = matchMedia("(prefers-color-scheme: dark)");
 const lsGet = (k, d) => { try { return localStorage.getItem(k) || d; } catch (_) { return d; } };
@@ -293,16 +308,17 @@ const UI = { rmots: true, deux: true, declic: true, hs: true, trou: true, bareme
 {
   const sb = $("#set-toggle"), sp = $("#setpop");
   const seg = (key, lab, cur, os) => `<div class="sp-f"><span>${lab}</span><div class="segm" role="group" aria-label="${lab}">${os.map(([v, l]) => `<button type="button" data-set="${key}" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`).join("")}</div></div>`;
-  const paint = () => { sp.innerHTML = seg("lemme-theme", "Apparence", themeOf(), THEMES) + seg("lemme-size", "Taille du texte", lsGet("lemme-size", "n"), [["p", "Petite"], ["n", "Normale"], ["g", "Grande"]]) + seg("lemme-hints", "Avant le corrigé", hintsOn() ? "1" : "0", [["1", "Un indice"], ["0", "Rien"]]) + `<button type="button" class="lk" data-keys-open>Raccourcis clavier</button>`; };
+  const paint = () => { sp.innerHTML = seg("lemme-theme", "Apparence", themeOf(), THEMES) + `<div class="sp-f"><span>Taille du texte</span>${tailleHtml()}</div>` + seg("lemme-mode", "Affichage d'un exercice", modeOf(), MODES) + seg("lemme-hints", "Indices", hintsOn() ? "1" : "0", [["1", "Oui"], ["0", "Non"]]) + `<button type="button" class="lk" data-keys-open>Raccourcis clavier</button>`; };
   const close = () => { sp.hidden = true; sb.setAttribute("aria-expanded", "false"); };
   sb.addEventListener("click", ev => { ev.stopPropagation(); closeMenus(); const o = sp.hidden; paint(); sp.hidden = !o; sb.setAttribute("aria-expanded", String(o)); });
   sp.addEventListener("click", ev => {
     ev.stopPropagation();
     if (ev.target.closest("[data-keys-open]")) { close(); openKeys(); return; }
     const b = ev.target.closest("[data-set]"); if (!b) return;
-    const k = b.dataset.set, v = b.dataset.v; lsSet(k, v);
+    const k = b.dataset.set, v = b.dataset.v, modeAv = modeOf(); lsSet(k, v);
     if (k === "lemme-theme") applyTheme();
-    if (k === "lemme-size") { if (v === "n") delete document.documentElement.dataset.size; else document.documentElement.dataset.size = v; }
+    if (k === "lemme-hints") lsSet("lemme-mode", modeAv);
+    if ((k === "lemme-mode" || k === "lemme-hints") && player && player.mode) player.mode();
     paint(); const n = $(`[data-set="${k}"][data-v="${v}"]`, sp); if (n) n.focus();
   });
   document.addEventListener("click", close);
@@ -486,14 +502,14 @@ function chapterPage(id, y, i) {
   } else if (id === "kholles") {
     chapTab = "exercices";
   } else {
-    if (PDFS.has(cs)) tabs.push(["cours", "Cours"]);
-    tabs.push(["resume", "Résumé"]);
-    if (id === "maths" && METH_T.has(c.t)) tabs.push(["methode", "Méthode"]);
     if (exs.length) tabs.push(["exercices", "Exercices", exs.length]);
     if (id === "xens") tabs.push(["plus", "Aller plus loin", new Set(plus.map(e => e.plus)).size]);
+    if (id === "maths" && METH_T.has(c.t)) tabs.push(["methode", "Méthodes"]);
     if (chapRappels(all).length > 1) tabs.push(["formulaire", "Formulaire"]);
     if (CT_N[`${id}-${y}-${i}`]) tabs.push(["cartes", "Cartes"]);
-    if (!chapTab || !tabs.find(t => t[0] === chapTab)) chapTab = PDFS.has(cs) ? "cours" : (PDFS.has(rs) ? "resume" : (exs.length ? "exercices" : plus.length ? "plus" : "resume"));
+    tabs.push(["resume", "Résumé"]);
+    if (PDFS.has(cs)) tabs.push(["cours", "Cours"]);
+    if (!chapTab || !tabs.find(t => t[0] === chapTab)) chapTab = exs.length ? "exercices" : plus.length ? "plus" : "resume";
   }
   let body;
   const want = missing(chapTab === "methode" ? METH_F : chapTab === "formulaire" ? all.flatMap(e => e.f) : []);
@@ -521,6 +537,7 @@ const IC = Object.fromEntries(Object.entries({
   clock: '<path d="M216,136a88,88,0,1,1-88-88A88,88,0,0,1,216,136Z" class="jn"/><path d="M128,40a96,96,0,1,0,96,96A96.11,96.11,0,0,0,128,40Zm0,176a80,80,0,1,1,80-80A80.09,80.09,0,0,1,128,216ZM173.66,90.34a8,8,0,0,1,0,11.32l-40,40a8,8,0,0,1-11.32-11.32l40-40A8,8,0,0,1,173.66,90.34ZM96,16a8,8,0,0,1,8-8h48a8,8,0,0,1,0,16H104A8,8,0,0,1,96,16Z"/>',
   doc: '<path d="M56 32a8 8 0 0 0-8 8v176a8 8 0 0 0 8 8h144a8 8 0 0 0 8-8V88l-56-56Z" class="jn"/><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/>',
   cor: '<path d="M224,56V216l-32-16-32,16-32-16L96,216,64,200,32,216V56a8,8,0,0,1,8-8H216A8,8,0,0,1,224,56Z" class="jn"/><path d="M216,40H40A16,16,0,0,0,24,56V216a8,8,0,0,0,11.58,7.16L64,208.94l28.42,14.22a8,8,0,0,0,7.16,0L128,208.94l28.42,14.22a8,8,0,0,0,7.16,0L192,208.94l28.42,14.22A8,8,0,0,0,232,216V56A16,16,0,0,0,216,40Zm0,163.06-20.42-10.22a8,8,0,0,0-7.16,0L160,207.06l-28.42-14.22a8,8,0,0,0-7.16,0L96,207.06,67.58,192.84a8,8,0,0,0-7.16,0L40,203.06V56H216ZM60.42,167.16a8,8,0,0,0,10.74-3.58L76.94,152h38.12l5.78,11.58a8,8,0,1,0,14.32-7.16l-32-64a8,8,0,0,0-14.32,0l-32,64A8,8,0,0,0,60.42,167.16ZM96,113.89,107.06,136H84.94ZM136,128a8,8,0,0,1,8-8h16V104a8,8,0,0,1,16,0v16h16a8,8,0,0,1,0,16H176v16a8,8,0,0,1-16,0V136H144A8,8,0,0,1,136,128Z"/>',
+  drap: '<path d="M56,48H208l-32,48,32,48H56Z" class="jn"/><path d="M215.1,43.6A8,8,0,0,0,208,40H56a8,8,0,0,0-8,8V216a8,8,0,0,0,16,0V152H208a8,8,0,0,0,6.7-12.4L185.6,96l29.1-43.6A8,8,0,0,0,215.1,43.6ZM169.3,100.4,193.1,136H64V56H193.1L169.3,91.6A8,8,0,0,0,169.3,100.4Z"/>',
   print: '<path d="M232,96v80H192V152H64v24H24V96c0-8.84,7.76-16,17.33-16H214.67C224.24,80,232,87.16,232,96Z" class="jn"/><path d="M214.67,72H200V40a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8V72H41.33C27.36,72,16,82.77,16,96v80a8,8,0,0,0,8,8H56v32a8,8,0,0,0,8,8H192a8,8,0,0,0,8-8V184h32a8,8,0,0,0,8-8V96C240,82.77,228.64,72,214.67,72ZM72,48H184V72H72ZM184,208H72V160H184Zm40-40H200V152a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8v16H32V96c0-4.41,4.19-8,9.33-8H214.67c5.14,0,9.33,3.59,9.33,8Zm-24-52a12,12,0,1,1-12-12A12,12,0,0,1,200,116Z"/>'
 }).map(([k, d]) => [k, `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${d}</svg>`]));
 const favTxt = e => FAV.has(e.id) ? "Retirer de « À revoir »" : "Garder pour plus tard";
@@ -603,10 +620,11 @@ const BR = (() => {
 function bref(h) { if (!h || !UI.bref) return h; const P = h.split(/(\$\$[\s\S]*?\$\$)/); return P.map((x, i) => i % 2 ? x : BR.reduce((t, [r, f]) => t.replace(r, f), x)).join(""); }
 function stepAids(e, st, i, veil) {
   let hint = "";
-  if (st.hs && UI.hs && hintsOn()) hint = `<div class="hints">${st.hs.map((h, k) => `<div class="hstep" data-hk="${k}" hidden><span class="hn">Indice ${k + 1}</span><div class="prose">${annotate(h, e)}</div></div>`).join("")}<button type="button" class="btn btn-ghost btn-sm hnext" data-hnext>Indice 1 sur ${st.hs.length}</button></div>`;
-  else if (st.h && hintsOn()) hint = `<details class="hint"${veil ? " open" : ""}><summary>Indice</summary><div class="prose">${annotate(st.h, e)}</div></details>`;
+  if (!veil || !hintsOn()) hint = "";
+  else if (st.hs && UI.hs) hint = `<div class="hints">${st.hs.map((h, k) => `<div class="hstep" data-hk="${k}" hidden><span class="hn">Indice ${k + 1}</span><div class="prose">${annotate(h, e)}</div></div>`).join("")}<button type="button" class="btn btn-ghost btn-sm hnext" data-hnext>Indice 1 sur ${st.hs.length}</button></div>`;
+  else if (st.h) hint = `<details class="hint"><summary>Indice</summary><div class="prose">${annotate(st.h, e)}</div></details>`;
   const done = (PIL().trou || {})[e.id + ":" + i];
-  const trouOn = !!(st.trou && UI.trou && !done);
+  const trouOn = !!(veil && st.trou && UI.trou && !done);
   const trou = trouOn ? `<div class="trou" data-trou><p class="tk">À toi de compléter</p><div class="prose tq">${annotate(st.trou.q, e)}</div><div class="tc">${st.trou.c.map((c, k) => `<button type="button" data-tc="${k}"><kbd>${k + 1}</kbd>${c}</button>`).join("")}</div><div class="tfb prose" hidden></div><button type="button" class="linkbtn" data-tskip>Passer et voir le corrigé</button></div>` : "";
   const tete = annotate(corps(st), e);
   const two = st.copie && UI.deux, v = VUE();
@@ -616,7 +634,7 @@ function stepAids(e, st, i, veil) {
   const hide = trouOn || veil;
   if (st.m2) body += `<section class="m2"><h4>Deuxième méthode <span>${st.m2[0]}</span></h4><div class="prose">${annotate(bref(st.m2[1]), e)}</div></section>`;
   body += rapJury(e, i);
-  body = hide ? `${trouOn ? "" : `<button type="button" class="btn btn-navy reveal" data-reveal>Voir le corrigé</button>`}<div class="veiled" hidden>${body}</div>` : body;
+  body = hide ? `${trouOn ? "" : `<button type="button" class="btn btn-navy reveal grand" data-reveal>Voir le corrigé</button>`}<div class="veiled" hidden>${body}</div>` : body;
   return hint + trou + body;
 }
 function bindAids(e, st, i, host, unveil) {
@@ -649,7 +667,7 @@ function bindAids(e, st, i, host, unveil) {
 }
 /* Raccourcis de la page d'exercice. Renvoie true si la touche a servi. */
 const KEYS = [
-  ["Navigation", [["← →", "question précédente / suivante"], ["F", "mode concentration"], ["/", "chercher"], ["S", "réglages"], ["?", "cette aide"], ["Échap", "fermer"]]],
+  ["Navigation", [["← →", "question précédente / suivante"], ["F", "mode concentration"], ["/", "chercher"], ["S", "réglages"], ["+ −", "taille du texte"], ["?", "cette aide"], ["Échap", "fermer"]]],
   ["Lire le corrigé", [["I", "indice suivant"], ["R", "rappels de cours"], ["T", "« Dans ma tête »"], ["C", "« Ce que j'écris sur ma copie »"], ["1 à 4", "répondre à l'étape à trous"], ["L", "phrases types"]]],
   ["Compléments, quand ils existent", [["P", "pourquoi j'y pense"], ["A", "fausses pistes"], ["B", "barème"], ["J", "rapport du jury"]]],
   ["Exercice", [["M", "marquer comme fait"], ["G", "garder pour plus tard"]]]
@@ -690,25 +708,21 @@ function annSection(e) {
   if (!e.ann || !e.ann.length) return "";
   return `<section class="more"><h2>Ce thème dans les annales</h2><div class="rows">${e.ann.map(([id, i, qn, t]) => { const x = EXERCISES.find(y => y.id === id), c = x && ANN()[x.chap]; return c ? `<a class="sj" href="#e-${id}" data-jump="${id}" data-jumpi="${i}"><span class="sj-m">${esc(c.bank)} ${c.annee}, ${esc(c.epreuve)}</span><span class="sj-t">${stt(t)}</span><span class="sj-n">${qn == null ? "" : "Question " + qn}</span></a>` : ""; }).join("")}</div></section>`;
 }
-function suiviHtml(M) {
-  const conf = DS.get("lemme-conf", {}), pil = PIL();
-  const byCh = new Map();
+/* Chapitres travaillés : à reprendre d'abord, puis en cours, puis solides. */
+function chapSuivis(M) {
+  const conf = DS.get("lemme-conf", {}), byCh = new Map();
   EXERCISES.filter(x => x.subj !== "annales").forEach(x => { const k = `${x.subj}|${x.year}|${x.chap}`; if (!byCh.has(k)) byCh.set(k, []); byCh.get(k).push(x); });
   const touched = new Set(M.done.map(x => `${x.subj}|${x.year}|${x.chap}`));
-  const rows = [...byCh.entries()].filter(([k]) => touched.has(k)).map(([k, xs]) => {
+  return [...byCh.entries()].filter(([k]) => touched.has(k)).map(([k, xs]) => {
     const [sj, yr, ch] = k.split("|"), s = sid(sj), c = s && s.years[yr] && s.years[yr][+ch]; if (!c) return null;
     const d = xs.filter(x => doneN(x.id)), hard = d.filter(x => conf[x.id] === 3).length, easy = d.filter(x => conf[x.id] && conf[x.id] < 3).length;
     const st = hard > easy || xs.some(x => FAV.has(x.id) && doneN(x.id)) ? "r" : d.length / xs.length >= 0.5 && !hard ? "v" : "o";
-    return { t: c.t, s: s.name, href: `#c-${sj}-${yr}-${ch}`, n: d.length, tot: xs.length, st };
-  }).filter(Boolean).sort((a, b) => "rov".indexOf(a.st) - "rov".indexOf(b.st));
-  const pre = Object.values(pil.pre || {}).filter(x => x.n), ps = pre.reduce((a, x) => a + x.s, 0), pn = pre.reduce((a, x) => a + x.n, 0);
-  const tr = Object.values(pil.trou || {}), tok = tr.filter(x => x.ok).length;
-  const wk = M.log.filter(([t]) => t > Date.now() - 7 * DAY).reduce((a, [, , d]) => a + d, 0);
-  const lab = { v: "solide", o: "en cours", r: "à retravailler" };
-  const good = rows.filter(r => r.st === "v").map(r => r.t), bad = rows.filter(r => r.st === "r").map(r => r.t);
-  const resume = `Cette semaine : ${wk} exercice${wk > 1 ? "s" : ""} terminé${wk > 1 ? "s" : ""}.` + (good.length ? ` Chapitres solides : ${good.slice(0, 4).join(", ")}.` : "") + (bad.length ? ` À retravailler : ${bad.slice(0, 4).join(", ")}.` : "") + (pn ? ` Tests de prérequis : ${ps} bonnes réponses sur ${pn}.` : "") + (tr.length ? ` Étapes à trous : ${tok} réussie${tok > 1 ? "s" : ""} sur ${tr.length}.` : "");
-  return `<section class="db-card suivi"><h2>Suivi par chapitre</h2><p class="sv-s">Vert : solide. Orange : en cours. Rouge : ressenti difficile ou exercices marqués à revoir.</p>${rows.length ? `<div class="sv-g">${rows.map(r => `<a class="sv-c sv-${r.st}" href="${r.href}"><span class="sv-t">${esc(r.t)}</span><span class="sv-m">${esc(r.s)} · ${r.n}/${r.tot} faits · ${lab[r.st]}</span></a>`).join("")}</div>` : `<p class="sv-s">La carte se remplit dès le premier exercice marqué comme fait.</p>`}
-    <div class="sv-p"><h3>Résumé pour les parents</h3><p data-resume>${esc(resume)}</p><div class="sv-b"><button type="button" class="btn btn-ghost btn-sm" data-copyres>Copier le résumé</button></div></div></section>`;
+    return { t: c.t, s: s.name, href: `#c-${sj}-${yr}-${ch}`, n: d.length, st };
+  }).filter(Boolean).sort((a, b) => "rov".indexOf(a.st) - "rov".indexOf(b.st) || b.n - a.n);
+}
+function resumeTexte(M, rows) {
+  const wk = M.log.filter(([t]) => t > Date.now() - 7 * DAY).reduce((a, [, , d]) => a + d, 0), good = rows.filter(r => r.st === "v").map(r => r.t), bad = rows.filter(r => r.st === "r").map(r => r.t);
+  return `Cette semaine : ${plural(Math.max(0, wk), "exercice")} terminé${wk > 1 ? "s" : ""}.` + (good.length ? ` Chapitres solides : ${good.slice(0, 4).join(", ")}.` : "") + (bad.length ? ` À reprendre : ${bad.slice(0, 4).join(", ")}.` : "");
 }
 /* Rappels sur les mots du corrigé : le titre du rappel (« Borne supérieure », « Somme géométrique »…) est cherché dans le texte de l'étape,
    hors formules. La première occurrence devient un lien numéroté qui ouvre le rappel. */
@@ -823,19 +837,23 @@ function exercisePage(eid) {
       <hr>
       ${pdf ? `<a class="op" href="pdf/${pdf[0]}.pdf" target="_blank" rel="noopener">${IC.doc}${pdf[1]}</a>` : ""}
       ${cpdf ? `<a class="op" href="pdf/corrige-${e.id}.pdf" download>${IC.cor}Corrigé en PDF</a>` : ""}
-      <button type="button" class="op" data-printex>${IC.print}Imprimer</button></div></details>`;
+      <button type="button" class="op" data-printex>${IC.print}Imprimer</button>
+      ${MSG_OK ? `<button type="button" class="op" data-signaler>${IC.drap}Signaler ou proposer</button>` : ""}</div></details>`;
   const head = `<section class="exhead"><div class="wrap"><div class="extop"><a class="exback" href="${bh}">${I.left}${esc(bt)}</a>${opts}</div><h1 class="ttl">${ttl(e)}</h1>
+    <div class="exbar"><div class="segm" role="group" aria-label="Affichage">${MODES.map(([k, l]) => `<button type="button" data-mode-b="${k}" aria-pressed="${k === modeOf()}">${l}</button>`).join("")}</div><label class="hck"><input type="checkbox" data-hints${hintsOn() ? " checked" : ""}>Indices</label>${tailleHtml()}</div>
     <nav class="qn" id="qn" aria-label="${e.qnav ? "Questions" : "Étapes"}"></nav></div></section>`;
-  const about = ann && c.intro ? `<section class="more about"><h2>À propos de ce sujet</h2><p>${c.intro.includes("$") ? c.intro : c.intro.replace(/(?<=[A-Za-zΑ-ω])_(?:\{([^}]+)\}|([a-z]+))/g, (m, a, b) => `<sub>${a || b}</sub>`)}</p></section>` : "";
+  /* Présentation du sujet : seulement à l'arrivée sur la première partie, retirée dès la deuxième question. */
+  const about = ann && c.intro && EXERCISES.find(x => x.subj === "annales" && x.chap === e.chap) === e ? `<section class="about" aria-label="À propos de ce sujet"><p>${c.intro}</p></section>` : "";
   const JR = ann && (LEMME.JURY || {})[e.id], jury = JR ? `<section class="more rj-g" id="rapport-jury"><h2>Rapport du jury</h2><p class="rj-src">${JR.src}</p><div class="rj-c">${JR.gen.map(([t, l]) => `<div><h3>${t}</h3><ul>${l.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></section>` : "";
   const nDon = (d.donnees || []).length, guide = nDon || d.but;
   const en = `<section class="side-en" aria-labelledby="h-en" tabindex="-1"><h2 id="h-en" class="sr-only">Énoncé</h2>
     <div class="entabs" role="tablist" aria-label="Énoncé"><button type="button" role="tab" data-entab="q" aria-selected="false" hidden></button><button type="button" role="tab" data-entab="e" aria-selected="true">${e.qnav ? "Tout l'énoncé" : "Énoncé"}</button>${guide ? `<button type="button" role="tab" data-entab="d" aria-selected="false">Données et but</button>` : ""}</div>
     <div data-enpane="q" class="prose enonce" hidden></div>
-    <div data-enpane="e"><div class="prose enonce en-full">${annotate(e.enonce, e)}</div><button type="button" class="lk en-more" hidden>Voir tout l'énoncé</button></div>
+    <div data-enpane="e"><div class="prose enonce en-full">${annotate(e.enonce, e)}</div><button type="button" class="lk en-more" hidden>Voir tout l'énoncé</button><p class="voir"><button type="button" class="btn btn-navy grand" data-voir>Voir le corrigé</button></p></div>
     ${guide ? `<div data-enpane="d" class="prose" hidden>${nDon ? `<h3>Ce que l'énoncé donne</h3><ul>${d.donnees.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}${d.but ? `<h3>Ce qu'on demande</h3><div>${d.but}</div>` : ""}</div>` : ""}</section>`;
   const cor = `<section class="sheet pane-cor${e.steps.some(ideeEnTete) ? " avi" : ""}${e.qnav && e.steps.some(x => String(x.q).length > 2) ? " lq" : ""}" aria-labelledby="h-cor"><h2 id="h-cor" class="sr-only">Corrigé</h2><div id="player" class="player"></div></section>`;
-  const viz = [].concat(e.viz || []).map((v, k) => `<section class="panelbox" aria-labelledby="h-viz${k}"><h2 id="h-viz${k}" class="pane-h">${v.title || "Visualiser"}</h2><div id="viz${k ? k : ""}"></div></section>`).join("");
+  /* Un graphique reste petit, à côté de son titre ; une simulation est repliée et ne se charge qu'à l'ouverture. */
+  const viz = [].concat(e.viz || []).map((v, k) => /^(lab|dicho|tige|sismo)$/.test(v.type) ? `<details class="vzl"${v.type === "lab" ? ` id="lab-${v.mode}"` : ""}><summary>${v.title || "Simulation"}</summary><div id="viz${k ? k : ""}"></div></details>` : `<section class="vz" aria-labelledby="h-viz${k}"><h2 id="h-viz${k}">${v.title || "Le graphique"}</h2><div id="viz${k ? k : ""}"></div></section>`).join("");
   const plab = q => (/^(Exercice|Partie|Problème|Question|Thème)/.test(q) ? "" : "Partie ") + q;
   let more;
   if (e.part) {
@@ -845,7 +863,7 @@ function exercisePage(eid) {
     const card = (x, dir) => x ? `<a class="pnav ${dir}" href="#e-${x.id}"><span class="pdir">${dir === "prev" ? "← Partie précédente" : "Partie suivante →"}</span><span class="plab">${esc(plab(x.part))}</span><span class="ptt">${ttl(x)}</span></a>` : `<span class="pnav ${dir} off"><span class="pdir">${dir === "prev" ? "Début du sujet" : "Fin du sujet"}</span><a class="plab" href="${home}">Retour au sujet</a></span>`;
     more = sib.length > 1 ? `<section class="more"><h2>${esc(plab(e.part))} sur ${sib.length}</h2><div class="pnavs">${card(pv, "prev")}${card(nx, "next")}</div></section>` : "";
   } else more = others.length ? `<section class="more"><h2>Dans le même chapitre</h2><div class="exgrid">${others.map(exCard).join("")}</div></section>` : "";
-  return head + `<div class="wrap ex-layout"><div class="split">${en}${cor}</div>${viz}${annSection(e)}${jury}${about}${more}</div>`;
+  return head + `<div class="wrap ex-layout" data-mode="${modeOf()}">${about}<div class="split">${en}${cor}</div>${MSG_OK ? `<p class="sig"><button type="button" class="lk" data-signaler>Signaler une erreur ou proposer une autre démonstration</button></p>` : ""}${viz}${annSection(e)}${jury}${more}</div>`;
 }
 
 let exFilter = lsGet("lemme-exmat", "maths");
@@ -1346,7 +1364,7 @@ document.addEventListener("click", e => {
   const jp = e.target.closest("[data-jump]");
   if (jp) { try { sessionStorage.setItem("lemme-resume", jp.dataset.jump); sessionStorage.setItem("lemme-jump", "1"); } catch (_) {} DS.set("lemme-last", { id: jp.dataset.jump, i: +jp.dataset.jumpi }); }
   const cr = e.target.closest("[data-copyres]");
-  if (cr) { const t = ($("[data-resume]") || {}).textContent || ""; try { navigator.clipboard.writeText(t).then(() => { cr.textContent = "Résumé copié"; }, () => {}); } catch (_) {} return; }
+  if (cr) { const t = cr.dataset.txt || ""; try { navigator.clipboard.writeText(t).then(() => { cr.textContent = "Bilan copié"; }, () => {}); } catch (_) {} return; }
   const b = e.target.closest(".rchip, .rterm"); if (!b) return;
   openRappel(b.dataset.r, b.dataset.ex, b);
 });
@@ -1832,7 +1850,8 @@ function mountPlayer(e, host) {
     const last = state.i === n, st = e.steps[state.i];
     DS.set("lemme-last", { id: e.id, i: state.i });
     /* indices d'abord : le corrigé de l'étape reste caché tant qu'on ne l'a pas demandé */
-    const veil = !last && st.h && hintsOn() && !seen.has(state.i);
+    const veil = !last && modeOf() === "pas" && !seen.has(state.i), lay = $(".ex-layout", app);
+    if (state.i > 0) { const ab = $(".about", lay); if (ab) ab.remove(); }
     const curQ = last ? null : st.q, qi = qs.indexOf(curQ);
     if (nav) {
       nav.innerHTML = (e.qnav ? qs.map((q, k) => `<button type="button" data-q="${q}" class="${last || k < qi ? "done" : ""}"${q === curQ ? ' aria-current="step"' : ""} aria-label="Question ${q}">${(e.steps.find(st => st.q === q) || {}).ql || q}</button>`) : e.steps.map((_, k) => `<button type="button" data-go="${k}" class="${k < state.i ? "done" : ""}"${k === state.i ? ' aria-current="step"' : ""} aria-label="Étape ${k + 1}">${k + 1}</button>`)).join("") + `<button type="button" class="qb" data-go="${n}"${last ? ' aria-current="step"' : ""}>Bilan</button>`;
@@ -1844,7 +1863,7 @@ function mountPlayer(e, host) {
         : `${pos && pos[1] > 1 ? `<p class="count">Question ${curQ}, étape ${pos[0]} sur ${pos[1]}</p>` : ""}<div class="ln qt"><p class="mn qno" aria-hidden="true">${e.qnav ? curQ : state.i + 1}.</p><h3>${stt(st.t)}</h3></div>${stepAids(e, st, state.i, veil)}`}</div>
       <div class="extras">${last ? `<div class="donebox">${doneHtml(e)}</div><button class="lk" type="button" data-big>Lire en grand</button>` : ""}</div>
       <div class="copybar">${state.i ? `<button class="btn btn-ghost" type="button" data-step="-1">${I.left} ${label(state.i - 1)}</button>` : "<span></span>"}${last ? `<button class="btn btn-navy" type="button" data-step="restart">Recommencer</button>` : `<button class="btn btn-navy" type="button" data-step="1">${label(state.i + 1)} ${I.arrow}</button>`}</div>`;
-    const ti = $(".step .qt h3", host); if (ti && !last) ti.innerHTML = ti.innerHTML.replace(/^\s*Q\s*\d+(?:\.\d+)?\s*[.:·]?\s*/, "").replace(/^[a-zà-ÿ]/, m => m.toUpperCase());
+    const ti = $(".step .qt h3", host), nq = String(curQ).replace(/\./g, "\\."); if (ti && !last) ti.innerHTML = ti.innerHTML.replace(e.qnav ? new RegExp(`^\\s*${nq}\\s*[.)·:]?\\s+(?=\\S)`) : /^$/, "").replace(/^\s*Q\s*\d+(?:\.\d+)?\s*[.:·]?\s*/, "").replace(/^[a-zà-ÿ]/, m => m.toUpperCase());
     $$(".step .prose", host).filter(p => !p.closest(".hints, .hint, .trou")).forEach(x => { toMargin(x); x.classList.add("cor"); respirer(x); });
     const reveal = () => { seen.add(state.i); const rb = $("[data-reveal]", host); if (rb) rb.remove(); const v = $(".veiled", host); if (v && v.hidden) { v.hidden = false; typeset(v); } $$(".hints, .hint", host).forEach(x => x.remove()); };
     const rv = $("[data-reveal]", host); if (rv) rv.addEventListener("click", reveal);
@@ -1857,7 +1876,9 @@ function mountPlayer(e, host) {
     /* l'énoncé suit la question */
     const has = QM && !last && QM.has(String(curQ));
     if (qt) { qt.hidden = !has; if (has) { qt.textContent = QM.partie && QM.partie.has(String(curQ)) ? "Cette partie" : "Question " + curQ; qp.innerHTML = QM.get(String(curQ)).join(""); bindKeys(qp, e); if (!quiet) typeset(qp); } }
-    setTab(tab && tab !== "q" ? tab : has ? "q" : "e");
+    const seul = lay.dataset.mode === "sujet" && !lay.classList.contains("ouvert");
+    if (seul) court = false;
+    setTab(seul ? "e" : tab && tab !== "q" ? tab : has ? "q" : "e");
     if (!has) {
       const qn = last ? 0 : stepQ(e, state.i), lis = $$(".en-full > ol > li"), num = li => { const ol = li.parentElement; return (ol.hasAttribute("start") ? +ol.getAttribute("start") : 1) + [...ol.children].indexOf(li); };
       lis.forEach(li => li.classList.toggle("qon", num(li) === qn));
@@ -1869,8 +1890,17 @@ function mountPlayer(e, host) {
   }
   player = {
     get i() { return state.i; },
+    /* un autre affichage a été choisi : on repart de la même question */
+    mode() {
+      const lay = $(".ex-layout", app), m = modeOf(); lay.dataset.mode = m; lay.classList.remove("ouvert"); seen.clear(); tab = null; court = matchMedia("(max-width: 940px)").matches;
+      $$("[data-mode-b]", app).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.modeB === m)));
+      const hk = $("[data-hints]", app); if (hk) hk.checked = hintsOn();
+      showNow(state.i, 0, false);
+    },
+    ouvre() { const lay = $(".ex-layout", app); lay.classList.add("ouvert"); court = matchMedia("(max-width: 940px)").matches; showNow(0, 0, false); const t = $(".pane-cor"); if (matchMedia("(max-width: 940px)").matches) t.scrollIntoView({ block: "start" }); else window.scrollTo(0, 0); },
     go(k) { show(k, k >= state.i ? 1 : -1); },
     key(k) {
+      if (!host.offsetParent) return;
       const rv = $("[data-reveal]", host);
       if (k === "ArrowRight" && rv) { rv.click(); return; }
       if (k === "ArrowRight" && state.i < n) show(state.i + 1, 1);
@@ -1885,6 +1915,7 @@ document.addEventListener("keydown", e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); return; }
   if (!typing && !e.altKey && !e.ctrlKey && !e.metaKey && $("#drawer") && drawerStack.length === 1) { const kd = drawerStack[0].dr.dataset.kind, hit = EDGES.find(x => x[0] === kd) || (kd === "phr" ? [0, 0, "L"] : kd === "keys" ? [0, 0, "?"] : null); if (hit && e.key.toUpperCase() === hit[2]) { e.preventDefault(); popDrawer(); return; } }
   if (!typing && e.key === "?" && !$("#drawer")) { e.preventDefault(); openKeys(); return; }
+  if (!typing && !e.altKey && !e.ctrlKey && !e.metaKey && (e.key === "+" || e.key === "-")) { e.preventDefault(); tailleVa(e.key === "+" ? 1 : -1); return; }
   if ($("#drawer") || $("#bigread") || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || typing) return;
   if (e.key === "/") { e.preventDefault(); openSearch(); return; }
   if (e.key === "f" || e.key === "F") { document.documentElement.classList.toggle("focus"); return; }
@@ -4575,14 +4606,14 @@ function labSeuil(host) {
 }
 
 function mountLab(host, spec) { ({ cycle: labCycle, kron: labKron, transfer: labTransfer, spec: labSpec, xi: labXi, jordan: labJordan, seuil: labSeuil })[spec.mode](host, spec); }
-document.addEventListener("click", e => { const b = e.target.closest("[data-labo]"); if (!b) return; const t = document.getElementById("lab-" + b.dataset.labo); if (t) { t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); t.classList.add("flash"); setTimeout(() => t.classList.remove("flash"), 1400); } });
+document.addEventListener("click", e => { const b = e.target.closest("[data-labo]"); if (!b) return; const t = document.getElementById("lab-" + b.dataset.labo); if (t) { t.open = true; t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); t.classList.add("flash"); setTimeout(() => t.classList.remove("flash"), 1400); } });
 
 
 /* ---------- Visualisations ---------- */
 function tokens() {
   const cs = getComputedStyle(document.documentElement), g = k => cs.getPropertyValue(k).trim();
   const dark = document.documentElement.classList.contains("dk");
-  return { line: g("--line"), muted: g("--muted"), ink: g("--ink"), bg: g("--bg"), c: dark ? ["#F2DC5D", "#9DBBFF", "#F0867B"] : [g("--ink"), "#C8372D", "#5B78B8"] };
+  return { line: g("--line"), muted: g("--muted"), ink: g("--ink"), bg: g("--bg"), c: dark ? ["#8FB4FF", "#F0867B", "#E3CF6B"] : ["#2C5AA0", "#C8372D", "#8A7430"] };
 }
 function niceStep(range, target) { const raw = range / target, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; }
 const fmt = v => { const a = Math.abs(v); return (a !== 0 && (a < 0.01 || a >= 1e4)) ? v.toExponential(1) : String(+v.toFixed(3)).replace(".", ","); };
@@ -4609,14 +4640,14 @@ function texLayer(cv) {
   };
 }
 function mountViz(host, spec) {
-  if (spec.type === "lab") { const pb = host.closest(".panelbox"); if (pb) pb.id = "lab-" + spec.mode; return mountLab(host, spec); }
+  if (spec.type === "lab") return mountLab(host, spec);
   if (spec.type === "dicho") return mountDicho(host);
   if (spec.type === "tige") return mountTige(host, spec);
   if (spec.type === "sismo") return mountSismo(host, spec);
   const p = {}; (spec.params || []).forEach(x => p[x.k] = x.v);
   host.innerHTML = `${(spec.params || []).length ? `<div class="viz-ctrl">${spec.params.map(x => `<div><label for="vz-${x.k}">${x.label}<output id="vo-${x.k}">${fmt(x.v)}${x.unit ? " " + x.unit : ""}</output></label><input type="range" id="vz-${x.k}" min="${x.min}" max="${x.max}" step="${x.step}" value="${x.v}"></div>`).join("")}</div>` : ""}
     <canvas class="viz-canvas" role="img" aria-label="${esc((spec.title || "Graphique").replace(/\$/g, ""))}"></canvas>
-    <div class="viz-legend">${[...(spec.curves || spec.series || []).map((c, k) => `<span><i data-c="${k}"></i>${legTex(c.label)}</span>`), ...(spec.hlines || []).concat(spec.vlines || []).map(l => `<span><i style="background:none;border-top:2px dashed currentColor;height:0"></i>${legTex(l.label)}</span>`)].join("")}</div>`;
+    <div class="viz-legend">${(spec.curves || spec.series || []).map((c, k) => `<span><i data-c="${k}"></i>${legTex(c.label)}</span>`).join("")}</div>`;
   const cv = $("canvas", host), labs = texLayer(cv);
   (spec.params || []).forEach(x => $(`#vz-${x.k}`, host).addEventListener("input", ev => { p[x.k] = +ev.target.value; $(`#vo-${x.k}`, host).textContent = fmt(p[x.k]) + (x.unit ? " " + x.unit : ""); draw(); }));
   function draw() {
@@ -4625,36 +4656,39 @@ function mountViz(host, spec) {
     const W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
     const dpr = Math.min(devicePixelRatio || 1, 2.5); cv.width = W * dpr; cv.height = H * dpr;
     const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-    const m = { l: 52, r: 18, t: 18, b: 40 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+    const m = { l: 40, r: 10, t: 14, b: 30 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
     const seq = spec.type === "seq";
     const [x0, x1] = seq ? [spec.n[0] - 0.6, spec.n[1] + 0.6] : spec.x, [y0, y1] = spec.y;
     const X = x => m.l + (x - x0) / (x1 - x0) * pw, Y = y => m.t + (1 - (y - y0) / (y1 - y0)) * ph;
     g.font = "500 12px " + getComputedStyle(document.body).fontFamily; g.lineWidth = 1;
     const L = [];
-    const sy = niceStep(y1 - y0, 5);
+    const sy = niceStep(y1 - y0, 4);
     for (let v = Math.ceil(y0 / sy) * sy; v <= y1 + 1e-9; v += sy) { g.strokeStyle = T.line; g.beginPath(); g.moveTo(m.l, Y(v)); g.lineTo(W - m.r, Y(v)); g.stroke(); L.push({ k: "y" + v.toFixed(8), tex: fmtTex(+v.toFixed(10)), x: m.l - 8, y: Y(v), ax: 1, ay: 0.5 }); }
-    if (seq) { const st = Math.max(1, Math.ceil((spec.n[1] - spec.n[0]) / 10)); for (let n = spec.n[0]; n <= spec.n[1]; n += st) L.push({ k: "n" + n, tex: String(n), x: X(n), y: H - m.b + 8, ax: 0.5, ay: 0 }); }
-    else { const sx = niceStep(x1 - x0, 6); for (let v = Math.ceil(x0 / sx) * sx; v <= x1 + 1e-9; v += sx) { g.strokeStyle = T.line; g.beginPath(); g.moveTo(X(v), m.t); g.lineTo(X(v), H - m.b); g.stroke(); L.push({ k: "x" + v.toFixed(8), tex: fmtTex(+v.toFixed(10)), x: X(v), y: H - m.b + 8, ax: 0.5, ay: 0 }); } }
+    if (seq) { const st = Math.max(1, Math.ceil((spec.n[1] - spec.n[0]) / 6)); for (let n = spec.n[0]; n <= spec.n[1]; n += st) L.push({ k: "n" + n, tex: String(n), x: X(n), y: H - m.b + 8, ax: 0.5, ay: 0 }); }
+    else { const sx = niceStep(x1 - x0, 5); for (let v = Math.ceil(x0 / sx) * sx; v <= x1 + 1e-9; v += sx) { if (spec.xlabel && X(v) > W - m.r - 16) continue; L.push({ k: "x" + v.toFixed(8), tex: fmtTex(+v.toFixed(10)), x: X(v), y: H - m.b + 8, ax: 0.5, ay: 0 }); } }
     if (spec.xlabel) L.push({ k: "xl", t: spec.xlabel, x: W - m.r, y: H - 4, ax: 1, ay: 1, cls: "it" });
     if (spec.ylabel) L.push({ k: "yl", t: spec.ylabel, x: m.l + 6, y: m.t + 2, ax: 0, ay: 0, cls: "it" });
     if (y0 < 0 && y1 > 0) { g.strokeStyle = T.muted; g.globalAlpha = .5; g.beginPath(); g.moveTo(m.l, Y(0)); g.lineTo(W - m.r, Y(0)); g.stroke(); g.globalAlpha = 1; }
     g.save(); g.beginPath(); g.rect(m.l, m.t, pw, ph); g.clip();
     if (seq) {
-      const N = spec.n[1] - spec.n[0] + 1, bw = Math.max(2, pw / N * .62);
+      /* une suite : une tige fine et un point par terme ; la seconde suite est un trait fin */
+      const dx = pw / (spec.n[1] - spec.n[0] + 1), ry = Math.max(1.8, Math.min(3.4, dx * .22));
       spec.series.forEach((s, k) => {
         g.fillStyle = g.strokeStyle = T.c[k % 3];
-        if (s.style === "bar") { for (let n = spec.n[0]; n <= spec.n[1]; n++) { const v = s.f(n, p); if (!isFinite(v)) continue; g.globalAlpha = .9; const yy = Y(Math.max(y0, Math.min(y1, v))); g.beginPath(); g.roundRect ? g.roundRect(X(n) - bw / 2, yy, bw, Y(Math.max(y0, 0)) - yy, [3, 3, 0, 0]) : g.rect(X(n) - bw / 2, yy, bw, Y(Math.max(y0, 0)) - yy); g.fill(); } g.globalAlpha = 1; }
-        else { g.lineWidth = 2.5; g.beginPath(); let st = false; for (let n = spec.n[0]; n <= spec.n[1]; n++) { const v = s.f(n, p); if (!isFinite(v)) { st = false; continue; } st ? g.lineTo(X(n), Y(v)) : g.moveTo(X(n), Y(v)); st = true; } g.stroke(); for (let n = spec.n[0]; n <= spec.n[1]; n++) { const v = s.f(n, p); if (isFinite(v)) { g.beginPath(); g.arc(X(n), Y(v), 3, 0, 7); g.fill(); } } }
+        const pts = []; for (let n = spec.n[0]; n <= spec.n[1]; n++) { const v = s.f(n, p); if (isFinite(v)) pts.push([X(n), Y(v)]); }
+        if (s.style === "bar") { const y00 = Y(Math.max(y0, Math.min(y1, 0))); g.globalAlpha = .28; g.lineWidth = Math.max(1.5, Math.min(5, dx * .3)); pts.forEach(([x, y]) => { g.beginPath(); g.moveTo(x, y00); g.lineTo(x, y); g.stroke(); }); g.globalAlpha = 1; }
+        else { g.globalAlpha = .55; g.lineWidth = 1.4; g.beginPath(); pts.forEach(([x, y], q) => q ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); g.globalAlpha = 1; }
+        pts.forEach(([x, y]) => { g.beginPath(); g.arc(x, y, ry, 0, 7); g.fill(); });
       });
     } else {
       (spec.curves || []).forEach((c, k) => {
-        g.strokeStyle = T.c[k % 3]; g.lineWidth = k === 0 ? 3 : 2.4; g.lineJoin = "round"; g.beginPath(); let st = false;
+        g.strokeStyle = T.c[k % 3]; g.lineWidth = 2; g.lineJoin = "round"; g.beginPath(); let st = false;
         const steps = Math.max(200, Math.round(pw * 1.5));
         for (let s = 0; s <= steps; s++) { const x = x0 + (x1 - x0) * s / steps, v = c.f(x, p); if (!isFinite(v) || Math.abs(v) > 1e6) { st = false; continue; } const yy = Y(Math.max(y0 - (y1 - y0), Math.min(y1 + (y1 - y0), v))); st ? g.lineTo(X(x), yy) : g.moveTo(X(x), yy); st = true; }
         g.stroke();
       });
     }
-    g.setLineDash([5, 5]); g.lineWidth = 1.6; g.strokeStyle = T.muted; g.fillStyle = T.muted;
+    g.setLineDash([4, 4]); g.lineWidth = 1.2; g.strokeStyle = T.muted; g.fillStyle = T.muted;
     (spec.hlines || []).forEach((l, i) => { const v = l.y(p); g.beginPath(); g.moveTo(m.l, Y(v)); g.lineTo(W - m.r, Y(v)); g.stroke(); if (v >= y0 && v <= y1) L.push({ k: "h" + i, t: l.label, x: W - m.r - 6, y: Y(v) - 4, ax: 1, ay: 1 }); });
     (spec.vlines || []).forEach((l, i) => { const v = l.x(p); g.beginPath(); g.moveTo(X(v), m.t); g.lineTo(X(v), H - m.b); g.stroke(); if (v >= x0 && v <= x1) L.push({ k: "v" + i, t: l.label, x: X(v) + 6, y: m.t + 4, ax: 0, ay: 0 }); });
     g.restore(); g.setLineDash([]);
@@ -4710,14 +4744,14 @@ function canvasCtx(cv) {
   if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
   const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); return { g, W, H };
 }
-const tok = () => { const cs = getComputedStyle(document.documentElement), v = k => cs.getPropertyValue(k).trim(); return { ink: v("--ink"), muted: v("--muted"), line: v("--line"), blue: v("--blue"), red: v("--red"), gold: v("--gold-ink"), yellow: v("--yellow"), bg2: v("--bg-2") }; };
+const tok = () => { const cs = getComputedStyle(document.documentElement), v = k => cs.getPropertyValue(k).trim(); return { ink: v("--ink"), muted: v("--muted"), line: v("--line"), blue: v("--blue"), red: v("--red"), gold: v("--c3"), yellow: v("--yellow"), bg2: v("--bg-2") }; };
 
 /* Perle sur une tige en rotation, vue de dessus */
 function mountTige(host, spec) {
   const params = spec.params || [], p = {}; params.forEach(x => p[x.k] = x.v);
   host.innerHTML = animControls(host, params, p) + `<canvas class="viz-canvas anim" role="img" aria-label="Animation de la perle sur la tige en rotation, vue de dessus"></canvas>
     <div class="anim-bar"><button class="btn btn-navy btn-sm" type="button" data-play>Lancer</button><button class="btn btn-ghost btn-sm" type="button" data-reset>Recommencer</button><span class="anim-info" aria-live="polite"></span></div>
-    <div class="viz-legend"><span><i style="background:var(--red)"></i>Force d'inertie d'entraînement</span><span><i style="background:var(--gold-ink)"></i>Force de Coriolis</span><span><i style="background:var(--blue)"></i>Trajectoire vue du sol</span></div>`;
+    <div class="viz-legend"><span><i style="background:var(--red)"></i>Force d'inertie d'entraînement</span><span><i style="background:var(--c3)"></i>Force de Coriolis</span><span><i style="background:var(--blue)"></i>Trajectoire vue du sol</span></div>`;
   const cv = $("canvas", host), info = $(".anim-info", host), play = $("[data-play]", host), labs = texLayer(cv);
   const L = spec.l, r0 = spec.r0, l0 = spec.l0 || 0;
   let t, r, v, th, trail, running = false, out = false, last = 0;
@@ -4865,7 +4899,9 @@ const CONFW = { 1: 1, 2: 0.6, 3: 0.25 };
 function dashPrefs() {
   const p = DS.get("lemme-dash", {});
   const now = new Date(), y = now.getMonth() > 4 ? now.getFullYear() + 1 : now.getFullYear();
-  return { fil: p.fil || "mp", bank: p.bank || "Mines-Ponts", goal: p.goal || 10, exam: p.exam || `${y}-04-15` };
+  /* premiers jours d'écrits de la session 2027 ; celle du CNC n'est pas publiée */
+  const bank = p.bank || "Mines-Ponts", D27 = { "X-ENS": "04-12", "Centrale-Supélec": "04-26", "Mines-Ponts": "04-30", "CCINP": "04-19", "e3a-Polytech": "04-20", "CNC": "05-14" };
+  return { fil: p.fil || "mp", bank, exam: p.exam || `${y}-${D27[bank] || "04-15"}` };
 }
 function setPref(k, v) { const p = DS.get("lemme-dash", {}); p[k] = v; DS.set("lemme-dash", p); }
 const matOfEx = e => e.subj === "annales" ? matOf(ANN()[e.chap] || { epreuve: "" }) : (DMATS.find(d => d.subj.includes(e.subj)) || {}).m;
@@ -4893,11 +4929,9 @@ function model() {
     return { b, P, A, M: mastery, raw, score: Math.min(100, Math.round(100 * raw / (BAR[b.name] || 0.75))), nParts: parts.length, own: parts.length > 0 };
   });
   /* activité par jour : exercices faits (journal) et minutes de travail */
-  const perDay = {};
-  log.forEach(([t, , d]) => { const k = dayKey(t); perDay[k] = (perDay[k] || 0) + d; });
   const firstDone = {};
   log.forEach(([t, id, d]) => { if (d > 0 && !(id in firstDone)) firstDone[id] = t; });
-  return { pref, F, done, conf, log, days, time, cover, annF, mastery, ready, perDay, firstDone };
+  return { pref, F, done, conf, log, days, time, cover, annF, mastery, ready, firstDone };
 }
 
 /* ---------- Petits composants ---------- */
@@ -4905,27 +4939,6 @@ const DAY = 864e5;
 const fmtH = s => s >= 3600 ? `${Math.floor(s / 3600)} h ${String(Math.round(s % 3600 / 60)).padStart(2, "0")}` : `${Math.round(s / 60)} min`;
 const fmtDate = t => new Date(t).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
 const tipAttr = s => ` data-tip="${String(s).replace(/"/g, "&quot;")}" tabindex="0"`;
-const status = s => s >= 75 ? ["ok", "Prêt", "M4 9l3 3 7-7"] : s >= 45 ? ["mid", "En bonne voie", "M4 9h10"] : ["low", "À construire", "M9 4v6M9 13v1"];
-function ring(score, size = 132) {
-  const r = size / 2 - 9, c = 2 * Math.PI * r, [k] = status(score);
-  return `<svg class="ring ${k}" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" class="rtrack"/>${score > 0 ? "" : "<!--"}<circle cx="${size / 2}" cy="${size / 2}" r="${r}" class="rval" stroke-dasharray="${(c * score / 100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>${score > 0 ? "" : "-->"}</svg>`;
-}
-
-/* Exercices faits par semaine (8 semaines) avec la ligne d'objectif */
-
-/* Rythme et projection vers « prêt » pour le concours visé */
-function projection(M, R) {
-  const four = M.log.filter(([t, , d]) => t > Date.now() - 28 * DAY).reduce((s, [, , d]) => s + d, 0) / 4;
-  const exam = new Date(M.pref.exam + "T08:00:00"), daysLeft = Math.ceil((exam - Date.now()) / DAY);
-  if (R.score >= 75) return { four, daysLeft, txt: `Tu as atteint le niveau « prêt » pour ${R.b.name}. Garde le rythme pour consolider.` };
-  if (four < 0.5) return { four, daysLeft, txt: `Pas encore assez d'activité récente pour une projection. Marque tes exercices comme faits : la courbe apparaîtra dès la première semaine.` };
-  /* nombre d'exercices supplémentaires pour atteindre 75 %, en supposant que chaque exercice fait améliore le score comme la moyenne actuelle */
-  const perEx = M.done.length ? R.score / M.done.length : 1.2;
-  const need = Math.ceil((75 - R.score) / Math.max(0.15, perEx)), weeks = need / four, eta = Date.now() + weeks * 7 * DAY;
-  const ok = eta < exam.getTime();
-  return { four, daysLeft, ok, eta, txt: `À ton rythme actuel (${four.toFixed(1).replace(".", ",")} exercice${four >= 2 ? "s" : ""} par semaine), tu atteindrais le niveau « prêt » pour ${R.b.name} vers le <b>${new Date(eta).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}</b>, ${ok ? "avant les écrits" : "<b>après</b> les écrits : il faut accélérer"}.` };
-}
-
 /* Exercices à revoir : ressenti difficile, ou fait il y a longtemps avec un ressenti moyen */
 function toReview(M) {
   const last = {}; M.log.forEach(([t, id, d]) => { if (d > 0) last[id] = t; });
@@ -4948,88 +4961,32 @@ function nextSteps(M, R) {
 }
 
 /* ---------- Page ---------- */
-function heatHtml() {
-  const days = DS.get("lemme-days", {}), out = [], now = new Date(); now.setHours(12, 0, 0, 0);
-  const start = new Date(now); start.setDate(start.getDate() - 62);
-  for (let k = 0; k < 63; k++) { const d = new Date(start); d.setDate(start.getDate() + k); if (d > now) break; const v = days[dayKey(d.getTime())] || 0; out.push(`<i class="h${v > 3600 ? 4 : v > 1800 ? 3 : v > 600 ? 2 : v > 0 ? 1 : 0}" title="${d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} · ${Math.round(v / 60)} min"></i>`); }
-  return `<section class="heat"><h2>Tes jours de travail</h2><div class="hgrid">${out.join("")}</div></section>`;
-}
+/* Une page de relevé : qui, quand, combien. Pas de médaille, pas de couleur sans raison. */
+let suOpen = false;
 function dashPage() {
   ttFlush();
-  const M = model(), P = M.pref;
-  const R = M.ready.find(r => r.b.name === P.bank) || M.ready[0];
-  const proj = projection(M, R), rev = toReview(M), nxt = nextSteps(M, R);
-  const week = Math.max(0, M.log.filter(([t]) => t > Date.now() - 7 * DAY).reduce((s, [, , d]) => s + d, 0));
-  const week7 = Object.entries(M.days).filter(([k]) => k >= dayKey(Date.now() - 6 * DAY)).reduce((s, [, v]) => s + v, 0);
-  let streak = 0; for (let i = 0; i < 400; i++) { const k = dayKey(Date.now() - i * DAY); if ((M.perDay[k] || 0) > 0 || (M.days[k] || 0) >= 300) streak++; else if (i > 0) break; }
-  const [sk, slab] = status(R.score);
-  /* 8 semaines */
-  const now = new Date(); now.setHours(0, 0, 0, 0);
-  const mon = now.getTime() - ((now.getDay() + 6) % 7) * DAY;
-  const weeks = [...Array(8)].map((_, i) => { const a = mon - (7 - i) * 7 * DAY, b = a + 7 * DAY; return { a, n: Math.max(0, M.log.filter(([t]) => t >= a && t < b).reduce((s, [, , d]) => s + d, 0)) }; });
-  const wmax = Math.max(P.goal, ...weeks.map(w => w.n), 1);
-  /* à faire : d'abord ce qui est à revoir, puis les suggestions */
-  const todo = [...rev.slice(0, 3).map(x => ({ e: x.e, why: x.c === 3 ? "À revoir · jugé difficile" : `À revoir · fait il y a ${Math.round(x.age)} jours` })), ...nxt.map(x => ({ e: x.e, why: x.why }))].filter((x, i, a) => a.findIndex(y => y.e === x.e) === i).slice(0, 5);
-  const bankOpts = BANKS.filter(b => !b.fil).map(b => `<option${b.name === P.bank ? " selected" : ""}>${esc(b.name)}</option>`).join("");
-  const stat = (v, l) => `<div class="dbs-i"><b>${v}</b><span>${l}</span></div>`;
-
-  return phead({ crumb: [["Mon suivi"]], title: "Mon suivi" }) + `<div class="wrap db">${heatHtml()}${ctSuivi()}
-${M.done.length ? `
-  <section class="db-sum">
-    <div class="db-main">
-      <label class="db-target">Préparation pour <select data-dpref="bank" aria-label="Concours visé">${bankOpts}</select> <span>en ${M.F}</span></label>
-      <div class="db-score"><b data-count="${R.score}">${R.score}</b><span>%</span><em class="db-st ${sk}">${slab}</em></div>
-      <div class="db-bar" role="img" aria-label="Score ${R.score} sur 100, seuil prêt à 75"><span class="db-fill" style="--w:${R.score}%"></span><i style="left:75%"></i></div>
-      <p class="db-proj">${proj.txt}</p>
-    </div>
-    <div class="db-stats">
-      ${stat(M.done.length, `exercices faits${week ? `, dont ${week} cette semaine` : ""}`)}
-      ${stat(fmtH(week7), "de travail sur 7 jours")}
-      ${stat(`${streak} j`, streak > 1 ? "d'affilée" : "de série")}
-      ${stat(Math.max(0, proj.daysLeft), "jours avant les écrits")}
-    </div>
-  </section>
-
-  <div class="db-grid">
-    <section class="db-card">
-      <h2>Exercices par semaine</h2>
-      <div class="db-weeks" role="img" aria-label="Exercices faits par semaine sur les huit dernières semaines">
-        <span class="db-goal" style="--g:${(P.goal / wmax).toFixed(3)}"><em>objectif ${P.goal}</em></span>
-        ${weeks.map((w, i) => `<div class="db-w${i === 7 ? " cur" : ""}"${tipAttr(`Semaine du ${fmtDate(w.a)} : ${w.n} exercice${w.n > 1 ? "s" : ""}`)}><span class="db-wb" style="--h:${(100 * w.n / wmax).toFixed(1)}%;--d:${i * 40}ms">${w.n ? `<b>${w.n}</b>` : ""}</span><span class="db-wl">${i === 7 ? "cette sem." : fmtDate(w.a)}</span></div>`).join("")}
-      </div>
-    </section>
-    <section class="db-card">
-      <h2>Par matière</h2>
-      <div class="db-mats">${M.cover.filter(c => c.total).map((c, i) => `<a class="db-m" href="${c.href}"><span class="db-ml">${c.m}</span><span class="db-mb"><span style="--w:${Math.round(c.p * 100)}%;--d:${i * 50}ms"></span></span><span class="db-mv">${c.n}<small> / ${c.total}</small></span></a>`).join("")}</div>
-    </section>
-  </div>
-
-` : `
-  <section class="db-start">
-    <div>
-      <h2>Ton suivi démarre au premier exercice</h2>
-      <p>À la fin d'un exercice, clique sur « Marquer comme fait ». Ce tableau calcule alors ta progression vers <select data-dpref="bank" aria-label="Concours visé">${bankOpts}</select> en ${M.F}. Tout reste sur ton appareil.</p>
-      ${todo[0] ? `<a class="btn btn-navy" href="#e-${todo[0].e.id}">Commencer par « ${esc(todo[0].e.title)} » ${I.arrow}</a>` : ""}
-    </div>
-    <div class="db-start-n"><b>${Math.max(0, proj.daysLeft)}</b><span>jours avant les écrits</span></div>
-  </section>
-`}
-  ${UI.suivi ? suiviHtml(M) : ""}
-  <section class="db-card">
-    <h2>À faire ensuite</h2>
-    ${todo.length ? `<ol class="db-todo">${todo.map(x => `<li><a href="#e-${x.e.id}"><span class="db-tt">${esc(x.e.title)}</span><span class="db-tw">${esc(x.why)}</span>${I.arrow}</a></li>`).join("")}</ol>` : `<p class="db-note">Tout est fait. Impressionnant.</p>`}
-  </section>
-
-  <details class="db-card db-more">
-    <summary>Réglages, sauvegarde et calcul du score</summary>
-    <div class="db-set">
-      <div class="db-f"><span id="dl-fil">Filière</span><div class="filters" role="group" aria-labelledby="dl-fil">${Object.keys(FIL).map(k => `<button type="button" class="sbtn" data-dfil="${k}" aria-pressed="${k === P.fil}">${FIL[k]}</button>`).join("")}</div></div>
-      <label class="db-f"><span>Date des écrits</span><input type="date" data-dpref="exam" value="${P.exam}"></label>
-      <label class="db-f"><span>Objectif par semaine</span><input type="number" min="1" max="99" data-dpref="goal" value="${P.goal}"></label>
-    </div>
-    <div class="drow"><button type="button" class="btn btn-ghost btn-sm" data-dexport>Exporter ma progression</button><label class="btn btn-ghost btn-sm dimport">Importer un fichier<input type="file" accept="application/json" data-dimport hidden></label><button type="button" class="linkbtn" data-dreset>Tout effacer</button></div>
+  const M = model(), P = M.pref, R = M.ready.find(r => r.b.name === P.bank) || M.ready[0], rows = chapSuivis(M), n = M.done.length;
+  const exam = new Date(P.exam + "T08:00:00"), reste = Math.max(0, Math.ceil((exam - Date.now()) / DAY));
+  const sem = Math.max(0, M.log.filter(([t]) => t > Date.now() - 7 * DAY).reduce((s, [, , d]) => s + d, 0));
+  const t7 = Object.entries(M.days).filter(([k]) => k >= dayKey(Date.now() - 6 * DAY)).reduce((s, [, v]) => s + v, 0), dus = ctNbDus();
+  /* temps de travail, jour par jour, sur quatre semaines */
+  const auj = new Date(); auj.setHours(12, 0, 0, 0);
+  const J = [...Array(28)].map((_, i) => { const t = auj.getTime() - (27 - i) * DAY; return { t, v: M.days[dayKey(t)] || 0 }; }), mx = Math.max(3600, ...J.map(x => x.v)), tot = J.reduce((a, x) => a + x.v, 0);
+  const todo = [...toReview(M).slice(0, 3).map(x => ({ e: x.e, why: x.c === 3 ? "À reprendre, jugé difficile" : `À revoir, fait il y a ${Math.round(x.age)} jours` })), ...nextSteps(M, R).map(x => ({ e: x.e, why: x.why }))].filter((x, i, a) => a.findIndex(y => y.e === x.e) === i).slice(0, 4);
+  const LAB = { r: "À reprendre", o: "En cours", v: "Solide" };
+  const ligne = (a, b) => `<div><dt>${a}</dt><dd>${b}</dd></div>`;
+  return phead({ crumb: [["Mon suivi"]], title: "Mon suivi", meta: `${esc(P.bank)}, filière ${M.F}. Écrits le ${exam.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }).replace(/^1 /, "1er ")}, ${reste > 1 ? `dans ${reste} jours` : reste ? "demain" : "passés"}.` }) + `<div class="wrap layout db su">
+  <dl class="su-l">${ligne("Exercices faits", n) + ligne("Cette semaine", sem) + ligne("Temps sur 7 jours", fmtH(t7)) + ligne("Cartes à réviser", dus ? `<a href="#cartes-jour">${dus}</a>` : 0)}</dl>
+  ${n || tot ? "" : `<p class="su-v">Rien d'enregistré pour l'instant. À la fin d'un exercice, choisis « Marquer comme fait » : il apparaît ici.</p>`}
+  ${tot ? `<section class="su-s"><h2>Temps de travail</h2><div class="su-b" role="img" aria-label="Temps de travail par jour sur quatre semaines, ${fmtH(tot)} au total">${J.map(x => `<span${tipAttr(`${fmtDate(x.t)} : ${x.v ? fmtH(x.v) : "rien"}`)}><i style="height:${(100 * x.v / mx).toFixed(1)}%"></i></span>`).join("")}</div><p class="su-x"><span>${fmtDate(J[0].t)}</span><span>${fmtDate(J[14].t)}</span><span>aujourd'hui</span></p></section>` : ""}
+  <section class="su-s"><h2>À faire maintenant</h2>${todo.length ? `<ul class="su-t">${todo.map(x => `<li><a href="#e-${x.e.id}">${ttl(x.e)}</a><span>${esc(x.why)}</span></li>`).join("")}</ul>` : `<p>Tout est fait.</p>`}</section>
+  ${rows.length ? `<section class="su-s"><h2>Chapitres travaillés</h2><table class="su-c"><thead><tr><th scope="col">Chapitre</th><th scope="col">Exercices faits</th><th scope="col">État</th></tr></thead><tbody>${rows.map(r => `<tr><td><a href="${r.href}">${esc(r.t)}</a>${/^Math/.test(r.s) ? "" : ` <small>${esc(r.s)}</small>`}</td><td>${r.n}</td><td class="su-${r.st}">${LAB[r.st]}</td></tr>`).join("")}</tbody></table></section>` : ""}
+  ${n ? `<section class="su-s"><h2>Avancement</h2><p>${esc(R.b.name)} : <b>${R.score} %</b> du niveau visé. Ce nombre compte pour moitié les chapitres travaillés, puis les sujets de ce concours et ton ressenti. C'est une mesure du travail fait, pas une prédiction.</p></section>` : ""}
+  <details class="su-r"${suOpen ? " open" : ""}><summary>Réglages et sauvegarde</summary>
+    <div class="rf-g"><label class="rf-s"><span>Concours visé</span><select data-dpref="bank">${BANKS.filter(b => !b.fil).map(b => `<option${b.name === P.bank ? " selected" : ""}>${esc(b.name)}</option>`).join("")}</select></label><label class="rf-s"><span>Filière</span><select data-dpref="fil">${Object.keys(FIL).map(k => `<option value="${k}"${k === P.fil ? " selected" : ""}>${FIL[k]}</option>`).join("")}</select></label><label class="rf-s"><span>Date des écrits</span><input type="date" data-dpref="exam" value="${P.exam}"></label></div>
+    <div class="drow"><button type="button" class="btn btn-ghost btn-sm" data-copyres data-txt="${esc(resumeTexte(M, rows))}">Copier le bilan de la semaine</button><button type="button" class="btn btn-ghost btn-sm" data-dexport>Exporter ma progression</button><label class="btn btn-ghost btn-sm dimport">Importer un fichier<input type="file" accept="application/json" data-dimport hidden></label><button type="button" class="linkbtn" data-dreset>Tout effacer</button></div>
     <p class="dmsg" role="status" aria-live="polite"></p>
-    <p class="db-note">Le score combine le programme travaillé (50 %), les sujets de la banque faits dans ta filière (30 %) et ton ressenti sur les exercices faits (20 %), puis le compare au niveau attendu : X-ENS 90 %, Centrale et Mines-Ponts 80 %, CNC 65 %, CCINP 62 %, e3a 55 %. Au-dessus de 75 %, tu es prêt. C'est un indicateur de travail, pas une prédiction.</p>
+    <p class="su-n">Tout reste sur cet appareil. Exporte ta progression avant de changer de téléphone ou d'ordinateur.</p>
   </details>
   <div class="dtip" role="tooltip" hidden></div>
 </div>`;
@@ -5037,22 +4994,9 @@ ${M.done.length ? `
 
 function wireDash() {
   const host = $(".db", app); if (!host) return;
-  const re = () => { const y = scrollY; render(true); scrollTo(0, y); host.classList.add("still"); };
-  $$("[data-dfil]", host).forEach(b => b.addEventListener("click", () => { setPref("fil", b.dataset.dfil); re(); }));
-  $$("[data-dpref]", host).forEach(i => i.addEventListener("change", () => { let v = i.value; if (i.type === "number") v = Math.max(1, Math.min(99, +v || 10)); setPref(i.dataset.dpref, v); re(); }));
-  /* animation d'entrée : barres et compteur */
-  const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const cnt = $("[data-count]", host);
-  if (rm || dashSeen) host.classList.add("in");
-  else {
-    requestAnimationFrame(() => requestAnimationFrame(() => host.classList.add("in")));
-    if (cnt) {
-      const to = +cnt.dataset.count, t0 = performance.now(), D = 900;
-      const step = t => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); cnt.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(step); };
-      cnt.textContent = "0"; requestAnimationFrame(step);
-    }
-  }
-  dashSeen = true;
+  const re = () => { const y = scrollY; render(true); scrollTo(0, y); };
+  $(".su-r", host).addEventListener("toggle", ev => { suOpen = ev.target.open; });
+  $$("[data-dpref]", host).forEach(i => i.addEventListener("change", () => { if (!i.value) return; setPref(i.dataset.dpref, i.value); if (i.dataset.dpref === "bank") setPref("exam", ""); re(); const n = $(`[data-dpref="${i.dataset.dpref}"]`, app); if (n) n.focus({ preventScroll: true }); }));
   const msg = $(".dmsg", host);
   const KEYS = ["lemme-done", "lemme-log", "lemme-conf", "lemme-time", "lemme-days", "lemme-dash", "lemme-cartes", "lemme-qcm", "lemme-reflexe"];
   $("[data-dexport]", host).addEventListener("click", () => {
@@ -5361,16 +5305,20 @@ const NIV = ["", "De base", "Difficile", "Concours"], refVite = q => q[4] > 1 ? 
 function reflexePage() {
   return phead({ crumb: [["Réflexe"]], title: "Réflexe", meta: "Une information, une égalité à montrer, une limite à trouver. À quoi tu penses tout de suite\u00a0?" }) + `<div class="wrap layout" data-rfp>${window.LEMME.REFLEXES ? reflexeCorps() : `<p class="wait">Chargement</p>`}</div>`;
 }
+let rfOpen = false;
+const rfSel = (nom, k, l, v) => `<label class="rf-s"><span>${nom}</span><select data-rfs="${k}">${l.map(([x, t]) => `<option value="${esc(String(x))}"${String(x) === String(v) ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
 function reflexeCorps() {
   const R = window.LEMME.REFLEXES, s = refLit(), o = s.o, L = refTh(R, o), Q = L.flatMap(x => x.q), su = Q.filter(q => refSu(s.r[q[0]])).length, deja = Q.some(q => s.r[q[0]]);
   const mats = VISIBLE.filter(x => R.some(r => r.s === x.id)), tys = new Set(refTh(R, o, "").flatMap(x => x.q.map(q => q[5] || "info")));
   const ch = (nom, k, l) => `<div class="rf-o"><span>${nom}</span><div class="segm" role="group" aria-label="${nom}">${l.map(([v, t]) => `<button type="button" data-rfo="${k}" data-v="${v}" aria-pressed="${String(o[k]) === String(v)}">${t}</button>`).join("")}</div></div>`;
-  const jeu = ch("Jeu", "jeu", [["", "Questions courtes"], ["vrai", "Vrais exercices de maths"]]);
-  if (o.jeu === "vrai") return vraiCorps(s, o, jeu, ch);
-  return `<section class="rf"><div class="rf-r">${jeu}${ch("Matière", "mat", mats.map(x => [x.id, x.short || x.name]))}${ch("Année", "an", [["mpsi", "Sup"], ["mp", "Spé"], ["tout", "Les deux"]])}${ch("Niveau", "n", [[0, "Tous"], [1, NIV[1]], [2, NIV[2]], [3, NIV[3]]])}${ch("Réponse", "mode", [["choix", "Quatre propositions"], ["tete", "De tête"]])}${ch("Temps", "t", [[10, "10 s"], [15, "15 s"], [30, "30 s"], [0, "Sans limite"]])}
-      <div class="rf-o"><label for="rf-th">Thème</label><select id="rf-th" data-rfth><option value="">Tout mélangé</option>${L.map(x => `<option${x.t === o.th ? " selected" : ""}>${esc(x.t)}</option>`).join("")}</select></div>
-      <div class="rf-o"><label for="rf-ty">Type</label><select id="rf-ty" data-rfty><option value="">Tous les types de question</option>${RTY.filter(x => tys.has(x[0])).map(x => `<option value="${x[0]}"${x[0] === o.ty ? " selected" : ""}>${x[1]}</option>`).join("")}</select></div>
-      <p class="rf-go">${Q.length ? `<a class="btn btn-navy" href="#reflexe-jeu">Jouer${Q.length < 10 ? ` (${plural(Q.length, "question")})` : " 10 questions"}</a>` : `<span class="d">Pas encore de question avec ces réglages. Change le niveau ou le type.</span>`}${+o.t && +o.n !== 1 ? `<span class="d">Le temps est doublé pour les questions difficiles et de concours.</span>` : ""}</p></div>
+  const jeu = `<div class="segm big" role="group" aria-label="Jeu">${[["", "Questions courtes"], ["vrai", "Vrais exercices"]].map(([v, t]) => `<button type="button" data-rfo="jeu" data-v="${v}" aria-pressed="${o.jeu === v}">${t}</button>`).join("")}</div>`;
+  if (o.jeu === "vrai") return jeu + vraiCorps(s, o, ch);
+  const NV = [[0, "Tous les niveaux"], [1, NIV[1]], [2, NIV[2]], [3, NIV[3]]], RP = [["choix", "Quatre propositions"], ["tete", "De tête"]], TP = [[10, "10 secondes"], [15, "15 secondes"], [30, "30 secondes"], [0, "Sans limite"]];
+  const TH = [["", "Tous les thèmes"], ...L.map(x => [x.t, x.t])], TY = [["", "Tous les types"], ...RTY.filter(x => tys.has(x[0])).map(x => [x[0], x[1]])], dit = (l, v) => (l.find(x => String(x[0]) === String(v)) || l[0])[1];
+  const bref = [dit(NV, o.n), dit(RP, o.mode), dit(TP, o.t), o.th && dit(TH, o.th), o.ty && dit(TY, o.ty)].filter(Boolean).map((x, i) => i ? x[0].toLowerCase() + x.slice(1) : x).join(", ");
+  return jeu + `<section class="rf"><div class="rf-r">${ch("Matière", "mat", mats.map(x => [x.id, x.short || x.name]))}${ch("Année", "an", [["mpsi", "Sup"], ["mp", "Spé"], ["tout", "Les deux"]])}
+      <details class="rf-p"${rfOpen ? " open" : ""}><summary><span>Réglages</span><em>${esc(bref)}</em></summary><div class="rf-g">${rfSel("Niveau", "n", NV, o.n)}${rfSel("Temps par question", "t", TP, o.t)}${rfSel("Réponse", "mode", RP, o.mode)}${rfSel("Type de question", "ty", TY, o.ty)}${rfSel("Thème", "th", TH, o.th)}</div></details>
+      <p class="rf-go">${Q.length ? `<a class="btn btn-navy grand" href="#reflexe-jeu">Jouer${Q.length < 10 ? ` (${plural(Q.length, "question")})` : " 10 questions"}</a>` : `<span class="d">Pas encore de question avec ces réglages. Change le niveau ou le type.</span>`}</p></div>
     <div class="rf-e">${deja ? `<p><b>${su}</b> réflexe${su > 1 ? "s" : ""} acquis sur ${Q.length}</p><span class="ct-b"><i style="width:${100 * su / Q.length}%"></i></span>${s.m > 1 ? `<p>Meilleure série : ${s.m} bonnes réponses d'affilée</p>` : ""}<p class="d">Un réflexe est acquis quand tu réponds juste deux fois de suite, assez vite.</p>` : `<p class="d">Dans un sujet difficile, chaque information est là pour une raison. Ce jeu t'entraîne à trouver tout de suite la bonne idée. Tes erreurs reviennent plus souvent que le reste.</p>`}</div></section>
     <h2 class="rf-h">${o.ty ? RTY.find(x => x[0] === o.ty)[1] : "Tous les réflexes"}</h2><div class="rf-l">${L.map(x => `<details data-rfd="${esc(x.s + x.y + x.t)}"><summary>${esc(x.t)}</summary><div class="cl"></div></details>`).join("")}</div>`;
 }
@@ -5379,11 +5327,10 @@ const VSRC = [["", "Tous"], ["maths", "Du cours"], ["kholles", "Khôlles"], ["or
 const vraiAn = o => o.src === "oraux" || o.src === "xens" ? "mp" : o.an;
 const vraiL = (o, ch = o.ch) => EXERCISES.filter(e => e.rx && (o.src ? e.subj === o.src : VSRC.some(x => x[0] === e.subj)) && (vraiAn(o) === "tout" || e.year === vraiAn(o)) && (!o.df || dOf(e.level) === o.df) && (!o.src || !ch || vraiCh(e) === ch));
 const vraiCh = e => { const S = SUBJECTS.find(x => x.id === e.subj), c = S && S.years[e.year] && S.years[e.year][e.chap]; return c ? c.t : ""; };
-function vraiCorps(s, o, jeu, ch) {
+function vraiCorps(s, o, ch) {
   const L = vraiL(o), C = o.src ? [...new Set(vraiL(o, "").sort((a, b) => (a.year === b.year ? 0 : a.year === "mpsi" ? -1 : 1) || a.chap - b.chap).map(vraiCh))].filter(Boolean) : [], V = Object.values(s.v), n = V.reduce((a, x) => a + x[1], 0), t = V.reduce((a, x) => a + x[2], 0);
-  return `<section class="rf"><div class="rf-r">${jeu}${ch("Exercices", "src", VSRC)}${o.src === "oraux" || o.src === "xens" ? "" : ch("Année", "an", [["mpsi", "Sup"], ["mp", "Spé"], ["tout", "Les deux"]])}${ch("Difficulté", "df", [["", "Toutes"], ...DIFFS.slice(1)])}
-      ${C.length ? `<div class="rf-o"><label for="rf-ch">Chapitre</label><select id="rf-ch" data-rfch><option value="">Tous les chapitres</option>${C.map(x => `<option${x === o.ch ? " selected" : ""}>${esc(x)}</option>`).join("")}</select></div>` : ""}
-      <p class="rf-go">${L.length ? `<a class="btn btn-navy" href="#reflexe-vrai">Commencer un exercice</a>` : `<span class="d">Pas d'exercice avec ces réglages. Change la difficulté ou l'année.</span>`}</p></div>
+  return `<section class="rf"><div class="rf-r"><div class="rf-g">${rfSel("Exercices", "src", VSRC, o.src)}${o.src === "oraux" || o.src === "xens" ? "" : rfSel("Année", "an", [["mpsi", "Sup"], ["mp", "Spé"], ["tout", "Les deux"]], o.an)}${rfSel("Difficulté", "df", [["", "Toutes"], ...DIFFS.slice(1)], o.df)}${C.length ? rfSel("Chapitre", "ch", [["", "Tous les chapitres"], ...C.map(x => [x, x])], o.ch) : ""}</div>
+      <p class="rf-go">${L.length ? `<a class="btn btn-navy grand" href="#reflexe-vrai">Commencer un exercice</a>` : `<span class="d">Pas d'exercice avec ces réglages. Change la difficulté ou l'année.</span>`}</p></div>
     <div class="rf-e">${t ? `<p><b>${n}</b> ${n > 1 ? "idées trouvées" : "idée trouvée"} sur ${t}</p><span class="ct-b"><i style="width:${100 * n / t}%"></i></span>` : ""}<p class="d">Tu lis un vrai énoncé, sans chrono. À chaque étape, tu annonces ton idée, puis tu la compares à celle du corrigé. Tu ne rédiges rien : tu apprends à voir le chemin.</p></div></section>`;
 }
 const VPRE = /^\s*(?:Q\s*(\d+(?:\.\d+)?\w?)\s*[.:·)]|\(([a-z]|\d+)\)|(\d+(?:\.\d+)*(?:\.?[a-z])?)\s*[.)]|([a-h])\))\s*[:·]?\s*(?!et\b|⇒|⇐)/;
@@ -5523,14 +5470,108 @@ function wireJeux(h) {
     if (!window.LEMME.REFLEXES) return qzPret(refLoad, "[data-rfp]", refait);
     const met = (k, v) => { const s = refLit(); s.o[k] = v; if (k === "mat" || k === "an" || k === "n") s.o.th = ""; if (k === "mat") s.o.ty = ""; if (k === "src" || k === "an") s.o.ch = ""; DS.set("lemme-reflexe", s); };
     $$("[data-rfo]", r).forEach(b => b.addEventListener("click", () => { const k = b.dataset.rfo, v = b.dataset.v; met(k, k === "t" || k === "n" ? +v : v); refait(); const n = $(`[data-rfo="${k}"][data-v="${v}"]`, app); if (n) n.focus({ preventScroll: true }); }));
-    const sel = (a, k, re) => { const x = $(`[${a}]`, r); if (x) x.addEventListener("change", ev => { met(k, ev.target.value); if (re) { refait(); const n = $(`[${a}]`, app); if (n) n.focus({ preventScroll: true }); } }); };
-    sel("data-rfth", "th"); sel("data-rfty", "ty", 1); sel("data-rfch", "ch", 1);
+    $$("[data-rfs]", r).forEach(x => x.addEventListener("change", () => { const k = x.dataset.rfs; met(k, k === "t" || k === "n" ? +x.value : x.value); refait(); const n = $(`[data-rfs="${k}"]`, app); if (n) n.focus({ preventScroll: true }); }));
+    const pl = $(".rf-p", r); if (pl) pl.addEventListener("toggle", () => { rfOpen = pl.open; });
     $$("[data-rfd]", r).forEach(x => x.addEventListener("toggle", () => { const l = $(".cl", x); if (!x.open || l.children.length) return; const s = refLit(), T = refTh(window.LEMME.REFLEXES, s.o).find(y => y.s + y.y + y.t === x.dataset.rfd); l.innerHTML = `<div class="cl-r cl-t"><div>Ce que tu vois</div><div>Ce que tu fais</div><div></div></div>` + T.q.map(q => `<div class="cl-r"><div class="cl-q">${q[1]}</div><div class="cl-a"><p><b>${q[2][0]}</b></p><p>${q[3]}</p></div><div class="cl-e">${q[4] > 1 ? `${NIV[q[4]]}<br>` : ""}${refSu(s.r[q[0]]) ? "Acquis" : s.r[q[0]] && !s.r[q[0]][3] ? "À revoir" : ""}</div></div>`).join(""); typeset(l); }));
   }
 }
 
+/* ---------- Bons plans : par concours, ce qu'il faut savoir et avoir ----------
+   Dates et liens vérifiés le 27 décembre 2026 sur les sites des concours ou leurs notices. */
+const SCEI = "https://www.scei-concours.fr";
+const PLANS = [
+  { id: "x-ens", n: "X-ENS", d: "Du 12 au 16 avril 2027",
+    e: "Maths A : 4 h. Maths B : 4 h pour l'X. Les ENS ajoutent les épreuves C et D.",
+    c: ["Lis le sujet en entier avant d'écrire. Les parties sont liées : la fin explique souvent le début.", "Ne cherche pas à finir. Les premières parties, rédigées sans trou, valent plus qu'un survol.", "Travaille un long problème par semaine, sans regarder le corrigé avant une vraie heure de recherche.", "Pour l'oral, entraîne-toi à parler en cherchant : l'examinateur veut voir tes idées, même fausses au début."],
+    a: [["Rapport de l'X, oral de maths MP, 2025", "https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/Oral_MP_Maths%20OK.pdf"], ["Notice de l'X, 2026 (coefficients)", "https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/Notice%20du%20concours%202026%20publi%C3%A9e.pdf"], ["Notice des ENS, 2026", "https://www.ens.psl.eu/sites/default/files/vf_notice_interens_2026_v10122025.pdf"]],
+    l: [["Exercices X-ENS", "#commando"]] },
+  { id: "centrale", n: "Centrale-Supélec", d: "Du 26 au 29 avril 2027",
+    e: "Maths 1 : 4 h. Maths 2 : 4 h.",
+    c: ["Les sujets sont longs et vont du cours vers un résultat difficile. Prends les questions simples de chaque partie.", "Quand une question commence par « En déduire », la réponse tient souvent en trois lignes : cherche le lien avec la précédente.", "Bloqué ? Admets le résultat, écris-le, et passe à la suite : les parties se débloquent souvent plus loin.", "Les deux épreuves de maths ont le même coefficient : ne sacrifie pas la seconde."],
+    a: [["Site du concours : sujets, rapports, notice", "https://www.concours-centrale-supelec.fr"]], l: [] },
+  { id: "mines-ponts", n: "Mines-Ponts", d: "Le 30 avril, puis du 3 au 5 mai 2027",
+    e: "Maths 1 : 3 h. Maths 2 : 4 h.",
+    c: ["En 3 h, la vitesse compte. Entraîne-toi au calcul, surtout aux inégalités : le jury l'a encore redit en 2025.", "Traite les questions dans l'ordre et numérote-les. Écris « donc » et non une flèche.", "Énonce le théorème, vérifie ses hypothèses, puis conclus. Une fausse preuve coûte plus qu'une question laissée blanche.", "Écris lisiblement, encadre tes résultats : une copie mal présentée perd des points."],
+    a: [["Tous les sujets depuis 2014", "https://concoursminesponts.fr/annales/"], ["Rapport du jury, écrit 2025", "https://concoursminesponts.fr/wp-content/uploads/2025/10/Rapport-Ecrit-2025-VF.pdf"], ["Exemples d'oraux de maths", "https://concoursminesponts.fr/wp-content/uploads/2025/04/Fiches-Maths.pdf"], ["Règlement 2027", "https://concoursminesponts.fr/wp-content/uploads/2026/12/Mines-Ponts-reglement-2027-30.11.26.pdf"]], l: [] },
+  { id: "ccinp", n: "CCINP", d: "Du 19 au 22 avril 2027",
+    e: "Maths 1 : 4 h. Maths 2 : 4 h. Elles comptent pour 24 sur 58 à l'écrit en MP.",
+    c: ["Des exercices courts, puis un problème proche du cours : le cours bien su fait déjà une bonne copie.", "Rédige toutes les questions faciles. Ici, on ne perd pas sur les idées mais sur les hypothèses oubliées.", "À l'oral, un des deux exercices, noté sur 8, vient d'une banque publique avec corrigés. Fais-la en entier.", "Commence cette banque dès janvier : trois exercices par jour suffisent."],
+    a: [["Banque publique d'exercices d'oral", "https://www.concours-commun-inp.fr/fr/epreuves/les-epreuves-orales.html"], ["Sujets et rapports", "https://www.concours-commun-inp.fr/fr/epreuves/annales.html"]], l: [["Oraux de maths", "#oraux-maths"]] },
+  { id: "e3a", n: "e3a-Polytech", d: "La semaine du 19 avril 2027, avec CCINP",
+    e: "Une épreuve de maths de 4 h. Français et langue sont communs avec CCINP.",
+    c: ["Plusieurs exercices indépendants : commence par celui que tu sais faire.", "Change d'exercice après dix minutes sans idée, puis reviens.", "Les écrits sont mêlés à ceux de CCINP : dors, la semaine est longue.", "Refais les exercices des trois dernières années, dans le temps."],
+    a: [["Site du concours", "https://www.e3a-polytech.fr"]], l: [] },
+  { id: "cnc", n: "CNC", d: "Dates 2027 pas encore publiées. En 2026 : inscription du 3 février au 3 mars, écrits du 14 au 19 mai.",
+    e: "Maths 1 : 4 h. Maths 2 : 4 h. En 2026, elles comptaient pour 14 sur 44 à l'écrit en MP.",
+    c: ["Un ou deux exercices, puis un problème découpé en petites questions. Va au bout du problème : la fin rapporte.", "Pas de calculatrice en maths. En physique, chimie et SI, le modèle doit être sur la liste officielle : vérifie le tien.", "N'écris jamais en rouge sur la copie : c'est interdit.", "Tu peux passer le concours trois fois au plus, d'affilée."],
+    a: [["Notice officielle 2026", "https://insea.ac.ma/files/Notice_CNC_VFinale_03_02_2026.pdf"], ["Consignes aux candidats 2026", "https://insea.ac.ma/files/CNC_2026_INSTRUCTIONS_AUX_CANDIDATS.pdf"]], l: [] }
+];
+const PLAN_B = { "X-ENS": "x-ens", "Centrale-Supélec": "centrale", "Mines-Ponts": "mines-ponts", "CCINP": "ccinp", "e3a-Polytech": "e3a", "CNC": "cnc" };
+const insec = h => h.replace(/ (?=[:;?!»](?:\s|<))/g, "\u00a0").replace(/« /g, "«\u00a0");
+function plansPage(id) {
+  const p = PLANS.find(x => x.id === id) || PLANS.find(x => x.id === PLAN_B[dashPrefs().bank]) || PLANS[0], now = Date.now(), lien = ([t, u]) => `<li><a href="${u}"${u[0] === "#" ? "" : ` target="_blank" rel="noopener"`}>${esc(t)}</a></li>`;
+  const ins = p.id === "cnc" ? "" : now < Date.parse("2027-01-11T16:00:00Z") ? `<p class="bp-i"><b>Inscriptions ouvertes jusqu'au lundi 11 janvier 2027 à 17 h</b>, sur <a href="${SCEI}" target="_blank" rel="noopener">scei-concours.fr</a>. Les pièces et le paiement sont à rendre avant le 19 janvier à 17 h.</p>` : now < Date.parse("2027-01-19T16:00:00Z") ? `<p class="bp-i"><b>Pièces et paiement à rendre avant le mardi 19 janvier 2027 à 17 h</b>, sur <a href="${SCEI}" target="_blank" rel="noopener">scei-concours.fr</a>.</p>` : "";
+  return insec(phead({ crumb: [["Bons plans"]], title: "Bons plans", meta: "Pour chaque concours : les dates, les conseils et les documents à avoir.", tabs: `<nav class="tabs" aria-label="Concours">${PLANS.map(x => `<a href="#bons-plans-${x.id}"${x === p ? ' aria-current="page"' : ""}>${x.n}</a>`).join("")}</nav>` }) + `<div class="wrap layout bp">${ins}
+  <dl class="bp-d"><div><dt>Écrits</dt><dd>${p.d}</dd></div><div><dt>Maths</dt><dd>${p.e}</dd></div></dl>
+  <div class="bp-2"><section><h2>Conseils</h2><ol class="bp-c">${p.c.map(x => `<li>${x}</li>`).join("")}</ol></section>
+  <section><h2>À avoir</h2><ul class="bp-l">${p.a.map(lien).join("")}</ul><h3>Sur Lemme</h3><ul class="bp-l">${[["Les sujets " + p.n + " corrigés", "#banque-" + bslug(p.n)], ...p.l, ["Réussir un DS de 4 h", "#ds"]].map(lien).join("")}</ul></section></div>
+  <section class="bp-t"><h2>Pour tous les concours</h2><ul class="bp-c">
+    <li>Lis le rapport du jury juste après avoir fait un sujet : il dit où les points se perdent.</li>
+    <li>Fais au moins un sujet entier par semaine, dans le temps, sans téléphone ni corrigé.</li>
+    <li>Tiens une feuille de tes erreurs. Relis-la avant chaque devoir.</li>
+    <li>Regarde la première page du sujet : elle dit si la calculatrice est autorisée.</li>
+    <li>La veille : convocation, pièce d'identité, deux stylos foncés, une montre. Et tu dors.</li></ul></section>
+  ${MSG_OK ? `<section class="bp-t" id="partager"><h2>Partager un document</h2><p class="bp-p">Tu as un devoir, un sujet, un oral ou un bon conseil ? Envoie-le. Je relis tout avant de mettre quelque chose en ligne.</p>${msgForm("document")}</section>` : ""}</div>`);
+}
+
+/* ---------- Messages : signaler, proposer une démonstration, partager un document ----------
+   Envoyés à /api/message, qui les range dans un espace privé. */
+const MSG_T = [["erreur", "Une erreur"], ["demonstration", "Une autre démonstration"], ["autre", "Autre chose"]], DOC_T = [["devoir", "Un devoir"], ["sujet", "Un sujet"], ["oral", "Un oral"], ["conseil", "Un conseil"]];
+function msgForm(kind, e, q) {
+  const doc = kind === "document", T = doc ? DOC_T : MSG_T, id = doc ? "md" : "ms", ex = e ? (e.qnav ? [...new Set(e.steps.map(x => String(x.q)))] : []) : [];
+  return `<form class="msg" data-msg="${kind}"${e ? ` data-ex="${e.id}"` : ""} novalidate>
+    <fieldset><legend>${doc ? "C'est quoi ?" : "Tu veux signaler"}</legend>${T.map(([v, t], i) => `<label class="msg-r"><input type="radio" name="type" value="${v}"${i ? "" : " checked"}>${t}</label>`).join("")}</fieldset>
+    ${ex.length ? `<label class="msg-f" for="${id}-q"><span>Question</span><select id="${id}-q" name="q"><option value="">Tout l'exercice</option>${ex.map(x => `<option${x === String(q) ? " selected" : ""}>${esc(x)}</option>`).join("")}</select></label>` : ""}
+    ${doc ? `<label class="msg-f" for="${id}-t"><span>Titre</span><input id="${id}-t" name="titre" maxlength="120" placeholder="DS 4 de MP, réduction"></label>` : ""}
+    <label class="msg-f" for="${id}-x"><span>${doc ? "Ton message ou ton conseil" : "Ton message"}</span><textarea id="${id}-x" name="texte" rows="${doc ? 4 : 7}" maxlength="6000"></textarea></label>
+    ${doc ? `<label class="msg-f" for="${id}-f"><span>Fichier PDF, JPG ou PNG, 3 Mo au plus</span><input id="${id}-f" type="file" name="fichier" accept="application/pdf,image/jpeg,image/png"></label><label class="msg-f" for="${id}-l"><span>Ou un lien vers le document</span><input id="${id}-l" type="url" name="lien" maxlength="400" placeholder="https://"></label>` : ""}
+    <label class="msg-f" for="${id}-c"><span>Ton mail, si tu veux une réponse</span><input id="${id}-c" type="email" name="contact" maxlength="120" autocomplete="email"></label>
+    <label class="msg-h" aria-hidden="true">Ne pas remplir<input name="site" tabindex="-1" autocomplete="off"></label>
+    ${doc ? `<label class="msg-r"><input type="checkbox" name="droit">J'ai le droit de partager ce document, et il ne contient pas de nom d'élève.</label>` : ""}
+    <p class="msg-e" role="alert" hidden></p><button class="btn btn-navy" type="submit">Envoyer</button></form>`;
+}
+function wireMsg(f) {
+  const er = $(".msg-e", f), bt = $("[type=submit]", f), dit = (t, x) => { er.textContent = t; er.hidden = !t; if (x) x.focus(); };
+  f.addEventListener("input", () => dit(""));
+  f.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const v = k => { const x = f.elements[k]; return x ? String(x.value || "").trim() : ""; }, doc = f.dataset.msg === "document", fi = doc && f.elements.fichier.files[0];
+    if (!doc && v("texte").length < 10) return dit("Écris une ou deux phrases pour qu'on comprenne.", f.elements.texte);
+    if (doc && !fi && !v("lien") && v("texte").length < 10) return dit("Ajoute un fichier, un lien ou un message.", f.elements.texte);
+    if (v("lien") && !/^https?:\/\/\S+\.\S+/.test(v("lien"))) return dit("Le lien doit commencer par https://", f.elements.lien);
+    if (v("contact") && !f.elements.contact.checkValidity()) return dit("Ce mail n'a pas la bonne forme. Corrige-le ou laisse la case vide.", f.elements.contact);
+    if (fi && !/^(application\/pdf|image\/(jpeg|png))$/.test(fi.type)) return dit("Seuls les fichiers PDF, JPG et PNG passent.", f.elements.fichier);
+    if (fi && fi.size > 3e6) return dit("Ce fichier dépasse 3 Mo. Mets plutôt un lien.", f.elements.fichier);
+    if ((fi || v("lien")) && !f.elements.droit.checked) return dit("Coche la case : tu dois avoir le droit de partager ce document.", f.elements.droit);
+    bt.disabled = true; bt.textContent = "Envoi en cours";
+    try {
+      const m = { genre: f.dataset.msg, type: v("type"), ex: f.dataset.ex || "", q: v("q"), titre: v("titre"), texte: v("texte"), lien: v("lien"), contact: v("contact"), site: v("site") };
+      if (fi) m.fichier = { nom: fi.name, b64: await new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = ko; r.readAsDataURL(fi); }) };
+      const r = await fetch("/api/message", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(m) });
+      if (!r.ok) throw r.status;
+      const ok = document.createElement("p"); ok.className = "msg-ok"; ok.tabIndex = -1; ok.textContent = doc ? "Bien reçu, merci. Je le relis avant de le mettre en ligne." : "Bien reçu, merci. Je regarde et je corrige si besoin."; f.replaceWith(ok); ok.focus();
+    } catch (x) { bt.disabled = false; bt.textContent = "Envoyer"; dit(x === 429 ? "Trop de messages d'un coup. Réessaie dans quelques minutes." : "L'envoi n'a pas marché. Ton texte est gardé : réessaie dans un instant."); }
+  });
+}
+function openSignaler(e) {
+  if ($("#drawer")) return;
+  const st = player && e.steps[player.i], dr = document.createElement("aside"); dr.className = "drawer sigdr"; dr.dataset.kind = "sig"; dr.setAttribute("role", "dialog"); dr.setAttribute("aria-modal", "true"); dr.setAttribute("aria-labelledby", "dr-t");
+  dr.innerHTML = `<button class="iconbtn close" type="button" aria-label="Fermer">${I.close}</button><h3 id="dr-t">Signaler ou proposer</h3><p class="bp-p">${ttl(e)}</p>${msgForm("signalement", e, st && $(".ex-layout.ouvert, .ex-layout:not([data-mode=sujet])") ? st.q : "")}`;
+  mountDrawer(dr); wireMsg($("form", dr)); typeset(dr);
+}
+
 /* ---------- Routeur ---------- */
-let lastRoute = "", dashSeen = false;
+let lastRoute = "";
 const tabMem = (() => { try { return JSON.parse(sessionStorage.getItem("lemme-tabs") || "{}"); } catch (_) { return {}; } })();
 let lastTs = null, booted = false;
 function route(keepScroll) {
@@ -5591,8 +5632,9 @@ function render(keepScroll) {
   else if (h === "a-revoir") { const L = EXERCISES.filter(e => FAV.has(e.id)); html = phead({ crumb: [["À revoir"]], title: "À revoir" }) + `<div class="wrap layout"><div>${L.length ? exList(L) : empty("Rien pour l'instant", " Sur un exercice, clique sur « Garder pour plus tard ».")}</div></div>`; }
   else if (h === "oral") html = oralPage();
   else if (h === "tableau") html = dashPage();
+  else if ((m = h.match(/^bons-plans(?:-([a-z0-9-]+))?$/))) html = plansPage(m[1]);
   else html = notFound();
-  const sec = /^(s|c)-/.test(h) && !/^c-annales/.test(h) && !/^(s|c)-(xens|oraux|kholles)/.test(h) ? "cours" : /^(exercices|classiques|problemes|kholles|dm|ds|c-kholles)/.test(h) ? "exos" : /^(concours|oral|trouver|bq\/|banque|c-annales|commando|xens-chapitres|s-xens|c-xens|oraux|s-oraux|c-oraux)/.test(h) ? "conc" : /^(cartes|qcm|reflexe)/.test(h) ? "rev" : h === "tableau" ? "tab" : "";
+  const sec = /^(s|c)-/.test(h) && !/^c-annales/.test(h) && !/^(s|c)-(xens|oraux|kholles)/.test(h) ? "cours" : /^(exercices|classiques|problemes|kholles|dm|ds|c-kholles)/.test(h) ? "exos" : /^(concours|oral|trouver|bq\/|banque|c-annales|commando|xens-chapitres|s-xens|c-xens|oraux|s-oraux|c-oraux)/.test(h) ? "conc" : /^(cartes|qcm|reflexe)/.test(h) ? "rev" : h === "tableau" ? "tab" : /^bons-plans/.test(h) ? "plan" : "";
   $$("[data-sec]").forEach(x => x.classList.toggle("on", x.dataset.sec === sec));
   $$(".panel a").forEach(a => { if (a.getAttribute("href") === "#" + h) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   head.classList.remove("scrolled");
@@ -5603,6 +5645,7 @@ function render(keepScroll) {
   document.title = h === "accueil" ? "Lemme · Prépa scientifique" : (ex ? texteBrut(ex.title) : (($("h1", app) || {}).textContent || "Lemme")) + " · Lemme";
   wire(ex); wireCartes(); wireJeux(h);
   if (h === "tableau") wireDash();
+  if (/^bons-plans/.test(h)) $$("form[data-msg]", app).forEach(wireMsg);
   if ($(".tf", app)) wireTrouver();
   if (h === "accueil") wireHome();
   lastTs = typeset(app); extraits();
@@ -5642,9 +5685,13 @@ function wire(ex) {
   $$(".sj-pdf", app).forEach(d => d.addEventListener("toggle", () => { const lz = d.open && $("[data-lazy]", d); if (lz) { lz.removeAttribute("data-lazy"); mountPdf(lz); } }));
   if (ex) {
     bindKeys($(".en-full", app), ex);
-    [].concat(ex.viz || []).forEach((v, k) => mountViz($("#viz" + (k ? k : "")), v));
+    [].concat(ex.viz || []).forEach((v, k) => { const z = $("#viz" + (k ? k : "")), d = z.closest("details"); if (!d) return mountViz(z, v); d.addEventListener("toggle", () => { if (d.open && !z.firstChild) { mountViz(z, v); typeset(z); } }); });
     mountPlayer(ex, $("#player"));
     bindDone(ex, $(".exhead .donebox", app));
+    $$("[data-mode-b]", app).forEach(b => b.addEventListener("click", () => { lsSet("lemme-mode", b.dataset.modeB); if (player && player.mode) player.mode(); }));
+    const hk = $("[data-hints]", app); if (hk) hk.addEventListener("change", () => { const m = modeOf(); lsSet("lemme-hints", hk.checked ? "1" : "0"); lsSet("lemme-mode", m); player.mode(); });
+    const vb = $("[data-voir]", app); if (vb) vb.addEventListener("click", () => player.ouvre());
+    $$("[data-signaler]", app).forEach(b => b.addEventListener("click", () => { const o = $(".exopt[open]"); if (o) o.open = false; openSignaler(ex); }));
     const fb = $("[data-fav]", app); if (fb) fb.addEventListener("click", () => { if (FAV.has(ex.id)) FAV.delete(ex.id); else FAV.add(ex.id); favSave(); fb.setAttribute("aria-pressed", FAV.has(ex.id)); $("span", fb).textContent = favTxt(ex); });
     const pb = $("[data-printex]", app); if (pb) pb.addEventListener("click", () => { openBig(ex); setTimeout(() => (lastTs || Promise.resolve()).then(() => setTimeout(print, 300)), 400); });
     const cb = $("[data-chrono]", app); if (cb) cb.addEventListener("click", () => { const c = ANN()[ex.chap] || {}, d = String(c.duree || "4 h"), h = +(d.match(/(\d+)\s*h/) || [0, 0])[1], m = +(d.match(/(\d+)\s*min/) || [0, 0])[1]; DS.set("lemme-chrono", { id: ex.id, t: ex.title, end: Date.now() + ((h * 60 + m) || 240) * 6e4 }); chronoTick(); });

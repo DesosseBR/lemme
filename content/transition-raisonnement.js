@@ -157,7 +157,7 @@ T(42, 2, 2, "15 min", R`Une somme de parties entières de racines`,
   R`<p>Calculer $\displaystyle\sum_{k=1}^{n^2}\lfloor\sqrt k\rfloor$ pour $n\in\mathbb N^*$.</p>`,
   R`$\lfloor\sqrt k\rfloor = j\iff j^2\leqslant k\lt(j+1)^2$.`, R`Regrouper les $k$ qui donnent la même valeur.`,
   [["Compter", R`Combien d'entiers $k$ donnent la valeur $j$ ?`, R`<p>Pour $1\leqslant j\leqslant n-1$, il y a ⟦$(j+1)^2-j^2 = 2j+1$¦¤=$\lfloor\sqrt k\rfloor = j\iff j^2\leqslant k\lt(j+1)^2$¤ Exemple, $j = 1$ : $k = 1,2,3$.⟧ entiers. La valeur $n$ est prise une seule fois, pour $k = n^2$.</p>`, ["re-ent"]],
-   ["Additionner", R`$\displaystyle\sum_{j=1}^{n-1}j(2j+1)+n$.`, R`<p>⟦$2\cdot\dfrac{(n-1)n(2n-1)}6+\dfrac{(n-1)n}2+n$¦¤lnm,skk¤ Avec $n-1$ à la place de $n$.⟧.</p><div class="sbox">⟦$$\sum_{k=1}^{n^2}\lfloor\sqrt k\rfloor = \frac{n(4n^2-3n+5)}6.$$¦$\frac n6\big[2(n-1)(2n-1)+3(n-1)+6\big]$, et $4n^2-6n+2+3n-3+6 = 4n^2-3n+5$.⟧</div><p><b>Vérification.</b> $n = 2$ : $1+1+1+2 = 5$ et $\dfrac{2\times15}6 = 5$.</p>`, ["ca-usuelles"]]],
+   ["Additionner", R`$\displaystyle\sum_{j=1}^{n-1}j(2j+1)+n$.`, R`<p>⟦$2\cdot\dfrac{(n-1)n(2n-1)}6+\dfrac{(n-1)n}2+n$¦¤lnm,skk¤ Avec $n-1$ à la place de $n$.⟧.</p><div class="sbox">⟦$$\sum_{k=1}^{n^2}\lfloor\sqrt k\rfloor = \frac{n(4n^2-3n+5)}6.$$¦$\frac n6\big[2(n-1)(2n-1)+3(n-1)+6\big]$, et $4n^2-6n+2+3n-3+6 = 4n^2-3n+5$.⟧</div>`, ["ca-usuelles"]]],
   R`N'oublie pas le dernier terme $k = n^2$ : il est seul dans son paquet.`, R`Somme avec une partie entière : regrouper par valeur.`),
 
 T(44, 0, 4, "20 min", R`Quand la somme des cubes est le carré de la somme`,

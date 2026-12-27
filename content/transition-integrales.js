@@ -114,7 +114,7 @@ T(242, 18, 3, "20 min", R`L'intégrale $\int_0^1x^{p-1}(1-x)^{q-1}\,\mathrm dx$`
   R`<p>Soit $p,q\in\mathbb N^*$ et $B(p,q) = \displaystyle\int_0^1x^{p-1}(1-x)^{q-1}\,\mathrm dx$.</p><ol><li>Pour $p\geqslant2$, exprimer $B(p,q)$ avec $B(p-1,q+1)$.</li><li>En déduire $B(p,q)$.</li></ol>`,
   R`$B(1,m) = \displaystyle\int_0^1(1-x)^{m-1}\,\mathrm dx = \frac1m$.`, R`Intégrer par parties jusqu'à faire disparaître $x^{p-1}$.`,
   [["Q1 · Par parties", R`$u' = (1-x)^{q-1}$ et $v = x^{p-1}$.`, R`<p>⟦$B(p,q) = \Big[-\dfrac{(1-x)^q}qx^{p-1}\Big]_0^1+\dfrac{p-1}q\displaystyle\int_0^1x^{p-2}(1-x)^q\,\mathrm dx = \frac{p-1}qB(p-1,q+1)$¦¤ipp¤ $u = x^{p-1}$ et $v' = (1-x)^{q-1}$, donc $v = -\frac{(1-x)^q}q$. Le crochet est nul.⟧. Le crochet est nul, car $p\geqslant2$ et $q\geqslant1$.</p>`, ["k-ipp"]],
-   ["Q2 · Itérer", R`On s'arrête à $B(1,p+q-1)$.`, R`<p>$B(p,q) = \dfrac{(p-1)(p-2)\cdots1}{q(q+1)\cdots(p+q-2)}B(1,p+q-1)$, et $B(1,p+q-1) = \dfrac1{p+q-1}$.</p><div class="sbox">$$B(p,q) = \frac{(p-1)!\,(q-1)!}{(p+q-1)!}.$$</div><p><b>Vérification.</b> ⟦$B(2,2) = \displaystyle\int_0^1(x-x^2)\,\mathrm dx = \frac16 = \frac{1!\,1!}{3!}$¦$\frac12-\frac13 = \frac16$.⟧.</p>`, ["ca-fact"]]],
+   ["Q2 · Itérer", R`On s'arrête à $B(1,p+q-1)$.`, R`<p>$B(p,q) = \dfrac{(p-1)(p-2)\cdots1}{q(q+1)\cdots(p+q-2)}B(1,p+q-1)$, et $B(1,p+q-1) = \dfrac1{p+q-1}$.</p><div class="sbox">$$B(p,q) = \frac{(p-1)!\,(q-1)!}{(p+q-1)!}.$$</div>`, ["ca-fact"]]],
   R`La formule est symétrique en $p$ et $q$ : c'est normal, avec le changement de variable $x\mapsto1-x$.`, R`Produit de deux puissances : intégrer par parties pour faire baisser l'une d'elles.`),
 
 T(243, 18, 4, "20 min", R`Une intégrale qui oscille de plus en plus vite`,

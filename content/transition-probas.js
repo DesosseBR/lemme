@@ -98,7 +98,7 @@ T(295, 21, 2, "25 min", "Reconnaître une loi binomiale",
   R`Si $X$ suit $\mathcal B(n,p)$, $P(X = k) = \dbinom nkp^k(1-p)^{n-k}$.`, R`Trouver $n$ et $p$, puis choisir entre calcul direct et événement contraire.`,
   [["Q1 · Trois calculs", R`$\mathcal B(6,\tfrac16)$, $\mathcal B(10,\tfrac12)$ et $\mathcal B(9,\tfrac12)$.`, R`<p>⟦$\dbinom63\dfrac{5^3}{6^6} = \dfrac{2500}{46656}\simeq0{,}054$¦¤bnm¤ $n = 6$, $k = 3$, $p = \frac16$ : $20\times125 = 2500$.⟧. $1-\dfrac{1+10+45}{1024} = \dfrac{968}{1024}\simeq0{,}945$. $\dfrac{84+36+9+1}{512} = \dfrac{130}{512}\simeq0{,}254$.</p>`, ["g-binom"]],
    ["Q2 et Q3 · Le contraire", R`Enlève « aucun » et « un seul ». Pour le livre : $50$ essais, probabilité $\dfrac1{500}$.`, R`<p>$1-\Big(\dfrac56\Big)^n-\dfrac n6\Big(\dfrac56\Big)^{n-1}$.</p><p>$1-\Big(\dfrac{499}{500}\Big)^{50}-\dfrac{50}{500}\Big(\dfrac{499}{500}\Big)^{49}\simeq0{,}0045$.</p>`],
-   ["Q4 · Trois, quatre ou cinq piles", R`Additionne trois termes.`, R`<p>⟦$10p^3(1-p)^2+5p^4(1-p)+p^5 = p^3(10-15p+6p^2)$¦$10(1-2p+p^2)+5p-5p^2+p^2 = 10-15p+6p^2$.⟧.</p><p><b>Vérification.</b> Pour $p = \dfrac12$ : $\dfrac18\cdot4 = \dfrac12$, ce qui est normal par symétrie.</p>`]],
+   ["Q4 · Trois, quatre ou cinq piles", R`Additionne trois termes.`, R`<p>⟦$10p^3(1-p)^2+5p^4(1-p)+p^5 = p^3(10-15p+6p^2)$¦$10(1-2p+p^2)+5p-5p^2+p^2 = 10-15p+6p^2$.⟧.</p>`]],
   R`Dans le livre, ce sont les erreurs qui sont les essais ($n = 50$), pas les pages.`, R`Loi binomiale : essais identiques et indépendants, et on compte les succès.`),
 
 T(302, 21, 3, "30 min", "Un système qui fonctionne à la majorité",
